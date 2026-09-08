@@ -1,0 +1,25 @@
+# Visual Studio local settings
+/.vs/
+*.vcxproj.user
+*.suo
+*.user
+
+# Intermediate build directories
+/SimpleGame/Debug/
+/SimpleGame/Release/
+/SimpleGame/x64/
+
+# Generated binaries and build metadata
+# Keep bundled DLLs and dependency libraries required by this project.
+*.exe
+*.exe.recipe
+*.ilk
+*.pdb
+*.obj
+*.log
+*.pch
+*.idb
+*.tlog
+*.lastbuildstate
+*.db
+*.ipch
