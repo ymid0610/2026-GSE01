@@ -23,3 +23,9 @@
 *.lastbuildstate
 *.db
 *.ipch
+
+# Shader copies produced by the build
+/Debug/Shaders/
+/Release/Shaders/
+/x64/Debug/Shaders/
+/x64/Release/Shaders/

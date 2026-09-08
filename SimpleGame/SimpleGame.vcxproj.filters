@@ -50,4 +50,4 @@
       <Filter>소스 파일\Shaders</Filter>
     </None>
   </ItemGroup>
-</Project>
+<ItemGroup><ClInclude Include="Prototype.h"><Filter>헤더 파일</Filter></ClInclude><ClCompile Include="Prototype.cpp"><Filter>소스 파일</Filter></ClCompile></ItemGroup></Project>

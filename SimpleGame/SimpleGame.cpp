@@ -7,83 +7,89 @@ it under the terms of the What The Hell License. Do it plz.
 This program is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY.
 */
-
 #include "stdafx.h"
-#include <iostream>
-#include "Dependencies\glew.h"
-#include "Dependencies\freeglut.h"
-
+#include "Dependencies/glew.h"
+#include "Dependencies/freeglut.h"
 #include "Renderer.h"
+#include "Prototype.h"
+#include <chrono>
+#include <iostream>
+#include <memory>
+#include <algorithm>
 
-Renderer *g_Renderer = NULL;
-
-void RenderScene(void)
-{
-	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-	glClearColor(0.0f, 0.3f, 0.3f, 1.0f);
-
-	// Renderer Test
-	g_Renderer->DrawSolidRect(0, 0, 0, 4, 1, 0, 1, 1);
-
-	glutSwapBuffers();
+namespace {
+    std::unique_ptr<Renderer> renderer;
+    Prototype prototype;
+    using Clock=std::chrono::steady_clock;
+    Clock::time_point lastTick;
+    double accumulator=0;
+    bool visible=true;
+    void Display() {
+        if(!renderer) return;
+        prototype.Render(*renderer);
+        glutSwapBuffers();
+    }
+    void Timer(int) {
+        if(!renderer) return;
+        auto now=Clock::now();
+        double delta=std::chrono::duration<double>(now-lastTick).count(); lastTick=now;
+        if(visible) {
+            accumulator+=(std::min)(delta,.1);
+            const double timestep=1.0/60.0;
+            while(accumulator>=timestep) { prototype.Update(timestep); accumulator-=timestep; }
+            glutPostRedisplay();
+        }
+        glutTimerFunc(16,Timer,0);
+    }
+    void KeyDown(unsigned char key,int,int) {
+        if(key==27) { glutLeaveMainLoop(); return; }
+        prototype.Key(key,true);
+    }
+    void KeyUp(unsigned char key,int,int) { prototype.Key(key,false); }
+    void ArrowDown(int key,int,int) { prototype.Arrow(key,true); }
+    void ArrowUp(int key,int,int) { prototype.Arrow(key,false); }
+    void Reshape(int width,int height) { if(renderer) renderer->Resize(width,height); }
+    void Visibility(int state) {
+        visible=state==GLUT_VISIBLE;
+        if(!visible) { prototype.ResetInput(); accumulator=0; }
+    }
+    void Entry(int state) { if(state==GLUT_LEFT) prototype.ResetInput(); }
+    void Close() { renderer.reset(); }
 }
-
-void Idle(void)
-{
-	RenderScene();
-}
-
-void MouseInput(int button, int state, int x, int y)
-{
-	RenderScene();
-}
-
-void KeyInput(unsigned char key, int x, int y)
-{
-	RenderScene();
-}
-
-void SpecialKeyInput(int key, int x, int y)
-{
-	RenderScene();
-}
-
-int main(int argc, char **argv)
-{
-	// Initialize GL things
-	glutInit(&argc, argv);
-	glutInitDisplayMode(GLUT_DEPTH | GLUT_DOUBLE | GLUT_RGBA);
-	glutInitWindowPosition(0, 0);
-	glutInitWindowSize(500, 500);
-	glutCreateWindow("Game Software Engineering KPU");
-
-	glewInit();
-	if (glewIsSupported("GL_VERSION_3_0"))
-	{
-		std::cout << " GLEW Version is 3.0\n ";
-	}
-	else
-	{
-		std::cout << "GLEW 3.0 not supported\n ";
-	}
-
-	// Initialize Renderer
-	g_Renderer = new Renderer(500, 500);
-	if (!g_Renderer->IsInitialized())
-	{
-		std::cout << "Renderer could not be initialized.. \n";
-	}
-
-	glutDisplayFunc(RenderScene);
-	glutIdleFunc(Idle);
-	glutKeyboardFunc(KeyInput);
-	glutMouseFunc(MouseInput);
-	glutSpecialFunc(SpecialKeyInput);
-
-	glutMainLoop();
-
-	delete g_Renderer;
-
+int main(int argc,char** argv) {
+    glutInit(&argc,argv);
+    glutInitContextVersion(3,3);
+    glutInitContextProfile(GLUT_CORE_PROFILE);
+    glutInitDisplayMode(GLUT_DOUBLE|GLUT_RGBA);
+    glutInitWindowSize(1280,800);
+    glutInitWindowPosition(80,60);
+    int window=glutCreateWindow("WOL-EUM | Far Side - Rendering Prototype");
+    if(window<=0) return 1;
+    glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE,GLUT_ACTION_GLUTMAINLOOP_RETURNS);
+    glewExperimental=GL_TRUE;
+    GLenum result=glewInit();
+    if(result!=GLEW_OK||!GLEW_VERSION_3_3) {
+        std::cerr<<"OpenGL 3.3 initialization failed. Check the graphics driver.\n";
+        glutDestroyWindow(window); return 1;
+    }
+    // Some GLEW versions probe deprecated enums in a core context.
+    while(glGetError()!=GL_NO_ERROR) {}
+    renderer.reset(new Renderer(1280,800));
+    if(!renderer->IsInitialized()) {
+        std::cerr<<"Renderer initialization failed. Check the Shaders directory.\n";
+        renderer.reset(); glutDestroyWindow(window); return 1;
+    }
+    prototype.Update(0);
+    glutIgnoreKeyRepeat(1);
+    glutDisplayFunc(Display);
+    glutReshapeFunc(Reshape);
+    glutKeyboardFunc(KeyDown); glutKeyboardUpFunc(KeyUp);
+    glutSpecialFunc(ArrowDown); glutSpecialUpFunc(ArrowUp);
+    glutVisibilityFunc(Visibility); glutEntryFunc(Entry);
+    glutCloseFunc(Close);
+    lastTick=Clock::now();
+    glutTimerFunc(16,Timer,0);
+    glutMainLoop();
+    // freeglut's close callback releases GL resources before destroying the context.
     return 0;
 }
-

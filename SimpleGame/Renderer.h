@@ -1,35 +1,50 @@
 #pragma once
-
 #include <string>
-#include <cstdlib>
-#include <fstream>
-#include <iostream>
+#include <vector>
+#include <map>
+#include "Dependencies/glew.h"
 
-#include "Dependencies\glew.h"
-
-class Renderer
-{
-public:
-	Renderer(int windowSizeX, int windowSizeY);
-	~Renderer();
-
-	bool IsInitialized();
-	void DrawSolidRect(float x, float y, float z, float size, float r, float g, float b, float a);
-
-private:
-	void Initialize(int windowSizeX, int windowSizeY);
-	bool ReadFile(char* filename, std::string *target);
-	void AddShader(GLuint ShaderProgram, const char* pShaderText, GLenum ShaderType);
-	GLuint CompileShaders(char* filenameVS, char* filenameFS);
-	void CreateVertexBufferObjects();
-	void GetGLPosition(float x, float y, float *newX, float *newY);
-
-	bool m_Initialized = false;
-	
-	unsigned int m_WindowSizeX = 0;
-	unsigned int m_WindowSizeY = 0;
-
-	GLuint m_VBORect = 0;
-	GLuint m_SolidRectShader = 0;
+struct Point { float x, y; };
+struct Color {
+    float r, g, b, a;
+    Color(float red = 1, float green = 1, float blue = 1, float alpha = 1)
+        : r(red), g(green), b(blue), a(alpha) {}
 };
 
+// Painter-ordered triangle batch in a 1280 x 800 logical canvas.
+class Renderer {
+public:
+    Renderer(int width, int height);
+    ~Renderer();
+    Renderer(const Renderer&) = delete;
+    Renderer& operator=(const Renderer&) = delete;
+    bool IsInitialized() const { return initialized; }
+    void Resize(int width, int height);
+    void Begin(Color background);
+    void End();
+    void Triangle(Point a, Point b, Point c, Color color);
+    void Quad(Point a, Point b, Point c, Point d, Color color);
+    void Rect(float x, float y, float width, float height, Color color);
+    void Line(Point a, Point b, float width, Color color);
+    void Ellipse(Point center, float rx, float ry, Color color, int segments = 40);
+    void Ring(Point center, float rx, float ry, float width, Color color);
+    void Text(float x, float y, const std::wstring& text, float size, Color color);
+    void DrawSolidRect(float x, float y, float z, float size, float r, float g, float b, float a);
+private:
+    struct Vertex { float x, y, r, g, b, a, u, v; };
+    struct Glyph { float u, v, advance; };
+    void Add(Point p, Color color, float u = -1, float v = -1);
+    Glyph GetGlyph(wchar_t character);
+    GLuint Compile(GLenum type, const std::string& source);
+    bool initialized = false;
+    GLuint program = 0, buffer = 0, vao = 0, atlas = 0;
+    int viewportX = 0, viewportY = 0, viewportWidth = 1280, viewportHeight = 800;
+    std::vector<Vertex> vertices;
+    std::map<wchar_t, Glyph> glyphs;
+    void* fontDC = nullptr;
+    void* fontBitmap = nullptr;
+    void* fontHandle = nullptr;
+    void* oldBitmap = nullptr;
+    void* oldFont = nullptr;
+    void* fontPixels = nullptr;
+};
