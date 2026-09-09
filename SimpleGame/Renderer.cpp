@@ -72,6 +72,8 @@ Renderer::Renderer(int width, int height) {
         std::cerr << log << '\n';
         return;
     }
+    linearLocation = glGetUniformLocation(program, "u_Linearize");
+    glUseProgram(program); glUniform1i(glGetUniformLocation(program,"u_Font"),0);
     glGenVertexArrays(1, &vao);
     glBindVertexArray(vao);
     glGenBuffers(1, &buffer);
@@ -82,6 +84,8 @@ Renderer::Renderer(int width, int height) {
     glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, r)));
     glEnableVertexAttribArray(2);
     glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, u)));
+    glEnableVertexAttribArray(3);
+    glVertexAttribPointer(3, 1, GL_FLOAT, GL_FALSE, sizeof(Vertex), reinterpret_cast<void*>(offsetof(Vertex, emission)));
     glGenTextures(1, &atlas);
     glBindTexture(GL_TEXTURE_2D, atlas);
     std::vector<unsigned char> empty(2048 * 2048, 0);
@@ -110,7 +114,7 @@ Renderer::Renderer(int width, int height) {
     SetBkColor(dc, RGB(0, 0, 0));
     SetBkMode(dc, OPAQUE);
     vertices.reserve(200000);
-    initialized = vao && buffer && atlas;
+    initialized = vao && buffer && atlas && post.IsInitialized();
     GetGlyph(L'?');
 }
 
@@ -134,28 +138,47 @@ void Renderer::Resize(int width, int height) {
     viewportHeight = (std::max)(1, static_cast<int>(800 * scale));
     viewportX = (width - viewportWidth) / 2;
     viewportY = (height - viewportHeight) / 2;
+    post.Resize(viewportWidth,viewportHeight);
 }
 void Renderer::Begin(Color c) {
+    vertices.clear(); SetTransform(); overlayPhase=false;
+    glBindFramebuffer(GL_FRAMEBUFFER,0);
+    glDisable(GL_FRAMEBUFFER_SRGB);
+    glClearColor(c.r,c.g,c.b,c.a); glClear(GL_COLOR_BUFFER_BIT);
+    linearBatch=post.IsReady();
+    if(linearBatch) {
+        post.BeginScene();
+    } else glViewport(viewportX,viewportY,viewportWidth,viewportHeight);
+    glDisable(GL_DEPTH_TEST); glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
+}
+void Renderer::Flush() {
+    if (!initialized || vertices.empty()) return;
+    glUseProgram(program); glUniform1i(linearLocation,linearBatch?1:0);
+    glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D,atlas);
+    glBindVertexArray(vao); glBindBuffer(GL_ARRAY_BUFFER,buffer);
+    glBufferData(GL_ARRAY_BUFFER,vertices.size()*sizeof(Vertex),vertices.data(),GL_STREAM_DRAW);
+    glDrawArrays(GL_TRIANGLES,0,static_cast<GLsizei>(vertices.size()));
     vertices.clear();
-    glClearColor(c.r, c.g, c.b, c.a);
-    glClear(GL_COLOR_BUFFER_BIT);
-    glViewport(viewportX, viewportY, viewportWidth, viewportHeight);
-    glDisable(GL_DEPTH_TEST);
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+}
+void Renderer::BeginOverlay() {
+    if(overlayPhase) return;
+    Flush();
+    if(post.IsReady()) post.Composite(viewportX,viewportY,viewportWidth,viewportHeight);
+    glBindFramebuffer(GL_FRAMEBUFFER,0);
+    glViewport(viewportX,viewportY,viewportWidth,viewportHeight);
+    glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
+    linearBatch=false; overlayPhase=true; SetTransform();
 }
 void Renderer::End() {
-    if (!initialized || vertices.empty()) return;
-    glUseProgram(program);
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, atlas);
-    glBindVertexArray(vao);
-    glBindBuffer(GL_ARRAY_BUFFER, buffer);
-    glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(Vertex), vertices.data(), GL_STREAM_DRAW);
-    glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertices.size()));
+    if(!overlayPhase) BeginOverlay();
+    Flush();
+}
+void Renderer::SetTransform(float scale,Point offset) {
+    canvasScale=scale; canvasOffset=offset;
 }
 void Renderer::Add(Point p, Color c, float u, float v) {
-    vertices.push_back({p.x, p.y, c.r, c.g, c.b, c.a, u, v});
+    vertices.push_back({p.x*canvasScale+canvasOffset.x, p.y*canvasScale+canvasOffset.y, c.r, c.g, c.b, c.a, u, v, c.emission});
 }
 void Renderer::Triangle(Point a, Point b, Point c, Color color) {
     Add(a, color); Add(b, color); Add(c, color);
@@ -209,11 +232,12 @@ Renderer::Glyph Renderer::GetGlyph(wchar_t character) {
     glyphs.emplace(character,glyph);
     return glyph;
 }
-void Renderer::Text(float x, float y, const std::wstring& text, float size, Color color) {
+void Renderer::Text(float x, float y, const std::wstring& text, float size, Color color, float maxWidth) {
     float scale=size/32.f, left=x;
     for (wchar_t c:text) {
         if (c==L'\n') { x=left; y+=size*1.5f; continue; }
         Glyph g=GetGlyph(c);
+        if(maxWidth>0 && x>left && x+g.advance*scale>left+maxWidth) { x=left; y+=size*1.5f; }
         float right=x+64*scale, bottom=y+48*scale, u=g.u+64/2048.f, v=g.v+48/2048.f;
         Add({x,y},color,g.u,g.v); Add({right,y},color,u,g.v); Add({right,bottom},color,u,v);
         Add({x,y},color,g.u,g.v); Add({right,bottom},color,u,v); Add({x,bottom},color,g.u,v);

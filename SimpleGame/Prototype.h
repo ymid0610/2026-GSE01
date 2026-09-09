@@ -38,6 +38,7 @@ private:
     float scan = -1, messageTime = 12, step = 0;
     unsigned memory = 0, backupMemory = 0;
     int deaths = 0;
+    bool showHud = true, showHelp = false;
     bool companionSawRepair = false;
     bool relayOnline = false, echoFound = false, following = true, moving = false;
     std::wstring speaker = L"항로 복구사 / 도착 기록";

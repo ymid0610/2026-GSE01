@@ -13,6 +13,7 @@ namespace {
     double Distance(WorldPoint a, WorldPoint b) {
         double x=a.x-b.x,y=a.y-b.y; return std::sqrt(x*x+y*y);
     }
+    Color Glow(Color c,float intensity) { c.emission=intensity; return c; }
     Color Shade(Color c,float v) { return {c.r*v,c.g*v,c.b*v,c.a}; }
     unsigned Hash(long long x,long long y) {
         std::uint64_t h=static_cast<std::uint64_t>(x)*0x9e3779b185ebca87ULL;
@@ -24,7 +25,7 @@ namespace {
 }
 Point Prototype::Project(WorldPoint p,float height) const {
     double x=p.x-camera.x,y=p.y-camera.y;
-    return {640+static_cast<float>((x-y)*48),440+static_cast<float>((x+y)*24)-height};
+    return {640+static_cast<float>((x-y)*48),400+static_cast<float>((x+y)*24)-height};
 }
 void Prototype::Notify(const std::wstring& who,const std::wstring& text) {
     speaker=who; message=text; messageTime=10;
@@ -34,6 +35,7 @@ void Prototype::Key(unsigned char key,bool down) {
     if(key>='A'&&key<='Z') key=static_cast<unsigned char>(key-'A'+'a');
     bool pressed=down&&!keys[key]; keys[key]=down;
     if(!pressed) return;
+    if(key==9) showHud=!showHud;
     if(key=='e') Interact();
     if(key=='f') Talk();
     if(key=='c') {
@@ -54,6 +56,7 @@ void Prototype::Key(unsigned char key,bool down) {
     }
 }
 void Prototype::Arrow(int key,bool down) {
+    if(key==GLUT_KEY_F1&&down) showHelp=!showHelp;
     if(key==GLUT_KEY_LEFT) arrows[0]=down;
     if(key==GLUT_KEY_RIGHT) arrows[1]=down;
     if(key==GLUT_KEY_UP) arrows[2]=down;
@@ -205,32 +208,32 @@ void Prototype::Sky(Renderer& r) {
     }
     for(int i=18;i>0;--i) {
         float k=i/18.f;
-        r.Ellipse({865,147},320*k,91*k,{.18f,.25f,.40f,.015f},64);
-        r.Ellipse({698,190},210*k,53*k,{.15f,.46f,.46f,.014f},48);
+        r.Ellipse({865,105},320*k,56*k,{.18f,.25f,.40f,.015f},64);
+        r.Ellipse({698,150},210*k,33*k,{.15f,.46f,.46f,.014f},48);
     }
     for(int i=0;i<170;++i) {
         unsigned h=Hash(i,17);
-        float x=static_cast<float>(h%1280),y=20+static_cast<float>((h>>12)%260);
+        float x=static_cast<float>(h%1280),y=20+static_cast<float>((h>>12)%160);
         float light=.35f+.3f*std::sin(static_cast<float>(elapsed)*.4f+i);
         float size=h%19==0?2.f:1.f;
         r.Rect(x,y,size,size,{.65f,.81f,.87f,light});
         if(h%31==0) { r.Line({x-4,y},{x+5,y},.7f,{.65f,.85f,.95f,.35f}); r.Line({x,y-4},{x,y+5},.7f,{.65f,.85f,.95f,.35f}); }
     }
     // A faint astronomical instrument overlay; no Earth in the far-side sky.
-    r.Ring({936,158},62,62,1,{.37f,.63f,.7f,.15f});
-    r.Ring({936,158},74,74,1,{.37f,.63f,.7f,.07f});
-    r.Line({850,158},{1020,158},1,{.37f,.63f,.7f,.1f});
-    r.Text(854,241,L"DEEP FIELD / NO EARTH LINK",10,{.45f,.64f,.68f,.65f});
+    r.Ring({936,109},44,44,1,{.37f,.63f,.7f,.15f});
+    r.Ring({936,109},53,53,1,{.37f,.63f,.7f,.07f});
+    r.Line({874,109},{998,109},1,{.37f,.63f,.7f,.1f});
+    r.Text(854,164,L"DEEP FIELD / NO EARTH LINK",10,{.45f,.64f,.68f,.65f});
     for(int i=0;i<20;++i) {
-        float x=i*70.f, ridge=274-static_cast<float>(Hash(i,32)%36);
-        r.Triangle({x-30,302},{x+38,ridge},{x+105,302},{.075f,.115f,.15f});
+        float x=i*70.f, ridge=174-static_cast<float>(Hash(i,32)%36);
+        r.Triangle({x-30,202},{x+38,ridge},{x+105,202},{.075f,.115f,.15f});
     }
 }
 void Prototype::Ground(Renderer& r) {
     for(const auto& pair:chunks) for(int i=0;i<64;++i) {
         double x=static_cast<double>(pair.first.first*8+i%8),y=static_cast<double>(pair.first.second*8+i/8);
         Point p=Project({x,y});
-        if(p.x< -65||p.x>1345||p.y<285||p.y>850) continue;
+        if(p.x< -65||p.x>1345||p.y<185||p.y>850) continue;
         unsigned hash=pair.second.terrain[i];
         bool pad=x>=-5&&x<=5&&y>=-4&&y<=4;
         bool path=std::abs(y)<1&&std::abs(x)>5;
@@ -265,16 +268,16 @@ void Prototype::Ground(Renderer& r) {
     for(int i=0;i<22;++i) for(int lane=-1;lane<=1;lane+=2) {
         WorldPoint q={5.5+i*.24,lane*.14};
         Point a=Project(q),b=Project({q.x+.11,q.y+.12});
-        if(a.y>300) r.Line(a,b,2,{.055f,.07f,.09f,.55f});
+        if(a.y>200) r.Line(a,b,2,{.055f,.07f,.09f,.55f});
     }
     // Power trunk crosses the platform and remains changed after restoration.
     Point a=Project({-2,-1}),b=Project({2,-1}),c=Project({-3,2});
     r.Line(a,b,6,{.035f,.07f,.09f}); r.Line(a,c,6,{.035f,.07f,.09f});
-    Color power=relayOnline?Cyan:Color(.32f,.35f,.28f);
+    Color power=relayOnline?Glow(Cyan,1.f):Color(.32f,.35f,.28f);
     r.Line(a,b,1.5f,power); r.Line(a,c,1.5f,power);
     for(int j=0;j<10;++j) {
         float t=j/10.f;
-        r.Rect(0,280+j*5.f,1280,5,{.075f,.115f,.15f,(1-t)*.75f});
+        r.Rect(0,180+j*3.f,1280,3,{.075f,.115f,.15f,(1-t)*.75f});
     }
     if(scan>=0) {
         Point p=Project(player); float radius=scan*240;
@@ -284,7 +287,7 @@ void Prototype::Ground(Renderer& r) {
 void Prototype::DrawCrater(Renderer& r,const Crater& crater) {
     Point p=Project(crater.position);
     float rx=67.88f*crater.radius,ry=33.94f*crater.radius;
-    if(p.x+rx<0||p.x-rx>1280||p.y-ry<300||p.y-ry>800) return;
+    if(p.x+rx<0||p.x-rx>1280||p.y-ry<200||p.y-ry>800) return;
     // A recessed bowl with an irregular ejecta apron, a shaded inner wall and a lit rim.
     r.Ellipse({p.x+7,p.y+5},rx*1.1f,ry*1.08f,{.08f,.1f,.13f,.22f},64);
     for(int i=0;i<72;++i) {
@@ -337,22 +340,22 @@ void Prototype::Suit(Renderer& r,WorldPoint position,bool isPlayer) {
     r.Ellipse({p.x,p.y-43+bob},11,12,Shade(suit,1.2f));
     r.Rect(p.x-8,p.y-48+bob,17,9,{.035f,.13f,.18f});
     r.Rect(p.x-6,p.y-47+bob,12,2,{.48f,.88f,.88f,.8f});
-    r.Rect(p.x-6,p.y-30+bob,4,7,isPlayer?Cyan:Amber);
+    r.Rect(p.x-6,p.y-30+bob,4,7,Glow(isPlayer?Cyan:Amber,1.5f));
     r.Line({p.x+8,p.y-43+bob},{p.x+13,p.y-58+bob},1.5f,suit);
     if(!isPlayer) r.Text(p.x-12,p.y-77,L"윤",14,Amber);
 }
 void Prototype::DrawObject(Renderer& r,const Object& object) {
     Point p=Project(object.position);
-    if(p.x< -180||p.x>1460||p.y<280||p.y>950) return;
+    if(p.x< -180||p.x>1460||p.y<180||p.y>950) return;
     switch(object.kind) {
     case BackupPod:
-        r.Ellipse(p,62,26,{.2f,.85f,.85f,.07f});
+        // The lamp halo is produced from its emissive pixels by post-processing.
         Box(r,object.position,.56f,.62f,8,{.26f,.37f,.42f});
         Box(r,object.position,.4f,.45f,66,{.32f,.44f,.48f});
         r.Rect(p.x-17,p.y-70,29,47,{.045f,.19f,.23f});
         r.Rect(p.x-13,p.y-66,21,36,{.16f,.5f,.55f,.7f});
-        r.Line({p.x-21,p.y-73},{p.x-21,p.y-24},3,Cyan);
-        r.Rect(p.x-6,p.y-59,5,21,{.65f,.92f,.91f,.75f});
+        r.Line({p.x-21,p.y-73},{p.x-21,p.y-24},3,Glow(Cyan,4.f));
+        r.Rect(p.x-6,p.y-59,5,21,Glow(Color(.62f,.91f,.85f,.9f),2.8f));
         r.Text(p.x-35,p.y-115,L"01 / 복원실",14,Cyan);
         break;
     case Relay:
@@ -362,16 +365,16 @@ void Prototype::DrawObject(Renderer& r,const Object& object) {
         r.Rect(p.x-14,p.y-61,27,12,relayOnline?Color(.1f,.4f,.4f):Color(.4f,.24f,.13f));
         r.Line({p.x,p.y-69},{p.x,p.y-117},3,{.37f,.49f,.54f});
         r.Line({p.x-22,p.y-100},{p.x+22,p.y-111},2,{.47f,.57f,.6f});
-        r.Ellipse({p.x,p.y-120},3,3,relayOnline?Cyan:Amber);
+        r.Ellipse({p.x,p.y-120},3,3,Glow(relayOnline?Cyan:Amber,4.f));
         r.Text(p.x-39,p.y-147,relayOnline?L"02 / 연결됨":L"02 / 중계기",14,relayOnline?Cyan:Amber);
         break;
     case Shelter:
         Box(r,object.position,.92f,.72f,59,{.28f,.35f,.37f});
         Box(r,{object.position.x-.2,object.position.y-.15},.57f,.43f,68,{.34f,.42f,.43f});
         r.Rect(p.x-32,p.y-36,25,28,{.85f,.5f,.22f,.95f});
-        r.Rect(p.x-29,p.y-34,18,24,{1,.74f,.42f});
+        r.Rect(p.x-29,p.y-34,18,24,Glow(Amber,3.6f));
         r.Line({p.x-20,p.y-34},{p.x-20,p.y-10},2,{.28f,.23f,.2f});
-        r.Ellipse({p.x-20,p.y+8},49,17,{1,.58f,.26f,.09f});
+        // No painted pool of light: bloom follows the visible window opening.
         r.Text(p.x-42,p.y-107,L"03 / 남은 온기",14,Amber);
         break;
     case Gate:
@@ -383,7 +386,7 @@ void Prototype::DrawObject(Renderer& r,const Object& object) {
         {
             Point a=Project({object.position.x,object.position.y-.72},106);
             Point b=Project({object.position.x,object.position.y+.72},106);
-            r.Line(a,b,11,{.26f,.38f,.43f}); r.Line(a,b,2,Cyan);
+            r.Line(a,b,11,{.26f,.38f,.43f}); r.Line(a,b,2,Glow(Cyan,3.f));
         }
         r.Text(p.x-32,p.y-149,L"외곽 항로",14,Muted);
         break;
@@ -406,7 +409,7 @@ void Prototype::DrawObject(Renderer& r,const Object& object) {
     case Beacon:
         Box(r,object.position,.3f,.3f,14,{.19f,.28f,.34f});
         r.Line(p,{p.x,p.y-55},3,Muted);
-        r.Ellipse({p.x,p.y-57},3,3,{.4f,.8f,.85f,.6f}); break;
+        r.Ellipse({p.x,p.y-57},3,3,Glow(Cyan,4.f)); break;
     case SolarArray: {
         for(int side=-1;side<=1;side+=2) {
             WorldPoint foot={object.position.x+side*.62,object.position.y};
@@ -438,7 +441,7 @@ void Prototype::DrawObject(Renderer& r,const Object& object) {
         for(int rib=-2;rib<=2;++rib)
             r.Line({p.x+rib*13.f,p.y-72},{p.x-6,p.y-91},1,{.78f,.8f,.79f,.7f});
         r.Line({p.x-6,p.y-80},{p.x-12,p.y-107},2,{.69f,.74f,.77f});
-        r.Ellipse({p.x-12,p.y-109},3,3,relayOnline?Cyan:Amber);
+        r.Ellipse({p.x-12,p.y-109},3,3,Glow(relayOnline?Cyan:Amber,3.f));
         break;
     }
     case Lander: {
@@ -450,7 +453,7 @@ void Prototype::DrawObject(Renderer& r,const Object& object) {
         r.Rect(p.x-23,p.y-49,46,30,{.63f,.61f,.52f});
         r.Ellipse({p.x,p.y-49},23,10,{.78f,.76f,.65f});
         r.Rect(p.x-8,p.y-47,16,22,{.17f,.25f,.3f});
-        r.Rect(p.x-5,p.y-44,10,6,Cyan);
+        r.Rect(p.x-5,p.y-44,10,6,Glow(Cyan,1.8f));
         r.Line({p.x+16,p.y-49},{p.x+23,p.y-73},2,{.75f,.74f,.65f});
         r.Rect(p.x+21,p.y-75,8,5,Amber);
         r.Text(p.x-11,p.y-25,L"07",10,Ink);
@@ -470,6 +473,7 @@ void Prototype::DrawObject(Renderer& r,const Object& object) {
     }
 }
 void Prototype::Minimap(Renderer& r) {
+    r.SetTransform(.8f,{258.f,-77.2f});
     const Point center={1126,250};
     const float scale=5.5f;
     const double range=11;
@@ -480,8 +484,8 @@ void Prototype::Minimap(Renderer& r) {
     };
     r.Rect(1008,124,237,242,{.02f,.035f,.055f,.94f});
     r.Line({1008,124},{1245,124},1,{.38f,.56f,.6f,.8f});
-    r.Text(1023,135,L"달 표면 / 지형 지도",15,White);
-    r.Text(1023,161,L"화면과 같은 방향 · 북쪽 고정",11,Muted);
+    r.Text(1023,135,L"제07 구역 / 지형",16,White);
+    r.Text(1023,161,L"북쪽 고정 / 화면 기준",13,Muted);
     r.Ellipse(center,91,48,{.12f,.145f,.17f},64);
     for(int line=-3;line<=3;++line) {
         double offset=line*2.5;
@@ -528,7 +532,7 @@ void Prototype::Minimap(Renderer& r) {
         Color color=i==0?Color(1,.49f,.38f):Muted;
         r.Line(inner,tip,2,color);
         float x=tip.x+(directions[i].x-directions[i].y>0?4:-30);
-        r.Text(x,tip.y-8,labels[i],12,color);
+        r.Text(x,tip.y-8,labels[i],14,color);
         if(i==0) r.Triangle(tip,{tip.x-7,tip.y+1},{tip.x-3,tip.y+7},color);
     }
     float dx=static_cast<float>(heading.x-heading.y),dy=static_cast<float>((heading.x+heading.y)*.5);
@@ -542,8 +546,8 @@ void Prototype::Minimap(Renderer& r) {
     int degrees=static_cast<int>(std::round(bearing))%360;
     std::wstring formatted=std::to_wstring(degrees);
     while(formatted.size()<3) formatted=L"0"+formatted;
-    r.Text(1023,308,L"진행 방위 "+formatted+L"°  /  N = 000°",12,Cyan);
-    r.Text(1023,331,L"○ 크레이터   ■ 시설   ▲ 나",11,Muted);
+    r.Text(1023,308,L"진행 방위 "+formatted+L"°  /  N = 000°",14,Cyan);
+    r.Text(1023,331,L"○ 지형   ■ 시설   ▲ 나",13,Muted);
     // Point home when the hub has moved off the local chart.
     if(Distance(player,{0,0})>range) {
         Point home=mapPoint({0,0});
@@ -552,25 +556,15 @@ void Prototype::Minimap(Renderer& r) {
         Point edge={center.x+x/norm,center.y+y/norm};
         r.Ellipse(edge,3,3,Amber,12);
     }
+    r.SetTransform();
 }
 void Prototype::Hud(Renderer& r) {
-    r.Rect(0,0,1280,103,{.018f,.029f,.047f,.9f});
-    r.Rect(34,30,3,49,Cyan);
-    r.Text(51,22,L"월음",34,White);
-    r.Text(145,33,L"WOL-EUM",17,Muted);
-    r.Text(52,69,L"달 뒷면  /  제07 거주구  /  항로 복구사",13,Muted);
-    r.Text(491,36,L"FAR SIDE",16,{.67f,.78f,.79f});
-    r.Text(491,63,L"지구 통신 두절  ·  거주구 신호 수신 중",12,Muted);
-    r.Rect(900,30,5,5,relayOnline?Cyan:Amber);
-    r.Text(915,22,relayOnline?L"거주구 전력 연결됨":L"외부 중계기 오프라인",15,relayOnline?Cyan:Amber);
-    r.Text(915,52,L"신체 #"+std::to_wstring(deaths+1)+L"   /   기억 백업 "+std::to_wstring(Count(backupMemory))+L"건",13,Muted);
-    r.Line({34,101},{1246,101},1,{.25f,.4f,.44f,.5f});
-
-    r.Rect(35,129,300,106,{.026f,.049f,.072f,.78f});
-    r.Text(51,141,L"첫 번째 항로",17,White);
-    r.Text(51,175,relayOnline?L"완료  /  중계기 전력 복구":L"01  /  중계기에 접근해 E로 복구",14,relayOnline?Cyan:Muted);
-    r.Text(51,202,echoFound?L"발견  /  작은 정원":L"02  /  동쪽 외곽에서 SPACE 스캔",14,echoFound?Cyan:Muted);
-
+    // Helmet telemetry: small corner modules, no permanent full-width panels.
+    r.Rect(22,20,2,38,{.38f,.86f,.88f,.85f});
+    r.Text(34,17,L"월음",24,White);
+    r.Text(95,23,L"제07 거주구  /  달 뒷면",12,Muted);
+    r.Text(35,49,relayOnline?L"● 항로 연결됨":L"● 외부 중계기 오프라인",11,relayOnline?Cyan:Amber);
+    r.Text(35,76,!relayOnline?L"중계기를 조사하세요  [E]":!echoFound?L"동쪽 외곽의 열원을 탐색하세요  [SPACE]":L"외곽 항로 탐험",12,White);
     Minimap(r);
 
     Point pp=Project(player);
@@ -581,26 +575,30 @@ void Prototype::Hud(Renderer& r) {
     for(const auto& chip:chips) if(Distance(player,chip.position)<1.5) nearby=true;
     if(echoFound&&Distance(player,{7,-3})<2) nearby=true;
     if(nearby) {
-        r.Rect(pp.x-41,pp.y+24,82,27,{.015f,.05f,.07f,.9f});
-        r.Text(pp.x-31,pp.y+27,L"E  상호작용",12,Cyan);
+        r.Rect(pp.x-38,pp.y+22,76,23,{.015f,.05f,.07f,.72f});
+        r.Text(pp.x-30,pp.y+24,L"E  상호작용",11,Cyan);
     }
-
-    r.Rect(0,662,1280,138,{.015f,.027f,.044f,.94f});
-    r.Line({34,662},{1246,662},1,{.27f,.43f,.47f,.6f});
     if(messageTime>0) {
-        r.Rect(35,680,3,59,speaker.find(L"윤")!=std::wstring::npos?Amber:Cyan);
-        r.Text(51,675,speaker,13,speaker.find(L"윤")!=std::wstring::npos?Amber:Cyan);
-        r.Text(51,698,message,15,White);
-    } else {
-        r.Text(51,680,L"고요한 곳에도 누군가는 남아 있다.",19,White);
-        r.Text(51,713,L"윤에게 F로 말을 걸거나, 문턱 너머를 걸어서 탐험해 보세요.",14,Muted);
+        float alpha=(std::min)(1.f,messageTime/1.f);
+        r.Rect(244,666,792,94,{.012f,.025f,.038f,.84f*alpha});
+        Color accent=speaker.find(L"윤")!=std::wstring::npos?Amber:Cyan; accent.a=alpha;
+        r.Rect(244,666,2,94,accent);
+        r.Text(260,674,speaker,12,accent);
+        r.Text(260,697,message,13,{White.r,White.g,White.b,alpha},756);
     }
-    r.Text(34,765,L"WASD / 방향키  이동     R 유지  빠르게     E  조사     F  대화     C  동료 대기",12,Muted);
-    r.Text(810,765,L"SPACE  스캔    K  복원 시연    H  귀환    ESC  종료",12,Muted);
-    r.Text(961,687,L"개인 기억  "+std::to_wstring(Count(memory))+L"  /  백업  "+std::to_wstring(Count(backupMemory)),13,Cyan);
-    r.Text(961,710,L"활성 청크  "+std::to_wstring(chunks.size())+L"  /  25",12,Muted);
-    r.Text(961,732,L"세션 한정 · 종료 시 기록 초기화",11,Muted);
-    // Leave room for the status panel beside dialogue text.
+    r.Text(24,775,L"신체 "+std::to_wstring(deaths+1)+L"  /  기억 "+std::to_wstring(Count(memory))+
+        L"  /  백업 "+std::to_wstring(Count(backupMemory)),11,Muted);
+    r.Text(1056,775,L"F1 도움말   TAB HUD",11,Muted);
+    if(showHelp) {
+        r.Rect(26,116,374,298,{.013f,.028f,.043f,.94f});
+        r.Line({26,116},{400,116},1,Cyan);
+        r.Text(42,129,L"헬멧 인터페이스 / 조작",16,White);
+        r.Text(42,161,L"WASD / 방향키  이동    R 유지  빠르게\nE  조사    F  동료 대화    C  대기\nSPACE  스캔    K  복원    H  거주구 귀환\n\nF2  후처리 비교    [ / ]  노출 조절\nF3  비넷    F4  가장자리 흐림\nF5  블룸    F6  효과 기본값\nTAB  HUD 숨김    ESC  종료",12,Muted,343);
+        const auto& effects=r.Effects();
+        int exposure=static_cast<int>(effects.exposure*100+.5f);
+        r.Text(42,370,r.EffectsAvailable()?(effects.enabled?L"효과 켜짐":L"효과 꺼짐 / 비교"):L"효과 사용 불가",12,Cyan);
+        r.Text(227,370,L"노출 "+std::to_wstring(exposure)+L"%",12,Cyan);
+    }
 }
 void Prototype::Render(Renderer& r) {
     r.Begin(Ink);
@@ -610,7 +608,7 @@ void Prototype::Render(Renderer& r) {
     if(echoFound) objects.push_back({{7,-3},Echo,1});
     for(const auto& chip:chips) {
         Point p=Project(chip.position);
-        if(p.y>290&&p.y<650&&p.x>0&&p.x<1280) {
+        if(p.y>190&&p.y<790&&p.x>0&&p.x<1280) {
             r.Ring(p,22,11,1.5f,{.76f,.61f,.93f,.8f});
             r.Quad({p.x,p.y-8},{p.x+6,p.y-3},{p.x,p.y+2},{p.x-6,p.y-3},{.76f,.61f,.93f});
         }
@@ -620,5 +618,7 @@ void Prototype::Render(Renderer& r) {
         return a.position.x+a.position.y < b.position.x+b.position.y;
     });
     for(const auto& object:objects) DrawObject(r,object);
-    Hud(r); r.End();
+    r.BeginOverlay();
+    if(showHud) Hud(r);
+    r.End();
 }

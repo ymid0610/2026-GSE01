@@ -19,6 +19,7 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="ReadMe.txt" />
+    <Text Include="POST_PROCESSING.txt" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h">
@@ -50,4 +51,12 @@
       <Filter>소스 파일\Shaders</Filter>
     </None>
   </ItemGroup>
-<ItemGroup><ClInclude Include="Prototype.h"><Filter>헤더 파일</Filter></ClInclude><ClCompile Include="Prototype.cpp"><Filter>소스 파일</Filter></ClCompile></ItemGroup></Project>
+<ItemGroup><ClInclude Include="Prototype.h"><Filter>헤더 파일</Filter></ClInclude><ClCompile Include="Prototype.cpp"><Filter>소스 파일</Filter></ClCompile></ItemGroup>  <ItemGroup>
+    <ClInclude Include="PostProcess.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClCompile Include="PostProcess.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <None Include="Shaders\Fullscreen.vs"><Filter>소스 파일\Shaders</Filter></None>
+    <None Include="Shaders\BloomExtract.fs"><Filter>소스 파일\Shaders</Filter></None>
+    <None Include="Shaders\GaussianBlur.fs"><Filter>소스 파일\Shaders</Filter></None>
+    <None Include="Shaders\Composite.fs"><Filter>소스 파일\Shaders</Filter></None>
+  </ItemGroup>
+</Project>

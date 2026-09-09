@@ -1,4 +1,4 @@
-/*
+﻿/*
 Copyright 2022 Lee Taek Hee (Tech University of Korea)
 
 This program is free software: you can redistribute it and/or modify
@@ -43,10 +43,27 @@ namespace {
     }
     void KeyDown(unsigned char key,int,int) {
         if(key==27) { glutLeaveMainLoop(); return; }
+        if(renderer && (key=='[' || key==']')) {
+            auto& effects=renderer->Effects();
+            effects.exposure=(std::max)(.4f,(std::min)(2.5f,effects.exposure+(key==']'?.1f:-.1f)));
+            return;
+        }
         prototype.Key(key,true);
     }
     void KeyUp(unsigned char key,int,int) { prototype.Key(key,false); }
-    void ArrowDown(int key,int,int) { prototype.Arrow(key,true); }
+    void ArrowDown(int key,int,int) {
+        if(renderer) {
+            auto& effects=renderer->Effects();
+            switch(key) {
+            case GLUT_KEY_F2: effects.enabled=!effects.enabled; return;
+            case GLUT_KEY_F3: effects.vignetteStrength=effects.vignetteStrength>0?0.f:.26f; return;
+            case GLUT_KEY_F4: effects.edgeBlurStrength=effects.edgeBlurStrength>0?0.f:.65f; return;
+            case GLUT_KEY_F5: effects.bloomStrength=effects.bloomStrength>0?0.f:PostProcessSettings{}.bloomStrength; return;
+            case GLUT_KEY_F6: effects=PostProcessSettings{}; return;
+            }
+        }
+        prototype.Arrow(key,true);
+    }
     void ArrowUp(int key,int,int) { prototype.Arrow(key,false); }
     void Reshape(int width,int height) { if(renderer) renderer->Resize(width,height); }
     void Visibility(int state) {
