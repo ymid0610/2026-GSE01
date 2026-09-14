@@ -1,0 +1,17 @@
+root = true
+
+[SimpleGame/*.{cpp,h}]
+indent_style = space
+indent_size = 4
+charset = utf-8-bom
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[SimpleGame/Shaders/*.{vs,fs}]
+indent_style = space
+indent_size = 4
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -196,4 +196,12 @@
     <MakeDir Directories="$(TargetDir)Shaders" />
     <Copy SourceFiles="@(PrototypeShader)" DestinationFolder="$(TargetDir)Shaders" SkipUnchangedFiles="true" />
   </Target>
+  <ItemGroup>
+    <ClInclude Include="LevelOne.h" />
+    <ClInclude Include="LevelBalance.h" />
+    <ClInclude Include="LevelArt.h" />
+    <ClCompile Include="LevelOne.cpp" />
+    <ClCompile Include="LevelArt.cpp" />
+    <Text Include="LEVEL_01.txt" />
+  </ItemGroup>
 </Project>
