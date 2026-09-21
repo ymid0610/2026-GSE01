@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -203,5 +203,22 @@
     <ClCompile Include="LevelOne.cpp" />
     <ClCompile Include="LevelArt.cpp" />
     <Text Include="LEVEL_01.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Actor.h" />
+    <ClInclude Include="SceneGraph.h" />
+    <ClInclude Include="LevelActors.h" />
+    <ClCompile Include="Actor.cpp" />
+    <ClCompile Include="SceneGraph.cpp" />
+    <ClCompile Include="LevelActors.cpp" />
+    <ClCompile Include="LevelOneWorld.cpp" />
+    <ClCompile Include="LevelOneCombat.cpp" />
+    <ClCompile Include="LevelOneSurvival.cpp" />
+    <ClCompile Include="LevelOnePresentation.cpp" />
+    <None Include="SCENE_GRAPH.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="RenderProfiler.h" />
+    <ClCompile Include="RenderProfiler.cpp" />
   </ItemGroup>
 </Project>

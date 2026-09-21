@@ -1,4 +1,5 @@
 ﻿#include "stdafx.h"
+#include "RenderProfiler.h"
 #include "Renderer.h"
 #include <windows.h>
 #include <algorithm>
@@ -259,7 +260,7 @@ void Renderer::Flush()
     glBindBuffer(GL_ARRAY_BUFFER, buffer);
     glBufferData(
         GL_ARRAY_BUFFER, vertices.size() * sizeof(Vertex), vertices.data(), GL_STREAM_DRAW);
-    glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertices.size()));
+    RenderProfiler::DrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertices.size()));
     vertices.clear();
 }
 

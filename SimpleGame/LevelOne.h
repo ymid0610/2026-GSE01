@@ -1,6 +1,8 @@
-#pragma once
+﻿#pragma once
 #include "Renderer.h"
 #include "LevelBalance.h"
+#include "LevelActors.h"
+#include "SceneGraph.h"
 #include <array>
 #include <random>
 #include <string>
@@ -16,79 +18,17 @@ public:
     void ResetInput();
 
 private:
-    struct Position
-    {
-        float x = 0;
-        float y = 0;
-    };
-
-    enum class Material
-    {
-        Metal,
-        Parts,
-        Crystal,
-        Fiber,
-        Food,
-        Oxygen,
-        Medkit,
-        Core,
-        Count
-    };
-
-    enum class NodeKind
-    {
-        Ore,
-        Salvage,
-        Plant,
-        Rock
-    };
+    using Position = ActorPosition;
+    using Node = ResourceActor;
+    using Enemy = EnemyActor;
+    using Projectile = ProjectileActor;
+    using Drop = DropActor;
+    using Particle = ParticleActor;
 
     struct Tile
     {
         bool blocked = false;
         unsigned variation = 0;
-    };
-
-    struct Node
-    {
-        Position position;
-        NodeKind kind = NodeKind::Ore;
-        int health = 3;
-        float flash = 0;
-    };
-
-    struct Enemy
-    {
-        Position position;
-        float health = 36;
-        float maxHealth = 36;
-        float attackTimer = 0;
-        float flash = 0;
-        bool boss = false;
-    };
-
-    struct Projectile
-    {
-        Position position;
-        Position velocity;
-        float remainingDistance = 0;
-        float damage = 0;
-        bool hostile = false;
-    };
-
-    struct Drop
-    {
-        Position position;
-        Material material = Material::Metal;
-        int count = 1;
-    };
-
-    struct Particle
-    {
-        Position position;
-        Position velocity;
-        float life = 0;
-        Color color;
     };
 
     static constexpr int Size = LevelBalance::MapSize;
@@ -97,21 +37,23 @@ private:
     std::array<bool, 256> keys = {};
     std::array<bool, 4> arrows = {};
     std::array<int, static_cast<int>(Material::Count)> inventory = {};
-    std::vector<Node> nodes;
-    std::vector<Enemy> enemies;
-    std::vector<Projectile> projectiles;
-    std::vector<Drop> drops;
-    std::vector<Particle> particles;
+    SceneGraph scene;
+    Actor* terrainGroup = nullptr;
+    Actor* resourceGroup = nullptr;
+    Actor* enemyGroup = nullptr;
+    Actor* projectileGroup = nullptr;
+    Actor* dropGroup = nullptr;
+    Actor* particleGroup = nullptr;
+    PlayerActor* playerActor = nullptr;
+    ActorId targetId = InvalidActorId;
+    ActorId bossId = InvalidActorId;
     std::mt19937 random;
     unsigned seed = 0;
-    Position player = {22, 34};
     Position camera = {22, 34};
-    Position facing = {0, -1};
     const Position camp = {22, 34};
     const Position arena = {22, 8};
     Position bossAim;
     LevelBalance::StatModifiers modifiers;
-    LevelBalance::Stats stats;
     int level = 1;
     int experience = 0;
     int skillPoints = 0;
@@ -120,24 +62,16 @@ private:
     int deaths = 0;
     unsigned memory = 0;
     unsigned backupMemory = 0;
-    float health = 100;
-    float oxygen = 100;
-    float hunger = 100;
-    float shotTimer = 0;
     float harvestTimer = 0;
-    float invulnerability = 0;
     float navigationTimer = 0;
     float time = 0;
-    float animation = 0;
     float messageTime = 0;
     float resetConfirm = 0;
     float bossWindup = 0;
     float survivalWarning = 0;
-    int targetIndex = -1;
     int bossPattern = 0;
     bool initialized = false;
     bool autoFire = true;
-    bool moving = false;
     bool dead = false;
     bool bossAwake = false;
     bool bossDefeated = false;
@@ -159,7 +93,7 @@ private:
     bool IsOpen(int x, int y) const;
     bool Connected() const;
     bool CanStand(Position position, float radius) const;
-    void Move(Position& position, Position movement, float radius);
+    void Move(Actor& actor, Position movement, float radius);
     bool ClearShot(Position start, Position end) const;
     bool ClearPath(Position start, Position end, float radius) const;
     void RebuildNavigation();
@@ -179,8 +113,14 @@ private:
     void Burst(Position position, Color color);
     void Notify(const std::wstring& text);
     Point Project(Position position, float height = 0) const;
-    void DrawGround(Renderer& renderer);
-    void DrawActor(Renderer& renderer, Position position, int kind, float flash = 0);
+    void BuildScene();
+    void CreateTerrain();
+    Enemy& SpawnEnemy(
+        Position position, float health, float maximum, float cooldown, float flash, bool boss);
+    void DrawBackground(Renderer& renderer);
+    void DrawGroundMarks(Renderer& renderer);
+    void DrawInteractionHints(Renderer& renderer);
+    void DrawTarget(Renderer& renderer);
     void DrawHud(Renderer& renderer);
     void DrawMap(Renderer& renderer);
 };

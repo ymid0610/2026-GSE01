@@ -1,4 +1,4 @@
-제01 구역 — 고요한 채굴장
+﻿제01 구역 — 고요한 채굴장
 ==========================
 
 레벨 1 플레이 프로토타입
@@ -96,7 +96,15 @@ HUD와 안내 문구는 후처리 이후에 그려 읽기 쉽게 유지한다.
 
 구현 파일
 ---------
-LevelOne.h/.cpp  : 맵, 채집, 전투, AI, 드랍, 성장, 생존, 레벨 진행, HUD
+Actor.h/.cpp     : 모든 배치 객체의 공통 상태와 갱신/그리기 인터페이스
+SceneGraph.h/.cpp: Actor 소유권, 부모/자식 계층, 변환, 순회, 지연 삭제
+LevelActors.h/.cpp: 플레이어, 적, 자원, 발사체, 드랍, 지형 등의 Actor 구현
+LevelOne.h/.cpp  : 입력, 레벨 흐름과 씬 갱신/렌더링 진입점
+LevelOneWorld.cpp: 씬 구성, 맵 생성, 충돌과 경로 탐색
+LevelOneCombat.cpp: 전투, 적/보스 AI, 발사체 판정
+LevelOneSurvival.cpp: 채집, 생존, 아이템, 성장, 복원
+LevelOnePresentation.cpp: 레벨 HUD, 미니맵, 안내와 위험 예고
+SCENE_GRAPH.md   : 구조 설명, Actor 확장 예제와 수명 규칙
 LevelBalance.h  : 성장 곡선과 스킬 보정 입력
 LevelArt.h/.cpp  : 도트 스프라이트와 픽셀형 지면 도형
 SimpleGame.cpp  : 레벨 1 진입점 및 기존 창/입력/후처리 관리
@@ -114,3 +122,15 @@ SimpleGame.cpp  : 레벨 1 진입점 및 기존 창/입력/후처리 관리
 
 검증 범위: 소스/프로젝트 파일/코드 포맷 점검.
 사용자 요청에 따라 빌드와 실행 및 렌더링 결과 확인은 수행하지 않았다.
+렌더링 프로파일 로그
+--------------------
+실행 시 콘솔에 약 1초마다 [Render] 로그를 출력한다.
+FPS: 실제 완료된 Display/Swap 프레임 수 / 측정 구간의 실제 경과 시간.
+frame_ms(avg): 해당 구간의 평균 프레임 간격. GPU 실행 시간이 아니다.
+draw_calls/frame last / avg / min / max: 프레임별 실제 GL draw API 호출 수 통계.
+월드와 HUD 배치, Bloom 추출/블러, 화면 블러, 최종 합성 호출을 모두 포함한다.
+Rect/Line/Text/Actor 개수가 아니라 배치 후 실제 glDraw 호출 횟수를 센다.
+glDrawBuffers, clear, framebuffer bind, swap은 draw call에 포함하지 않는다.
+창 표시 상태가 바뀌면 집계를 초기화해 숨겨진 동안의 시간을 다음 표본에서 제외한다.
+새 렌더링 경로는 RenderProfiler::DrawArrays / DrawElements를 사용해야 집계된다.
+다른 종류의 glDraw API를 도입할 때도 같은 방식의 계측 래퍼를 추가해야 한다.

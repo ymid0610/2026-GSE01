@@ -1,4 +1,5 @@
 ﻿#include "stdafx.h"
+#include "RenderProfiler.h"
 #include "PostProcess.h"
 #include <windows.h>
 #include <string>
@@ -273,7 +274,7 @@ void PostProcess::Blur(GLuint source, Target& destination, float x, float y, int
     Pass(destination, blurProgram, width, height);
     Bind(source, 0);
     glUniform2f(directionLocation, x, y);
-    glDrawArrays(GL_TRIANGLES, 0, 3);
+    RenderProfiler::DrawArrays(GL_TRIANGLES, 0, 3);
 }
 
 void PostProcess::Composite(int x, int y, int width, int height)
@@ -286,7 +287,7 @@ void PostProcess::Composite(int x, int y, int width, int height)
         Pass(bloom[0], extractProgram);
         Bind(emission.texture, 0);
         glUniform1f(thresholdLocation, settings.bloomThreshold);
-        glDrawArrays(GL_TRIANGLES, 0, 3);
+        RenderProfiler::DrawArrays(GL_TRIANGLES, 0, 3);
         for (int i = 0; i < 2; ++i)
         {
             Blur(bloom[0].texture, bloom[1], 2.f / 1280.f, 0);
@@ -319,6 +320,6 @@ void PostProcess::Composite(int x, int y, int width, int height)
     glUniform1f(bloomLocation, settings.bloomStrength);
     glUniform1f(vignetteLocation, settings.vignetteStrength);
     glUniform1f(edgeLocation, settings.edgeBlurStrength);
-    glDrawArrays(GL_TRIANGLES, 0, 3);
+    RenderProfiler::DrawArrays(GL_TRIANGLES, 0, 3);
     glActiveTexture(GL_TEXTURE0);
 }

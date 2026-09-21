@@ -1,4 +1,4 @@
-/*
+﻿/*
 Copyright 2022 Lee Taek Hee (Tech University of Korea)
 
 This program is free software: you can redistribute it and/or modify
@@ -12,6 +12,7 @@ but WITHOUT ANY WARRANTY.
 #include "Dependencies/freeglut.h"
 #include "Renderer.h"
 #include "LevelOne.h"
+#include "RenderProfiler.h"
 #include <chrono>
 #include <iostream>
 #include <memory>
@@ -32,8 +33,10 @@ namespace
         {
             return;
         }
+        RenderProfiler::BeginFrame();
         prototype.Render(*renderer);
         glutSwapBuffers();
+        RenderProfiler::EndFrame();
     }
 
     void Timer(int)
@@ -124,6 +127,7 @@ namespace
 
     void Visibility(int state)
     {
+        RenderProfiler::Reset();
         visible = state == GLUT_VISIBLE;
         if (!visible)
         {
@@ -181,6 +185,8 @@ int main(int argc, char** argv)
         return 1;
     }
     prototype.Update(0);
+    std::cout << "[Render] Profiling enabled: 1-second FPS and GL draw calls/frame (world + HUD + "
+                 "post-processing).\n";
     glutIgnoreKeyRepeat(1);
     glutDisplayFunc(Display);
     glutReshapeFunc(Reshape);
