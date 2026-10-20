@@ -58,7 +58,7 @@ namespace Monitoring
         const char* Role(Colony::Job role)
         {
             const char* roles[] = {
-                "player", "hunter", "raider", "merchant", "seeker", "guard", "beast"};
+                "player", "hunter", "raider", "merchant", "seeker", "guard", "beast", "courier"};
             return roles[static_cast<int>(role)];
         }
 
@@ -76,6 +76,8 @@ namespace Monitoring
                     return "관측 / 깨달음";
                 case Colony::Job::Guard:
                     return "마을 보호";
+                case Colony::Job::Courier:
+                    return "우편 / 소식 전달";
                 case Colony::Job::Beast:
                     return "서식 / 반격";
                 default:
@@ -128,6 +130,9 @@ namespace Monitoring
             << ",\"counters\":{\"trades\":" << w.counts.trades << ",\"hunts\":" << w.counts.hunts
             << ",\"raids\":" << w.counts.raids << ",\"studies\":" << w.counts.studies
             << ",\"deaths\":" << w.counts.deaths << ",\"murders\":" << w.counts.murders
+            << ",\"mailDelivered\":" << w.counts.mailDelivered
+            << ",\"courierDelivered\":" << w.counts.courierDelivered
+            << ",\"migrations\":" << w.counts.migrations
             << ",\"rumorSpreads\":" << w.counts.rumorSpreads << "},\"agents\":[";
         bool first = true;
         for (const auto& a : w.agents)
@@ -151,7 +156,20 @@ namespace Monitoring
                 << ",\"weight\":" << a.greed << ",\"crimeSeconds\":" << a.crime
                 << ",\"respawnSeconds\":" << a.respawn << ",\"attacker\":" << a.attacker
                 << ",\"kills\":" << a.kills << ",\"discoveries\":" << a.discoveries
-                << ",\"rumors\":[";
+                << ",\"house\":" << a.house << ",\"migrationTarget\":" << a.migrationTarget
+                << ",\"migrationNews\":" << a.migrationNews
+                << ",\"migrationReason\":" << Quote(a.migrationReason)
+                << ",\"caution\":" << a.caution << ",\"ambition\":" << a.ambition
+                << ",\"curiosity\":" << a.curiosity << ",\"knownNews\":[";
+            for (std::size_t j = 0; j < a.knownNews.size(); ++j)
+            {
+                if (j)
+                {
+                    out << ',';
+                }
+                out << a.knownNews[j];
+            }
+            out << "],\"rumors\":[";
             for (std::size_t i = 0; i < a.knownRumors.size(); ++i)
             {
                 if (i)
@@ -217,7 +235,10 @@ namespace Monitoring
                 << ",\"averageHunger\":" << hunger / divisor << ",\"residentMoney\":" << wealth
                 << ",\"money\":" << t.money << ",\"oxygen\":" << t.oxygen
                 << ",\"power\":" << t.power << ",\"food\":" << t.food << ",\"cargo\":" << t.cargo
-                << ",\"bid\":" << t.bid << ",\"ask\":" << t.ask << "}";
+                << ",\"capacity\":36,\"danger\":" << t.danger
+                << ",\"receivedNewsCount\":" << t.receivedNews.size()
+                << ",\"radius\":" << TownRadius << ",\"bid\":" << t.bid << ",\"ask\":" << t.ask
+                << "}";
         }
         out << "],\"ruins\":[";
         for (std::size_t i = 0; i < w.ruins.size(); ++i)
@@ -267,7 +288,50 @@ namespace Monitoring
             }
             out << "]}";
         }
-        out << "]}";
+        out << "],\"houses\":[";
+        first = true;
+        for (const auto& h : w.houses)
+        {
+            if (!first)
+            {
+                out << ',';
+            }
+            first = false;
+            out << "{\"id\":" << h.id << ",\"town\":" << h.town << ",\"occupant\":" << h.occupant
+                << ",\"reservedFor\":" << h.reservedFor << ",\"x\":" << h.p.x << ",\"y\":" << h.p.y
+                << "}";
+        }
+        out << "],\"news\":[";
+        first = true;
+        for (const auto& n : w.news)
+        {
+            if (!first)
+            {
+                out << ',';
+            }
+            first = false;
+            out << "{\"id\":" << n.id << ",\"origin\":" << n.origin << ",\"created\":" << n.created
+                << ",\"safety\":" << n.safety << ",\"prosperity\":" << n.prosperity
+                << ",\"discovery\":" << n.discovery << ",\"message\":" << Quote(n.message) << "}";
+        }
+        out << "],\"mail\":[";
+        first = true;
+        for (const auto& m : w.mail)
+        {
+            if (!first)
+            {
+                out << ',';
+            }
+            first = false;
+            out << "{\"id\":" << m.id << ",\"news\":" << m.news << ",\"from\":" << m.from
+                << ",\"to\":" << m.to << ",\"carrier\":" << m.carrier << ",\"sent\":" << m.sent
+                << ",\"eta\":" << m.eta << ",\"channel\":" << Quote(m.channel)
+                << ",\"expired\":" << (m.expired ? "true" : "false")
+                << ",\"delivered\":" << (m.delivered ? "true" : "false") << "}";
+        }
+        out << "],\"world\":{\"extent\":" << WorldExtent << ",\"townRadius\":" << TownRadius
+            << ",\"walkSpeed\":" << WalkSpeed << ",\"neighborDistance\":" << TownSpacing << "}}";
+
         return out.str();
     }
 }

@@ -1,6 +1,5 @@
 ﻿#include "stdafx.h"
 #include "OpenWorld.h"
-#include "LevelArt.h"
 #include "Dependencies/freeglut.h"
 #include "MonitoringSnapshot.h"
 
@@ -45,6 +44,8 @@ namespace
                 return {.7f, .58f, .98f};
             case Job::Guard:
                 return {.35f, .67f, 1.f};
+            case Job::Courier:
+                return {.95f, .68f, .88f};
             case Job::Beast:
                 return {.63f, .51f, .36f};
             default:
@@ -60,8 +61,8 @@ namespace
 
 Point OpenWorld::Project(Vec p, float height) const
 {
-    return {530 + static_cast<float>((p.x - camera.x - p.y + camera.y) * 36),
-            390 + static_cast<float>((p.x - camera.x + p.y - camera.y) * 18) - height};
+    return {530 + static_cast<float>((p.x - camera.x - p.y + camera.y) * 32),
+            390 + static_cast<float>((p.x - camera.x + p.y - camera.y) * 18.475) - height};
 }
 
 void OpenWorld::ResetInput()
@@ -95,13 +96,17 @@ void OpenWorld::Key(unsigned char key, bool down)
         paused = !paused;
         accumulator = 0;
     }
+    if (key == 'm')
+    {
+        showMap = !showMap;
+    }
     if (key == 'h')
     {
         help = !help;
     }
     if (key == 'n')
     {
-        selected = selected % 24 + 1;
+        selected = selected % (TownCount * ResidentsPerTown) + 1;
     }
     if (key == 'v')
     {
@@ -163,7 +168,7 @@ void OpenWorld::Update(double dt)
                 world.Move(a,
                            {a.p.x + direction.x * 10, a.p.y + direction.y * 10},
                            .05,
-                           keys['r'] ? 6 : 4);
+                           keys['r'] ? 6 : WalkSpeed);
             }
             if (keys[' '])
             {
@@ -205,122 +210,136 @@ void OpenWorld::Render(Renderer& r)
     r.Begin({.018f, .031f, .047f});
     const auto& player = world.agents[0];
     const bool night = std::fmod(world.time, 120.0) >= 75;
-    for (int y = static_cast<int>(camera.y) - 26; y <= camera.y + 26; ++y)
+    models.Begin(camera, night);
+    models.Add(ColonyModels::Cube, camera, -.12f, 100, .12f, 100, {.21f, .31f, .28f});
+    const Color accents[] = {{.7f, .87f, .9f},
+                             {.95f, .74f, .48f},
+                             {.7f, .65f, .9f},
+                             {.56f, .86f, .64f},
+                             {.8f, .88f, .55f},
+                             {.68f, .79f, .94f},
+                             {.87f, .65f, .72f}};
+    const auto visible = [&](Vec p)
     {
-        for (int x = static_cast<int>(camera.x) - 26; x <= camera.x + 26; ++x)
+        const Point q = Project(p);
+        return q.x > -160 && q.x < 1440 && q.y > -150 && q.y < 950;
+    };
+    for (int i = 0; i < TownCount; ++i)
+    {
+        const auto& town = world.towns[i];
+        for (int j = i + 1; j < TownCount; ++j)
         {
-            if (std::abs(x) > 60 || std::abs(y) > 60)
+            if (Distance(town.p, world.towns[j].p) > TownSpacing + .1)
             {
                 continue;
             }
-            const Point p = Project({double(x), double(y)});
-            if (p.x < -80 || p.x > 1360 || p.y < -50 || p.y > 850)
+            const Vec delta = {world.towns[j].p.x - town.p.x, world.towns[j].p.y - town.p.y};
+            models.Add(ColonyModels::Cube,
+                       {town.p.x + delta.x * .5, town.p.y + delta.y * .5},
+                       -.02f,
+                       static_cast<float>(Distance(town.p, world.towns[j].p)),
+                       .04f,
+                       1.5f,
+                       {.45f, .48f, .39f},
+                       static_cast<float>(std::atan2(delta.y, delta.x)));
+        }
+        if (Distance(town.p, camera) > 45)
+        {
+            continue;
+        }
+        models.Add(ColonyModels::Cube, town.p, -.015f, 23, .08f, 23, {.38f, .43f, .4f});
+        models.Add(ColonyModels::Cube, town.p, .035f, 2, .02f, 22, {.59f, .59f, .48f});
+        models.Add(ColonyModels::Market, {town.p.x, town.p.y - 9}, 0, 1, 1, 1, accents[i]);
+        models.Add(ColonyModels::PostOffice, {town.p.x, town.p.y + 9}, 0, 1, 1, 1, accents[i]);
+        models.Add(
+            ColonyModels::Observatory, {town.p.x - 9, town.p.y - 9}, 0, .8f, .8f, .8f, accents[i]);
+    }
+    for (const auto& h : world.houses)
+    {
+        if (!visible(h.p))
+        {
+            continue;
+        }
+        const Color tint = h.occupant == selected ? Gold
+                           : h.occupant < 0       ? Color(.5f, .58f, .56f)
+                                                  : accents[h.town];
+        models.Add(ColonyModels::House, h.p, 0, .85f, .85f, .85f, tint);
+    }
+    for (int y = static_cast<int>(camera.y) - 24; y <= camera.y + 24; y += 3)
+    {
+        for (int x = static_cast<int>(camera.x) - 24; x <= camera.x + 24; x += 3)
+        {
+            const Vec p = {static_cast<double>(x), static_cast<double>(y)};
+            const unsigned hash =
+                static_cast<unsigned>(x) * 73856093u ^ static_cast<unsigned>(y) * 19349663u;
+            if (world.TownAt(p) >= 0 || hash % 5 != 0 || !visible(p))
             {
                 continue;
             }
-            const unsigned h =
-                (static_cast<unsigned>(x) * 73856093u) ^ (static_cast<unsigned>(y) * 19349663u);
-            const float v = .08f + (h % 7) * .004f;
-            const bool town = world.TownAt({double(x), double(y)}) >= 0;
-            const bool road = std::abs(y + x * .53) < .7 || std::abs(y - x * .92) < .7;
-            const float light = night ? .7f : 1.f;
-            Color c = town   ? Color(.13f, .21f, .22f)
-                      : road ? Color(.19f, .21f, .2f)
-                             : Color(v, v * 1.65f, v * 1.6f);
-            c.r *= light;
-            c.g *= light;
-            c.b *= light;
-            r.Quad({p.x, p.y - 18}, {p.x + 35, p.y}, {p.x, p.y + 17}, {p.x - 35, p.y}, c);
-            if (!town && !road && h % 31 == 0)
-            {
-                r.Ellipse(p, 5, 2, {.19f, .31f, .28f}, 8);
-            }
+            models.Add(ColonyModels::Tree, p, 0, .8f, .8f, .8f, {.75f, .9f, .75f});
         }
     }
-    for (const auto& t : world.towns)
+    for (Vec site : world.ruins)
     {
-        const Point p = Project(t.p);
-        r.Ring(p, 305, 152, 1.5f, {.27f, .66f, .62f, .45f});
-        r.Text(p.x - 80, p.y + 120, t.name, 18, Teal);
-    }
-    for (int i = 0; i < 3; ++i)
-    {
-        const Point p = Project(world.ruins[i]);
-        r.Ring(p, 85, 42, 1, {.6f, .48f, .9f, .6f});
-        LevelArt::Draw(r, LevelArt::Beacon, p, 2.8f);
-        r.Text(p.x - 50, p.y + 14, L"관측 유적 [F]", 13, {.75f, .65f, 1.f});
-    }
-
-    struct DrawItem
-    {
-        double depth;
-        int agent;
-        Vec position;
-        int sprite;
-    };
-
-    std::vector<DrawItem> draw;
-    for (const auto& t : world.towns)
-    {
-        for (int k = 0; k < 4; ++k)
+        if (visible(site))
         {
-            Vec p = {t.p.x + (k % 2 == 0 ? -3.3 : 3.3), t.p.y + (k < 2 ? -3.3 : 3.3)};
-            draw.push_back({p.x + p.y, -1, p, k == 3 ? LevelArt::Beacon : LevelArt::Habitat});
+            models.Add(ColonyModels::Observatory, site, 0, 1, 1, 1, {.8f, .6f, 1});
         }
     }
     for (const auto& a : world.agents)
     {
-        if (a.Alive())
+        if (!a.Alive() || !visible(a.p))
         {
-            draw.push_back({a.p.x + a.p.y,
-                            a.id,
-                            a.p,
-                            a.job == Job::Beast ? LevelArt::Drone : LevelArt::Astronaut});
+            continue;
         }
+        const float heading = static_cast<float>(std::atan2(-a.facing.x, a.facing.y));
+        const float bob = static_cast<float>(.025 * std::sin(world.time * 8 + a.id));
+        models.Add(a.job == Job::Beast ? ColonyModels::Beast : ColonyModels::Astronaut,
+                   a.p,
+                   bob,
+                   1,
+                   1,
+                   1,
+                   JobColor(a.job),
+                   heading);
     }
-    std::sort(draw.begin(),
-              draw.end(),
-              [](const DrawItem& a, const DrawItem& b)
-              {
-                  return a.depth < b.depth;
-              });
-    for (const auto& item : draw)
+    models.Draw();
+    r.BeginOverlay();
+    for (const auto& a : world.agents)
     {
-        const Point p = Project(item.position);
-        if (p.x < -100 || p.x > 1380 || p.y < -100 || p.y > 950)
+        if (!a.Alive() || !visible(a.p) || a.job == Job::Beast)
         {
             continue;
         }
-        if (item.agent < 0)
+        const Point p = Project(a.p, 70);
+        if (p.x > 920 || p.y < 125 || p.y > 580)
         {
-            LevelArt::Draw(r, static_cast<LevelArt::Sprite>(item.sprite), p, 2.5f);
             continue;
         }
-        const auto& a = world.agents[item.agent];
         const Color c = JobColor(a.job);
-        r.Ellipse(p, 13, 6, {.01f, .02f, .03f, .7f}, 12);
+        r.Rect(p.x - 14, p.y, 28, 3, Ink);
+        r.Rect(p.x - 14, p.y, static_cast<float>(28 * a.hp / a.maximum), 3, c);
+        if (a.id == 0 || a.id == selected || a.job == Job::Courier)
+        {
+            r.Text(p.x - 24, p.y - 16, a.id == 0 ? L"나" : a.name, 11, c);
+        }
         if (a.id == selected || a.id == 0)
         {
-            r.Ring(p, 19, 9, 2, a.id == 0 ? Cream : c);
+            r.Ring(Project(a.p), 19, 10, 1, c);
         }
-        LevelArt::Draw(r,
-                       static_cast<LevelArt::Sprite>(item.sprite),
-                       p,
-                       a.id == 0 ? 1.8f : 1.5f,
-                       a.id % 2 == 0,
-                       a.cooldown > .65 ? .45f : 0);
-        r.Rect(p.x - 14, p.y - 49, 28, 3, Ink);
-        r.Rect(p.x - 14, p.y - 49, static_cast<float>(28 * a.hp / a.maximum), 3, c);
-        if (a.job != Job::Beast)
+    }
+    for (const auto& t : world.towns)
+    {
+        if (Distance(t.p, camera) < 30)
         {
-            r.Text(p.x - 25, p.y + 9, a.id == 0 ? L"나" : a.name, 10, c);
+            const Point p = Project({t.p.x, t.p.y + 11});
+            r.Text(p.x - 70, p.y, t.name + L" · 주택 36", 16, Teal);
         }
     }
     if (slash > 0)
     {
-        r.Ring(Project(player.p), 76, 38, 3, pk ? Red : Gold);
+        r.Ring(Project(player.p), 68, 38, 2, pk ? Red : Gold);
     }
-    r.BeginOverlay();
     r.Rect(18, 16, 913, 100, Ink);
     r.Text(34, 26, L"LOST ORBIT  /  살아 움직이는 개척지", 23, Cream);
     r.Text(34,
@@ -349,7 +368,7 @@ void OpenWorld::Render(Renderer& r)
            Gold);
     const auto map = [](Vec p) -> Point
     {
-        return {1104 + static_cast<float>(p.x * 2.1), 211 + static_cast<float>(p.y * 2.1)};
+        return {1104 + static_cast<float>(p.x * 1.05), 211 + static_cast<float>(p.y * 1.05)};
     };
     r.Rect(966, 83, 279, 234, {.055f, .085f, .105f});
     for (const auto& t : world.towns)
@@ -373,7 +392,11 @@ void OpenWorld::Render(Renderer& r)
     }
     const auto& npc = world.agents[selected];
     r.Text(966, 333, L"주민 [N]  weight [+/-]", 15, Cream);
-    r.Text(966, 363, npc.name + L"  /  " + world.towns[npc.home].name, 14, JobColor(npc.job));
+    r.Text(966,
+           363,
+           npc.name + L" / " + world.towns[npc.home].name + L" #" + Number(npc.house),
+           14,
+           JobColor(npc.job));
     r.Text(966, 390, L"행동: " + npc.state, 14, Cream);
     r.Text(966,
            416,
@@ -403,8 +426,8 @@ void OpenWorld::Render(Renderer& r)
            Teal);
     r.Text(966,
            583,
-           L"깨달음 " + Number(world.counts.studies) + L"   구조/재생 " +
-               Number(world.counts.deaths),
+           L"깨달음 " + Number(world.counts.studies) + L"   이주 " +
+               Number(world.counts.migrations),
            13,
            Muted);
     const int townIndex = world.TownAt(player.p);
@@ -418,7 +441,7 @@ void OpenWorld::Render(Renderer& r)
            Muted);
     r.Text(966, 672, L"산소 " + Number(town.oxygen) + L"   전력 " + Number(town.power), 12, Muted);
     r.Text(966, 710, L"[P] 일시정지   [V] 1x / 3x", 13, Cream);
-    r.Text(966, 735, L"[H] 도움말   [F8] 기존 채석장", 12, Muted);
+    r.Text(966, 735, L"[M] 마을 지도  [H] 도움말  [F8] 전환", 12, Muted);
     r.Rect(18, 606, 913, 155, Ink);
     r.Text(34, 616, L"정착권 사건 기록", 13, Teal);
     for (int i = 0; i < static_cast<int>(world.events.size()) && i < 6; ++i)
@@ -455,7 +478,7 @@ void OpenWorld::Render(Renderer& r)
             L"5. T: 30 C로 최대 체력 +5. 보라색 유적에서 F 유지: 깨달음.",
             L"6. B: PK 켜기. SPACE는 가장 가까운 주민도 공격합니다.",
             L"   주민은 반격/도주하며 경비병은 범죄자를 추적합니다.",
-            L"7. N: 관찰할 NPC 변경. 멀리 있는 주민도 계속 생활합니다.",
+            L"7. N: 주민 210명 관찰 / M: 일곱 마을 지도. 선택한 주민의 집은 금색.",
             L"8. P: 전체 일시정지 / V: 시뮬레이션 배속 / H: 도움말 닫기.",
             L"현재는 단일 행성의 세션형 프로토타입입니다. 종료 시 초기화됩니다."};
         for (int i = 0; i < static_cast<int>(lines.size()); ++i)

@@ -86,20 +86,23 @@ int main(int argc, char** argv)
     if (argc > 1 && std::strcmp(argv[1], "--serve") == 0)
     {
         Monitoring::Server server;
+        World live;
+        runtime.initialMoney = live.TotalMoney();
+        runtime.paused = false;
+        runtime.sequence = 0;
+        server.Publish(Monitoring::Snapshot(live, runtime));
         Check(server.Start(18765, L"SimpleGame/Monitoring/index.html"), "server start");
         Monitoring::Server conflict;
         Check(!conflict.Start(18765, L"SimpleGame/Monitoring/index.html"),
               "occupied port fails safely");
-        World live;
-        runtime.initialMoney = live.TotalMoney();
-        runtime.paused = false;
-        for (int i = 0; i < 400; ++i)
+        const int frames = argc > 2 && std::strcmp(argv[2], "--dashboard") == 0 ? 2000 : 400;
+        for (int i = 0; i < frames; ++i)
         {
             for (int tick = 0; tick < 5; ++tick)
             {
                 live.Tick(.05);
             }
-            runtime.sequence = i;
+            runtime.sequence = i + 1;
             server.Publish(Monitoring::Snapshot(live, runtime));
             std::this_thread::sleep_for(std::chrono::milliseconds(50));
         }

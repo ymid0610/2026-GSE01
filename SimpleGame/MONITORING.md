@@ -79,8 +79,8 @@ F8로 채석장에 전환하면 runtime.active=false를 표시한다.
   "worldTime": 12.5,
   "runtime": {"active":true,"paused":false,"visible":true,"speed":1,"intervalMs":500},
   "summary": {
-    "npcTotal":24,"npcAlive":24,"mobTotal":22,"mobAlive":20,
-    "critical":1,"criminals":0,"moneyTotal":8020,"moneyDrift":0,"daylight":true
+    "npcTotal":210,"npcAlive":210,"mobTotal":126,"mobAlive":120,
+    "critical":1,"criminals":0,"moneyTotal":58060,"moneyDrift":0,"daylight":true
   },
   "counters": {
     "trades":0,"hunts":0,"raids":0,"studies":0,
@@ -148,3 +148,17 @@ Visual Studio 2022와 Node.js 필요. 독립 Tests/SimulationTests.vcxproj로 �
 
 주요 구현: MonitoringSnapshot (JSON), MonitoringServer (HTTP), Monitoring/index.html,
 OpenWorldModel (사건/소문), SimpleGame.cpp (게시·서버 수명).
+
+## 7개 마을 확장 JSON
+
+현재 NPC 210명, 마을 7곳, 주택 252채, 야수 126마리를 표시한다.
+agents: house, migrationTarget, migrationNews, migrationReason, caution, ambition, curiosity, knownNews 추가.
+houses: id, town, occupant, reservedFor, x, y. occupant/reservedFor의 -1은 없음.
+news: id, origin, created, safety, prosperity, discovery, message. 우편으로 전달되는 실제 소식 스냅샷.
+mail: id, news, from, to, carrier, sent, eta, channel, delivered, expired. 우편망의 eta는 도착 시간, 전령의 eta는 예상 시간.
+world: extent, townRadius, walkSpeed, neighborDistance. 마을 간 지도 축척에 사용한다.
+counters: mailDelivered, courierDelivered, migrations 추가. towns: capacity, danger, receivedNewsCount, radius 추가.
+사건: news_published, mail_sent, mail_delivered, mail_expired, courier_departed, courier_delivered, migration_started, migration_arrived, migration_cancelled.
+소통·이주 사건의 source는 news ID이며 전투 소문 사건의 source는 기존 원본 전투 사건 ID다. 둘은 별도 ID 공간이다.
+새 필드는 schemaVersion 1의 하위 호환 확장이며 기존 agents/towns/events 필드는 유지한다.
+메일은 최대 약 256건, 소식은 256건을 보관하며 개체/마을의 수신 기억은 각각 최근 32건이다.

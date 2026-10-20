@@ -245,4 +245,16 @@
     <MakeDir Directories="$(TargetDir)Monitoring" />
     <Copy SourceFiles="$(ProjectDir)Monitoring\index.html" DestinationFolder="$(TargetDir)Monitoring" SkipUnchangedFiles="true" />
   </Target>
+  <ItemGroup>
+    <ClInclude Include="ColonyModels.h" />
+    <ClCompile Include="ColonyModels.cpp" />
+    <ClCompile Include="SettlementSociety.cpp" />
+    <ClCompile Include="SettlementNavigation.cpp" />
+    <None Include="Assets\Models\*.obj" />
+  </ItemGroup>
+  <Target Name="CopyColonyModels" AfterTargets="Build">
+    <ItemGroup><ColonyModel Include="$(ProjectDir)Assets\Models\*.obj" /></ItemGroup>
+    <MakeDir Directories="$(TargetDir)Assets\Models" />
+    <Copy SourceFiles="@(ColonyModel)" DestinationFolder="$(TargetDir)Assets\Models" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

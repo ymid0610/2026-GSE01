@@ -38,9 +38,10 @@ button,input,select{font:inherit;color:var(--text);border:1px solid var(--line);
 </section>
 <section class="panel" id="detail"><h2>개체 상세</h2><p class="muted">지도 또는 개체 목록에서 주민을 선택하세요.</p></section>
 <section class="bottom-grid">
-<div class="panel"><div class="section-head"><h2>사건 타임라인 <small id="eventCount"></small></h2><select id="eventType" aria-label="사건 필터"><option value="all">모든 사건</option><option value="violence">살인 / 전투 사망</option><option value="rumor">소문 생성 / 전달</option><option value="trade">거래</option><option value="hunt">사냥</option><option value="respawn">구조 / 재생</option><option value="discovery">깨달음</option><option value="survival_death">생존 고갈</option><option value="training">훈련</option></select></div><div class="feed" id="events"></div></div>
+<div class="panel"><div class="section-head"><h2>사건 타임라인 <small id="eventCount"></small></h2><select id="eventType" aria-label="사건 필터"><option value="all">모든 사건</option><option value="communication">마을 간 소식 / 우편</option><option value="migration">이주</option><option value="violence">살인 / 전투 사망</option><option value="rumor">소문 생성 / 전달</option><option value="trade">거래</option><option value="hunt">사냥</option><option value="respawn">구조 / 재생</option><option value="discovery">깨달음</option><option value="survival_death">생존 고갈</option><option value="training">훈련</option></select></div><div class="feed" id="events"></div></div>
 <div class="panel"><div class="section-head"><h2>소문 전파망 <small id="rumorCount"></small></h2><small>실제 목격 기반 · 중복 전파 방지</small></div><div class="feed" id="rumors"></div></div>
 </section>
+<section class="bottom-grid"><div class="panel"><h2>마을 간 우편 · 전령</h2><div class="feed" id="mail"></div></div><div class="panel"><h2>마을 소식 · 이주</h2><div class="feed" id="news"></div></div></section>
 <details class="panel"><summary>수신한 JSON 메시지 보기 / 프로토콜 정보</summary><p class="note" style="margin-top:10px">GET /api/state → application/json · schemaVersion 1 · world_snapshot · 500ms · 읽기 전용</p><pre id="raw">수신 대기</pre></details>
 <footer>게임에서 P를 누르면 월드가 정지합니다. 이 페이지의 수신 일시정지는 화면에만 적용됩니다. 종료·재실행 시 세션이 새로 시작됩니다. 살인은 범죄 상태의 공격자가 사람을 처치한 사건으로 분류하며, 현재 게임 규칙상 처치된 주민은 이후 구조됩니다.</footer>
 </main>
@@ -48,8 +49,9 @@ button,input,select{font:inherit;color:var(--text);border:1px solid var(--line);
 'use strict';
 const $=id=>document.getElementById(id), num=(v,d=0)=>Number(v||0).toLocaleString('ko-KR',{maximumFractionDigits:d});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const colors={player:'#ffffff',hunter:'#6de0b6',raider:'#ff7b7b',merchant:'#f2ca7e',seeker:'#b99aff',guard:'#7fb7ff',beast:'#a48d70'};
-const typeNames={murder:'살인',assault:'선제 공격',kill:'전투 사망',hunt:'사냥',trade:'거래',rumor_created:'소문 생성',rumor_spread:'소문 전달',survival_death:'생존 고갈',respawn:'구조 / 재생',training:'훈련',discovery:'깨달음',info:'정보'};
+const colors={player:'#ffffff',hunter:'#6de0b6',raider:'#ff7b7b',merchant:'#f2ca7e',seeker:'#b99aff',guard:'#7fb7ff',beast:'#a48d70',courier:'#eeb5df'};
+const typeNames={news_published:'마을 소식',mail_sent:'우편 발송',mail_delivered:'우편 도착',mail_expired:'우편 만료',courier_departed:'전령 출발',courier_delivered:'전령 도착',migration_started:'이주 출발',migration_arrived:'입주 완료',migration_cancelled:'이주 취소',murder:'살인',assault:'선제 공격',kill:'전투 사망',hunt:'사냥',trade:'거래',rumor_created:'소문 생성',rumor_spread:'소문 전달',survival_death:'생존 고갈',respawn:'구조 / 재생',training:'훈련',discovery:'깨달음',info:'정보'};
+let transportFailed=false;
 let state=null, frozen=false, selected=null, session=null, lastEvent=0, receivedAt=0, trend=[], eventCache=new Map(), skipped=0, points=[];
 const critical=a=>a.role!=='beast'&&a.alive&&(a.hp<a.maxHp*.38||a.oxygen<=28||a.hunger<=22);
 const townName=id=>state?.towns.find(t=>t.id===id)?.name||'야외';
@@ -71,7 +73,7 @@ function render(s){
  $('receipt').textContent='JSON #'+s.sequence+' · '+new Date(s.publishedAtMs).toLocaleTimeString('ko-KR')+' · '+num(s.agents.length)+'개체';
  const metrics=[['생존 NPC',q.npcAlive,'전체 '+q.npcTotal+'명 / 대기 '+(q.npcTotal-q.npcAlive)+'명'],['생존 몹',q.mobAlive,'전체 '+q.mobTotal+'마리 / 재생 대기 '+(q.mobTotal-q.mobAlive)],['생존 위험',q.critical,'플레이어 포함 / 살아 있는 인간'],['범죄 상태',q.criminals,'범죄 타이머가 남은 개체'],['살인 누적',c.murders,'전체 사망 '+c.deaths+' / 제압 '+c.raids],['소문 전달',c.rumorSpreads,'보관된 목격 정보 '+s.rumors.length+'건']];
  $('summary').innerHTML=metrics.map((m,i)=>'<div class="card"><div class="label">'+m[0]+'</div><div class="value" style="color:'+(i===2||i===4?'var(--red)':'var(--text)')+'">'+num(m[1])+'</div><div class="note">'+m[2]+'</div></div>').join('');
- $('towns').innerHTML=s.towns.map(t=>'<article class="card town"><div class="row"><h3>'+esc(t.name)+'</h3><span class="tag '+(t.criminalsPresent?'danger':'')+'">'+(t.criminalsPresent?'치안 경고':'운영 중')+'</span></div><p class="note">소속 '+t.aliveResidents+'/'+t.residents+'명 생존 · 현재 체류 '+t.present+'명 (방문자·플레이어 포함)</p><div class="metrics">'+[['전력',t.power,600],['산소',t.oxygen,1200],['식량',t.food,180]].map(m=>'<div><div class="label">'+m[0]+'</div><strong>'+num(m[1])+'</strong>'+bar(m[1],m[2])+'</div>').join('')+'</div><p class="note">금고 '+num(t.money)+' C · 주민 자산 '+num(t.residentMoney)+' C · 화물 '+num(t.cargo)+'</p><p class="note">평균 HP '+num(t.averageHpPercent)+'% · 산소 '+num(t.averageOxygen)+' · 허기 '+num(t.averageHunger)+'</p><p class="note">위험 주민 '+t.criticalResidents+'명 · 최근 60s 폭력 '+t.recentViolence+'건 · 범죄자 체류 '+t.criminalsPresent+'명</p></article>').join('');
+ $('towns').innerHTML=s.towns.map(t=>'<article class="card town"><div class="row"><h3>'+esc(t.name)+'</h3><span class="tag '+(t.criminalsPresent?'danger':'')+'">'+(t.criminalsPresent?'치안 경고':'운영 중')+'</span></div><p class="note">소속 '+t.aliveResidents+'/'+t.residents+'명 생존 · 현재 체류 '+t.present+'명 (방문자·플레이어 포함)</p><div class="metrics">'+[['전력',t.power,1800],['산소',t.oxygen,3600],['식량',t.food,540]].map(m=>'<div><div class="label">'+m[0]+'</div><strong>'+num(m[1])+'</strong>'+bar(m[1],m[2])+'</div>').join('')+'</div><p class="note">금고 '+num(t.money)+' C · 주민 자산 '+num(t.residentMoney)+' C · 화물 '+num(t.cargo)+'</p><p class="note">평균 HP '+num(t.averageHpPercent)+'% · 산소 '+num(t.averageOxygen)+' · 허기 '+num(t.averageHunger)+'</p><p class="note">위험 주민 '+t.criticalResidents+'명 · 최근 60s 폭력 '+t.recentViolence+'건 · 범죄자 체류 '+t.criminalsPresent+'명</p></article>').join('');
  const homeValue=$('home').value;
  $('home').innerHTML='<option value="all">모든 마을</option>'+s.towns.map(t=>'<option value="'+t.id+'">'+esc(t.name)+'</option>').join('');
  $('home').value=homeValue;
@@ -83,7 +85,7 @@ function render(s){
  if(skipped)alerts.push('미수신 사건 '+skipped+'건: 서버의 최근 512건 보관 범위를 넘었습니다.');
  $('alerts').innerHTML=alerts.length?alerts.map(t=>'<div class="alert">'+esc(t)+'</div>').join(''):'<p class="muted">현재 생존·치안·보급 경고가 없습니다.</p>';
  $('counters').textContent='사냥 '+num(c.hunts)+' · 거래 '+num(c.trades)+' · 깨달음 '+num(c.studies)+' | 전체 화폐 '+num(q.moneyTotal)+' C · 초기 대비 '+num(q.moneyDrift,3)+' C';
- renderAgents();renderDetail();renderEvents();renderRumors();drawMap();drawTrend();
+ renderAgents();renderDetail();renderEvents();renderRumors();renderSociety();drawMap();drawTrend();
  if($('raw').parentElement.open)$('raw').textContent=JSON.stringify(s,null,2);
 }
 function renderAgents(){
@@ -104,13 +106,13 @@ function renderAgents(){
 function renderDetail(){
  if(!state||selected===null)return;
  const a=state.agents.find(a=>a.id===selected);if(!a)return;
- const metrics=[['목표',a.goal],['행동',a.state],['위치',num(a.x,1)+', '+num(a.y,1)],['공격자',a.attacker<0?'없음':name(a.attacker)],['처치',a.kills+'회'],['발견',a.discoveries+'회']];
+ const metrics=[['내 집',a.house<0?'없음':'주택 #'+a.house],['이주 목적지',a.migrationTarget<0?'현재 마을 유지':townName(a.migrationTarget)],['이주 동기',a.migrationReason||'아직 없음'],['치안 선호',num(a.caution*100)+'%'],['경제 선호',num(a.ambition*100)+'%'],['탐구 선호',num(a.curiosity*100)+'%'],['목표',a.goal],['행동',a.state],['위치',num(a.x,1)+', '+num(a.y,1)],['공격자',a.attacker<0?'없음':name(a.attacker)],['처치',a.kills+'회'],['발견',a.discoveries+'회']];
  const known=state.rumors.filter(r=>a.rumors.includes(r.id));
  $('detail').innerHTML='<h2>'+esc(a.name)+' <small>#'+a.id+' · '+esc(a.job)+'</small></h2><div class="detail-grid">'+metrics.map(m=>'<div class="label">'+m[0]+'<strong style="color:var(--text)">'+esc(m[1])+'</strong></div>').join('')+'</div><details><summary>알고 있는 소문 '+known.length+'건</summary>'+known.slice(-15).map(r=>'<p class="note">#'+r.id+' '+esc(r.message)+'</p>').join('')+'</details>';
 }
 function renderEvents(){
  const f=$('eventType').value;
- const list=[...eventCache.values()].filter(e=>f==='all'||f==='violence'&&['murder','kill'].includes(e.type)||f==='rumor'&&e.type.startsWith('rumor_')||e.type===f).sort((a,b)=>b.id-a.id).slice(0,200);
+ const list=[...eventCache.values()].filter(e=>f==='all'||f==='communication'&&['mail_','news_','courier_'].some(t=>e.type.startsWith(t))||f==='migration'&&e.type.startsWith('migration_')||f==='violence'&&['murder','kill'].includes(e.type)||f==='rumor'&&e.type.startsWith('rumor_')||e.type===f).sort((a,b)=>b.id-a.id).slice(0,200);
  $('eventCount').textContent=' / '+list.length+'건';
  $('events').innerHTML=list.map(e=>'<div class="event"><div class="event-head"><span class="'+(e.type==='murder'?'danger':e.type.startsWith('rumor')?'warn':'muted')+'">'+esc(typeNames[e.type]||e.type)+' · #'+e.id+'</span><small>'+num(e.time,1)+'s · '+esc(townName(e.town))+'</small></div><div>'+esc(e.message)+'</div><small>'+((e.actor>=0||e.target>=0)?esc(name(e.actor))+' → '+esc(name(e.target))+' · ':'')+'('+num(e.x,1)+', '+num(e.y,1)+')'+(e.source?' · 원본 사건 #'+e.source:'')+'</small></div>').join('')||'<p class="muted">해당 사건이 아직 없습니다.</p>';
 }
@@ -118,22 +120,28 @@ function renderRumors(){
  $('rumorCount').textContent=' / '+state.rumors.length+'건';
  $('rumors').innerHTML=state.rumors.slice(-60).reverse().map(r=>'<div class="rumor"><div class="row"><span class="tag">목격 '+r.witnesses+'명 → 인지 '+r.holders.length+'명</span><small>원본 #'+r.sourceEvent+'</small></div><p style="margin:8px 0">'+esc(r.message)+'</p><div class="note">알고 있는 개체: '+r.holders.map(id=>esc(name(id))).join(', ')+'</div></div>').join('')||'<p class="muted">주변 개체가 전투 사망을 목격하면 소문이 생성됩니다. 마을에서 가까운 주민에게 전달됩니다.</p>';
 }
+function renderSociety(){
+ const pending=(state.mail||[]).filter(m=>!m.delivered&&!m.expired).length;
+ $('mail').innerHTML='<p class="note">운송 중 '+pending+'건 · 우편 도착 '+(state.counters.mailDelivered||0)+' · 전령 도착 '+(state.counters.courierDelivered||0)+'</p>'+(state.mail||[]).slice(-60).reverse().map(m=>'<div class="event"><div class="event-head"><span class="tag">'+esc(m.channel)+' · '+(m.expired?'만료':m.delivered?'도착':'운송 중')+'</span><small>#'+m.id+' / 소식 #'+m.news+'</small></div>'+esc(townName(m.from))+' → '+esc(townName(m.to))+'<p class="note">'+(m.carrier<0?'우편망 / 배차 대기':'전령: '+esc(name(m.carrier)))+(!m.delivered&&!m.expired&&m.eta?' · 예상 '+num(Math.max(0,m.eta-state.worldTime),1)+'s':'')+'</p></div>').join('');
+ const moving=state.agents.filter(a=>a.migrationTarget>=0);
+ $('news').innerHTML='<p class="note">이주 중 '+moving.length+'명 · 입주 완료 '+(state.counters.migrations||0)+'명 · 주택 '+(state.houses||[]).length+'채</p>'+moving.map(a=>'<div class="event"><strong>'+esc(a.name)+'</strong> '+esc(townName(a.home))+' → '+esc(townName(a.migrationTarget))+'<p class="note">'+esc(a.migrationReason)+' · 근거 소식 #'+a.migrationNews+'</p></div>').join('')+(state.news||[]).slice(-14).reverse().map(n=>'<div class="event"><span class="tag">소식 #'+n.id+'</span> '+esc(n.message)+'<p class="note">치안 '+num(n.safety*100)+'% · 경제 '+num(n.prosperity*100)+'% · 탐구 '+num(n.discovery*100)+'% · '+num(n.created,1)+'s</p></div>').join('');
+}
 function drawMap(){
  if(!state)return;
  const canvas=$('map'),rect=canvas.getBoundingClientRect(),scale=devicePixelRatio||1;
  canvas.width=Math.round(rect.width*scale);canvas.height=Math.round(rect.height*scale);
  const ctx=canvas.getContext('2d');ctx.scale(scale,scale);ctx.fillStyle='#0d1722';ctx.fillRect(0,0,rect.width,rect.height);
- const size=Math.min(rect.width,rect.height)-36,unit=size/120,cx=rect.width/2,cy=rect.height/2;
+ const size=Math.min(rect.width,rect.height)-36,unit=size/((state.world?.extent||120)*2),cx=rect.width/2,cy=rect.height/2;
  const project=(x,y)=>({x:cx+x*unit,y:cy+y*unit});
  ctx.strokeStyle='#203344';ctx.lineWidth=1;
- for(let i=-60;i<=60;i+=20){let a=project(i,-60),b=project(i,60);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();a=project(-60,i);b=project(60,i);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+ for(let i=-120;i<=120;i+=40){let a=project(i,-120),b=project(i,120);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();a=project(-120,i);b=project(120,i);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
  ctx.font='11px Segoe UI, Malgun Gothic';ctx.textAlign='center';
- for(const t of state.towns){const p=project(t.x,t.y);ctx.strokeStyle='#6de0b6';ctx.beginPath();ctx.arc(p.x,p.y,6*unit,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#b4dcce';ctx.fillText(t.name,p.x,p.y+6*unit+13);}
+ for(const t of state.towns){const p=project(t.x,t.y);ctx.strokeStyle='#6de0b6';ctx.beginPath();ctx.arc(p.x,p.y,(state.world?.townRadius||12)*unit,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#b4dcce';ctx.fillText(t.name,p.x,p.y+(state.world?.townRadius||12)*unit+13);}
  for(const r of state.ruins){const p=project(r.x,r.y);ctx.fillStyle='#b99aff';ctx.fillRect(p.x-3,p.y-3,6,6);}
  points=[];
  for(const a of state.agents){const p=project(a.x,a.y);points.push({...p,id:a.id});ctx.fillStyle=colors[a.role];ctx.globalAlpha=a.alive?1:.25;ctx.beginPath();ctx.arc(p.x,p.y,a.id===selected?5:a.role==='beast'?2:3,0,Math.PI*2);ctx.fill();if(a.id===selected){ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke();}if(a.crimeSeconds>0){ctx.strokeStyle='#ff7b7b';ctx.beginPath();ctx.arc(p.x,p.y,6,0,Math.PI*2);ctx.stroke();}}
  ctx.globalAlpha=1;
- $('legend').innerHTML=Object.entries(colors).map(([r,c])=>'<span><i style="background:'+c+'"></i>'+({player:'플레이어',hunter:'사냥꾼',raider:'약탈자',merchant:'상인',seeker:'탐구자',guard:'경비병',beast:'몹'}[r])+'</span>').join('');
+ $('legend').innerHTML=Object.entries(colors).map(([r,c])=>'<span><i style="background:'+c+'"></i>'+({player:'플레이어',hunter:'사냥꾼',raider:'약탈자',merchant:'상인',seeker:'탐구자',guard:'경비병',beast:'몹',courier:'전령'}[r])+'</span>').join('');
 }
 function drawTrend(){
  const max=Math.max(1,...trend.map(t=>Math.max(t.npc,t.mob,t.danger)));
@@ -150,8 +158,8 @@ async function poll(){
    if(!response.ok)throw Error('HTTP '+response.status);
    const s=await response.json();
    if(s.type!=='world_snapshot'||s.schemaVersion!==1)throw Error('지원하지 않는 JSON 메시지');
-   receivedAt=Date.now();render(s);if(Date.now()-s.publishedAtMs>3000){connection('게임 상태 갱신 지연','var(--gold)');$('banner').textContent='HTTP 연결은 정상이나 게임 상태 메시지가 3초 이상 갱신되지 않았습니다.';$('banner').style.display='block';}else{connection('연결됨 · HTTP JSON','var(--green)');$('banner').style.display='none';}
-  }catch(e){connection('연결 끊김 / 재시도 중','var(--red)');$('banner').textContent='게임 실행과 포트를 확인하세요. '+(state?'마지막 수신 상태를 유지합니다. ':'')+e.message;$('banner').style.display='block';}
+   if(frozen){setTimeout(poll,500);return;}transportFailed=false;receivedAt=Date.now();render(s);if(Date.now()-s.publishedAtMs>3000){connection('게임 상태 갱신 지연','var(--gold)');$('banner').textContent='HTTP 연결은 정상이나 게임 상태 메시지가 3초 이상 갱신되지 않았습니다.';$('banner').style.display='block';}else{connection('연결됨 · HTTP JSON','var(--green)');$('banner').style.display='none';}
+  }catch(e){transportFailed=true;if(!frozen){connection('연결 끊김 / 재시도 중','var(--red)');$('banner').textContent='게임 실행과 포트를 확인하세요. '+(state?'마지막 수신 상태를 유지합니다. ':'')+e.message;$('banner').style.display='block';}}
  }
  setTimeout(poll,500);
 }
@@ -164,6 +172,6 @@ $('freeze').addEventListener('click',()=>{frozen=!frozen;$('freeze').textContent
 $('download').addEventListener('click',()=>{if(!state)return;const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='lost-orbit-'+state.sessionId+'-'+state.sequence+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 $('raw').parentElement.addEventListener('toggle',()=>{if(state)$('raw').textContent=JSON.stringify(state,null,2);});
 window.addEventListener('resize',drawMap);
-setInterval(()=>{if(!frozen&&receivedAt&&Date.now()-receivedAt>3000)connection('수신 지연 · '+num((Date.now()-receivedAt)/1000)+'초','var(--gold)');},1000);
+setInterval(()=>{if(!frozen&&!transportFailed&&receivedAt&&Date.now()-receivedAt>3000)connection('수신 지연 · '+num((Date.now()-receivedAt)/1000)+'초','var(--gold)');},1000);
 poll();
 </script></body></html>

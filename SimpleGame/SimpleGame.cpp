@@ -287,6 +287,7 @@ namespace
     void Close()
     {
         monitor.Stop();
+        prototype.colony.ReleaseGraphics();
         renderer.reset();
         RenderProfiler::Shutdown();
     }
@@ -344,7 +345,7 @@ int main(int argc, char** argv)
     glutInit(&argc, argv);
     glutInitContextVersion(3, 3);
     glutInitContextProfile(GLUT_CORE_PROFILE);
-    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA | GLUT_DEPTH);
     glutInitWindowSize(1280, 800);
     glutInitWindowPosition(80, 60);
     int window = glutCreateWindow("LOST ORBIT | Living Colony Prototype");

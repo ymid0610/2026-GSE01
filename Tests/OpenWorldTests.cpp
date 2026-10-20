@@ -108,7 +108,31 @@ int main()
     Require(sim.counts.raids > 0, "autonomous raiding");
     Require(sim.counts.studies > 0, "autonomous study");
     Require(sim.agents[7].insight > 10, "offscreen seeker update");
-    std::cout << "PASS: transactions, PK, survival priority, guards, study, 1800s simulation\n"
-              << "hunts=" << sim.counts.hunts << " trades=" << sim.counts.trades
-              << " raids=" << sim.counts.raids << " studies=" << sim.counts.studies << "\n";
+    Require(sim.counts.migrations > 0, "autonomous migration on delivered news");
+    Require(sim.counts.mailDelivered > 0 && sim.counts.courierDelivered > 0,
+            "autonomous postal and NPC communication");
+    for (int town = 0; town < TownCount; ++town)
+    {
+        int residents = 0;
+        for (const auto& a : sim.agents)
+        {
+            if (a.job == Job::Player || a.job == Job::Beast)
+            {
+                continue;
+            }
+            Require(a.house >= 0 && sim.houses[a.house].occupant == a.id,
+                    "house ownership survives simulation");
+            if (a.home == town)
+            {
+                ++residents;
+            }
+        }
+        Require(residents >= 25 && residents <= 36, "village population stays near 30");
+    }
+    std::cout
+        << "PASS: transactions, PK, survival priority, guards, study, 1800s expanded simulation\n"
+        << "hunts=" << sim.counts.hunts << " trades=" << sim.counts.trades
+        << " raids=" << sim.counts.raids << " studies=" << sim.counts.studies
+        << " migrations=" << sim.counts.migrations << " mail=" << sim.counts.mailDelivered
+        << " courier=" << sim.counts.courierDelivered << "\n";
 }

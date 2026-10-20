@@ -30,6 +30,8 @@
   <ItemGroup>
     <ClCompile Include="$(TestName).cpp" />
     <ClCompile Include="..\SimpleGame\OpenWorldModel.cpp" />
+    <ClCompile Include="..\SimpleGame\SettlementSociety.cpp" />
+    <ClCompile Include="..\SimpleGame\SettlementNavigation.cpp" />
   </ItemGroup>
   <ItemGroup Condition="'$(TestName)'=='MonitoringTests'">
     <ClCompile Include="..\SimpleGame\MonitoringSnapshot.cpp" />

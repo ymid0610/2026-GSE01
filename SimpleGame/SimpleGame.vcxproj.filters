@@ -104,4 +104,10 @@
     <None Include="Monitoring\index.html" />
     <None Include="MONITORING.md" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ColonyModels.h"><Filter>Header Files</Filter></ClInclude>
+    <ClCompile Include="ColonyModels.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="SettlementSociety.cpp"><Filter>Source Files</Filter></ClCompile>
+  </ItemGroup>
+<ItemGroup><ClCompile Include="SettlementNavigation.cpp"><Filter>Source Files</Filter></ClCompile></ItemGroup>
 </Project>

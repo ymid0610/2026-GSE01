@@ -16,6 +16,7 @@
 *.ilk
 *.pdb
 *.obj
+!SimpleGame/Assets/Models/*.obj
 *.log
 *.pch
 *.idb

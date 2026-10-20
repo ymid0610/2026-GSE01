@@ -8,6 +8,14 @@
 
 namespace Colony
 {
+    constexpr int TownCount = 7;
+    constexpr int ResidentsPerTown = 30;
+    constexpr int BeastsPerTown = 18;
+    constexpr double TownRadius = 12;
+    constexpr double WalkSpeed = 4;
+    constexpr double TownSpacing = WalkSpeed * 20;
+    constexpr double WorldExtent = 120;
+
     struct Vec
     {
         double x = 0, y = 0;
@@ -25,7 +33,8 @@ namespace Colony
         Merchant,
         Seeker,
         Guard,
-        Beast
+        Beast,
+        Courier
     };
     enum class Status
     {
@@ -63,6 +72,15 @@ namespace Colony
         int food = 2, cargo = 0, attacker = -1, kills = 0, discoveries = 0;
         std::wstring state = L"준비";
         std::vector<std::uint64_t> knownRumors;
+        int house = -1, migrationTarget = -1, reservedHouse = -1;
+        double caution = .5, ambition = .5, curiosity = .5;
+        double migrationCooldown = 60, homeTimer = 0;
+        std::uint64_t migrationNews = 0;
+        std::wstring migrationReason;
+        std::vector<std::uint64_t> knownNews;
+        Vec facing = {0, 1};
+        Vec routeGoal;
+        std::vector<Vec> route;
 
         bool Alive() const
         {
@@ -77,12 +95,39 @@ namespace Colony
         double money = 1800, oxygen = 1200, power = 600, production = 0;
         int food = 160, cargo = 40;
         double bid = 7, ask = 10;
+        double danger = 0;
+        std::vector<std::uint64_t> receivedNews;
+    };
+
+    struct House
+    {
+        int id = -1, town = -1, occupant = -1, reservedFor = -1;
+        Vec p;
+    };
+
+    struct News
+    {
+        std::uint64_t id = 0;
+        int origin = -1;
+        double created = 0, safety = 1, prosperity = 1, discovery = 0;
+        std::wstring message;
+    };
+
+    struct Mail
+    {
+        std::uint64_t id = 0, news = 0;
+        int from = -1, to = -1, carrier = -1;
+        double sent = 0, eta = 0;
+        bool delivered = false;
+        bool expired = false;
+        std::wstring channel;
     };
 
     struct Counters
     {
         int trades = 0, hunts = 0, raids = 0, studies = 0, deaths = 0;
         int murders = 0, rumorSpreads = 0;
+        int mailDelivered = 0, courierDelivered = 0, migrations = 0;
     };
 
     struct WorldEvent
@@ -101,7 +146,7 @@ namespace Colony
     {
         std::uint64_t id = 0, sourceEvent = 0;
         double time = 0;
-        int actor = -1, target = -1, witnesses = 0;
+        int actor = -1, target = -1, witnesses = 0, town = -1;
         std::wstring message;
         std::vector<int> holders;
     };
@@ -114,6 +159,11 @@ namespace Colony
         std::vector<std::wstring> events;
         std::vector<WorldEvent> history;
         std::vector<Rumor> rumors;
+        std::vector<House> houses;
+        std::vector<News> news;
+        std::vector<Mail> mail;
+        std::uint64_t nextNewsId = 1, nextMailId = 1;
+        double newsTimer = 0;
         std::uint64_t nextEventId = 1;
         double rumorTimer = 0;
         Counters counts;
@@ -123,6 +173,8 @@ namespace Colony
         void Tick(double dt);
         int TownAt(Vec p) const;
         bool Move(Agent& a, Vec target, double dt, double speed = 3);
+        bool CanStand(Vec p) const;
+        std::vector<Vec> HouseRoute(Vec start, Vec goal, int town) const;
         int FindTarget(const Agent& a, bool beast, double range) const;
         bool Strike(Agent& a, Agent& b);
         bool Trade(Agent& a);
@@ -140,6 +192,16 @@ namespace Colony
                              std::uint64_t source = 0);
         void Witness(const WorldEvent& incident);
         void SpreadRumors();
+        void InitializeSettlements();
+        void UpdateSociety(double dt);
+        void PublishNews();
+        void Deliver(Mail& letter);
+        bool CourierWork(Agent& agent, double dt);
+        bool ConsiderMigration(Agent& agent);
+        bool MigrationStep(Agent& agent, double dt);
+        void CancelMigration(Agent& agent);
+        Vec HomePosition(const Agent& agent) const;
+        int NearestNeighbor(int town, int variant = 0) const;
         void Hurt(Agent& victim, double damage, Agent* killer = nullptr);
         double TotalMoney() const;
     };

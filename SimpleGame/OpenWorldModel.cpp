@@ -27,7 +27,7 @@ namespace Colony
     const wchar_t* JobName(Job job)
     {
         static const wchar_t* names[] = {
-            L"개척자", L"사냥꾼", L"약탈자", L"상인", L"탐구자", L"경비병", L"야수"};
+            L"개척자", L"사냥꾼", L"약탈자", L"상인", L"탐구자", L"경비병", L"야수", L"전령"};
         return names[static_cast<int>(job)];
     }
 
@@ -88,59 +88,7 @@ namespace Colony
 
     World::World()
     {
-        towns = {
-            {L"아르카 정착지", {0, 0}}, {L"협곡 교역소", {30, -16}}, {L"새벽 관측촌", {-25, -23}}};
-        towns[1].bid = 13;
-        towns[1].ask = 16;
-        towns[2].bid = 10;
-        towns[2].ask = 13;
-        ruins = {{14, -18}, {-12, -32}, {31, 13}};
-        Agent player;
-        player.name = L"나";
-        player.job = Job::Player;
-        player.p = {0, 2};
-        player.money = 100;
-        agents.push_back(player);
-        for (int t = 0; t < 3; ++t)
-        {
-            for (int j = 0; j < 8; ++j)
-            {
-                Agent a;
-                a.id = static_cast<int>(agents.size());
-                a.home = t;
-                a.destination = (t + 1) % 3;
-                a.job = j < 3    ? Job::Hunter
-                        : j == 3 ? Job::Raider
-                        : j < 6  ? Job::Merchant
-                        : j == 6 ? Job::Seeker
-                                 : Job::Guard;
-                a.name = std::wstring(JobName(a.job)) + L" " + std::to_wstring(a.id);
-                a.p = {towns[t].p.x + std::cos(j * 1.7) * 3, towns[t].p.y + std::sin(j * 1.7) * 3};
-                a.greed = a.job == Job::Raider ? .92 : .05 + (a.id % 5) * .09;
-                a.money = a.job == Job::Merchant ? 240 : 60;
-                a.cargo = a.job == Job::Merchant ? 4 : 0;
-                if (a.job == Job::Guard)
-                {
-                    a.maximum = a.hp = 150;
-                }
-                agents.push_back(a);
-            }
-        }
-        for (int i = 0; i < 22; ++i)
-        {
-            Agent a;
-            a.id = static_cast<int>(agents.size());
-            a.name = L"돌껍질 야수";
-            a.job = Job::Beast;
-            a.home = i % 3;
-            const Vec base = towns[a.home].p;
-            a.p = {base.x + std::cos(i * 2.4) * (9 + i % 8),
-                   base.y + std::sin(i * 2.4) * (9 + i % 8)};
-            a.hp = a.maximum = 48;
-            a.money = 0;
-            a.food = 0;
-            agents.push_back(a);
-        }
+        InitializeSettlements();
         tree = Branch(
             NodeType::Selector,
             {// Reactive priority: survival interrupts any economic activity.
@@ -157,9 +105,9 @@ namespace Colony
                          return Status::Failure;
                      }
                      a.rest = 1;
-                     if (w.TownAt(a.p) != a.home)
+                     if (Distance(a.p, w.HomePosition(a)) > 1)
                      {
-                         return Travel(w, a, w.towns[a.home].p, dt, L"긴급 귀환");
+                         return Travel(w, a, w.HomePosition(a), dt, L"긴급 귀환");
                      }
                      if (a.food == 0 && a.money < 4)
                      {
@@ -195,7 +143,7 @@ namespace Colony
                          a.attacker = -1;
                          return Status::Failure;
                      }
-                     if (a.job == Job::Merchant || a.job == Job::Seeker)
+                     if (a.job == Job::Merchant || a.job == Job::Seeker || a.job == Job::Courier)
                      {
                          return Travel(w, a, w.towns[a.home].p, dt, L"피습 / 도주");
                      }
@@ -210,13 +158,45 @@ namespace Colony
                      }
                      return Status::Running;
                  }),
+             Leaf(
+                 [](World& w, Agent& a, double dt)
+                 {
+                     if (a.migrationTarget < 0)
+                     {
+                         w.ConsiderMigration(a);
+                     }
+                     return w.MigrationStep(a, dt) ? Status::Running : Status::Failure;
+                 }),
+             Role(Job::Courier,
+                  Leaf(
+                      [](World& w, Agent& a, double dt)
+                      {
+                          w.CourierWork(a, dt);
+                          return Status::Running;
+                      })),
+             Leaf(
+                 [](World& w, Agent& a, double dt)
+                 {
+                     if (a.homeTimer > 0)
+                     {
+                         return Status::Failure;
+                     }
+                     a.state = L"내 집으로 귀가";
+                     if (w.Move(a, w.HomePosition(a), dt))
+                     {
+                         a.homeTimer = 55 + a.id % 40;
+                         w.BuyFood(a);
+                     }
+                     return Status::Running;
+                 }),
              Role(Job::Guard,
                   Leaf(
                       [](World& w, Agent& a, double dt)
                       {
                           for (auto& b : w.agents)
                           {
-                              if (b.Alive() && b.crime > 0 && Distance(b.p, w.towns[a.home].p) < 9)
+                              if (b.Alive() && b.crime > 0 &&
+                                  Distance(b.p, w.towns[a.home].p) < TownRadius + 3)
                               {
                                   a.state = L"범죄자 진압";
                                   if (Distance(a.p, b.p) > 1.8)
@@ -232,8 +212,8 @@ namespace Colony
                           }
                           return Travel(w,
                                         a,
-                                        {w.towns[a.home].p.x + std::cos(w.time * .15) * 4,
-                                         w.towns[a.home].p.y + std::sin(w.time * .15) * 4},
+                                        {w.towns[a.home].p.x + std::cos(w.time * .15) * 9,
+                                         w.towns[a.home].p.y + std::sin(w.time * .15) * 9},
                                         dt,
                                         L"마을 순찰");
                       })),
@@ -294,7 +274,7 @@ namespace Colony
                                      "trade", a.name + L" 시장 자원 매입", a.id, -1, a.p, town.ask);
                              }
                          }
-                         a.destination = t == 0 ? 1 : 0;
+                         a.destination = t == 0 ? std::max(1, a.home) : 0;
                          a.state = L"시장 매입 / 정산";
                          return Status::Success;
                      })),
@@ -382,6 +362,9 @@ namespace Colony
         rumor.sourceEvent = incident.id;
         rumor.time = time;
         rumor.actor = incident.actor;
+        rumor.town = incident.town >= 0
+                         ? incident.town
+                         : (incident.target >= 0 ? agents[incident.target].home : -1);
         rumor.target = incident.target;
         rumor.message = incident.message;
         for (auto& a : agents)
@@ -470,7 +453,7 @@ namespace Colony
     {
         for (int i = 0; i < static_cast<int>(towns.size()); ++i)
         {
-            if (Distance(p, towns[i].p) < 6)
+            if (Distance(p, towns[i].p) < TownRadius)
             {
                 return i;
             }
@@ -480,17 +463,63 @@ namespace Colony
 
     bool World::Move(Agent& a, Vec target, double dt, double speed)
     {
-        const double d = Distance(a.p, target);
-        if (d < .25)
+        if (Distance(a.p, target) < .25)
         {
             return true;
         }
-        const double step = std::min(d, speed * dt);
-        a.p.x += (target.x - a.p.x) / d * step;
-        a.p.y += (target.y - a.p.y) / d * step;
-        a.p.x = std::max(-60.0, std::min(60.0, a.p.x));
-        a.p.y = std::max(-60.0, std::min(60.0, a.p.y));
-        return d <= step + .25;
+        if (Distance(a.routeGoal, target) > 3)
+        {
+            a.route.clear();
+            a.routeGoal = target;
+        }
+        while (!a.route.empty() && Distance(a.p, a.route.front()) < .15)
+        {
+            a.route.erase(a.route.begin());
+        }
+        Vec goal = a.route.empty() ? target : a.route.front();
+        auto nextPoint = [&](Vec to)
+        {
+            const double d = Distance(a.p, to), step = std::min(d, speed * dt);
+            return d < .0001
+                       ? a.p
+                       : Vec{a.p.x + (to.x - a.p.x) / d * step, a.p.y + (to.y - a.p.y) / d * step};
+        };
+        Vec next = nextPoint(goal);
+        if (!CanStand(next) && a.job != Job::Player && a.route.empty())
+        {
+            const int town = TownAt(a.p);
+            if (town >= 0)
+            {
+                a.route = HouseRoute(a.p, target, town);
+                a.routeGoal = target;
+                if (!a.route.empty())
+                {
+                    next = nextPoint(a.route.front());
+                }
+            }
+        }
+        if (!CanStand(next))
+        {
+            if (CanStand({next.x, a.p.y}))
+            {
+                next.y = a.p.y;
+            }
+            else if (CanStand({a.p.x, next.y}))
+            {
+                next.x = a.p.x;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        const double d = Distance(a.p, next);
+        if (d > .0001)
+        {
+            a.facing = {(next.x - a.p.x) / d, (next.y - a.p.y) / d};
+        }
+        a.p = next;
+        return Distance(a.p, target) < .25;
     }
 
     int World::FindTarget(const Agent& a, bool beast, double range) const
@@ -632,6 +661,8 @@ namespace Colony
             return;
         }
         ++counts.deaths;
+        CancelMigration(b);
+        b.route.clear();
         b.respawn = b.job == Job::Beast ? 25 : 12;
         b.state = L"구조 대기";
         b.attacker = -1;
@@ -653,6 +684,7 @@ namespace Colony
                 killer->cargo += b.cargo;
                 b.cargo = 0;
                 ++counts.raids;
+                towns[b.home].danger = std::min(10.0, towns[b.home].danger + 1);
                 const bool murder = killer->job != Job::Beast && killer->crime > 0;
                 if (murder)
                 {
@@ -706,23 +738,24 @@ namespace Colony
             return;
         }
         time += dt;
+        UpdateSociety(dt);
         rumorTimer += dt;
         for (auto& town : towns)
         {
             const bool daylight = std::fmod(time, 120.0) < 75;
-            town.power = std::min(600.0, std::max(0.0, town.power + (daylight ? 8 : -3) * dt));
+            town.power = std::min(1800.0, std::max(0.0, town.power + (daylight ? 24 : -9) * dt));
             if (town.power > 1)
             {
-                town.oxygen = std::min(1200.0, town.oxygen + 24 * dt);
+                town.oxygen = std::min(3600.0, town.oxygen + 72 * dt);
                 town.production += dt;
                 if (town.production >= 8)
                 {
                     town.production -= 8;
-                    town.food = std::min(180, town.food + 2);
-                    if (town.cargo > 0 && town.food < 175)
+                    town.food = std::min(540, town.food + 2);
+                    if (town.cargo > 0 && town.food < 525)
                     {
                         --town.cargo;
-                        town.food = std::min(180, town.food + 3);
+                        town.food = std::min(540, town.food + 3);
                     }
                 }
             }
@@ -736,11 +769,11 @@ namespace Colony
                 a.respawn = std::max(0.0, a.respawn - dt);
                 if (a.respawn == 0)
                 {
-                    a.p = towns[a.home].p;
+                    a.p = HomePosition(a);
                     if (a.job == Job::Beast)
                     {
-                        a.p.x += std::cos(a.id * 2.4) * 13;
-                        a.p.y += std::sin(a.id * 2.4) * 13;
+                        a.p.x += std::cos(a.id * 2.4) * 22;
+                        a.p.y += std::sin(a.id * 2.4) * 22;
                     }
                     a.hp = a.maximum;
                     a.oxygen = a.hunger = 75;
@@ -772,8 +805,8 @@ namespace Colony
                     a.attacker = -1;
                     a.state = L"서식지 배회";
                     Move(a,
-                         {towns[a.home].p.x + std::cos(a.id * 2.4) * 13,
-                          towns[a.home].p.y + std::sin(a.id * 2.4) * 13},
+                         {towns[a.home].p.x + std::cos(a.id * 2.4) * 22,
+                          towns[a.home].p.y + std::sin(a.id * 2.4) * 22},
                          dt,
                          1);
                 }

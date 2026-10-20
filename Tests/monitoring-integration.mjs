@@ -12,14 +12,16 @@ function fetch(url,options={}){
 }
 console.log('Checking JSON fixture...');
 const fixture=JSON.parse(await readFile('monitoring-fixture.json','utf8'));
-assert.equal(fixture.type,'world_snapshot'); assert.equal(fixture.summary.npcTotal,24);
-assert.equal(fixture.summary.mobTotal,22); assert.equal(fixture.agents.length,47);
+assert.equal(fixture.type,'world_snapshot'); assert.equal(fixture.summary.npcTotal,210);
+assert.equal(fixture.summary.mobTotal,126); assert.equal(fixture.agents.length,337);
+assert.equal(fixture.houses.length,252); assert.equal(fixture.news.length,7); assert.equal(fixture.mail.length,21);
+assert.ok(fixture.agents.filter(a=>a.role==='courier').length===14);
 assert.equal(fixture.runtime.paused,true); assert.equal(fixture.summary.moneyDrift,0);
 assert.equal(fixture.events.length,512);
 assert.equal(fixture.events.at(-1).message,'한국어 "quote" \\path\n\t\r\x01 🚀');
 assert.equal(fixture.rumors[0].holders.length,2);
 assert.ok(fixture.agents.find(a=>a.id===3).rumors.includes(fixture.rumors[0].id));
-assert.equal(fixture.towns.reduce((n,t)=>n+t.residents,0),24);
+assert.equal(fixture.towns.reduce((n,t)=>n+t.residents,0),210);
 await unlink('monitoring-fixture.json');
 console.log('Starting local server test...');
 const child=spawn('x64/Tests/MonitoringTests.exe',['--serve'],{stdio:['ignore','pipe','pipe']});
