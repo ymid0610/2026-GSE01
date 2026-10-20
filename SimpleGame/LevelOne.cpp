@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "LevelOne.h"
+#include "RenderProfiler.h"
 #include "Dependencies/freeglut.h"
 #include <algorithm>
 using namespace LevelVisuals;
@@ -130,7 +131,10 @@ void LevelOne::Update(double deltaTime)
              LevelBalance::PlayerRadius);
         playerActor->facing = direction;
     }
-    scene.Update(dt);
+    {
+        RenderProfiler::Scope cpu(RenderProfiler::Cpu::SceneUpdate);
+        scene.Update(dt);
+    }
     camera.x += (playerActor->WorldPosition().x - camera.x) * (std::min)(1.f, dt * 7.f);
     camera.y += (playerActor->WorldPosition().y - camera.y) * (std::min)(1.f, dt * 7.f);
     if (navigationTimer <= 0)
@@ -168,8 +172,14 @@ void LevelOne::Render(Renderer& renderer)
     }
     ActorRenderContext context{renderer, camera, playerActor->WorldPosition(), time};
     renderer.Begin({.025f, .04f, .065f});
-    scene.Render(context, false);
+    {
+        RenderProfiler::Scope cpu(RenderProfiler::Cpu::SceneRender);
+        scene.Render(context, false);
+    }
     renderer.BeginOverlay();
-    scene.Render(context, true);
+    {
+        RenderProfiler::Scope cpu(RenderProfiler::Cpu::SceneRender);
+        scene.Render(context, true);
+    }
     renderer.End();
 }

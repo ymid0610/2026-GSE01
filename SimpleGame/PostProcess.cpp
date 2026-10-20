@@ -134,6 +134,7 @@ PostProcess::PostProcess()
     bloomLocation = glGetUniformLocation(compositeProgram, "u_BloomStrength");
     vignetteLocation = glGetUniformLocation(compositeProgram, "u_Vignette");
     edgeLocation = glGetUniformLocation(compositeProgram, "u_EdgeBlur");
+    compactLocation = glGetUniformLocation(compositeProgram, "u_Compact");
     initialized = fullscreenVAO != 0;
 }
 
@@ -279,16 +280,20 @@ void PostProcess::Blur(GLuint source, Target& destination, float x, float y, int
 
 void PostProcess::Composite(int x, int y, int width, int height)
 {
+    RenderProfiler::Scope cpu(RenderProfiler::Cpu::PostProcess);
     glDisable(GL_BLEND);
     glDisable(GL_DEPTH_TEST);
     glDisable(GL_FRAMEBUFFER_SRGB);
     if (settings.enabled && settings.bloomStrength > 0)
     {
+        RenderProfiler::SetPass(RenderProfiler::Pass::BloomExtract);
         Pass(bloom[0], extractProgram);
         Bind(emission.texture, 0);
         glUniform1f(thresholdLocation, settings.bloomThreshold);
         RenderProfiler::DrawArrays(GL_TRIANGLES, 0, 3);
-        for (int i = 0; i < 2; ++i)
+        RenderProfiler::SetPass(RenderProfiler::Pass::BloomBlur);
+        const int iterations = settings.compact ? 1 : 2;
+        for (int i = 0; i < iterations; ++i)
         {
             Blur(bloom[0].texture, bloom[1], 2.f / 1280.f, 0);
             Blur(bloom[1].texture, bloom[0], 0, 2.f / 800.f);
@@ -296,16 +301,19 @@ void PostProcess::Composite(int x, int y, int width, int height)
     }
     if (settings.enabled && settings.bloomStrength > 0)
     {
+        RenderProfiler::SetPass(RenderProfiler::Pass::BloomWide);
         // A second, wider lobe comes from the same visible emission, never a scene-space halo.
         Blur(bloom[0].texture, wideBloom[0], 9.f / 1280.f, 0, quarterWidth, quarterHeight);
         Blur(wideBloom[0].texture, wideBloom[1], 0, 9.f / 800.f, quarterWidth, quarterHeight);
     }
-    if (settings.enabled && settings.edgeBlurStrength > 0)
+    if (settings.enabled && settings.edgeBlurStrength > 0 && !settings.compact)
     {
+        RenderProfiler::SetPass(RenderProfiler::Pass::EdgeBlur);
         // Radius is in logical canvas pixels, independent of the physical window size.
         Blur(scene.texture, softScene[0], 2.5f / 1280.f, 0);
         Blur(softScene[0].texture, softScene[1], 0, 2.5f / 800.f);
     }
+    RenderProfiler::SetPass(RenderProfiler::Pass::Composite);
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
     glViewport(x, y, width, height);
     glUseProgram(compositeProgram);
@@ -316,6 +324,7 @@ void PostProcess::Composite(int x, int y, int width, int height)
          2);
     Bind(settings.enabled && settings.bloomStrength > 0 ? wideBloom[1].texture : scene.texture, 3);
     glUniform1i(enabledLocation, settings.enabled ? 1 : 0);
+    glUniform1i(compactLocation, settings.compact ? 1 : 0);
     glUniform1f(exposureLocation, settings.exposure);
     glUniform1f(bloomLocation, settings.bloomStrength);
     glUniform1f(vignetteLocation, settings.vignetteStrength);

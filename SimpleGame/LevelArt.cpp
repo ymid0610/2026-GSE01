@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "LevelArt.h"
 #include <algorithm>
 #include <cmath>
@@ -147,46 +147,100 @@ namespace
 
 void LevelArt::Disc(Renderer& renderer, Point center, float rx, float ry, Color color)
 {
-    for (float y = -ry; y < ry; y += 3.f)
+    if (rx <= 0 || ry <= 0)
     {
-        const float fraction = (y + 1.5f) / ry;
-        const float width =
-            std::floor(rx * std::sqrt((std::max)(0.f, 1.f - fraction * fraction)) / 3.f) * 3.f;
-        renderer.Rect(center.x - width, center.y + y, width * 2, 3, color);
+        return;
     }
+    const auto mesh = renderer.CacheMesh(
+        MeshCache::GeometryKey("pixel-disc", {rx, ry}),
+        [rx, ry]
+        {
+            MeshData data;
+            for (float y = -ry; y < ry; y += 3.f)
+            {
+                const float fraction = (y + 1.5f) / ry;
+                const float width =
+                    std::floor(rx * std::sqrt((std::max)(0.f, 1.f - fraction * fraction)) / 3.f) *
+                    3.f;
+                if (width > 0)
+                {
+                    Renderer::AppendQuad(
+                        data, {-width, y}, {width, y}, {width, y + 3}, {-width, y + 3});
+                }
+            }
+            return data;
+        });
+    renderer.DrawMesh(mesh, center, 1, 1, color);
 }
 
 void LevelArt::Draw(
     Renderer& renderer, Sprite sprite, Point feet, float pixel, bool flip, float flash)
 {
-    const Rows* images[] = {
+    static const Rows* images[] = {
         &astronaut, &drone, &guardian, &ore, &salvage, &plant, &rock, &habitat, &beacon, &loot};
-    const Rows& rows = *images[static_cast<int>(sprite)];
-    const float width = static_cast<float>(std::strlen(rows.front()));
-    feet.x = std::floor(feet.x);
-    feet.y = std::floor(feet.y);
-    for (size_t y = 0; y < rows.size(); ++y)
+    // Include source rows and palette in the persistent key so art edits invalidate old files.
+    static const std::vector<std::string> keys = []
     {
-        for (size_t x = 0; x < std::strlen(rows[y]); ++x)
+        std::vector<std::string> result;
+        for (const Rows* rows : images)
         {
-            if (rows[y][x] == ' ')
+            std::string source = "sprite-horizontal-runs:v1:";
+            for (const char* row : *rows)
             {
-                continue;
+                source += row;
+                source += '\n';
             }
-            Color color = Palette(rows[y][x]);
-            if (flash > 0)
+            for (char symbol : std::string("#dbnwcy rg"))
             {
-                color.r = .95f;
-                color.g = .87f;
-                color.b = .75f;
+                const Color color = Palette(symbol);
+                const float values[] = {color.r, color.g, color.b, color.a, color.emission};
+                source.append(reinterpret_cast<const char*>(values), sizeof(values));
             }
-            const float column = flip ? width - 1 - static_cast<float>(x) : static_cast<float>(x);
-            renderer.Rect(feet.x + (column - width / 2) * pixel,
-                          feet.y +
-                              (static_cast<float>(y) - static_cast<float>(rows.size())) * pixel,
-                          pixel,
-                          pixel,
-                          color);
+            result.push_back("sprite:" + std::to_string(result.size()) + ":" +
+                             std::to_string(MeshCache::Hash(source.data(), source.size())));
         }
+        return result;
+    }();
+    const std::size_t index = static_cast<std::size_t>(sprite);
+    if (index >= keys.size())
+    {
+        return;
     }
+    const Rows& rows = *images[index];
+    const auto mesh = renderer.CacheMesh(
+        keys[index],
+        [&rows]
+        {
+            MeshData data;
+            const float width = static_cast<float>(std::strlen(rows.front()));
+            for (std::size_t y = 0; y < rows.size(); ++y)
+            {
+                const std::size_t length = std::strlen(rows[y]);
+                for (std::size_t x = 0; x < length;)
+                {
+                    const char symbol = rows[y][x];
+                    std::size_t end = x + 1;
+                    while (end < length && rows[y][end] == symbol)
+                    {
+                        ++end;
+                    }
+                    if (symbol != ' ')
+                    {
+                        const float left = static_cast<float>(x) - width / 2;
+                        const float right = static_cast<float>(end) - width / 2;
+                        const float top = static_cast<float>(y) - static_cast<float>(rows.size());
+                        Renderer::AppendQuad(data,
+                                             {left, top},
+                                             {right, top},
+                                             {right, top + 1},
+                                             {left, top + 1},
+                                             Palette(symbol));
+                    }
+                    x = end;
+                }
+            }
+            return data;
+        });
+    renderer.DrawMesh(
+        mesh, {std::floor(feet.x), std::floor(feet.y)}, flip ? -pixel : pixel, pixel, {}, flash);
 }

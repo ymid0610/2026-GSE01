@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lost Orbit · 월드 모니터</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#0b1119;--panel:#121d29;--line:#243548;--muted:#92a5b7;--text:#e4edf5;--green:#6de0b6;--red:#ff7b7b;--gold:#f2ca7e;--blue:#7fb7ff}
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 "Segoe UI","Malgun Gothic",sans-serif;background:var(--bg);color:var(--text)}main{max-width:1600px;margin:auto;padding:26px 32px 48px}
+h1,h2,h3,p{margin:0}h1{font-size:25px;font-weight:650;letter-spacing:-.6px}h2{font-size:16px;margin-bottom:14px}h3{font-size:16px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:2px;margin-bottom:5px}
+header,.row,.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{margin-bottom:24px}.muted,small{color:var(--muted)}.subtitle{margin-top:7px;font-size:12px}.status{display:flex;gap:8px;align-items:center;color:var(--green);font-size:12px}.dot{width:7px;height:7px;background:currentColor;border-radius:50%}
+button,input,select{font:inherit;color:var(--text);border:1px solid var(--line);background:#0e1722;border-radius:6px;padding:7px 10px}button{cursor:pointer}button:hover{border-color:var(--green)}a{color:var(--green);text-decoration:none}input{min-width:190px}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px}.card{padding:16px 18px}.label{font-size:12px;color:var(--muted)}.value{font-size:29px;font-weight:650;margin:6px 0}.note{font-size:11px;color:var(--muted)}.panel{padding:19px;margin-bottom:18px}.towns{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0 20px}.town{padding:18px}.town .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.town strong{font-size:17px}.bar{height:5px;background:#283748;border-radius:10px;margin-top:6px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green)}.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:4px;background:#1b3540;color:var(--green)}.danger{color:var(--red)}.warn{color:var(--gold)}.top-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}.map-wrap{height:310px;position:relative}canvas{width:100%;height:100%;display:block}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:11px;margin-top:8px}.legend i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%}.alerts{min-height:45px;margin-bottom:16px}.alert{border-left:2px solid var(--gold);padding:6px 10px;background:#263023;margin:6px 0;font-size:12px}.trend{width:100%;height:134px}.table-wrap{overflow:auto;max-height:480px;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th{position:sticky;top:0;background:#182635;z-index:1;color:var(--muted);font-weight:500;text-align:left}td,th{padding:10px 12px;border-bottom:1px solid var(--line)}tbody tr{cursor:pointer}tbody tr:hover,tbody tr.selected{background:#1b2d3e}td .bar{min-width:65px}.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.feed{height:360px;overflow:auto}.event{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.event-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px}.event small{font-size:11px}.rumor{padding:12px;border:1px solid var(--line);border-radius:6px;margin:10px 0;font-size:12px}.detail-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.detail-grid strong{display:block;margin-top:4px}details{margin-top:14px}summary{cursor:pointer;color:var(--muted);font-size:12px}pre{overflow:auto;max-height:300px;font-size:11px;background:#0a121b;padding:12px;border-radius:6px}.banner{padding:10px 14px;border:1px solid #685139;background:#292218;color:var(--gold);border-radius:6px;margin-bottom:16px;display:none}footer{font-size:11px;color:var(--muted);margin-top:20px}
+@media(max-width:1050px){main{padding:20px}.cards{grid-template-columns:repeat(3,1fr)}.top-grid,.bottom-grid{grid-template-columns:1fr}.detail-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){.towns{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:21px}.controls{width:100%}}
+</style>
+</head>
+<body><main>
+<header><div><div class="eyebrow">LOST ORBIT / OBSERVATORY</div><h1>살아 움직이는 월드, 한눈에.</h1><p class="subtitle muted">NPC · 정착지 · 생태 · 사건과 소문 / 로컬 실시간 모니터</p></div>
+<div><div class="status" id="connection"><span class="dot"></span><span id="connectionText">연결 중</span></div><p class="subtitle muted" id="runtime">게임의 JSON 메시지를 기다립니다.</p></div></header>
+<div class="banner" id="banner"></div>
+<div class="row" style="margin-bottom:16px"><p class="muted" id="receipt">수신 대기 · 500ms 주기</p><div class="controls">
+<button id="freeze">화면 수신 일시정지</button><button id="download">JSON 저장</button><a href="/api/state" target="_blank" rel="noopener">JSON API ↗</a></div></div>
+<section class="cards" id="summary"></section>
+<div class="section-head"><h2>정착지 운영 현황</h2><span class="muted" style="font-size:12px">평균 생존 수치는 살아 있는 소속 주민 기준</span></div>
+<section class="towns" id="towns"></section>
+<section class="top-grid">
+<div class="panel"><div class="section-head"><h2>정착권 지도</h2><small>점을 선택하면 개체 상세 표시</small></div><div class="map-wrap"><canvas id="map" aria-label="마을, 주민, 몹 위치 지도"></canvas></div><div class="legend" id="legend"></div></div>
+<div class="panel"><h2>주의가 필요한 변화</h2><div class="alerts" id="alerts"></div><div class="row"><h2>최근 3분 개체 추이</h2><small>실제 수신 시간 기준</small></div><svg class="trend" id="trend" viewBox="0 0 560 134" role="img" aria-label="생존 NPC, 생존 몹과 위험 개체 수 추이"></svg><div class="legend"><span style="color:var(--green)">● 생존 NPC</span><span style="color:var(--gold)">● 생존 몹</span><span style="color:var(--red)">● 위험 개체</span></div><div class="note" id="counters" style="margin-top:14px"></div></div>
+</section>
+<section class="panel">
+<div class="section-head"><h2>개체 상태 <small id="agentCount"></small></h2><div class="controls">
+<input id="search" placeholder="이름 · 행동 · ID 검색" aria-label="개체 검색">
+<select id="kind" aria-label="개체 종류"><option value="npc">NPC</option><option value="all">모든 개체</option><option value="beast">몹</option><option value="player">플레이어</option></select>
+<select id="home" aria-label="소속 마을"><option value="all">모든 마을</option></select>
+<select id="condition" aria-label="생존 상태"><option value="all">모든 상태</option><option value="alive">생존</option><option value="dead">구조 / 재생 대기</option><option value="critical">생존 위험</option><option value="criminal">범죄 상태</option></select>
+<select id="sort" aria-label="정렬"><option value="id">ID 순</option><option value="hp">체력 낮은 순</option><option value="money">자산 높은 순</option><option value="weight">약탈 weight 높은 순</option></select></div></div>
+<div class="table-wrap"><table><thead><tr><th>개체 / 직업</th><th>거점 / 현재</th><th>행동</th><th>체력</th><th>산소 / 허기</th><th>자산</th><th>식량 / 화물</th><th>약탈 weight</th><th>깨달음</th><th>소문</th><th>상태</th></tr></thead><tbody id="agents"></tbody></table></div>
+</section>
+<section class="panel" id="detail"><h2>개체 상세</h2><p class="muted">지도 또는 개체 목록에서 주민을 선택하세요.</p></section>
+<section class="bottom-grid">
+<div class="panel"><div class="section-head"><h2>사건 타임라인 <small id="eventCount"></small></h2><select id="eventType" aria-label="사건 필터"><option value="all">모든 사건</option><option value="violence">살인 / 전투 사망</option><option value="rumor">소문 생성 / 전달</option><option value="trade">거래</option><option value="hunt">사냥</option><option value="respawn">구조 / 재생</option><option value="discovery">깨달음</option><option value="survival_death">생존 고갈</option><option value="training">훈련</option></select></div><div class="feed" id="events"></div></div>
+<div class="panel"><div class="section-head"><h2>소문 전파망 <small id="rumorCount"></small></h2><small>실제 목격 기반 · 중복 전파 방지</small></div><div class="feed" id="rumors"></div></div>
+</section>
+<details class="panel"><summary>수신한 JSON 메시지 보기 / 프로토콜 정보</summary><p class="note" style="margin-top:10px">GET /api/state → application/json · schemaVersion 1 · world_snapshot · 500ms · 읽기 전용</p><pre id="raw">수신 대기</pre></details>
+<footer>게임에서 P를 누르면 월드가 정지합니다. 이 페이지의 수신 일시정지는 화면에만 적용됩니다. 종료·재실행 시 세션이 새로 시작됩니다. 살인은 범죄 상태의 공격자가 사람을 처치한 사건으로 분류하며, 현재 게임 규칙상 처치된 주민은 이후 구조됩니다.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), num=(v,d=0)=>Number(v||0).toLocaleString('ko-KR',{maximumFractionDigits:d});
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const colors={player:'#ffffff',hunter:'#6de0b6',raider:'#ff7b7b',merchant:'#f2ca7e',seeker:'#b99aff',guard:'#7fb7ff',beast:'#a48d70'};
+const typeNames={murder:'살인',assault:'선제 공격',kill:'전투 사망',hunt:'사냥',trade:'거래',rumor_created:'소문 생성',rumor_spread:'소문 전달',survival_death:'생존 고갈',respawn:'구조 / 재생',training:'훈련',discovery:'깨달음',info:'정보'};
+let state=null, frozen=false, selected=null, session=null, lastEvent=0, receivedAt=0, trend=[], eventCache=new Map(), skipped=0, points=[];
+const critical=a=>a.role!=='beast'&&a.alive&&(a.hp<a.maxHp*.38||a.oxygen<=28||a.hunger<=22);
+const townName=id=>state?.towns.find(t=>t.id===id)?.name||'야외';
+const name=id=>state?.agents.find(a=>a.id===id)?.name||'환경';
+const bar=(v,max,color='var(--green)')=>'<div class="bar"><span style="width:'+Math.max(0,Math.min(100,v/max*100))+'%;background:'+color+'"></span></div>';
+function connection(text,color){$('connectionText').textContent=text;$('connection').style.color=color;}
+function render(s){
+ state=s;
+ if(session!==s.sessionId){session=s.sessionId;eventCache.clear();trend=[];lastEvent=0;selected=null;skipped=0;}
+ if(lastEvent&&s.eventWindow.firstId>lastEvent+1) skipped+=s.eventWindow.firstId-lastEvent-1;
+ for(const e of s.events)eventCache.set(e.id,e);
+ lastEvent=s.eventWindow.lastId;
+ if(eventCache.size>2000)for(const key of [...eventCache.keys()].slice(0,eventCache.size-2000))eventCache.delete(key);
+ const previous=trend.at(-1);
+ if(!previous||previous.seq!==s.sequence)trend.push({at:Date.now(),seq:s.sequence,npc:s.summary.npcAlive,mob:s.summary.mobAlive,danger:s.summary.critical});
+ trend=trend.filter(t=>t.at>Date.now()-180000).slice(-360);
+ const q=s.summary,c=s.counters;
+ $('runtime').textContent=num(s.worldTime,1)+'s · '+(q.daylight?'주간':'야간')+' · '+(s.runtime.active?(s.runtime.paused?'월드 일시정지':'실시간 x'+s.runtime.speed):'채석장 모드 / 개척지 정지');
+ $('receipt').textContent='JSON #'+s.sequence+' · '+new Date(s.publishedAtMs).toLocaleTimeString('ko-KR')+' · '+num(s.agents.length)+'개체';
+ const metrics=[['생존 NPC',q.npcAlive,'전체 '+q.npcTotal+'명 / 대기 '+(q.npcTotal-q.npcAlive)+'명'],['생존 몹',q.mobAlive,'전체 '+q.mobTotal+'마리 / 재생 대기 '+(q.mobTotal-q.mobAlive)],['생존 위험',q.critical,'플레이어 포함 / 살아 있는 인간'],['범죄 상태',q.criminals,'범죄 타이머가 남은 개체'],['살인 누적',c.murders,'전체 사망 '+c.deaths+' / 제압 '+c.raids],['소문 전달',c.rumorSpreads,'보관된 목격 정보 '+s.rumors.length+'건']];
+ $('summary').innerHTML=metrics.map((m,i)=>'<div class="card"><div class="label">'+m[0]+'</div><div class="value" style="color:'+(i===2||i===4?'var(--red)':'var(--text)')+'">'+num(m[1])+'</div><div class="note">'+m[2]+'</div></div>').join('');
+ $('towns').innerHTML=s.towns.map(t=>'<article class="card town"><div class="row"><h3>'+esc(t.name)+'</h3><span class="tag '+(t.criminalsPresent?'danger':'')+'">'+(t.criminalsPresent?'치안 경고':'운영 중')+'</span></div><p class="note">소속 '+t.aliveResidents+'/'+t.residents+'명 생존 · 현재 체류 '+t.present+'명 (방문자·플레이어 포함)</p><div class="metrics">'+[['전력',t.power,600],['산소',t.oxygen,1200],['식량',t.food,180]].map(m=>'<div><div class="label">'+m[0]+'</div><strong>'+num(m[1])+'</strong>'+bar(m[1],m[2])+'</div>').join('')+'</div><p class="note">금고 '+num(t.money)+' C · 주민 자산 '+num(t.residentMoney)+' C · 화물 '+num(t.cargo)+'</p><p class="note">평균 HP '+num(t.averageHpPercent)+'% · 산소 '+num(t.averageOxygen)+' · 허기 '+num(t.averageHunger)+'</p><p class="note">위험 주민 '+t.criticalResidents+'명 · 최근 60s 폭력 '+t.recentViolence+'건 · 범죄자 체류 '+t.criminalsPresent+'명</p></article>').join('');
+ const homeValue=$('home').value;
+ $('home').innerHTML='<option value="all">모든 마을</option>'+s.towns.map(t=>'<option value="'+t.id+'">'+esc(t.name)+'</option>').join('');
+ $('home').value=homeValue;
+ const alerts=[];
+ if(q.critical)alerts.push('생존 위기 '+q.critical+'명: 체력·산소·허기를 확인하세요.');
+ if(q.criminals)alerts.push('범죄 상태 '+q.criminals+'명: 마을 체류와 피해 사건을 확인하세요.');
+ for(const t of s.towns){if(t.power<100||t.oxygen<200||t.food<15)alerts.push(t.name+' 보급 부족: 전력 '+num(t.power)+' / 산소 '+num(t.oxygen)+' / 식량 '+t.food);}
+ if(Math.abs(q.moneyDrift)>.01)alerts.push('경제 검증: 초기 대비 전체 화폐 차이 '+num(q.moneyDrift,2)+' C');
+ if(skipped)alerts.push('미수신 사건 '+skipped+'건: 서버의 최근 512건 보관 범위를 넘었습니다.');
+ $('alerts').innerHTML=alerts.length?alerts.map(t=>'<div class="alert">'+esc(t)+'</div>').join(''):'<p class="muted">현재 생존·치안·보급 경고가 없습니다.</p>';
+ $('counters').textContent='사냥 '+num(c.hunts)+' · 거래 '+num(c.trades)+' · 깨달음 '+num(c.studies)+' | 전체 화폐 '+num(q.moneyTotal)+' C · 초기 대비 '+num(q.moneyDrift,3)+' C';
+ renderAgents();renderDetail();renderEvents();renderRumors();drawMap();drawTrend();
+ if($('raw').parentElement.open)$('raw').textContent=JSON.stringify(s,null,2);
+}
+function renderAgents(){
+ if(!state)return;
+ let list=state.agents.filter(a=>{
+ const kind=$('kind').value,condition=$('condition').value,search=$('search').value.toLowerCase();
+ return(kind==='all'||kind==='npc'&&a.role!=='beast'&&a.role!=='player'||a.role===kind)
+ &&($('home').value==='all'||a.home===Number($('home').value))
+ &&(condition==='all'||condition==='alive'&&a.alive||condition==='dead'&&!a.alive||condition==='critical'&&critical(a)||condition==='criminal'&&a.crimeSeconds>0)
+ &&(a.name+' '+a.state+' '+a.id+' '+a.job).toLowerCase().includes(search);
+ });
+ const sort=$('sort').value;
+ list.sort((a,b)=>sort==='hp'?a.hp/a.maxHp-b.hp/b.maxHp:sort==='money'?b.money-a.money:sort==='weight'?b.weight-a.weight:a.id-b.id);
+ $('agentCount').textContent=' / '+list.length+'개체';
+ $('agents').innerHTML=list.map(a=>'<tr data-id="'+a.id+'" class="'+(selected===a.id?'selected':'')+'"><td><span style="color:'+colors[a.role]+'">'+esc(a.name)+'</span><br><small>#'+a.id+' · '+esc(a.job)+'</small></td><td>'+esc(townName(a.home))+'<br><small>'+esc(townName(a.town))+'</small></td><td>'+esc(a.state)+'</td><td>'+num(a.hp)+' / '+num(a.maxHp)+bar(a.hp,a.maxHp,a.hp<a.maxHp*.38?'var(--red)':'var(--green)')+'</td><td>'+num(a.oxygen)+' / '+num(a.hunger)+'</td><td>'+num(a.money)+' C</td><td>'+a.food+' / '+a.cargo+'</td><td>'+num(a.weight*100)+'%</td><td>'+num(a.insight,1)+'</td><td>'+a.rumors.length+'건</td><td class="'+(critical(a)||a.crimeSeconds>0?'danger':'')+'">'+(!a.alive?'대기 '+num(a.respawnSeconds,1)+'s':a.crimeSeconds>0?'범죄 '+num(a.crimeSeconds,1)+'s':critical(a)?'생존 위험':'생존')+'</td></tr>').join('');
+ if(!list.length)$('agents').innerHTML='<tr><td colspan="11" class="muted">조건에 맞는 개체가 없습니다.</td></tr>';
+}
+function renderDetail(){
+ if(!state||selected===null)return;
+ const a=state.agents.find(a=>a.id===selected);if(!a)return;
+ const metrics=[['목표',a.goal],['행동',a.state],['위치',num(a.x,1)+', '+num(a.y,1)],['공격자',a.attacker<0?'없음':name(a.attacker)],['처치',a.kills+'회'],['발견',a.discoveries+'회']];
+ const known=state.rumors.filter(r=>a.rumors.includes(r.id));
+ $('detail').innerHTML='<h2>'+esc(a.name)+' <small>#'+a.id+' · '+esc(a.job)+'</small></h2><div class="detail-grid">'+metrics.map(m=>'<div class="label">'+m[0]+'<strong style="color:var(--text)">'+esc(m[1])+'</strong></div>').join('')+'</div><details><summary>알고 있는 소문 '+known.length+'건</summary>'+known.slice(-15).map(r=>'<p class="note">#'+r.id+' '+esc(r.message)+'</p>').join('')+'</details>';
+}
+function renderEvents(){
+ const f=$('eventType').value;
+ const list=[...eventCache.values()].filter(e=>f==='all'||f==='violence'&&['murder','kill'].includes(e.type)||f==='rumor'&&e.type.startsWith('rumor_')||e.type===f).sort((a,b)=>b.id-a.id).slice(0,200);
+ $('eventCount').textContent=' / '+list.length+'건';
+ $('events').innerHTML=list.map(e=>'<div class="event"><div class="event-head"><span class="'+(e.type==='murder'?'danger':e.type.startsWith('rumor')?'warn':'muted')+'">'+esc(typeNames[e.type]||e.type)+' · #'+e.id+'</span><small>'+num(e.time,1)+'s · '+esc(townName(e.town))+'</small></div><div>'+esc(e.message)+'</div><small>'+((e.actor>=0||e.target>=0)?esc(name(e.actor))+' → '+esc(name(e.target))+' · ':'')+'('+num(e.x,1)+', '+num(e.y,1)+')'+(e.source?' · 원본 사건 #'+e.source:'')+'</small></div>').join('')||'<p class="muted">해당 사건이 아직 없습니다.</p>';
+}
+function renderRumors(){
+ $('rumorCount').textContent=' / '+state.rumors.length+'건';
+ $('rumors').innerHTML=state.rumors.slice(-60).reverse().map(r=>'<div class="rumor"><div class="row"><span class="tag">목격 '+r.witnesses+'명 → 인지 '+r.holders.length+'명</span><small>원본 #'+r.sourceEvent+'</small></div><p style="margin:8px 0">'+esc(r.message)+'</p><div class="note">알고 있는 개체: '+r.holders.map(id=>esc(name(id))).join(', ')+'</div></div>').join('')||'<p class="muted">주변 개체가 전투 사망을 목격하면 소문이 생성됩니다. 마을에서 가까운 주민에게 전달됩니다.</p>';
+}
+function drawMap(){
+ if(!state)return;
+ const canvas=$('map'),rect=canvas.getBoundingClientRect(),scale=devicePixelRatio||1;
+ canvas.width=Math.round(rect.width*scale);canvas.height=Math.round(rect.height*scale);
+ const ctx=canvas.getContext('2d');ctx.scale(scale,scale);ctx.fillStyle='#0d1722';ctx.fillRect(0,0,rect.width,rect.height);
+ const size=Math.min(rect.width,rect.height)-36,unit=size/120,cx=rect.width/2,cy=rect.height/2;
+ const project=(x,y)=>({x:cx+x*unit,y:cy+y*unit});
+ ctx.strokeStyle='#203344';ctx.lineWidth=1;
+ for(let i=-60;i<=60;i+=20){let a=project(i,-60),b=project(i,60);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();a=project(-60,i);b=project(60,i);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+ ctx.font='11px Segoe UI, Malgun Gothic';ctx.textAlign='center';
+ for(const t of state.towns){const p=project(t.x,t.y);ctx.strokeStyle='#6de0b6';ctx.beginPath();ctx.arc(p.x,p.y,6*unit,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#b4dcce';ctx.fillText(t.name,p.x,p.y+6*unit+13);}
+ for(const r of state.ruins){const p=project(r.x,r.y);ctx.fillStyle='#b99aff';ctx.fillRect(p.x-3,p.y-3,6,6);}
+ points=[];
+ for(const a of state.agents){const p=project(a.x,a.y);points.push({...p,id:a.id});ctx.fillStyle=colors[a.role];ctx.globalAlpha=a.alive?1:.25;ctx.beginPath();ctx.arc(p.x,p.y,a.id===selected?5:a.role==='beast'?2:3,0,Math.PI*2);ctx.fill();if(a.id===selected){ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke();}if(a.crimeSeconds>0){ctx.strokeStyle='#ff7b7b';ctx.beginPath();ctx.arc(p.x,p.y,6,0,Math.PI*2);ctx.stroke();}}
+ ctx.globalAlpha=1;
+ $('legend').innerHTML=Object.entries(colors).map(([r,c])=>'<span><i style="background:'+c+'"></i>'+({player:'플레이어',hunter:'사냥꾼',raider:'약탈자',merchant:'상인',seeker:'탐구자',guard:'경비병',beast:'몹'}[r])+'</span>').join('');
+}
+function drawTrend(){
+ const max=Math.max(1,...trend.map(t=>Math.max(t.npc,t.mob,t.danger)));
+ const end=Date.now(),start=end-180000;
+ let html='<path d="M30 8V112H550" stroke="#2a3b4e" fill="none"/><text x="4" y="15" fill="#92a5b7" font-size="10">'+max+'</text><text x="10" y="113" fill="#92a5b7" font-size="10">0</text><text x="30" y="130" fill="#92a5b7" font-size="10">−180s</text><text x="520" y="130" fill="#92a5b7" font-size="10">현재</text>';
+ for(const [key,color]of [['npc','#6de0b6'],['mob','#f2ca7e'],['danger','#ff7b7b']])html+='<polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+trend.map(t=>(30+(t.at-start)/180000*520).toFixed(1)+','+(112-t[key]/max*100).toFixed(1)).join(' ')+'"/>';
+ $('trend').innerHTML=html;
+}
+async function poll(){
+ if(!frozen){
+  try{
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),2000);
+   let response;try{response=await fetch('/api/state',{cache:'no-store',signal:controller.signal});}finally{clearTimeout(timeout);}
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const s=await response.json();
+   if(s.type!=='world_snapshot'||s.schemaVersion!==1)throw Error('지원하지 않는 JSON 메시지');
+   receivedAt=Date.now();render(s);if(Date.now()-s.publishedAtMs>3000){connection('게임 상태 갱신 지연','var(--gold)');$('banner').textContent='HTTP 연결은 정상이나 게임 상태 메시지가 3초 이상 갱신되지 않았습니다.';$('banner').style.display='block';}else{connection('연결됨 · HTTP JSON','var(--green)');$('banner').style.display='none';}
+  }catch(e){connection('연결 끊김 / 재시도 중','var(--red)');$('banner').textContent='게임 실행과 포트를 확인하세요. '+(state?'마지막 수신 상태를 유지합니다. ':'')+e.message;$('banner').style.display='block';}
+ }
+ setTimeout(poll,500);
+}
+for(const id of ['kind','home','condition','sort'])$(id).addEventListener('change',renderAgents);
+$('search').addEventListener('input',renderAgents);
+$('eventType').addEventListener('change',()=>state&&renderEvents());
+$('agents').addEventListener('click',e=>{const row=e.target.closest('[data-id]');if(row){selected=Number(row.dataset.id);renderAgents();renderDetail();drawMap();}});
+$('map').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const found=points.map(p=>({...p,d:Math.hypot(p.x-x,p.y-y)})).filter(p=>p.d<12).sort((a,b)=>a.d-b.d)[0];if(found){selected=found.id;renderAgents();renderDetail();drawMap();}});
+$('freeze').addEventListener('click',()=>{frozen=!frozen;$('freeze').textContent=frozen?'화면 수신 재개':'화면 수신 일시정지';if(frozen)connection('화면 수신 일시정지','var(--gold)');});
+$('download').addEventListener('click',()=>{if(!state)return;const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='lost-orbit-'+state.sessionId+'-'+state.sequence+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('raw').parentElement.addEventListener('toggle',()=>{if(state)$('raw').textContent=JSON.stringify(state,null,2);});
+window.addEventListener('resize',drawMap);
+setInterval(()=>{if(!frozen&&receivedAt&&Date.now()-receivedAt>3000)connection('수신 지연 · '+num((Date.now()-receivedAt)/1000)+'초','var(--gold)');},1000);
+poll();
+</script></body></html>

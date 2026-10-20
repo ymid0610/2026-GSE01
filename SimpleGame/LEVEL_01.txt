@@ -134,3 +134,12 @@ glDrawBuffers, clear, framebuffer bind, swap은 draw call에 포함하지 않는
 창 표시 상태가 바뀌면 집계를 초기화해 숨겨진 동안의 시간을 다음 표본에서 제외한다.
 새 렌더링 경로는 RenderProfiler::DrawArrays / DrawElements를 사용해야 집계된다.
 다른 종류의 glDraw API를 도입할 때도 같은 방식의 계측 래퍼를 추가해야 한다.
+렌더링 최적화 / 분석 (2026-09-22)
+--------------------------------
+기본 Compact 후처리: 통상 draw 8회. F7: 기존 Reference 12회 경로와 비교.
+도트/도형은 실행 파일 옆 MeshCache/*.mesh에 최초 저장 후 다음 실행부터 로딩한다.
+실행별 자세한 기록: 실행 파일 옆 Profiling/*_frames.csv, *_gpu.csv, *_events.log.
+로그 분석: python Tools/AnalyzeRenderLog.py "실제_frames.csv_경로" --skip-seconds 5
+전체 구조/측정 범위: ../Reports/RENDER_OPTIMIZATION_2026-09-22.md
+누적 분석 기록: ../Reports/PERFORMANCE_CHANGELOG.md
+현재 수치는 소스 경로상 예상값이며 최적화 후 실측 FPS는 사용자 실행으로 확인한다.

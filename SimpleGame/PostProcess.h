@@ -4,6 +4,7 @@
 struct PostProcessSettings
 {
     bool enabled = true;
+    bool compact = true; // F7: compare compact 8-draw path against original 12-draw path.
     float exposure = 1.15f;
     float bloomStrength = .45f;
     float bloomThreshold = .15f;
@@ -45,7 +46,7 @@ private:
     GLuint fullscreenVAO = 0, extractProgram = 0, blurProgram = 0, compositeProgram = 0;
     GLint thresholdLocation = -1, directionLocation = -1;
     GLint enabledLocation = -1, exposureLocation = -1, bloomLocation = -1;
-    GLint vignetteLocation = -1, edgeLocation = -1;
+    GLint vignetteLocation = -1, edgeLocation = -1, compactLocation = -1;
     int targetWidth = 0, targetHeight = 0, halfWidth = 0, halfHeight = 0, quarterWidth = 0,
         quarterHeight = 0;
     bool initialized = false, targetsReady = false;

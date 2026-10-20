@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="소스 파일">
@@ -83,5 +83,25 @@
   <ItemGroup>
     <ClInclude Include="RenderProfiler.h"><Filter>헤더 파일</Filter></ClInclude>
     <ClCompile Include="RenderProfiler.cpp"><Filter>소스 파일</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="MeshCache.h" />
+    <ClCompile Include="MeshCache.cpp" />
+    <None Include="Shaders\InstancedMesh.vs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="OpenWorld.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="OpenWorldModel.h"><Filter>Header Files</Filter></ClInclude>
+    <ClCompile Include="OpenWorld.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="OpenWorldModel.cpp"><Filter>Source Files</Filter></ClCompile>
+    <None Include="OPEN_WORLD.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="MonitoringSnapshot.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="MonitoringServer.h"><Filter>Header Files</Filter></ClInclude>
+    <ClCompile Include="MonitoringSnapshot.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="MonitoringServer.cpp"><Filter>Source Files</Filter></ClCompile>
+    <None Include="Monitoring\index.html" />
+    <None Include="MONITORING.md" />
   </ItemGroup>
 </Project>

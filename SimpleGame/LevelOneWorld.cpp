@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "LevelOne.h"
+#include "RenderProfiler.h"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -181,6 +182,7 @@ void LevelOne::CreateTerrain()
 void LevelOne::Generate(unsigned worldSeed)
 {
     seed = worldSeed;
+    RenderProfiler::Event("level_seed", std::to_string(seed));
     random.seed(seed);
     BuildScene();
     inventory.fill(0);

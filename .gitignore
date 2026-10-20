@@ -29,3 +29,21 @@
 /Release/Shaders/
 /x64/Debug/Shaders/
 /x64/Release/Shaders/
+
+# Generated mesh cache and runtime profiling sessions
+**/MeshCache/
+**/Profiling/
+**/__pycache__/
+
+# Open-world smoke capture
+/x64/Release/open-world-preview.bmp
+
+# Monitoring test outputs and isolated browser profiles
+/x64/Tests/
+/monitoring-fixture.json
+
+# Copied monitoring dashboard
+/Debug/Monitoring/
+/Release/Monitoring/
+/x64/Debug/Monitoring/
+/x64/Release/Monitoring/

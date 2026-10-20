@@ -5,6 +5,7 @@ uniform sampler2D u_Bloom;
 uniform sampler2D u_WideBloom;
 uniform sampler2D u_SoftScene;
 uniform bool u_Enabled;
+uniform bool u_Compact;
 uniform float u_Exposure;
 uniform float u_BloomStrength;
 uniform float u_Vignette;
@@ -32,7 +33,27 @@ void main()
         float periphery = smoothstep(0.58, 1.0, max(distanceToCenter.x, distanceToCenter.y));
         if (u_EdgeBlur > 0.0)
         {
-            color = mix(color, texture(u_SoftScene, v_UV).rgb, periphery * u_EdgeBlur);
+            vec3 soft = color;
+            if (u_Compact && periphery > 0.0)
+            {
+                // Fuse a 3x3 peripheral filter into the final pass. Avoid two half-res draws.
+                vec2 stepUV = vec2(3.5 / 1280.0, 3.5 / 800.0);
+                soft = vec3(0.0);
+                for (int y = -1; y <= 1; ++y)
+                {
+                    for (int x = -1; x <= 1; ++x)
+                    {
+                        float weight = (x == 0 ? 2.0 : 1.0) * (y == 0 ? 2.0 : 1.0);
+                        soft += texture(u_Scene, v_UV + vec2(x, y) * stepUV).rgb * weight;
+                    }
+                }
+                soft /= 16.0;
+            }
+            else if (!u_Compact)
+            {
+                soft = texture(u_SoftScene, v_UV).rgb;
+            }
+            color = mix(color, soft, periphery * u_EdgeBlur);
         }
         if (u_BloomStrength > 0.0)
         {
