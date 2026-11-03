@@ -111,6 +111,20 @@ namespace Colony
             a.food = 0;
             agents.push_back(a);
         }
+        // Generate the complete fixed field once. Rendering only culls this list.
+        for (int y = -static_cast<int>(WorldExtent); y <= WorldExtent; y += 3)
+        {
+            for (int x = -static_cast<int>(WorldExtent); x <= WorldExtent; x += 3)
+            {
+                const Vec p = {static_cast<double>(x), static_cast<double>(y)};
+                const unsigned hash =
+                    static_cast<unsigned>(x) * 73856093u ^ static_cast<unsigned>(y) * 19349663u;
+                if (TownAt(p) < 0 && hash % 5 == 0)
+                {
+                    trees.push_back(p);
+                }
+            }
+        }
         PublishNews();
     }
 

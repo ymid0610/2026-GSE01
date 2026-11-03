@@ -156,6 +156,8 @@ namespace Colony
         std::vector<Agent> agents;
         std::vector<Town> towns;
         std::vector<Vec> ruins;
+        // Static scenery belongs to the world, never to the moving camera grid.
+        std::vector<Vec> trees;
         std::vector<std::wstring> events;
         std::vector<WorldEvent> history;
         std::vector<Rumor> rumors;

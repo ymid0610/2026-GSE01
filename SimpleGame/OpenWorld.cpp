@@ -265,19 +265,13 @@ void OpenWorld::Render(Renderer& r)
                                                   : accents[h.town];
         models.Add(ColonyModels::House, h.p, 0, .85f, .85f, .85f, tint);
     }
-    for (int y = static_cast<int>(camera.y) - 24; y <= camera.y + 24; y += 3)
+    for (const Vec p : world.trees)
     {
-        for (int x = static_cast<int>(camera.x) - 24; x <= camera.x + 24; x += 3)
+        if (!visible(p))
         {
-            const Vec p = {static_cast<double>(x), static_cast<double>(y)};
-            const unsigned hash =
-                static_cast<unsigned>(x) * 73856093u ^ static_cast<unsigned>(y) * 19349663u;
-            if (world.TownAt(p) >= 0 || hash % 5 != 0 || !visible(p))
-            {
-                continue;
-            }
-            models.Add(ColonyModels::Tree, p, 0, .8f, .8f, .8f, {.75f, .9f, .75f});
+            continue;
         }
+        models.Add(ColonyModels::Tree, p, 0, .8f, .8f, .8f, {.75f, .9f, .75f});
     }
     for (Vec site : world.ruins)
     {
