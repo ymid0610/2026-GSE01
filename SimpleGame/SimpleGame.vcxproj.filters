@@ -110,4 +110,5 @@
     <ClCompile Include="SettlementSociety.cpp"><Filter>Source Files</Filter></ClCompile>
   </ItemGroup>
 <ItemGroup><ClCompile Include="SettlementNavigation.cpp"><Filter>Source Files</Filter></ClCompile></ItemGroup>
+<ItemGroup><ClInclude Include="GameInput.h"><Filter>Header Files</Filter></ClInclude><ClInclude Include="GlfwInput.h"><Filter>Header Files</Filter></ClInclude></ItemGroup>
 </Project>

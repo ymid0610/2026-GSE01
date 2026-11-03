@@ -22,6 +22,7 @@
       <AdditionalOptions>/utf-8 /std:c++17 %(AdditionalOptions)</AdditionalOptions>
       <ExceptionHandling>Sync</ExceptionHandling>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)..\ThirdParty\GLFW\glfw-3.5.1\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>MaxSpeed</Optimization>
       <PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
@@ -29,9 +30,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="$(TestName).cpp" />
-    <ClCompile Include="..\SimpleGame\OpenWorldModel.cpp" />
-    <ClCompile Include="..\SimpleGame\SettlementSociety.cpp" />
-    <ClCompile Include="..\SimpleGame\SettlementNavigation.cpp" />
+    <ClCompile Include="..\SimpleGame\OpenWorldModel.cpp" Condition="'$(TestName)'!='GlfwInputTests'" />
+    <ClCompile Include="..\SimpleGame\SettlementSociety.cpp" Condition="'$(TestName)'!='GlfwInputTests'" />
+    <ClCompile Include="..\SimpleGame\SettlementNavigation.cpp" Condition="'$(TestName)'!='GlfwInputTests'" />
   </ItemGroup>
   <ItemGroup Condition="'$(TestName)'=='MonitoringTests'">
     <ClCompile Include="..\SimpleGame\MonitoringSnapshot.cpp" />

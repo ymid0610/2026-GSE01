@@ -1,6 +1,6 @@
 ﻿#include "stdafx.h"
 #include "OpenWorld.h"
-#include "Dependencies/freeglut.h"
+#include "GameInput.h"
 #include "MonitoringSnapshot.h"
 
 using namespace Colony;
@@ -73,9 +73,9 @@ void OpenWorld::ResetInput()
 
 void OpenWorld::Arrow(int key, bool down)
 {
-    if (key >= GLUT_KEY_LEFT && key <= GLUT_KEY_DOWN)
+    if (key >= GameKey::Left && key <= GameKey::Down)
     {
-        arrows[key - GLUT_KEY_LEFT] = down;
+        arrows[key - GameKey::Left] = down;
     }
 }
 

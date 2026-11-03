@@ -1,6 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Prototype.h"
-#include "Dependencies/freeglut.h"
+#include "GameInput.h"
 #include <algorithm>
 #include <cmath>
 #include <sstream>
@@ -134,23 +134,23 @@ void Prototype::Key(unsigned char key, bool down)
 
 void Prototype::Arrow(int key, bool down)
 {
-    if (key == GLUT_KEY_F1 && down)
+    if (key == GameKey::F1 && down)
     {
         showHelp = !showHelp;
     }
-    if (key == GLUT_KEY_LEFT)
+    if (key == GameKey::Left)
     {
         arrows[0] = down;
     }
-    if (key == GLUT_KEY_RIGHT)
+    if (key == GameKey::Right)
     {
         arrows[1] = down;
     }
-    if (key == GLUT_KEY_UP)
+    if (key == GameKey::Up)
     {
         arrows[2] = down;
     }
-    if (key == GLUT_KEY_DOWN)
+    if (key == GameKey::Down)
     {
         arrows[3] = down;
     }

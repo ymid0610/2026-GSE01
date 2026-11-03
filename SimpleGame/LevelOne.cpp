@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
 #include "LevelOne.h"
 #include "RenderProfiler.h"
-#include "Dependencies/freeglut.h"
+#include "GameInput.h"
 #include <algorithm>
 using namespace LevelVisuals;
 
@@ -87,15 +87,15 @@ void LevelOne::Key(unsigned char key, bool down)
 
 void LevelOne::Arrow(int key, bool down)
 {
-    if (key == GLUT_KEY_F1 && down)
+    if (key == GameKey::F1 && down)
     {
         showHelp = !showHelp;
         showInventory = false;
         ResetInput();
     }
-    if (key >= GLUT_KEY_LEFT && key <= GLUT_KEY_DOWN)
+    if (key >= GameKey::Left && key <= GameKey::Down)
     {
-        arrows[key - GLUT_KEY_LEFT] = down;
+        arrows[key - GameKey::Left] = down;
     }
 }
 

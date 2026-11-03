@@ -150,7 +150,8 @@ void RenderProfiler::Initialize()
         const GLubyte* value = glGetString(key);
         return value ? reinterpret_cast<const char*>(value) : "unavailable";
     };
-    Event("session", "pipeline=ordered-mesh-instancing-v1 schema=1 timer_ms=16 fixed_update_hz=60");
+    Event("session",
+          "pipeline=ordered-mesh-instancing-v1 schema=1 window_backend=glfw fixed_update_hz=60");
     Event("gl_vendor", info(GL_VENDOR));
     Event("gl_renderer", info(GL_RENDERER));
     Event("gl_version", info(GL_VERSION));

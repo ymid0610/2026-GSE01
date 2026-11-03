@@ -48,3 +48,6 @@
 /Release/Monitoring/
 /x64/Debug/Monitoring/
 /x64/Release/Monitoring/
+
+# GLFW intermediates; distributable glfw3.lib files are intentionally tracked
+/ThirdParty/GLFW/build/
