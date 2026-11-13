@@ -60,6 +60,7 @@ namespace
         return std::chrono::duration<double, std::milli>(last - first).count();
     }
 
+    // GPU가 끝낸 쿼리만 읽는다. 결과를 기다리며 CPU를 멈추면 성능 측정 자체가 왜곡된다.
     void PollGpu()
     {
         auto& s = Data();
@@ -280,12 +281,6 @@ void RenderProfiler::RecordDraw()
 void RenderProfiler::DrawArrays(GLenum mode, GLint first, GLsizei count)
 {
     glDrawArrays(mode, first, count);
-    RecordDraw();
-}
-
-void RenderProfiler::DrawElements(GLenum mode, GLsizei count, GLenum type, const void* indices)
-{
-    glDrawElements(mode, count, type, indices);
     RecordDraw();
 }
 

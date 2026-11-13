@@ -23,7 +23,6 @@ void main()
              offset.xy;
     gl_Position = vec4(p.x / 640.0 - 1.0, 1.0 - p.y / 400.0, 0.0, 1.0);
     v_Color = color * tint;
-    v_Color.rgb = mix(v_Color.rgb, vec3(0.95, 0.87, 0.75), step(0.001, offset.z));
     v_UV = uv.x >= 0.0 ? mix(uv.xy, uv.zw, geometry.xy) : geometry.zw;
     v_Emission = emission + offset.w;
 }

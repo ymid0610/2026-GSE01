@@ -1,0 +1,20 @@
+{
+  "method": "Independent structural read of written GLB/OBJ files; not a Khronos validator run",
+  "glb_files_read": 135,
+  "obj_mtl_pairs_read": 125,
+  "unique_asset_triangle_count": 47036,
+  "checks": {
+    "glb_headers_and_chunk_lengths": true,
+    "buffer_and_accessor_ranges": true,
+    "finite_positions_and_unit_normals": true,
+    "normal_winding_matches_geometry": true,
+    "no_float32_degenerate_triangles": true,
+    "names_and_root_pivots": true,
+    "glb_obj_catalog_triangle_counts": true,
+    "catalog_bounds": true,
+    "obj_triangle_indices": true,
+    "source_job_roles_parsed_and_matched": true,
+    "three_head_base_height": true
+  },
+  "game_build_or_run": false
+}

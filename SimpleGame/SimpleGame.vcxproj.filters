@@ -1,114 +1,44 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
   <ItemGroup>
-    <Filter Include="소스 파일">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
-    </Filter>
-    <Filter Include="헤더 파일">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
-    </Filter>
-    <Filter Include="리소스 파일">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
-    </Filter>
-    <Filter Include="소스 파일\Shaders">
-      <UniqueIdentifier>{aa86e47f-445f-4440-9a76-173363b46c4e}</UniqueIdentifier>
-    </Filter>
+    <ClInclude Include="Renderer.h" />
+    <ClInclude Include="PostProcess.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="targetver.h" />
+    <ClInclude Include="RenderProfiler.h" />
+    <ClInclude Include="MeshCache.h" />
+    <ClInclude Include="GameInput.h" />
+    <ClInclude Include="GlfwInput.h" />
+    <ClInclude Include="WorldTypes.h" />
+    <ClInclude Include="Scene.h" />
+    <ClInclude Include="ChunkWorld.h" />
+    <ClInclude Include="ExplorationScene.h" />
+    <ClInclude Include="BlenderModels.h" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="ReadMe.txt" />
+    <ClCompile Include="Renderer.cpp" />
+    <ClCompile Include="PostProcess.cpp" />
+    <ClCompile Include="SimpleGame.cpp" />
+    <ClCompile Include="stdafx.cpp" />
+    <ClCompile Include="RenderProfiler.cpp" />
+    <ClCompile Include="MeshCache.cpp" />
+    <ClCompile Include="ChunkWorld.cpp" />
+    <ClCompile Include="ExplorationScene.cpp" />
+    <ClCompile Include="BlenderModels.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Shaders\SolidRect.fs" />
+    <None Include="Shaders\Fullscreen.vs" />
+    <None Include="Shaders\BloomExtract.fs" />
+    <None Include="Shaders\GaussianBlur.fs" />
+    <None Include="Shaders\Composite.fs" />
+    <None Include="Shaders\InstancedMesh.vs" />
+    <None Include="BLENDER_MODELS.md" />
+    <None Include="Assets\Models\BlenderRuntime\models.bin" />
+    <None Include="Assets\Models\BlenderRuntime\manifest.json" />
+    <None Include="GLFW_MIGRATION.md" />
+  </ItemGroup>
+  <ItemGroup>
     <Text Include="POST_PROCESSING.txt" />
   </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="stdafx.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="targetver.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-    <ClInclude Include="Renderer.h">
-      <Filter>헤더 파일</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="stdafx.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="SimpleGame.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="Renderer.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Shaders\SolidRect.fs">
-      <Filter>소스 파일\Shaders</Filter>
-    </None>
-    <None Include="Shaders\SolidRect.vs">
-      <Filter>소스 파일\Shaders</Filter>
-    </None>
-  </ItemGroup>
-<ItemGroup><ClInclude Include="Prototype.h"><Filter>헤더 파일</Filter></ClInclude><ClCompile Include="Prototype.cpp"><Filter>소스 파일</Filter></ClCompile></ItemGroup>  <ItemGroup>
-    <ClInclude Include="PostProcess.h"><Filter>헤더 파일</Filter></ClInclude>
-    <ClCompile Include="PostProcess.cpp"><Filter>소스 파일</Filter></ClCompile>
-    <None Include="Shaders\Fullscreen.vs"><Filter>소스 파일\Shaders</Filter></None>
-    <None Include="Shaders\BloomExtract.fs"><Filter>소스 파일\Shaders</Filter></None>
-    <None Include="Shaders\GaussianBlur.fs"><Filter>소스 파일\Shaders</Filter></None>
-    <None Include="Shaders\Composite.fs"><Filter>소스 파일\Shaders</Filter></None>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="LevelOne.h" />
-    <ClInclude Include="LevelBalance.h" />
-    <ClInclude Include="LevelArt.h" />
-    <ClCompile Include="LevelOne.cpp" />
-    <ClCompile Include="LevelArt.cpp" />
-    <Text Include="LEVEL_01.txt" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Actor.h"><Filter>헤더 파일</Filter></ClInclude>
-    <ClInclude Include="SceneGraph.h"><Filter>헤더 파일</Filter></ClInclude>
-    <ClInclude Include="LevelActors.h"><Filter>헤더 파일</Filter></ClInclude>
-    <ClCompile Include="Actor.cpp"><Filter>소스 파일</Filter></ClCompile>
-    <ClCompile Include="SceneGraph.cpp"><Filter>소스 파일</Filter></ClCompile>
-    <ClCompile Include="LevelActors.cpp"><Filter>소스 파일</Filter></ClCompile>
-    <ClCompile Include="LevelOneWorld.cpp"><Filter>소스 파일</Filter></ClCompile>
-    <ClCompile Include="LevelOneCombat.cpp"><Filter>소스 파일</Filter></ClCompile>
-    <ClCompile Include="LevelOneSurvival.cpp"><Filter>소스 파일</Filter></ClCompile>
-    <ClCompile Include="LevelOnePresentation.cpp"><Filter>소스 파일</Filter></ClCompile>
-    <None Include="SCENE_GRAPH.md" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="RenderProfiler.h"><Filter>헤더 파일</Filter></ClInclude>
-    <ClCompile Include="RenderProfiler.cpp"><Filter>소스 파일</Filter></ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="MeshCache.h" />
-    <ClCompile Include="MeshCache.cpp" />
-    <None Include="Shaders\InstancedMesh.vs" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="OpenWorld.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="OpenWorldModel.h"><Filter>Header Files</Filter></ClInclude>
-    <ClCompile Include="OpenWorld.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClCompile Include="OpenWorldModel.cpp"><Filter>Source Files</Filter></ClCompile>
-    <None Include="OPEN_WORLD.md" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="MonitoringSnapshot.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="MonitoringServer.h"><Filter>Header Files</Filter></ClInclude>
-    <ClCompile Include="MonitoringSnapshot.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClCompile Include="MonitoringServer.cpp"><Filter>Source Files</Filter></ClCompile>
-    <None Include="Monitoring\index.html" />
-    <None Include="MONITORING.md" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="ColonyModels.h"><Filter>Header Files</Filter></ClInclude>
-    <ClCompile Include="ColonyModels.cpp"><Filter>Source Files</Filter></ClCompile>
-    <ClCompile Include="SettlementSociety.cpp"><Filter>Source Files</Filter></ClCompile>
-  </ItemGroup>
-<ItemGroup><ClCompile Include="SettlementNavigation.cpp"><Filter>Source Files</Filter></ClCompile></ItemGroup>
-<ItemGroup><ClInclude Include="GameInput.h"><Filter>Header Files</Filter></ClInclude><ClInclude Include="GlfwInput.h"><Filter>Header Files</Filter></ClInclude></ItemGroup>
 </Project>

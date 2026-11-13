@@ -1,0 +1,20 @@
+newmtl NPC_Eye
+Kd 0.145098 0.219608 0.262745
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl NPC_Hair
+Kd 0.258824 0.227451 0.211765
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl NPC_Skin
+Kd 0.850980 0.635294 0.494118
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

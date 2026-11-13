@@ -1,0 +1,16 @@
+{
+  "method": "Independent read of Blender GLB and OBJ exports",
+  "individual_glb_files": 125,
+  "individual_obj_mtl_pairs": 125,
+  "total_export_triangles": 58570,
+  "checks": {
+    "file_headers": true,
+    "mesh_and_object_names": true,
+    "triangle_counts_match_blender": true,
+    "finite_positions_and_unit_normals": true,
+    "non_degenerate_export_triangles": true,
+    "blender_to_game_axis_conversion": true,
+    "all_mtl_files_exist": true
+  },
+  "game_build_or_run": false
+}

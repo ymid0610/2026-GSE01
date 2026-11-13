@@ -14,10 +14,8 @@ but WITHOUT ANY WARRANTY.
 #include "Dependencies/glew.h"
 #include "GlfwInput.h"
 #include "Renderer.h"
-#include "LevelOne.h"
-#include "OpenWorld.h"
+#include "ExplorationScene.h"
 #include "RenderProfiler.h"
-#include "MonitoringServer.h"
 #include <chrono>
 #include <iostream>
 #include <memory>
@@ -33,6 +31,7 @@ namespace
     GLFWwindow* window = nullptr;
     GlfwInput::State input;
 
+    // 창이 화면에 표시될 때만 Windows 타이머 정밀도를 높이고 종료 시 원래대로 돌린다.
     class TimerResolution
     {
     public:
@@ -58,87 +57,15 @@ namespace
         bool active = false;
     } timerResolution;
 
-    struct GameModes
-    {
-        LevelOne quarry;
-        OpenWorld colony;
-        bool legacy = false;
-
-        void Update(double dt)
-        {
-            if (legacy)
-            {
-                quarry.Update(dt);
-            }
-            else
-            {
-                colony.Update(dt);
-            }
-        }
-
-        void Render(Renderer& r)
-        {
-            if (legacy)
-            {
-                quarry.Render(r);
-            }
-            else
-            {
-                colony.Render(r);
-            }
-        }
-
-        void Key(unsigned char key, bool down)
-        {
-            if (legacy)
-            {
-                quarry.Key(key, down);
-            }
-            else
-            {
-                colony.Key(key, down);
-            }
-        }
-
-        void Arrow(int key, bool down)
-        {
-            if (key == GameKey::F8 && down)
-            {
-                ResetInput();
-                legacy = !legacy;
-                return;
-            }
-            if (legacy)
-            {
-                quarry.Arrow(key, down);
-            }
-            else
-            {
-                colony.Arrow(key, down);
-            }
-        }
-
-        void ResetInput()
-        {
-            quarry.ResetInput();
-            colony.ResetInput();
-            input.Reset();
-        }
-    };
-
-    GameModes prototype;
-    Monitoring::Server monitor;
-    unsigned short monitorPort = 8765;
-    bool monitorEnabled = true, visible = true, smoke = false, windowTest = false;
+    // 앱은 구체적인 게임 규칙 대신 Scene 인터페이스를 통해 현재 씬을 실행한다.
+    std::unique_ptr<Scene> scene;
+    bool visible = true, smoke = false, windowTest = false;
     bool benchmarkMoving = false;
     int benchmarkFrames = 0, renderedFrames = 0, swapInterval = 1;
     constexpr int BenchmarkWarmup = 120;
     int framebufferWidth = 1280, framebufferHeight = 800;
     int windowTestStage = 0;
     Clock::time_point iconifiedAt;
-    std::string monitorSession;
-    std::uint64_t monitorSequence = 0;
-    Clock::time_point lastPublish;
     double accumulator = 0;
 
     void ErrorCallback(int code, const char* description)
@@ -146,10 +73,10 @@ namespace
         std::cerr << "[GLFW] " << code << ": " << description << '\n';
     }
 
-    void PublishMonitoring()
+    void ResetInput()
     {
-        monitor.Publish(prototype.colony.MonitoringJson(
-            monitorSession, ++monitorSequence, !prototype.legacy, visible));
+        scene->ResetInput();
+        input.Reset();
     }
 
     void CaptureSmokeFrame()
@@ -171,13 +98,14 @@ namespace
         info.biPlanes = 1;
         info.biBitCount = 24;
         info.biSizeImage = static_cast<DWORD>(pixels.size());
-        std::ofstream output("open-world-preview.bmp", std::ios::binary);
+        std::ofstream output("sandbox-preview.bmp", std::ios::binary);
         output.write(reinterpret_cast<const char*>(&file), sizeof(file));
         output.write(reinterpret_cast<const char*>(&info), sizeof(info));
         output.write(reinterpret_cast<const char*>(pixels.data()), pixels.size());
         std::cout << "[Smoke] OpenGL frame captured: " << (output.good() ? "OK" : "FAILED") << '\n';
     }
 
+    // 업데이트와 별개로 한 프레임을 그리고 화면에 표시한다.
     void Display()
     {
         RenderProfiler::BeginFrame();
@@ -186,13 +114,13 @@ namespace
             if (benchmarkMoving)
             {
                 const bool right = renderedFrames % 480 < 240;
-                prototype.Key('d', right);
-                prototype.Key('a', !right);
+                scene->Key('d', right);
+                scene->Key('a', !right);
             }
             RenderProfiler::Scope update(RenderProfiler::Cpu::Update);
-            prototype.Update(1.0 / 60.0);
+            scene->Update(1.0 / 60.0);
         }
-        prototype.Render(*renderer);
+        scene->Render(*renderer);
         RenderProfiler::EndRender();
         ++renderedFrames;
         if (smoke && renderedFrames == 90)
@@ -223,7 +151,7 @@ namespace
             RenderProfiler::Event("exposure", std::to_string(effects.exposure));
             return;
         }
-        prototype.Key(key, true);
+        scene->Key(key, true);
     }
 
     void ArrowDown(int key)
@@ -252,7 +180,7 @@ namespace
                 RenderProfiler::Event("post_mode", effects.compact ? "compact" : "reference");
                 return;
             default:
-                prototype.Arrow(key, true);
+                scene->Arrow(key, true);
                 return;
         }
         RenderProfiler::Event("post_setting", "F" + std::to_string(key));
@@ -273,7 +201,7 @@ namespace
             }
             else
             {
-                prototype.Arrow(event.special, false);
+                scene->Arrow(event.special, false);
             }
         }
         else if (event.down)
@@ -282,7 +210,7 @@ namespace
         }
         else
         {
-            prototype.Key(event.character, false);
+            scene->Key(event.character, false);
         }
     }
 
@@ -291,12 +219,12 @@ namespace
         const bool next = glfwGetWindowAttrib(window, GLFW_VISIBLE) == GLFW_TRUE &&
                           glfwGetWindowAttrib(window, GLFW_ICONIFIED) == GLFW_FALSE &&
                           framebufferWidth > 0 && framebufferHeight > 0;
-        // Match the old FreeGLUT scheduler precision without keeping it while minimized.
+        // 최소화 중에는 정밀 타이머를 해제해 불필요한 CPU 사용을 줄인다.
         timerResolution.Set(next);
         if (visible != next)
         {
             visible = next;
-            prototype.ResetInput();
+            ResetInput();
             accumulator = 0;
             RenderProfiler::Reset();
         }
@@ -322,7 +250,7 @@ namespace
     {
         if (!focused)
         {
-            prototype.ResetInput();
+            ResetInput();
         }
     }
 
@@ -330,7 +258,7 @@ namespace
     {
         if (!entered)
         {
-            prototype.ResetInput();
+            ResetInput();
         }
     }
 
@@ -362,11 +290,15 @@ namespace
         }
     }
 
+    // 씬 → HUD 렌더러 → 측정 쿼리 순서로 GPU 자원을 정리한다.
     void Close()
     {
         timerResolution.Set(false);
-        monitor.Stop();
-        prototype.colony.ReleaseGraphics();
+        if (scene)
+        {
+            scene->ReleaseGraphics();
+            scene.reset();
+        }
         renderer.reset();
         RenderProfiler::Shutdown();
     }
@@ -391,14 +323,7 @@ namespace
             {
                 smoke = windowTest = true;
             }
-            else if (std::strcmp(argv[i], "--no-monitor") == 0)
-            {
-                monitorEnabled = false;
-            }
-            else if (std::strcmp(argv[i], "--quarry") == 0)
-            {
-                prototype.legacy = true;
-            }
+
             else if (std::strcmp(argv[i], "--benchmark-moving") == 0)
             {
                 benchmarkMoving = true;
@@ -412,15 +337,7 @@ namespace
                 }
                 benchmarkFrames = static_cast<int>(count);
             }
-            else if (std::strcmp(argv[i], "--monitor-port") == 0)
-            {
-                long port = 0;
-                if (++i >= argc || !Integer(argv[i], 1024, 65535, port))
-                {
-                    return false;
-                }
-                monitorPort = static_cast<unsigned short>(port);
-            }
+
             else if (std::strcmp(argv[i], "--vsync") == 0)
             {
                 long interval = 0;
@@ -452,11 +369,11 @@ int main(int argc, char** argv)
 {
     if (!Arguments(argc, argv))
     {
-        std::cerr
-            << "Options: --smoke --window-test --quarry --no-monitor --monitor-port <1024..65535> "
-               "--vsync <0|1> --benchmark <frames> --benchmark-moving\n";
+        std::cerr << "Options: --smoke --window-test "
+                     "--vsync <0|1> --benchmark <frames> --benchmark-moving\n";
         return 1;
     }
+    // 1. 창과 OpenGL 컨텍스트를 만든 뒤 GLEW로 OpenGL 함수 주소를 불러온다.
     glfwSetErrorCallback(ErrorCallback);
     if (!glfwInit())
     {
@@ -473,7 +390,7 @@ int main(int argc, char** argv)
     glfwWindowHint(GLFW_STENCIL_BITS, 0);
     glfwWindowHint(GLFW_SAMPLES, 0);
     glfwWindowHint(GLFW_SRGB_CAPABLE, GLFW_FALSE);
-    window = glfwCreateWindow(1280, 800, "LOST ORBIT | GLFW Living Colony", nullptr, nullptr);
+    window = glfwCreateWindow(1280, 800, "OpenGL | 2.5D Sandbox", nullptr, nullptr);
     if (!window)
     {
         glfwTerminate();
@@ -495,6 +412,7 @@ int main(int argc, char** argv)
     {
     }
     glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
+    // 2. 컨텍스트가 준비된 이후에만 GPU를 사용하는 객체를 생성한다.
     RenderProfiler::Initialize();
     renderer.reset(new Renderer(framebufferWidth, framebufferHeight));
     if (!renderer->IsInitialized())
@@ -505,7 +423,9 @@ int main(int argc, char** argv)
         glfwTerminate();
         return 1;
     }
-    prototype.Update(0);
+    // 다른 게임씬을 시작하려면 이 생성 지점에서 Scene 구현체를 교체한다.
+    scene.reset(new ExplorationScene());
+    scene->Update(0);
 
     PIXELFORMATDESCRIPTOR pixelFormat = {};
     const HDC contextDC = wglGetCurrentDC();
@@ -516,25 +436,6 @@ int main(int argc, char** argv)
               << " depth=" << int(pixelFormat.cDepthBits)
               << " stencil=" << int(pixelFormat.cStencilBits) << '\n';
 
-    monitorSession = std::to_string(GetCurrentProcessId()) + "-" +
-                     std::to_string(std::chrono::system_clock::now().time_since_epoch().count());
-    if (monitorEnabled)
-    {
-        wchar_t executable[32768] = {};
-        GetModuleFileNameW(nullptr, executable, 32768);
-        std::wstring directory(executable);
-        directory = directory.substr(0, directory.find_last_of(L"\\/") + 1);
-        PublishMonitoring();
-        if (!monitor.Start(monitorPort, directory + L"Monitoring/index.html"))
-        {
-            std::cerr << "[Monitor] " << monitor.Error() << '\n';
-            monitorEnabled = false;
-        }
-        else
-        {
-            std::cout << "[Monitor] http://127.0.0.1:" << monitorPort << "/ (JSON: /api/state)\n";
-        }
-    }
     std::cout << "[Window] GLFW " << glfwGetVersionString() << " | vsync=" << swapInterval
               << " | fixed update=60 Hz\n";
     glfwSetKeyCallback(window, KeyCallback);
@@ -543,8 +444,8 @@ int main(int argc, char** argv)
     glfwSetWindowFocusCallback(window, FocusCallback);
     glfwSetCursorEnterCallback(window, CursorCallback);
     auto lastTick = Clock::now();
-    lastPublish = lastTick;
     RefreshVisibility();
+    // 3. 이벤트 처리 → 고정 간격 업데이트 → 그리기를 반복한다.
     while (!glfwWindowShouldClose(window))
     {
         if (visible)
@@ -566,19 +467,15 @@ int main(int argc, char** argv)
         const auto now = Clock::now();
         const double delta = std::chrono::duration<double>(now - lastTick).count();
         lastTick = now;
-        if (monitorEnabled && std::chrono::duration<double>(now - lastPublish).count() >= .5)
+        if (visible && benchmarkFrames == 0)
         {
-            PublishMonitoring();
-            lastPublish = now;
-        }
-        if (benchmarkFrames == 0 && (visible || !prototype.legacy))
-        {
+            // 렌더링 FPS와 이동 속도를 분리하고, 긴 지연 뒤 업데이트가 폭주하지 않게 제한한다.
             accumulator += std::min(delta, .1);
             constexpr double timestep = 1.0 / 60.0;
             while (accumulator >= timestep)
             {
                 RenderProfiler::Scope update(RenderProfiler::Cpu::Update);
-                prototype.Update(timestep);
+                scene->Update(timestep);
                 accumulator -= timestep;
             }
         }
@@ -594,7 +491,7 @@ int main(int argc, char** argv)
     }
     const GLenum finalError = glGetError();
     Close();
-    // GPU objects and timer queries must die while their context is still current.
+    // 4. GPU 자원을 모두 해제한 다음 컨텍스트와 창을 닫는다.
     glfwDestroyWindow(window);
     window = nullptr;
     glfwTerminate();

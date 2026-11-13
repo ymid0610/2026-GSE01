@@ -1,0 +1,13 @@
+newmtl NPC_Accent
+Kd 0.960784 0.737255 0.447059
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl NPC_Hair
+Kd 0.258824 0.227451 0.211765
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

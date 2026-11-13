@@ -3,7 +3,6 @@
 #include "Renderer.h"
 #include <windows.h>
 #include <algorithm>
-#include <cmath>
 #include <fstream>
 #include <iterator>
 #include <iostream>
@@ -11,8 +10,6 @@
 
 namespace
 {
-    const float Pi = 3.14159265359f;
-
     std::string ReadShader(const wchar_t* name)
     {
         wchar_t executable[32768] = {};
@@ -124,21 +121,13 @@ Renderer::Renderer(int width, int height)
     meshes.SetVertexLimit(static_cast<std::size_t>(maximumBufferTexels) / 3);
     glUniform1i(glGetUniformLocation(program, "u_Mesh"), 1);
     glUniform1i(glGetUniformLocation(program, "u_Instances"), 2);
-    unitQuad = CacheMesh("unit-quad:v1",
-                         []
-                         {
-                             MeshData data;
-                             AppendQuad(data, {0, 0}, {1, 0}, {1, 1}, {0, 1});
-                             return data;
-                         });
-    unitTriangle = CacheMesh("unit-triangle:v1",
-                             []
-                             {
-                                 MeshData data(3);
-                                 data[1].x = 1;
-                                 data[2].y = 1;
-                                 return data;
-                             });
+    unitQuad = meshes.Get("unit-quad:v1",
+                          []
+                          {
+                              MeshData data;
+                              AppendQuad(data, {0, 0}, {1, 0}, {1, 1}, {0, 1});
+                              return data;
+                          });
     glGenTextures(1, &atlas);
     glBindTexture(GL_TEXTURE_2D, atlas);
     std::vector<unsigned char> empty(2048 * 2048, 0);
@@ -183,8 +172,7 @@ Renderer::Renderer(int width, int height)
     instances.reserve(8192);
     triangles.reserve(65536);
     initialized = vao && buffer && atlas && meshBuffer && instanceBuffer && meshTexture &&
-                  instanceTexture && unitQuad != InvalidMesh && unitTriangle != InvalidMesh &&
-                  post.IsInitialized();
+                  instanceTexture && unitQuad != InvalidMesh && post.IsInitialized();
     GetGlyph(L'?');
 }
 
@@ -273,7 +261,6 @@ void Renderer::Begin(Color c)
     instances.clear();
     triangles.clear();
     RenderProfiler::SetPass(RenderProfiler::Pass::World);
-    SetTransform();
     overlayPhase = false;
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
     glDisable(GL_FRAMEBUFFER_SRGB);
@@ -295,6 +282,7 @@ void Renderer::Begin(Color c)
 
 void Renderer::Flush()
 {
+    // 모아 둔 UI 데이터를 GPU에 한 번에 보내 드로콜 수를 줄인다.
     if (!initialized || triangles.empty())
     {
         return;
@@ -353,7 +341,6 @@ void Renderer::BeginOverlay()
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     linearBatch = false;
     overlayPhase = true;
-    SetTransform();
 }
 
 void Renderer::End()
@@ -365,18 +352,7 @@ void Renderer::End()
     Flush();
 }
 
-void Renderer::SetTransform(float scale, Point offset)
-{
-    canvasScale = scale;
-    canvasOffset = offset;
-}
-
-MeshHandle Renderer::CacheMesh(const std::string& key, const MeshCache::Builder& builder)
-{
-    return meshes.Get(key, builder);
-}
-
-void Renderer::AppendQuad(MeshData& data, Point a, Point b, Point c, Point d, Color color)
+void Renderer::AppendQuad(MeshData& data, Point a, Point b, Point c, Point d)
 {
     const Point points[] = {a, b, c, a, c, d};
     for (Point point : points)
@@ -384,11 +360,6 @@ void Renderer::AppendQuad(MeshData& data, Point a, Point b, Point c, Point d, Co
         MeshVertex vertex;
         vertex.x = point.x;
         vertex.y = point.y;
-        vertex.r = color.r;
-        vertex.g = color.g;
-        vertex.b = color.b;
-        vertex.a = color.a;
-        vertex.emission = color.emission;
         data.push_back(vertex);
     }
 }
@@ -405,23 +376,16 @@ void Renderer::Submit(MeshHandle mesh, Instance instance)
         RenderProfiler::Event("batch_split", "Instance texture buffer capacity reached");
         Flush();
     }
-    instance.xx *= canvasScale;
-    instance.xy *= canvasScale;
-    instance.yx *= canvasScale;
-    instance.yy *= canvasScale;
-    instance.x = instance.x * canvasScale + canvasOffset.x;
-    instance.y = instance.y * canvasScale + canvasOffset.y;
     const auto object = static_cast<std::uint32_t>(instances.size());
     instances.push_back(instance);
-    // Submission order is untouched: transparent objects and emission keep painter order.
+    // 반투명 UI의 겹침이 달라지지 않도록 제출 순서를 유지한다.
     for (std::uint32_t vertex = 0; vertex < range.vertexCount; vertex += 3)
     {
         triangles.push_back({range.firstVertex + vertex, object});
     }
 }
 
-void Renderer::DrawMesh(
-    MeshHandle mesh, Point position, float scaleX, float scaleY, Color tint, float flash)
+void Renderer::DrawMesh(MeshHandle mesh, Point position, float scaleX, float scaleY, Color tint)
 {
     Submit(mesh,
            {scaleX,
@@ -430,7 +394,7 @@ void Renderer::DrawMesh(
             scaleY,
             position.x,
             position.y,
-            flash,
+            0,
             tint.emission,
             tint.r,
             tint.g,
@@ -442,130 +406,14 @@ void Renderer::DrawMesh(
             -1});
 }
 
-void Renderer::Triangle(Point a, Point b, Point c, Color color)
-{
-    Submit(unitTriangle,
-           {b.x - a.x,
-            c.x - a.x,
-            b.y - a.y,
-            c.y - a.y,
-            a.x,
-            a.y,
-            0,
-            color.emission,
-            color.r,
-            color.g,
-            color.b,
-            color.a,
-            -1,
-            -1,
-            -1,
-            -1});
-}
-
-void Renderer::Quad(Point a, Point b, Point c, Point d, Color color)
-{
-    Triangle(a, b, c, color);
-    Triangle(a, c, d, color);
-}
-
 void Renderer::Rect(float x, float y, float w, float h, Color color)
 {
     DrawMesh(unitQuad, {x, y}, w, h, color);
 }
 
-void Renderer::Line(Point a, Point b, float width, Color color)
-{
-    const float dx = b.x - a.x, dy = b.y - a.y;
-    const float length = std::sqrt(dx * dx + dy * dy);
-    if (length < .001f)
-    {
-        return;
-    }
-    const float nx = -dy / length * width, ny = dx / length * width;
-    Submit(unitQuad,
-           {dx,
-            nx,
-            dy,
-            ny,
-            a.x - nx / 2,
-            a.y - ny / 2,
-            0,
-            color.emission,
-            color.r,
-            color.g,
-            color.b,
-            color.a,
-            -1,
-            -1,
-            -1,
-            -1});
-}
-
-void Renderer::Ellipse(Point p, float rx, float ry, Color color, int segments)
-{
-    if (segments < 3 || segments > 4096 || rx <= 0 || ry <= 0)
-    {
-        return;
-    }
-    const MeshHandle mesh = CacheMesh("unit-ellipse:v1:" + std::to_string(segments),
-                                      [segments]
-                                      {
-                                          MeshData data;
-                                          for (int i = 0; i < segments; ++i)
-                                          {
-                                              const float a = 2 * Pi * i / segments,
-                                                          b = 2 * Pi * (i + 1) / segments;
-                                              MeshVertex center, first, second;
-                                              first.x = std::cos(a);
-                                              first.y = std::sin(a);
-                                              second.x = std::cos(b);
-                                              second.y = std::sin(b);
-                                              data.push_back(center);
-                                              data.push_back(first);
-                                              data.push_back(second);
-                                          }
-                                          return data;
-                                      });
-    DrawMesh(mesh, p, rx, ry, color);
-}
-
-void Renderer::Ring(Point p, float rx, float ry, float width, Color color)
-{
-    if (rx <= 0 || ry <= 0 || width <= 0)
-    {
-        return;
-    }
-    const auto mesh =
-        CacheMesh(MeshCache::GeometryKey("ring", {rx, ry, width}),
-                  [rx, ry, width]
-                  {
-                      MeshData data;
-                      for (int i = 0; i < 64; ++i)
-                      {
-                          const float a = 2 * Pi * i / 64, b = 2 * Pi * (i + 1) / 64;
-                          const Point first{std::cos(a) * rx, std::sin(a) * ry};
-                          const Point second{std::cos(b) * rx, std::sin(b) * ry};
-                          const float dx = second.x - first.x, dy = second.y - first.y;
-                          const float length = std::sqrt(dx * dx + dy * dy);
-                          if (length < .001f)
-                          {
-                              continue;
-                          }
-                          const float nx = -dy / length * width / 2, ny = dx / length * width / 2;
-                          AppendQuad(data,
-                                     {first.x + nx, first.y + ny},
-                                     {second.x + nx, second.y + ny},
-                                     {second.x - nx, second.y - ny},
-                                     {first.x - nx, first.y - ny});
-                      }
-                      return data;
-                  });
-    DrawMesh(mesh, p, 1, 1, color);
-}
-
 Renderer::Glyph Renderer::GetGlyph(wchar_t character)
 {
+    // Windows 글꼴로 문자를 만든 뒤 아틀라스에 캐시해 같은 글자를 다시 만들지 않는다.
     auto existing = glyphs.find(character);
     if (existing != glyphs.end())
     {
@@ -597,8 +445,7 @@ Renderer::Glyph Renderer::GetGlyph(wchar_t character)
     return glyph;
 }
 
-void Renderer::Text(
-    float x, float y, const std::wstring& text, float size, Color color, float maxWidth)
+void Renderer::Text(float x, float y, const std::wstring& text, float size, Color color)
 {
     float scale = size / 32.f, left = x;
     for (wchar_t c : text)
@@ -610,11 +457,6 @@ void Renderer::Text(
             continue;
         }
         Glyph g = GetGlyph(c);
-        if (maxWidth > 0 && x > left && x + g.advance * scale > left + maxWidth)
-        {
-            x = left;
-            y += size * 1.5f;
-        }
         float right = x + 64 * scale, bottom = y + 48 * scale, u = g.u + 64 / 2048.f,
               v = g.v + 48 / 2048.f;
         Submit(unitQuad,
@@ -636,10 +478,4 @@ void Renderer::Text(
                 v});
         x += g.advance * scale;
     }
-}
-
-void Renderer::DrawSolidRect(
-    float x, float y, float, float size, float r, float g, float b, float a)
-{
-    Rect(640 + x - size / 2, 400 - y - size / 2, size, size, {r, g, b, a});
 }

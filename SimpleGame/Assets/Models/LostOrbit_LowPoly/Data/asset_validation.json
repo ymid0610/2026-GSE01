@@ -1,0 +1,87 @@
+{
+  "mesh_count": 125,
+  "npc_part_meshes": 37,
+  "environment_meshes": 72,
+  "shared_meshes": 16,
+  "total_unique_triangles": 47036,
+  "npc_records": 210,
+  "checks": {
+    "unique_mesh_names": true,
+    "finite_vertices": true,
+    "non_degenerate_triangles": true,
+    "all_indices_resolve": true,
+    "npc_ids_match_1_through_210": true,
+    "initial_house_ids_match_source": true,
+    "job_assignment_matches_source": true,
+    "210_unique_appearance_combinations": true,
+    "210_unique_visible_exterior_combinations": true,
+    "3_head_base_proportion": true,
+    "all_individual_exports_exist": true,
+    "no_game_build_or_execution": true
+  },
+  "limits": {
+    "uv_textures": false,
+    "rig": false,
+    "skin_weights": false,
+    "animation": false,
+    "collision": false,
+    "runtime_integration": false
+  },
+  "triangle_counts_by_slot": {
+    "body": {
+      "LO_NPC_BODY_000_Male": 288,
+      "LO_NPC_BODY_001_Female": 288
+    },
+    "hair": {
+      "LO_NPC_HAIR_000_ShortCrop": 144,
+      "LO_NPC_HAIR_001_ShortSweep": 192,
+      "LO_NPC_HAIR_002_Bob": 144,
+      "LO_NPC_HAIR_003_LongLoose": 144,
+      "LO_NPC_HAIR_004_Ponytail": 140,
+      "LO_NPC_HAIR_005_Braid": 354
+    },
+    "face": {
+      "LO_NPC_FACE_000_Calm": 196,
+      "LO_NPC_FACE_001_Determined": 164,
+      "LO_NPC_FACE_002_Friendly": 260
+    },
+    "upper": {
+      "LO_NPC_UPPER_000_UtilityJacket": 360,
+      "LO_NPC_UPPER_001_WorkJacket": 488,
+      "LO_NPC_UPPER_002_Armor": 520,
+      "LO_NPC_UPPER_003_Military": 520,
+      "LO_NPC_UPPER_004_ResearchCoat": 456,
+      "LO_NPC_UPPER_005_InsulatedSuit": 528
+    },
+    "lower": {
+      "LO_NPC_LOWER_000_UtilityTrousers": 96,
+      "LO_NPC_LOWER_001_CargoTrousers": 160,
+      "LO_NPC_LOWER_002_ArmoredTrousers": 224,
+      "LO_NPC_LOWER_003_MilitaryTrousers": 224
+    },
+    "footwear": {
+      "LO_NPC_FOOTWEAR_000_UtilityBoots": 192,
+      "LO_NPC_FOOTWEAR_001_ArmorBoots": 256,
+      "LO_NPC_FOOTWEAR_002_WinterBoots": 256
+    },
+    "headgear": {
+      "LO_NPC_HEADGEAR_000_ExpeditionHelmet": 448,
+      "LO_NPC_HEADGEAR_001_FilterHelmet": 576,
+      "LO_NPC_HEADGEAR_002_ShieldHelmet": 512
+    },
+    "backpack": {
+      "LO_NPC_BACKPACK_000_OxygenPack": 224,
+      "LO_NPC_BACKPACK_001_ExtendedOxygenPack": 224,
+      "LO_NPC_BACKPACK_002_SurveyPack": 120,
+      "LO_NPC_BACKPACK_003_CargoPack": 128
+    },
+    "accessory": {
+      "LO_NPC_ACCESSORY_000_WristScanner": 64,
+      "LO_NPC_ACCESSORY_001_BeltSatchel": 64,
+      "LO_NPC_ACCESSORY_002_MerchantApron": 128,
+      "LO_NPC_ACCESSORY_003_RankTabs": 256,
+      "LO_NPC_ACCESSORY_004_NeckWrap": 72,
+      "LO_NPC_ACCESSORY_005_CourierBadge": 64
+    }
+  }
+}

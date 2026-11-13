@@ -1,0 +1,27 @@
+newmtl NPC_Dark
+Kd 0.149020 0.219608 0.262745
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl NPC_Light
+Kd 0.788235 0.956863 0.921569
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl NPC_Metal
+Kd 0.560784 0.670588 0.698039
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl NPC_Primary
+Kd 0.811765 0.850980 0.819608
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

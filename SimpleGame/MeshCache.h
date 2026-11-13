@@ -1,11 +1,11 @@
-#pragma once
+﻿#pragma once
 #include <cstdint>
 #include <functional>
 #include <string>
 #include <unordered_map>
 #include <vector>
 
-// Three RGBA32F texels per immutable vertex; matches InstancedMesh.vs.
+// 정점 하나를 RGBA32F 텍셀 3개로 표현한다. InstancedMesh.vs의 배치와 같아야 한다.
 struct MeshVertex
 {
     float x = 0, y = 0, u = -1, v = -1;
@@ -23,6 +23,7 @@ struct MeshRange
     std::uint32_t vertexCount = 0;
 };
 
+// 정적 UI 메시를 메모리와 디스크에 재사용한다. 키가 같으면 정점 생성을 반복하지 않는다.
 class MeshCache
 {
 public:
@@ -33,7 +34,6 @@ public:
     const MeshData& Vertices() const;
     void SetVertexLimit(std::size_t count);
     static std::uint64_t Hash(const void* bytes, std::size_t count);
-    static std::string GeometryKey(const std::string& name, const std::vector<float>& parameters);
 
 private:
     bool Read(const std::wstring& path, const std::string& key, MeshData& data);

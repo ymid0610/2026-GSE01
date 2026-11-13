@@ -302,14 +302,14 @@ void PostProcess::Composite(int x, int y, int width, int height)
     if (settings.enabled && settings.bloomStrength > 0)
     {
         RenderProfiler::SetPass(RenderProfiler::Pass::BloomWide);
-        // A second, wider lobe comes from the same visible emission, never a scene-space halo.
+        // 같은 발광 텍스처를 더 넓게 흐려 광원 바깥쪽의 부드러운 번짐을 만든다.
         Blur(bloom[0].texture, wideBloom[0], 9.f / 1280.f, 0, quarterWidth, quarterHeight);
         Blur(wideBloom[0].texture, wideBloom[1], 0, 9.f / 800.f, quarterWidth, quarterHeight);
     }
     if (settings.enabled && settings.edgeBlurStrength > 0 && !settings.compact)
     {
         RenderProfiler::SetPass(RenderProfiler::Pass::EdgeBlur);
-        // Radius is in logical canvas pixels, independent of the physical window size.
+        // 논리 화면 기준 반경을 사용해 창 크기를 바꿔도 흐림의 인상이 유지되게 한다.
         Blur(scene.texture, softScene[0], 2.5f / 1280.f, 0);
         Blur(softScene[0].texture, softScene[1], 0, 2.5f / 800.f);
     }

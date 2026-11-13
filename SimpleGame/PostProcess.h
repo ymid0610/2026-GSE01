@@ -4,7 +4,7 @@
 struct PostProcessSettings
 {
     bool enabled = true;
-    bool compact = true; // F7: compare compact 8-draw path against original 12-draw path.
+    bool compact = true; // F7로 간소화 경로와 비교용 경로를 전환한다.
     float exposure = 1.15f;
     float bloomStrength = .45f;
     float bloomThreshold = .15f;
@@ -12,7 +12,7 @@ struct PostProcessSettings
     float edgeBlurStrength = .65f;
 };
 
-// Linear floating-point scene -> bloom / peripheral blur -> SDR tone-mapped presentation.
+// HDR 월드에 블룸·주변부 블러를 적용하고 SDR 화면으로 톤 매핑한다. HUD는 이후에 그린다.
 class PostProcess
 {
 public:
@@ -37,6 +37,7 @@ public:
     PostProcessSettings settings;
 
 private:
+    // 화면 대신 그릴 텍스처와 프레임 버퍼를 한 쌍으로 관리한다.
     struct Target
     {
         GLuint fbo = 0, texture = 0;

@@ -1,0 +1,13 @@
+newmtl NPC_Cloth
+Kd 0.337255 0.376471 0.427451
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl NPC_Secondary
+Kd 0.262745 0.419608 0.411765
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

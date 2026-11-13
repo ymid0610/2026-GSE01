@@ -2,7 +2,8 @@ param(
     [ValidateSet('Debug','Release')][string]$Configuration = 'Release',
     [ValidateSet('x64','x86')][string]$Platform = 'x64',
     [string]$Project = 'SimpleGame.sln',
-    [string]$OutputDirectory
+    [string]$OutputDirectory,
+    [ValidateSet('GlfwInputTests','ChunkWorldTests')][string]$TestName
 )
 $ErrorActionPreference='Stop'
 $workspace=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -20,5 +21,6 @@ $projectPath=if([IO.Path]::IsPathRooted($Project)){$Project}else{Join-Path $work
 $targetPlatform=if($Platform -eq 'x86' -and [IO.Path]::GetExtension($projectPath) -ne '.sln'){'Win32'}else{$Platform}
 $arguments=@($projectPath,"/p:Configuration=$Configuration","/p:Platform=$targetPlatform",'/m','/v:minimal')
 if($OutputDirectory) { $arguments+="/p:OutDir=$([IO.Path]::GetFullPath($OutputDirectory))/" }
+if($TestName) { $arguments+="/p:TestName=$TestName" }
 & $executable @arguments
 if($LASTEXITCODE -ne 0) { throw "Build failed: $LASTEXITCODE" }

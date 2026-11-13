@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build" ToolsVersion="15.0">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
       <Configuration>Debug</Configuration>
@@ -156,20 +156,17 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <Text Include="ReadMe.txt" />
     <Text Include="POST_PROCESSING.txt" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="PostProcess.h" />
-    <ClInclude Include="Prototype.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Renderer.cpp" />
     <ClCompile Include="PostProcess.cpp" />
-    <ClCompile Include="Prototype.cpp" />
     <ClCompile Include="SimpleGame.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -184,39 +181,17 @@
     <None Include="Shaders\BloomExtract.fs" />
     <None Include="Shaders\GaussianBlur.fs" />
     <None Include="Shaders\Composite.fs" />
-    <None Include="Shaders\SolidRect.vs" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
-  <Target Name="CopyPrototypeShaders" AfterTargets="Build">
+  <Target Name="CopyShaders" AfterTargets="Build">
     <ItemGroup>
-      <PrototypeShader Include="$(ProjectDir)Shaders\*.vs;$(ProjectDir)Shaders\*.fs" />
+      <GameShader Include="$(ProjectDir)Shaders\*.vs;$(ProjectDir)Shaders\*.fs" />
     </ItemGroup>
     <MakeDir Directories="$(TargetDir)Shaders" />
-    <Copy SourceFiles="@(PrototypeShader)" DestinationFolder="$(TargetDir)Shaders" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(GameShader)" DestinationFolder="$(TargetDir)Shaders" SkipUnchangedFiles="true" />
   </Target>
-  <ItemGroup>
-    <ClInclude Include="LevelOne.h" />
-    <ClInclude Include="LevelBalance.h" />
-    <ClInclude Include="LevelArt.h" />
-    <ClCompile Include="LevelOne.cpp" />
-    <ClCompile Include="LevelArt.cpp" />
-    <Text Include="LEVEL_01.txt" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Actor.h" />
-    <ClInclude Include="SceneGraph.h" />
-    <ClInclude Include="LevelActors.h" />
-    <ClCompile Include="Actor.cpp" />
-    <ClCompile Include="SceneGraph.cpp" />
-    <ClCompile Include="LevelActors.cpp" />
-    <ClCompile Include="LevelOneWorld.cpp" />
-    <ClCompile Include="LevelOneCombat.cpp" />
-    <ClCompile Include="LevelOneSurvival.cpp" />
-    <ClCompile Include="LevelOnePresentation.cpp" />
-    <None Include="SCENE_GRAPH.md" />
-  </ItemGroup>
   <ItemGroup>
     <ClInclude Include="RenderProfiler.h" />
     <ClCompile Include="RenderProfiler.cpp" />
@@ -227,35 +202,16 @@
     <None Include="Shaders\InstancedMesh.vs" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="OpenWorld.h" />
-    <ClInclude Include="OpenWorldModel.h" />
-    <ClCompile Include="OpenWorld.cpp" />
-    <ClCompile Include="OpenWorldModel.cpp" />
-    <None Include="OPEN_WORLD.md" />
+    <None Include="BLENDER_MODELS.md" />
+    <None Include="Assets\Models\BlenderRuntime\models.bin" />
+    <None Include="Assets\Models\BlenderRuntime\manifest.json" />
   </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="MonitoringSnapshot.h" />
-    <ClInclude Include="MonitoringServer.h" />
-    <ClCompile Include="MonitoringSnapshot.cpp" />
-    <ClCompile Include="MonitoringServer.cpp" />
-    <None Include="Monitoring\index.html" />
-    <None Include="MONITORING.md" />
-  </ItemGroup>
-  <Target Name="CopyMonitoringDashboard" AfterTargets="Build">
-    <MakeDir Directories="$(TargetDir)Monitoring" />
-    <Copy SourceFiles="$(ProjectDir)Monitoring\index.html" DestinationFolder="$(TargetDir)Monitoring" SkipUnchangedFiles="true" />
-  </Target>
-  <ItemGroup>
-    <ClInclude Include="ColonyModels.h" />
-    <ClCompile Include="ColonyModels.cpp" />
-    <ClCompile Include="SettlementSociety.cpp" />
-    <ClCompile Include="SettlementNavigation.cpp" />
-    <None Include="Assets\Models\*.obj" />
-  </ItemGroup>
-  <Target Name="CopyColonyModels" AfterTargets="Build">
-    <ItemGroup><ColonyModel Include="$(ProjectDir)Assets\Models\*.obj" /></ItemGroup>
-    <MakeDir Directories="$(TargetDir)Assets\Models" />
-    <Copy SourceFiles="@(ColonyModel)" DestinationFolder="$(TargetDir)Assets\Models" SkipUnchangedFiles="true" />
+  <Target Name="CopyBlenderModels" AfterTargets="Build">
+    <ItemGroup>
+      <BlenderModel Include="$(ProjectDir)Assets\Models\BlenderRuntime\models.bin;$(ProjectDir)Assets\Models\BlenderRuntime\manifest.json" />
+    </ItemGroup>
+    <MakeDir Directories="$(TargetDir)Assets\Models\BlenderRuntime" />
+    <Copy SourceFiles="@(BlenderModel)" DestinationFolder="$(TargetDir)Assets\Models\BlenderRuntime" SkipUnchangedFiles="true" />
   </Target>
   <ItemDefinitionGroup>
     <ClCompile>
@@ -278,4 +234,14 @@
     </PropertyGroup>
     <Copy SourceFiles="$(GlewRuntime)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
   </Target>
+  <ItemGroup>
+    <ClInclude Include="WorldTypes.h" />
+    <ClInclude Include="Scene.h" />
+    <ClInclude Include="ChunkWorld.h" />
+    <ClInclude Include="ExplorationScene.h" />
+    <ClInclude Include="BlenderModels.h" />
+    <ClCompile Include="ChunkWorld.cpp" />
+    <ClCompile Include="ExplorationScene.cpp" />
+    <ClCompile Include="BlenderModels.cpp" />
+  </ItemGroup>
 </Project>

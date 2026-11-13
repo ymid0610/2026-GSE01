@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "examples": [
+    {
+      "label": "사냥꾼",
+      "record": {
+        "npc_id": "NPC_0001",
+        "agent_id": 1,
+        "display_name": "사냥꾼 1",
+        "initial_town_index": 0,
+        "initial_town_name": "아르카 정착지",
+        "initial_house_id": 0,
+        "job": "Hunter",
+        "job_enum_index": 1,
+        "biome_id": 0,
+        "parts": {
+          "body": 0,
+          "hair": 0,
+          "face": 0,
+          "upper": 0,
+          "lower": 0,
+          "footwear": 0,
+          "headgear": 0,
+          "backpack": 0,
+          "accessory": 1
+        },
+        "appearance": {
+          "skin_index": 0,
+          "hair_color_index": 0,
+          "primary_color_index": 0,
+          "accent_color_index": 1
+        },
+        "context": "exterior"
+      },
+      "context": "habitat",
+      "pos": [
+        -3.625,
+        0,
+        -1.4
+      ]
+    },
+    {
+      "label": "상인",
+      "record": {
+        "npc_id": "NPC_0005",
+        "agent_id": 5,
+        "display_name": "상인 5",
+        "initial_town_index": 0,
+        "initial_town_name": "아르카 정착지",
+        "initial_house_id": 4,
+        "job": "Merchant",
+        "job_enum_index": 3,
+        "biome_id": 0,
+        "parts": {
+          "body": 1,
+          "hair": 1,
+          "face": 0,
+          "upper": 1,
+          "lower": 0,
+          "footwear": 0,
+          "headgear": 0,
+          "backpack": 3,
+          "accessory": 2
+        },
+        "appearance": {
+          "skin_index": 1,
+          "hair_color_index": 5,
+          "primary_color_index": 0,
+          "accent_color_index": 6
+        },
+        "context": "exterior"
+      },
+      "context": "habitat",
+      "pos": [
+        -2.175,
+        0,
+        -1.4
+      ]
+    },
+    {
+      "label": "탐구자",
+      "record": {
+        "npc_id": "NPC_0007",
+        "agent_id": 7,
+        "display_name": "탐구자 7",
+        "initial_town_index": 0,
+        "initial_town_name": "아르카 정착지",
+        "initial_house_id": 6,
+        "job": "Seeker",
+        "job_enum_index": 4,
+        "biome_id": 0,
+        "parts": {
+          "body": 0,
+          "hair": 2,
+          "face": 1,
+          "upper": 4,
+          "lower": 1,
+          "footwear": 0,
+          "headgear": 0,
+          "backpack": 2,
+          "accessory": 0
+        },
+        "appearance": {
+          "skin_index": 2,
+          "hair_color_index": 1,
+          "primary_color_index": 0,
+          "accent_color_index": 2
+        },
+        "context": "exterior"
+      },
+      "context": "habitat",
+      "pos": [
+        -0.725,
+        0,
+        -1.4
+      ]
+    },
+    {
+      "label": "경비병",
+      "record": {
+        "npc_id": "NPC_0008",
+        "agent_id": 8,
+        "display_name": "경비병 8",
+        "initial_town_index": 0,
+        "initial_town_name": "아르카 정착지",
+        "initial_house_id": 7,
+        "job": "Guard",
+        "job_enum_index": 5,
+        "biome_id": 0,
+        "parts": {
+          "body": 1,
+          "hair": 3,
+          "face": 1,
+          "upper": 3,
+          "lower": 2,
+          "footwear": 1,
+          "headgear": 0,
+          "backpack": 0,
+          "accessory": 3
+        },
+        "appearance": {
+          "skin_index": 2,
+          "hair_color_index": 2,
+          "primary_color_index": 0,
+          "accent_color_index": 3
+        },
+        "context": "exterior"
+      },
+      "context": "habitat",
+      "pos": [
+        0.725,
+        0,
+        -1.4
+      ]
+    },
+    {
+      "label": "전령",
+      "record": {
+        "npc_id": "NPC_0009",
+        "agent_id": 9,
+        "display_name": "전령 9",
+        "initial_town_index": 0,
+        "initial_town_name": "아르카 정착지",
+        "initial_house_id": 8,
+        "job": "Courier",
+        "job_enum_index": 7,
+        "biome_id": 0,
+        "parts": {
+          "body": 0,
+          "hair": 4,
+          "face": 1,
+          "upper": 0,
+          "lower": 0,
+          "footwear": 0,
+          "headgear": 0,
+          "backpack": 1,
+          "accessory": 5
+        },
+        "appearance": {
+          "skin_index": 3,
+          "hair_color_index": 3,
+          "primary_color_index": 0,
+          "accent_color_index": 4
+        },
+        "context": "exterior"
+      },
+      "context": "habitat",
+      "pos": [
+        2.175,
+        0,
+        -1.4
+      ]
+    },
+    {
+      "label": "약탈자",
+      "record": {
+        "npc_id": "NPC_0004",
+        "agent_id": 4,
+        "display_name": "약탈자 4",
+        "initial_town_index": 0,
+        "initial_town_name": "아르카 정착지",
+        "initial_house_id": 3,
+        "job": "Raider",
+        "job_enum_index": 2,
+        "biome_id": 0,
+        "parts": {
+          "body": 1,
+          "hair": 5,
+          "face": 0,
+          "upper": 2,
+          "lower": 1,
+          "footwear": 1,
+          "headgear": 0,
+          "backpack": 1,
+          "accessory": 4
+        },
+        "appearance": {
+          "skin_index": 1,
+          "hair_color_index": 3,
+          "primary_color_index": 0,
+          "accent_color_index": 5
+        },
+        "context": "exterior"
+      },
+      "context": "habitat",
+      "pos": [
+        3.625,
+        0,
+        -1.4
+      ]
+    },
+    {
+      "label": "사냥꾼",
+      "record": {
+        "npc_id": "NPC_0031",
+        "agent_id": 31,
+        "display_name": "사냥꾼 31",
+        "initial_town_index": 1,
+        "initial_town_name": "협곡 교역소",
+        "initial_house_id": 36,
+        "job": "Hunter",
+        "job_enum_index": 1,
+        "biome_id": 0,
+        "parts": {
+          "body": 0,
+          "hair": 0,
+          "face": 1,
+          "upper": 5,
+          "lower": 1,
+          "footwear": 0,
+          "headgear": 1,
+          "backpack": 0,
+          "accessory": 1
+        },
+        "appearance": {
+          "skin_index": 5,
+          "hair_color_index": 0,
+          "primary_color_index": 1,
+          "accent_color_index": 3
+        },
+        "context": "exterior"
+      },
+      "context": "exterior",
+      "pos": [
+        -3.625,
+        0,
+        1.4
+      ]
+    },
+    {
+      "label": "상인",
+      "record": {
+        "npc_id": "NPC_0035",
+        "agent_id": 35,
+        "display_name": "상인 35",
+        "initial_town_index": 1,
+        "initial_town_name": "협곡 교역소",
+        "initial_house_id": 40,
+        "job": "Merchant",
+        "job_enum_index": 3,
+        "biome_id": 0,
+        "parts": {
+          "body": 1,
+          "hair": 1,
+          "face": 2,
+          "upper": 1,
+          "lower": 1,
+          "footwear": 0,
+          "headgear": 1,
+          "backpack": 3,
+          "accessory": 2
+        },
+        "appearance": {
+          "skin_index": 0,
+          "hair_color_index": 5,
+          "primary_color_index": 1,
+          "accent_color_index": 1
+        },
+        "context": "exterior"
+      },
+      "context": "exterior",
+      "pos": [
+        -2.175,
+        0,
+        1.4
+      ]
+    },
+    {
+      "label": "탐구자",
+      "record": {
+        "npc_id": "NPC_0037",
+        "agent_id": 37,
+        "display_name": "탐구자 37",
+        "initial_town_index": 1,
+        "initial_town_name": "협곡 교역소",
+        "initial_house_id": 42,
+        "job": "Seeker",
+        "job_enum_index": 4,
+        "biome_id": 0,
+        "parts": {
+          "body": 0,
+          "hair": 2,
+          "face": 2,
+          "upper": 4,
+          "lower": 0,
+          "footwear": 2,
+          "headgear": 1,
+          "backpack": 2,
+          "accessory": 0
+        },
+        "appearance": {
+          "skin_index": 1,
+          "hair_color_index": 1,
+          "primary_color_index": 1,
+          "accent_color_index": 4
+        },
+        "context": "exterior"
+      },
+      "context": "exterior",
+      "pos": [
+        -0.725,
+        0,
+        1.4
+      ]
+    },
+    {
+      "label": "경비병",
+      "record": {
+        "npc_id": "NPC_0038",
+        "agent_id": 38,
+        "display_name": "경비병 38",
+        "initial_town_index": 1,
+        "initial_town_name": "협곡 교역소",
+        "initial_house_id": 43,
+        "job": "Guard",
+        "job_enum_index": 5,
+        "biome_id": 0,
+        "parts": {
+          "body": 1,
+          "hair": 3,
+          "face": 2,
+          "upper": 2,
+          "lower": 3,
+          "footwear": 1,
+          "headgear": 1,
+          "backpack": 0,
+          "accessory": 3
+        },
+        "appearance": {
+          "skin_index": 1,
+          "hair_color_index": 2,
+          "primary_color_index": 1,
+          "accent_color_index": 5
+        },
+        "context": "exterior"
+      },
+      "context": "exterior",
+      "pos": [
+        0.725,
+        0,
+        1.4
+      ]
+    },
+    {
+      "label": "전령",
+      "record": {
+        "npc_id": "NPC_0039",
+        "agent_id": 39,
+        "display_name": "전령 39",
+        "initial_town_index": 1,
+        "initial_town_name": "협곡 교역소",
+        "initial_house_id": 44,
+        "job": "Courier",
+        "job_enum_index": 7,
+        "biome_id": 0,
+        "parts": {
+          "body": 0,
+          "hair": 4,
+          "face": 2,
+          "upper": 3,
+          "lower": 3,
+          "footwear": 0,
+          "headgear": 2,
+          "backpack": 1,
+          "accessory": 5
+        },
+        "appearance": {
+          "skin_index": 2,
+          "hair_color_index": 3,
+          "primary_color_index": 1,
+          "accent_color_index": 6
+        },
+        "context": "exterior"
+      },
+      "context": "exterior",
+      "pos": [
+        2.175,
+        0,
+        1.4
+      ]
+    },
+    {
+      "label": "약탈자",
+      "record": {
+        "npc_id": "NPC_0034",
+        "agent_id": 34,
+        "display_name": "약탈자 34",
+        "initial_town_index": 1,
+        "initial_town_name": "협곡 교역소",
+        "initial_house_id": 39,
+        "job": "Raider",
+        "job_enum_index": 2,
+        "biome_id": 0,
+        "parts": {
+          "body": 1,
+          "hair": 5,
+          "face": 1,
+          "upper": 2,
+          "lower": 2,
+          "footwear": 1,
+          "headgear": 2,
+          "backpack": 1,
+          "accessory": 4
+        },
+        "appearance": {
+          "skin_index": 0,
+          "hair_color_index": 3,
+          "primary_color_index": 1,
+          "accent_color_index": 0
+        },
+        "context": "exterior"
+      },
+      "context": "exterior",
+      "pos": [
+        3.625,
+        0,
+        1.4
+      ]
+    }
+  ]
+}

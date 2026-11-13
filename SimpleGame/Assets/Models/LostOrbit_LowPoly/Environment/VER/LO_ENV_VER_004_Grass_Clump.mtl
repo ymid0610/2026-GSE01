@@ -1,0 +1,13 @@
+newmtl VER_foliage
+Kd 0.176471 0.611765 0.529412
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl VER_foliage2
+Kd 0.458824 0.803922 0.631373
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

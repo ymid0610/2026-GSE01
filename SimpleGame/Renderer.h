@@ -25,7 +25,7 @@ struct Color
     }
 };
 
-// Painter-ordered mesh instances in a 1280 x 800 logical canvas.
+// 1280×800 논리 화면에 사각형과 글자를 그린다. 제출 순서대로 겹쳐 HUD를 표현한다.
 class Renderer
 {
 public:
@@ -41,7 +41,7 @@ public:
 
     void Resize(int width, int height);
     void Begin(Color background);
-    void BeginOverlay(); // Resolve the world before drawing sharp UI.
+    void BeginOverlay(); // 월드 후처리를 먼저 합성한 뒤 선명한 HUD 그리기로 전환한다.
     void End();
 
     PostProcessSettings& Effects()
@@ -49,40 +49,19 @@ public:
         return post.settings;
     }
 
-    bool EffectsAvailable() const
-    {
-        return post.IsReady();
-    }
-
-    MeshHandle CacheMesh(const std::string& key, const MeshCache::Builder& builder);
-    void DrawMesh(MeshHandle mesh,
-                  Point position,
-                  float scaleX = 1,
-                  float scaleY = 1,
-                  Color tint = {},
-                  float flash = 0);
-    static void AppendQuad(MeshData& data, Point a, Point b, Point c, Point d, Color color = {});
-
-    void SetTransform(float scale = 1.f, Point offset = {0, 0});
-    void Triangle(Point a, Point b, Point c, Color color);
-    void Quad(Point a, Point b, Point c, Point d, Color color);
     void Rect(float x, float y, float width, float height, Color color);
-    void Line(Point a, Point b, float width, Color color);
-    void Ellipse(Point center, float rx, float ry, Color color, int segments = 40);
-    void Ring(Point center, float rx, float ry, float width, Color color);
-    void Text(
-        float x, float y, const std::wstring& text, float size, Color color, float maxWidth = 0);
-    void DrawSolidRect(float x, float y, float z, float size, float r, float g, float b, float a);
+    void Text(float x, float y, const std::wstring& text, float size, Color color);
 
 private:
     struct Instance
     {
         float xx, xy, yx, yy;
-        float x, y, flash, emission;
+        float x, y, reserved, emission;
         float r, g, b, a;
         float u0, v0, u1, v1;
     };
 
+    // 정점과 오브젝트 번호만 보내고, 실제 데이터는 GPU 텍스처 버퍼에서 찾아 사용한다.
     struct TriangleInstance
     {
         std::uint32_t vertex, object;
@@ -93,9 +72,11 @@ private:
         float u, v, advance;
     };
 
+    static void AppendQuad(MeshData& data, Point a, Point b, Point c, Point d);
+    void DrawMesh(MeshHandle mesh, Point position, float scaleX, float scaleY, Color tint);
     void Submit(MeshHandle mesh, Instance instance);
     MeshCache meshes;
-    MeshHandle unitQuad = InvalidMesh, unitTriangle = InvalidMesh;
+    MeshHandle unitQuad = InvalidMesh;
     GLuint meshBuffer = 0, meshTexture = 0, instanceBuffer = 0, instanceTexture = 0;
     std::size_t uploadedMeshVertices = 0;
     GLint maximumBufferTexels = 0;
@@ -107,8 +88,6 @@ private:
     PostProcess post;
     bool initialized = false, overlayPhase = false, linearBatch = false;
     GLint linearLocation = -1;
-    float canvasScale = 1.f;
-    Point canvasOffset = {0, 0};
     GLuint program = 0, buffer = 0, vao = 0, atlas = 0;
     int viewportX = 0, viewportY = 0, viewportWidth = 1280, viewportHeight = 800;
     std::map<wchar_t, Glyph> glyphs;

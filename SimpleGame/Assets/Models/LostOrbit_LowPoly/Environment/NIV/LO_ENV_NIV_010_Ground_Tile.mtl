@@ -1,0 +1,6 @@
+newmtl NIV_ground
+Kd 0.611765 0.745098 0.811765
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

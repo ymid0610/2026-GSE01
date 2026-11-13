@@ -1,0 +1,13 @@
+newmtl VER_glow
+Kd 0.525490 1.000000 0.815686
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl VER_rock
+Kd 0.329412 0.462745 0.423529
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

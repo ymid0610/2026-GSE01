@@ -1,0 +1,13 @@
+newmtl SOL_foliage
+Kd 0.658824 0.721569 0.494118
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl SOL_foliage2
+Kd 0.905882 0.713725 0.458824
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

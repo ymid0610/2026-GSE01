@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <string>
 
+// CPU 시간·GPU 시간·드로콜·전송량을 기록한다. 기록 파일은 실행 파일 옆 Profiling에 생성한다.
 class RenderProfiler
 {
 public:
@@ -27,6 +28,7 @@ public:
         Count
     };
 
+    // 지역 변수가 생성될 때 측정을 시작하고 범위를 벗어날 때 자동으로 누적한다.
     class Scope
     {
     public:
@@ -48,7 +50,6 @@ public:
     static void Reset();
     static void SetPass(Pass pass);
     static void DrawArrays(GLenum mode, GLint first, GLsizei count);
-    static void DrawElements(GLenum mode, GLsizei count, GLenum type, const void* indices);
     static void DrawArraysInstanced(GLenum mode, GLint first, GLsizei count, GLsizei instances);
     static void Settings(bool hdr,
                          bool enabled,

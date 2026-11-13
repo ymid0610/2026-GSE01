@@ -1,0 +1,27 @@
+newmtl NIV_accent
+Kd 1.000000 0.678431 0.396078
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl NIV_glow
+Kd 0.631373 0.949020 1.000000
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl NIV_metal
+Kd 0.219608 0.298039 0.392157
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl NIV_secondary
+Kd 0.321569 0.482353 0.607843
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

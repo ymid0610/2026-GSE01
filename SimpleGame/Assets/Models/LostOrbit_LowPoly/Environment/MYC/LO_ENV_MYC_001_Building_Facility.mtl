@@ -1,0 +1,55 @@
+newmtl MYC_accent
+Kd 0.976471 0.788235 0.462745
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl MYC_foliage
+Kd 0.666667 0.411765 0.709804
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl MYC_glow
+Kd 0.529412 1.000000 0.831373
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl MYC_metal
+Kd 0.215686 0.235294 0.317647
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl MYC_primary
+Kd 0.772549 0.796078 0.807843
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl MYC_rock
+Kd 0.411765 0.376471 0.458824
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl MYC_secondary
+Kd 0.443137 0.317647 0.431373
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl MYC_window
+Kd 0.529412 1.000000 0.831373
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

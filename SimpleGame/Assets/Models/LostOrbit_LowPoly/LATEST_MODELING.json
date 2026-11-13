@@ -1,0 +1,13 @@
+{
+  "authoritative_source": "Blender/LostOrbit_Modeling_Master.blend",
+  "readme": "Blender/README_KO.md",
+  "mesh_catalog": "Blender/Data/mesh_catalog.json",
+  "part_library": "Blender/Data/part_library.json",
+  "npc_appearance": "Blender/Data/npc_appearance_210.json",
+  "application": "Blender 5.2.2 LTS",
+  "asset_count": 125,
+  "npc_part_count": 37,
+  "npc_count": 210,
+  "game_source_modified": false,
+  "game_build_or_run": false
+}

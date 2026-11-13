@@ -1,0 +1,13 @@
+newmtl NEX_foliage
+Kd 0.666667 0.556863 0.709804
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl NEX_glow
+Kd 1.000000 0.800000 0.572549
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

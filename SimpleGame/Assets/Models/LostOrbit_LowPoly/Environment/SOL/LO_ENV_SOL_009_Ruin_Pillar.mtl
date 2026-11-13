@@ -1,0 +1,27 @@
+newmtl SOL_accent
+Kd 0.388235 0.839216 0.827451
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl SOL_glow
+Kd 0.419608 0.917647 0.858824
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl SOL_metal
+Kd 0.207843 0.231373 0.262745
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl SOL_rock
+Kd 0.537255 0.345098 0.243137
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

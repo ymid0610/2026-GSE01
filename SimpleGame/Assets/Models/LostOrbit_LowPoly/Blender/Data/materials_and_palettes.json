@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "materials": {
+    "NPC_Skin": {
+      "color": "#D9A27E",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "NPC_Hair": {
+      "color": "#423A36",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "NPC_Eye": {
+      "color": "#253843",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "NPC_Primary": {
+      "color": "#CFD9D1",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "NPC_Secondary": {
+      "color": "#436B69",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "NPC_Accent": {
+      "color": "#F5BC72",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "NPC_Cloth": {
+      "color": "#56606D",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "NPC_Dark": {
+      "color": "#263843",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "NPC_Metal": {
+      "color": "#8FABB2",
+      "metallic": 0.6,
+      "roughness": 0.45,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "NPC_Light": {
+      "color": "#C9F4EB",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.35
+    },
+    "NPC_Visor": {
+      "color": "#A6DFE3",
+      "metallic": 0.1,
+      "roughness": 0.16,
+      "alpha": 0.19,
+      "emission": 0.0
+    },
+    "Common_Primary": {
+      "color": "#CFD9D1",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "Common_Secondary": {
+      "color": "#436B69",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "Common_Accent": {
+      "color": "#F5BC72",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "Common_Dark": {
+      "color": "#293C45",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "Common_Metal": {
+      "color": "#819DA5",
+      "metallic": 0.55,
+      "roughness": 0.5,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "Common_Window": {
+      "color": "#7DBFC5",
+      "metallic": 0.2,
+      "roughness": 0.3,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "Common_Light": {
+      "color": "#FFE0A3",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.45
+    },
+    "Common_Panel": {
+      "color": "#294A68",
+      "metallic": 0.35,
+      "roughness": 0.5,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "Common_Green": {
+      "color": "#79B88B",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "VER_primary": {
+      "color": "#CAD8C5",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "VER_secondary": {
+      "color": "#356C62",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "VER_accent": {
+      "color": "#FFBE68",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "VER_ground": {
+      "color": "#293F37",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "VER_rock": {
+      "color": "#54766C",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "VER_foliage": {
+      "color": "#2D9C87",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "VER_foliage2": {
+      "color": "#75CDA1",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "VER_glow": {
+      "color": "#86FFD0",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0.4
+    },
+    "VER_metal": {
+      "color": "#384B4D",
+      "metallic": 0.5,
+      "roughness": 0.65,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "VER_window": {
+      "color": "#86FFD0",
+      "metallic": 0.1,
+      "roughness": 0.3,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "NIV_primary": {
+      "color": "#E4EEF1",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NIV_secondary": {
+      "color": "#527B9B",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NIV_accent": {
+      "color": "#FFAD65",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NIV_ground": {
+      "color": "#9CBECF",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NIV_rock": {
+      "color": "#729DB7",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NIV_foliage": {
+      "color": "#9DE1E8",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NIV_foliage2": {
+      "color": "#D5F2ED",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NIV_glow": {
+      "color": "#A1F2FF",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0.4
+    },
+    "NIV_metal": {
+      "color": "#384C64",
+      "metallic": 0.5,
+      "roughness": 0.65,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NIV_window": {
+      "color": "#A1F2FF",
+      "metallic": 0.1,
+      "roughness": 0.3,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "SOL_primary": {
+      "color": "#DDC7A1",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "SOL_secondary": {
+      "color": "#8C5243",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "SOL_accent": {
+      "color": "#63D6D3",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "SOL_ground": {
+      "color": "#BD8C54",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "SOL_rock": {
+      "color": "#89583E",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "SOL_foliage": {
+      "color": "#A8B87E",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "SOL_foliage2": {
+      "color": "#E7B675",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "SOL_glow": {
+      "color": "#6BEADB",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0.4
+    },
+    "SOL_metal": {
+      "color": "#353B43",
+      "metallic": 0.5,
+      "roughness": 0.65,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "SOL_window": {
+      "color": "#6BEADB",
+      "metallic": 0.1,
+      "roughness": 0.3,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "MYC_primary": {
+      "color": "#C5CBCE",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "MYC_secondary": {
+      "color": "#71516E",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "MYC_accent": {
+      "color": "#F9C976",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "MYC_ground": {
+      "color": "#3A2B48",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "MYC_rock": {
+      "color": "#696075",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "MYC_foliage": {
+      "color": "#AA69B5",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "MYC_foliage2": {
+      "color": "#D19BB7",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "MYC_glow": {
+      "color": "#87FFD4",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0.4
+    },
+    "MYC_metal": {
+      "color": "#373C51",
+      "metallic": 0.5,
+      "roughness": 0.65,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "MYC_window": {
+      "color": "#87FFD4",
+      "metallic": 0.1,
+      "roughness": 0.3,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "ORB_primary": {
+      "color": "#9EB7BF",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "ORB_secondary": {
+      "color": "#3D5365",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "ORB_accent": {
+      "color": "#F2B363",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "ORB_ground": {
+      "color": "#283A49",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "ORB_rock": {
+      "color": "#53697C",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "ORB_foliage": {
+      "color": "#6CA8B6",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "ORB_foliage2": {
+      "color": "#BAD1D4",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "ORB_glow": {
+      "color": "#62E6FF",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0.4
+    },
+    "ORB_metal": {
+      "color": "#293D4F",
+      "metallic": 0.5,
+      "roughness": 0.65,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "ORB_window": {
+      "color": "#62E6FF",
+      "metallic": 0.1,
+      "roughness": 0.3,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "NEX_primary": {
+      "color": "#C9D4D4",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NEX_secondary": {
+      "color": "#655B80",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NEX_accent": {
+      "color": "#EAC17B",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NEX_ground": {
+      "color": "#252A3D",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NEX_rock": {
+      "color": "#5D627B",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NEX_foliage": {
+      "color": "#AA8EB5",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NEX_foliage2": {
+      "color": "#DBC1C4",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NEX_glow": {
+      "color": "#FFCC92",
+      "metallic": 0,
+      "roughness": 0.88,
+      "alpha": 1.0,
+      "emission": 0.4
+    },
+    "NEX_metal": {
+      "color": "#303649",
+      "metallic": 0.5,
+      "roughness": 0.65,
+      "alpha": 1.0,
+      "emission": 0
+    },
+    "NEX_window": {
+      "color": "#FFCC92",
+      "metallic": 0.1,
+      "roughness": 0.3,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "Common_metal": {
+      "color": "#819DA5",
+      "metallic": 0.55,
+      "roughness": 0.5,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "Common_primary": {
+      "color": "#CFD9D1",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "Common_secondary": {
+      "color": "#436B69",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "Common_accent": {
+      "color": "#F5BC72",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "Common_glow": {
+      "color": "#FFE0A3",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.45
+    },
+    "Common_window": {
+      "color": "#7DBFC5",
+      "metallic": 0.2,
+      "roughness": 0.3,
+      "alpha": 1.0,
+      "emission": 0.0
+    },
+    "Common_rock": {
+      "color": "#293C45",
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "alpha": 1.0,
+      "emission": 0.0
+    }
+  },
+  "biome_palettes": [
+    {
+      "id": 0,
+      "code": "VER",
+      "name": "베르다",
+      "title": "거대 수림 · 순환",
+      "primary": "#CAD8C5",
+      "secondary": "#356C62",
+      "accent": "#FFBE68",
+      "ground": "#293F37",
+      "rock": "#54766C",
+      "foliage": "#2D9C87",
+      "foliage2": "#75CDA1",
+      "glow": "#86FFD0",
+      "metal": "#384B4D"
+    },
+    {
+      "id": 1,
+      "code": "NIV",
+      "name": "니바",
+      "title": "빙하 연구 시설 · 열교환",
+      "primary": "#E4EEF1",
+      "secondary": "#527B9B",
+      "accent": "#FFAD65",
+      "ground": "#9CBECF",
+      "rock": "#729DB7",
+      "foliage": "#9DE1E8",
+      "foliage2": "#D5F2ED",
+      "glow": "#A1F2FF",
+      "metal": "#384C64"
+    },
+    {
+      "id": 2,
+      "code": "SOL",
+      "name": "솔카",
+      "title": "매몰된 도시 · 위상",
+      "primary": "#DDC7A1",
+      "secondary": "#8C5243",
+      "accent": "#63D6D3",
+      "ground": "#BD8C54",
+      "rock": "#89583E",
+      "foliage": "#A8B87E",
+      "foliage2": "#E7B675",
+      "glow": "#6BEADB",
+      "metal": "#353B43"
+    },
+    {
+      "id": 3,
+      "code": "MYC",
+      "name": "미코라",
+      "title": "격리 연구동 · 정화",
+      "primary": "#C5CBCE",
+      "secondary": "#71516E",
+      "accent": "#F9C976",
+      "ground": "#3A2B48",
+      "rock": "#696075",
+      "foliage": "#AA69B5",
+      "foliage2": "#D19BB7",
+      "glow": "#87FFD4",
+      "metal": "#373C51"
+    },
+    {
+      "id": 4,
+      "code": "ORB",
+      "name": "오르비스",
+      "title": "인공 대륙 · 지휘",
+      "primary": "#9EB7BF",
+      "secondary": "#3D5365",
+      "accent": "#F2B363",
+      "ground": "#283A49",
+      "rock": "#53697C",
+      "foliage": "#6CA8B6",
+      "foliage2": "#BAD1D4",
+      "glow": "#62E6FF",
+      "metal": "#293D4F"
+    },
+    {
+      "id": 5,
+      "code": "NEX",
+      "name": "넥서스 심부",
+      "title": "중앙 반응실 · 복원",
+      "primary": "#C9D4D4",
+      "secondary": "#655B80",
+      "accent": "#EAC17B",
+      "ground": "#252A3D",
+      "rock": "#5D627B",
+      "foliage": "#AA8EB5",
+      "foliage2": "#DBC1C4",
+      "glow": "#FFCC92",
+      "metal": "#303649"
+    }
+  ],
+  "skin_colors": [
+    "#E3BA98",
+    "#D9A27E",
+    "#BF8967",
+    "#A96F50",
+    "#89573E",
+    "#674632"
+  ],
+  "hair_colors": [
+    "#2E3034",
+    "#493932",
+    "#77543B",
+    "#AD8454",
+    "#C1AB85",
+    "#D9D8D0"
+  ],
+  "accent_colors": [
+    "#F7C576",
+    "#93D9CC",
+    "#D59C9F",
+    "#95B7D5",
+    "#C6B1DC",
+    "#D5D7A0",
+    "#E9A780"
+  ],
+  "resident_primary_colors": [
+    "#CBD7CC",
+    "#D4BD9E",
+    "#C0CDE0",
+    "#B9D3C3",
+    "#DBC6B9",
+    "#C8C6DB",
+    "#C4D6D5"
+  ],
+  "resident_secondary_colors": [
+    "#426D65",
+    "#775848",
+    "#506781",
+    "#456A57",
+    "#765D52",
+    "#665B7A",
+    "#456B77"
+  ],
+  "override_contract": "Replace material baseColorFactor per resident/instance. Keep geometry shared. OBJ vertex colors are baked defaults; use MTL slots or recolor at import.",
+  "palette_notes": "Common_* semantic slots map to biome equivalents when placing shared buildings on other planets."
+}

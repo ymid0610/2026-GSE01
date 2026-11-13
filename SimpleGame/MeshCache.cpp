@@ -51,17 +51,6 @@ std::uint64_t MeshCache::Hash(const void* bytes, std::size_t count)
     return hash;
 }
 
-std::string MeshCache::GeometryKey(const std::string& name, const std::vector<float>& parameters)
-{
-    std::ostringstream key;
-    key << name << ":v1:" << std::hexfloat;
-    for (float value : parameters)
-    {
-        key << value << ':';
-    }
-    return key.str();
-}
-
 void MeshCache::SetVertexLimit(std::size_t count)
 {
     vertexLimit = count;

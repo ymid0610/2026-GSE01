@@ -1,0 +1,5843 @@
+{
+  "schema_version": 2,
+  "source_application": "Blender 5.2.2 LTS",
+  "source_blend": "LostOrbit_Modeling_Master.blend",
+  "asset_count": 125,
+  "native_up": "+Z",
+  "native_forward": "-Y",
+  "export_up": "+Y",
+  "export_forward": "+Z",
+  "assets": [
+    {
+      "mesh_name": "LO_NPC_BODY_000_Male",
+      "category": "npc",
+      "slot": "body",
+      "index": 0,
+      "biome_id": null,
+      "label_ko": "남성 공통 몸체",
+      "blender_object": "LO_NPC_BODY_000_Male",
+      "blender_mesh": "LO_NPC_BODY_000_Male",
+      "vertices": 274,
+      "editable_faces": 300,
+      "export_triangles": 524,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5509999990463257,
+          -0.25200000405311584,
+          0.6019999980926514
+        ],
+        [
+          0.5509999990463257,
+          0.25200000405311584,
+          1.7999999523162842
+        ]
+      ],
+      "native_dimensions_m": [
+        1.1019999980926514,
+        0.5040000081062317,
+        1.1979999542236328
+      ],
+      "material_slots": [
+        "NPC_Skin"
+      ],
+      "glb": "Exports/NPC/body/LO_NPC_BODY_000_Male.glb",
+      "obj": "Exports/NPC/body/LO_NPC_BODY_000_Male.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_BODY_001_Female",
+      "category": "npc",
+      "slot": "body",
+      "index": 1,
+      "biome_id": null,
+      "label_ko": "여성 공통 몸체",
+      "blender_object": "LO_NPC_BODY_001_Female",
+      "blender_mesh": "LO_NPC_BODY_001_Female",
+      "vertices": 274,
+      "editable_faces": 300,
+      "export_triangles": 524,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5509999990463257,
+          -0.25200000405311584,
+          0.6019999980926514
+        ],
+        [
+          0.5509999990463257,
+          0.25200000405311584,
+          1.7999999523162842
+        ]
+      ],
+      "native_dimensions_m": [
+        1.1019999980926514,
+        0.5040000081062317,
+        1.1979999542236328
+      ],
+      "material_slots": [
+        "NPC_Skin"
+      ],
+      "glb": "Exports/NPC/body/LO_NPC_BODY_001_Female.glb",
+      "obj": "Exports/NPC/body/LO_NPC_BODY_001_Female.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_HAIR_000_ShortCrop",
+      "category": "npc",
+      "slot": "hair",
+      "index": 0,
+      "biome_id": null,
+      "label_ko": "짧은 크롭",
+      "blender_object": "LO_NPC_HAIR_000_ShortCrop",
+      "blender_mesh": "LO_NPC_HAIR_000_ShortCrop",
+      "vertices": 103,
+      "editable_faces": 98,
+      "export_triangles": 172,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.29350000619888306,
+          -0.2500668466091156,
+          1.4850000143051147
+        ],
+        [
+          0.29350000619888306,
+          0.27300000190734863,
+          1.8420000076293945
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5870000123977661,
+        0.5230668485164642,
+        0.3569999933242798
+      ],
+      "material_slots": [
+        "NPC_Hair"
+      ],
+      "glb": "Exports/NPC/hair/LO_NPC_HAIR_000_ShortCrop.glb",
+      "obj": "Exports/NPC/hair/LO_NPC_HAIR_000_ShortCrop.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_HAIR_001_ShortSweep",
+      "category": "npc",
+      "slot": "hair",
+      "index": 1,
+      "biome_id": null,
+      "label_ko": "짧은 가르마",
+      "blender_object": "LO_NPC_HAIR_001_ShortSweep",
+      "blender_mesh": "LO_NPC_HAIR_001_ShortSweep",
+      "vertices": 145,
+      "editable_faces": 146,
+      "export_triangles": 252,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.29350000619888306,
+          -0.28600001335144043,
+          1.4850000143051147
+        ],
+        [
+          0.29350000619888306,
+          0.27300000190734863,
+          1.8480000495910645
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5870000123977661,
+        0.5590000152587891,
+        0.3630000352859497
+      ],
+      "material_slots": [
+        "NPC_Hair"
+      ],
+      "glb": "Exports/NPC/hair/LO_NPC_HAIR_001_ShortSweep.glb",
+      "obj": "Exports/NPC/hair/LO_NPC_HAIR_001_ShortSweep.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_HAIR_002_Bob",
+      "category": "npc",
+      "slot": "hair",
+      "index": 2,
+      "biome_id": null,
+      "label_ko": "단발",
+      "blender_object": "LO_NPC_HAIR_002_Bob",
+      "blender_mesh": "LO_NPC_HAIR_002_Bob",
+      "vertices": 103,
+      "editable_faces": 98,
+      "export_triangles": 172,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.3109999895095825,
+          -0.2500668466091156,
+          1.3600000143051147
+        ],
+        [
+          0.3109999895095825,
+          0.2954999804496765,
+          1.8420000076293945
+        ]
+      ],
+      "native_dimensions_m": [
+        0.621999979019165,
+        0.5455668270587921,
+        0.4819999933242798
+      ],
+      "material_slots": [
+        "NPC_Hair"
+      ],
+      "glb": "Exports/NPC/hair/LO_NPC_HAIR_002_Bob.glb",
+      "obj": "Exports/NPC/hair/LO_NPC_HAIR_002_Bob.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_HAIR_003_LongLoose",
+      "category": "npc",
+      "slot": "hair",
+      "index": 3,
+      "biome_id": null,
+      "label_ko": "긴 생머리",
+      "blender_object": "LO_NPC_HAIR_003_LongLoose",
+      "blender_mesh": "LO_NPC_HAIR_003_LongLoose",
+      "vertices": 139,
+      "editable_faces": 122,
+      "export_triangles": 232,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.3109999895095825,
+          -0.2500668466091156,
+          1.1399999856948853
+        ],
+        [
+          0.3109999895095825,
+          0.30797213315963745,
+          1.8420000076293945
+        ]
+      ],
+      "native_dimensions_m": [
+        0.621999979019165,
+        0.558038979768753,
+        0.7020000219345093
+      ],
+      "material_slots": [
+        "NPC_Hair"
+      ],
+      "glb": "Exports/NPC/hair/LO_NPC_HAIR_003_LongLoose.glb",
+      "obj": "Exports/NPC/hair/LO_NPC_HAIR_003_LongLoose.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_HAIR_004_Ponytail",
+      "category": "npc",
+      "slot": "hair",
+      "index": 4,
+      "biome_id": null,
+      "label_ko": "묶은 긴머리",
+      "blender_object": "LO_NPC_HAIR_004_Ponytail",
+      "blender_mesh": "LO_NPC_HAIR_004_Ponytail",
+      "vertices": 87,
+      "editable_faces": 66,
+      "export_triangles": 140,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.26586979627609253,
+          -0.2500668466091156,
+          1.22074294090271
+        ],
+        [
+          0.26586979627609253,
+          0.42755740880966187,
+          1.8420000076293945
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5317395925521851,
+        0.6776242554187775,
+        0.6212570667266846
+      ],
+      "material_slots": [
+        "NPC_Hair",
+        "NPC_Accent"
+      ],
+      "glb": "Exports/NPC/hair/LO_NPC_HAIR_004_Ponytail.glb",
+      "obj": "Exports/NPC/hair/LO_NPC_HAIR_004_Ponytail.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_HAIR_005_Braid",
+      "category": "npc",
+      "slot": "hair",
+      "index": 5,
+      "biome_id": null,
+      "label_ko": "땋은 긴머리",
+      "blender_object": "LO_NPC_HAIR_005_Braid",
+      "blender_mesh": "LO_NPC_HAIR_005_Braid",
+      "vertices": 347,
+      "editable_faces": 370,
+      "export_triangles": 636,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.26586979627609253,
+          -0.2500668466091156,
+          1.2015000581741333
+        ],
+        [
+          0.26586979627609253,
+          0.3710000216960907,
+          1.8420000076293945
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5317395925521851,
+        0.6210668683052063,
+        0.6404999494552612
+      ],
+      "material_slots": [
+        "NPC_Hair",
+        "NPC_Accent"
+      ],
+      "glb": "Exports/NPC/hair/LO_NPC_HAIR_005_Braid.glb",
+      "obj": "Exports/NPC/hair/LO_NPC_HAIR_005_Braid.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_FACE_000_Calm",
+      "category": "npc",
+      "slot": "face",
+      "index": 0,
+      "biome_id": null,
+      "label_ko": "차분한 표정",
+      "blender_object": "LO_NPC_FACE_000_Calm",
+      "blender_mesh": "LO_NPC_FACE_000_Calm",
+      "vertices": 166,
+      "editable_faces": 182,
+      "export_triangles": 308,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.1291046142578125,
+          -0.28200000524520874,
+          1.3600000143051147
+        ],
+        [
+          0.1291046142578125,
+          -0.22100000083446503,
+          1.5879911184310913
+        ]
+      ],
+      "native_dimensions_m": [
+        0.258209228515625,
+        0.06100000441074371,
+        0.22799110412597656
+      ],
+      "material_slots": [
+        "NPC_Eye",
+        "NPC_Hair",
+        "NPC_Skin"
+      ],
+      "glb": "Exports/NPC/face/LO_NPC_FACE_000_Calm.glb",
+      "obj": "Exports/NPC/face/LO_NPC_FACE_000_Calm.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_FACE_001_Determined",
+      "category": "npc",
+      "slot": "face",
+      "index": 1,
+      "biome_id": null,
+      "label_ko": "단호한 표정",
+      "blender_object": "LO_NPC_FACE_001_Determined",
+      "blender_mesh": "LO_NPC_FACE_001_Determined",
+      "vertices": 166,
+      "editable_faces": 182,
+      "export_triangles": 308,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.13783301413059235,
+          -0.28200000524520874,
+          1.3600000143051147
+        ],
+        [
+          0.13783301413059235,
+          -0.22100000083446503,
+          1.597016453742981
+        ]
+      ],
+      "native_dimensions_m": [
+        0.2756660282611847,
+        0.06100000441074371,
+        0.2370164394378662
+      ],
+      "material_slots": [
+        "NPC_Eye",
+        "NPC_Hair",
+        "NPC_Skin"
+      ],
+      "glb": "Exports/NPC/face/LO_NPC_FACE_001_Determined.glb",
+      "obj": "Exports/NPC/face/LO_NPC_FACE_001_Determined.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_FACE_002_Friendly",
+      "category": "npc",
+      "slot": "face",
+      "index": 2,
+      "biome_id": null,
+      "label_ko": "밝은 표정",
+      "blender_object": "LO_NPC_FACE_002_Friendly",
+      "blender_mesh": "LO_NPC_FACE_002_Friendly",
+      "vertices": 218,
+      "editable_faces": 246,
+      "export_triangles": 404,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.17099998891353607,
+          -0.28200000524520874,
+          1.3600000143051147
+        ],
+        [
+          0.17099998891353607,
+          -0.21400000154972076,
+          1.5879911184310913
+        ]
+      ],
+      "native_dimensions_m": [
+        0.34199997782707214,
+        0.06800000369548798,
+        0.22799110412597656
+      ],
+      "material_slots": [
+        "NPC_Eye",
+        "NPC_Hair",
+        "NPC_Accent",
+        "NPC_Skin"
+      ],
+      "glb": "Exports/NPC/face/LO_NPC_FACE_002_Friendly.glb",
+      "obj": "Exports/NPC/face/LO_NPC_FACE_002_Friendly.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_UPPER_000_UtilityJacket",
+      "category": "npc",
+      "slot": "upper",
+      "index": 0,
+      "biome_id": null,
+      "label_ko": "생활복",
+      "blender_object": "LO_NPC_UPPER_000_UtilityJacket",
+      "blender_mesh": "LO_NPC_UPPER_000_UtilityJacket",
+      "vertices": 228,
+      "editable_faces": 208,
+      "export_triangles": 412,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5374267101287842,
+          -0.20200000703334808,
+          0.6665000319480896
+        ],
+        [
+          0.5374267101287842,
+          0.17749999463558197,
+          1.2120000123977661
+        ]
+      ],
+      "native_dimensions_m": [
+        1.0748534202575684,
+        0.37950000166893005,
+        0.5454999804496765
+      ],
+      "material_slots": [
+        "NPC_Primary",
+        "NPC_Dark",
+        "NPC_Secondary",
+        "NPC_Accent"
+      ],
+      "glb": "Exports/NPC/upper/LO_NPC_UPPER_000_UtilityJacket.glb",
+      "obj": "Exports/NPC/upper/LO_NPC_UPPER_000_UtilityJacket.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_UPPER_001_WorkJacket",
+      "category": "npc",
+      "slot": "upper",
+      "index": 1,
+      "biome_id": null,
+      "label_ko": "작업복",
+      "blender_object": "LO_NPC_UPPER_001_WorkJacket",
+      "blender_mesh": "LO_NPC_UPPER_001_WorkJacket",
+      "vertices": 336,
+      "editable_faces": 330,
+      "export_triangles": 616,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5374267101287842,
+          -0.21549999713897705,
+          0.6665000319480896
+        ],
+        [
+          0.5374267101287842,
+          0.17749999463558197,
+          1.2120000123977661
+        ]
+      ],
+      "native_dimensions_m": [
+        1.0748534202575684,
+        0.392999991774559,
+        0.5454999804496765
+      ],
+      "material_slots": [
+        "NPC_Primary",
+        "NPC_Dark",
+        "NPC_Secondary",
+        "NPC_Accent",
+        "NPC_Metal"
+      ],
+      "glb": "Exports/NPC/upper/LO_NPC_UPPER_001_WorkJacket.glb",
+      "obj": "Exports/NPC/upper/LO_NPC_UPPER_001_WorkJacket.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_UPPER_002_Armor",
+      "category": "npc",
+      "slot": "upper",
+      "index": 2,
+      "biome_id": null,
+      "label_ko": "갑옷",
+      "blender_object": "LO_NPC_UPPER_002_Armor",
+      "blender_mesh": "LO_NPC_UPPER_002_Armor",
+      "vertices": 360,
+      "editable_faces": 356,
+      "export_triangles": 660,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5374267101287842,
+          -0.273499995470047,
+          0.6665000319480896
+        ],
+        [
+          0.5374267101287842,
+          0.17749999463558197,
+          1.2120000123977661
+        ]
+      ],
+      "native_dimensions_m": [
+        1.0748534202575684,
+        0.45099999010562897,
+        0.5454999804496765
+      ],
+      "material_slots": [
+        "NPC_Primary",
+        "NPC_Dark",
+        "NPC_Secondary",
+        "NPC_Accent",
+        "NPC_Metal"
+      ],
+      "glb": "Exports/NPC/upper/LO_NPC_UPPER_002_Armor.glb",
+      "obj": "Exports/NPC/upper/LO_NPC_UPPER_002_Armor.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_UPPER_003_Military",
+      "category": "npc",
+      "slot": "upper",
+      "index": 3,
+      "biome_id": null,
+      "label_ko": "군복",
+      "blender_object": "LO_NPC_UPPER_003_Military",
+      "blender_mesh": "LO_NPC_UPPER_003_Military",
+      "vertices": 324,
+      "editable_faces": 312,
+      "export_triangles": 588,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5374267101287842,
+          -0.24549999833106995,
+          0.6665000319480896
+        ],
+        [
+          0.5374267101287842,
+          0.17749999463558197,
+          1.2120000123977661
+        ]
+      ],
+      "native_dimensions_m": [
+        1.0748534202575684,
+        0.4229999929666519,
+        0.5454999804496765
+      ],
+      "material_slots": [
+        "NPC_Primary",
+        "NPC_Dark",
+        "NPC_Secondary",
+        "NPC_Accent"
+      ],
+      "glb": "Exports/NPC/upper/LO_NPC_UPPER_003_Military.glb",
+      "obj": "Exports/NPC/upper/LO_NPC_UPPER_003_Military.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_UPPER_004_ResearchCoat",
+      "category": "npc",
+      "slot": "upper",
+      "index": 4,
+      "biome_id": null,
+      "label_ko": "연구복",
+      "blender_object": "LO_NPC_UPPER_004_ResearchCoat",
+      "blender_mesh": "LO_NPC_UPPER_004_ResearchCoat",
+      "vertices": 300,
+      "editable_faces": 286,
+      "export_triangles": 544,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5374267101287842,
+          -0.2214999943971634,
+          0.6665000319480896
+        ],
+        [
+          0.5374267101287842,
+          0.17749999463558197,
+          1.2120000123977661
+        ]
+      ],
+      "native_dimensions_m": [
+        1.0748534202575684,
+        0.39899998903274536,
+        0.5454999804496765
+      ],
+      "material_slots": [
+        "NPC_Primary",
+        "NPC_Dark",
+        "NPC_Secondary",
+        "NPC_Accent",
+        "NPC_Light"
+      ],
+      "glb": "Exports/NPC/upper/LO_NPC_UPPER_004_ResearchCoat.glb",
+      "obj": "Exports/NPC/upper/LO_NPC_UPPER_004_ResearchCoat.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_UPPER_005_InsulatedSuit",
+      "category": "npc",
+      "slot": "upper",
+      "index": 5,
+      "biome_id": null,
+      "label_ko": "보온복",
+      "blender_object": "LO_NPC_UPPER_005_InsulatedSuit",
+      "blender_mesh": "LO_NPC_UPPER_005_InsulatedSuit",
+      "vertices": 360,
+      "editable_faces": 344,
+      "export_triangles": 660,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5374267101287842,
+          -0.19850000739097595,
+          0.6665000319480896
+        ],
+        [
+          0.5374267101287842,
+          0.17749999463558197,
+          1.2120000123977661
+        ]
+      ],
+      "native_dimensions_m": [
+        1.0748534202575684,
+        0.3760000020265579,
+        0.5454999804496765
+      ],
+      "material_slots": [
+        "NPC_Primary",
+        "NPC_Dark",
+        "NPC_Secondary",
+        "NPC_Accent"
+      ],
+      "glb": "Exports/NPC/upper/LO_NPC_UPPER_005_InsulatedSuit.glb",
+      "obj": "Exports/NPC/upper/LO_NPC_UPPER_005_InsulatedSuit.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_LOWER_000_UtilityTrousers",
+      "category": "npc",
+      "slot": "lower",
+      "index": 0,
+      "biome_id": null,
+      "label_ko": "기본 바지",
+      "blender_object": "LO_NPC_LOWER_000_UtilityTrousers",
+      "blender_mesh": "LO_NPC_LOWER_000_UtilityTrousers",
+      "vertices": 56,
+      "editable_faces": 46,
+      "export_triangles": 100,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.24392595887184143,
+          -0.14499999582767487,
+          0.17921175062656403
+        ],
+        [
+          0.24392595887184143,
+          0.14499999582767487,
+          0.7039999961853027
+        ]
+      ],
+      "native_dimensions_m": [
+        0.48785191774368286,
+        0.28999999165534973,
+        0.5247882455587387
+      ],
+      "material_slots": [
+        "NPC_Cloth"
+      ],
+      "glb": "Exports/NPC/lower/LO_NPC_LOWER_000_UtilityTrousers.glb",
+      "obj": "Exports/NPC/lower/LO_NPC_LOWER_000_UtilityTrousers.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_LOWER_001_CargoTrousers",
+      "category": "npc",
+      "slot": "lower",
+      "index": 1,
+      "biome_id": null,
+      "label_ko": "작업 바지",
+      "blender_object": "LO_NPC_LOWER_001_CargoTrousers",
+      "blender_mesh": "LO_NPC_LOWER_001_CargoTrousers",
+      "vertices": 104,
+      "editable_faces": 98,
+      "export_triangles": 188,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.26249998807907104,
+          -0.14499999582767487,
+          0.17921175062656403
+        ],
+        [
+          0.26249998807907104,
+          0.14499999582767487,
+          0.7039999961853027
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5249999761581421,
+        0.28999999165534973,
+        0.5247882455587387
+      ],
+      "material_slots": [
+        "NPC_Cloth",
+        "NPC_Secondary"
+      ],
+      "glb": "Exports/NPC/lower/LO_NPC_LOWER_001_CargoTrousers.glb",
+      "obj": "Exports/NPC/lower/LO_NPC_LOWER_001_CargoTrousers.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_LOWER_002_ArmoredTrousers",
+      "category": "npc",
+      "slot": "lower",
+      "index": 2,
+      "biome_id": null,
+      "label_ko": "갑옷 바지",
+      "blender_object": "LO_NPC_LOWER_002_ArmoredTrousers",
+      "blender_mesh": "LO_NPC_LOWER_002_ArmoredTrousers",
+      "vertices": 152,
+      "editable_faces": 150,
+      "export_triangles": 276,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.24392595887184143,
+          -0.17350000143051147,
+          0.17921175062656403
+        ],
+        [
+          0.24392595887184143,
+          0.14499999582767487,
+          0.7039999961853027
+        ]
+      ],
+      "native_dimensions_m": [
+        0.48785191774368286,
+        0.31849999725818634,
+        0.5247882455587387
+      ],
+      "material_slots": [
+        "NPC_Cloth",
+        "NPC_Metal",
+        "NPC_Secondary"
+      ],
+      "glb": "Exports/NPC/lower/LO_NPC_LOWER_002_ArmoredTrousers.glb",
+      "obj": "Exports/NPC/lower/LO_NPC_LOWER_002_ArmoredTrousers.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_LOWER_003_MilitaryTrousers",
+      "category": "npc",
+      "slot": "lower",
+      "index": 3,
+      "biome_id": null,
+      "label_ko": "군복 바지",
+      "blender_object": "LO_NPC_LOWER_003_MilitaryTrousers",
+      "blender_mesh": "LO_NPC_LOWER_003_MilitaryTrousers",
+      "vertices": 152,
+      "editable_faces": 150,
+      "export_triangles": 276,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.26249998807907104,
+          -0.14499999582767487,
+          0.17921175062656403
+        ],
+        [
+          0.26249998807907104,
+          0.14499999582767487,
+          0.7039999961853027
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5249999761581421,
+        0.28999999165534973,
+        0.5247882455587387
+      ],
+      "material_slots": [
+        "NPC_Cloth",
+        "NPC_Secondary",
+        "NPC_Dark"
+      ],
+      "glb": "Exports/NPC/lower/LO_NPC_LOWER_003_MilitaryTrousers.glb",
+      "obj": "Exports/NPC/lower/LO_NPC_LOWER_003_MilitaryTrousers.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_FOOTWEAR_000_UtilityBoots",
+      "category": "npc",
+      "slot": "footwear",
+      "index": 0,
+      "biome_id": null,
+      "label_ko": "작업화",
+      "blender_object": "LO_NPC_FOOTWEAR_000_UtilityBoots",
+      "blender_mesh": "LO_NPC_FOOTWEAR_000_UtilityBoots",
+      "vertices": 144,
+      "editable_faces": 156,
+      "export_triangles": 264,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.25300002098083496,
+          -0.22749999165534973,
+          0.0
+        ],
+        [
+          0.25300002098083496,
+          0.11749999970197678,
+          0.2580000162124634
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5060000419616699,
+        0.3449999913573265,
+        0.2580000162124634
+      ],
+      "material_slots": [
+        "NPC_Dark",
+        "NPC_Secondary",
+        "NPC_Cloth"
+      ],
+      "glb": "Exports/NPC/footwear/LO_NPC_FOOTWEAR_000_UtilityBoots.glb",
+      "obj": "Exports/NPC/footwear/LO_NPC_FOOTWEAR_000_UtilityBoots.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_FOOTWEAR_001_ArmorBoots",
+      "category": "npc",
+      "slot": "footwear",
+      "index": 1,
+      "biome_id": null,
+      "label_ko": "장갑화",
+      "blender_object": "LO_NPC_FOOTWEAR_001_ArmorBoots",
+      "blender_mesh": "LO_NPC_FOOTWEAR_001_ArmorBoots",
+      "vertices": 192,
+      "editable_faces": 208,
+      "export_triangles": 352,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.25300002098083496,
+          -0.22749999165534973,
+          0.0
+        ],
+        [
+          0.25300002098083496,
+          0.11749999970197678,
+          0.2580000162124634
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5060000419616699,
+        0.3449999913573265,
+        0.2580000162124634
+      ],
+      "material_slots": [
+        "NPC_Dark",
+        "NPC_Metal",
+        "NPC_Cloth"
+      ],
+      "glb": "Exports/NPC/footwear/LO_NPC_FOOTWEAR_001_ArmorBoots.glb",
+      "obj": "Exports/NPC/footwear/LO_NPC_FOOTWEAR_001_ArmorBoots.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_FOOTWEAR_002_WinterBoots",
+      "category": "npc",
+      "slot": "footwear",
+      "index": 2,
+      "biome_id": null,
+      "label_ko": "방한화",
+      "blender_object": "LO_NPC_FOOTWEAR_002_WinterBoots",
+      "blender_mesh": "LO_NPC_FOOTWEAR_002_WinterBoots",
+      "vertices": 192,
+      "editable_faces": 208,
+      "export_triangles": 352,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.25300002098083496,
+          -0.22749999165534973,
+          0.0
+        ],
+        [
+          0.25300002098083496,
+          0.11749999970197678,
+          0.2639999985694885
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5060000419616699,
+        0.3449999913573265,
+        0.2639999985694885
+      ],
+      "material_slots": [
+        "NPC_Dark",
+        "NPC_Secondary",
+        "NPC_Cloth",
+        "NPC_Primary"
+      ],
+      "glb": "Exports/NPC/footwear/LO_NPC_FOOTWEAR_002_WinterBoots.glb",
+      "obj": "Exports/NPC/footwear/LO_NPC_FOOTWEAR_002_WinterBoots.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_HEADGEAR_000_ExpeditionHelmet",
+      "category": "npc",
+      "slot": "headgear",
+      "index": 0,
+      "biome_id": null,
+      "label_ko": "밀폐 탐사 헬멧",
+      "blender_object": "LO_NPC_HEADGEAR_000_ExpeditionHelmet",
+      "blender_mesh": "LO_NPC_HEADGEAR_000_ExpeditionHelmet",
+      "vertices": 266,
+      "editable_faces": 280,
+      "export_triangles": 512,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.3929999768733978,
+          -0.3319999873638153,
+          1.1330000162124634
+        ],
+        [
+          0.3929999768733978,
+          0.3319999873638153,
+          1.897499918937683
+        ]
+      ],
+      "native_dimensions_m": [
+        0.7859999537467957,
+        0.6639999747276306,
+        0.7644999027252197
+      ],
+      "material_slots": [
+        "NPC_Primary",
+        "NPC_Visor",
+        "NPC_Dark",
+        "NPC_Secondary",
+        "NPC_Metal",
+        "NPC_Accent"
+      ],
+      "glb": "Exports/NPC/headgear/LO_NPC_HEADGEAR_000_ExpeditionHelmet.glb",
+      "obj": "Exports/NPC/headgear/LO_NPC_HEADGEAR_000_ExpeditionHelmet.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_HEADGEAR_001_FilterHelmet",
+      "category": "npc",
+      "slot": "headgear",
+      "index": 1,
+      "biome_id": null,
+      "label_ko": "포자 필터 헬멧",
+      "blender_object": "LO_NPC_HEADGEAR_001_FilterHelmet",
+      "blender_mesh": "LO_NPC_HEADGEAR_001_FilterHelmet",
+      "vertices": 374,
+      "editable_faces": 402,
+      "export_triangles": 716,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.3929999768733978,
+          -0.3319999873638153,
+          1.1330000162124634
+        ],
+        [
+          0.3929999768733978,
+          0.3319999873638153,
+          1.897499918937683
+        ]
+      ],
+      "native_dimensions_m": [
+        0.7859999537467957,
+        0.6639999747276306,
+        0.7644999027252197
+      ],
+      "material_slots": [
+        "NPC_Primary",
+        "NPC_Visor",
+        "NPC_Dark",
+        "NPC_Secondary",
+        "NPC_Metal",
+        "NPC_Accent",
+        "NPC_Light"
+      ],
+      "glb": "Exports/NPC/headgear/LO_NPC_HEADGEAR_001_FilterHelmet.glb",
+      "obj": "Exports/NPC/headgear/LO_NPC_HEADGEAR_001_FilterHelmet.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_HEADGEAR_002_ShieldHelmet",
+      "category": "npc",
+      "slot": "headgear",
+      "index": 2,
+      "biome_id": null,
+      "label_ko": "전자기 차폐 헬멧",
+      "blender_object": "LO_NPC_HEADGEAR_002_ShieldHelmet",
+      "blender_mesh": "LO_NPC_HEADGEAR_002_ShieldHelmet",
+      "vertices": 314,
+      "editable_faces": 332,
+      "export_triangles": 600,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.3929999768733978,
+          -0.3400000035762787,
+          1.1330000162124634
+        ],
+        [
+          0.3929999768733978,
+          0.3319999873638153,
+          1.897499918937683
+        ]
+      ],
+      "native_dimensions_m": [
+        0.7859999537467957,
+        0.671999990940094,
+        0.7644999027252197
+      ],
+      "material_slots": [
+        "NPC_Primary",
+        "NPC_Visor",
+        "NPC_Dark",
+        "NPC_Secondary",
+        "NPC_Metal",
+        "NPC_Accent",
+        "NPC_Light"
+      ],
+      "glb": "Exports/NPC/headgear/LO_NPC_HEADGEAR_002_ShieldHelmet.glb",
+      "obj": "Exports/NPC/headgear/LO_NPC_HEADGEAR_002_ShieldHelmet.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_BACKPACK_000_OxygenPack",
+      "category": "npc",
+      "slot": "backpack",
+      "index": 0,
+      "biome_id": null,
+      "label_ko": "산소 배낭",
+      "blender_object": "LO_NPC_BACKPACK_000_OxygenPack",
+      "blender_mesh": "LO_NPC_BACKPACK_000_OxygenPack",
+      "vertices": 136,
+      "editable_faces": 118,
+      "export_triangles": 244,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.1899999976158142,
+          0.171999990940094,
+          0.7079999446868896
+        ],
+        [
+          0.1899999976158142,
+          0.42000001668930054,
+          1.1399999856948853
+        ]
+      ],
+      "native_dimensions_m": [
+        0.3799999952316284,
+        0.24800002574920654,
+        0.4320000410079956
+      ],
+      "material_slots": [
+        "NPC_Dark",
+        "NPC_Primary",
+        "NPC_Accent",
+        "NPC_Metal"
+      ],
+      "glb": "Exports/NPC/backpack/LO_NPC_BACKPACK_000_OxygenPack.glb",
+      "obj": "Exports/NPC/backpack/LO_NPC_BACKPACK_000_OxygenPack.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_BACKPACK_001_ExtendedOxygenPack",
+      "category": "npc",
+      "slot": "backpack",
+      "index": 1,
+      "biome_id": null,
+      "label_ko": "대형 산소 배낭",
+      "blender_object": "LO_NPC_BACKPACK_001_ExtendedOxygenPack",
+      "blender_mesh": "LO_NPC_BACKPACK_001_ExtendedOxygenPack",
+      "vertices": 136,
+      "editable_faces": 118,
+      "export_triangles": 244,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.1899999976158142,
+          0.171999990940094,
+          0.7000000476837158
+        ],
+        [
+          0.1899999976158142,
+          0.42000001668930054,
+          1.1399999856948853
+        ]
+      ],
+      "native_dimensions_m": [
+        0.3799999952316284,
+        0.24800002574920654,
+        0.43999993801116943
+      ],
+      "material_slots": [
+        "NPC_Dark",
+        "NPC_Primary",
+        "NPC_Accent",
+        "NPC_Metal"
+      ],
+      "glb": "Exports/NPC/backpack/LO_NPC_BACKPACK_001_ExtendedOxygenPack.glb",
+      "obj": "Exports/NPC/backpack/LO_NPC_BACKPACK_001_ExtendedOxygenPack.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_BACKPACK_002_SurveyPack",
+      "category": "npc",
+      "slot": "backpack",
+      "index": 2,
+      "biome_id": null,
+      "label_ko": "조사 배낭",
+      "blender_object": "LO_NPC_BACKPACK_002_SurveyPack",
+      "blender_mesh": "LO_NPC_BACKPACK_002_SurveyPack",
+      "vertices": 116,
+      "editable_faces": 106,
+      "export_triangles": 208,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.30799999833106995,
+          0.171999990940094,
+          0.7079999446868896
+        ],
+        [
+          0.18000000715255737,
+          0.4429999887943268,
+          1.340000033378601
+        ]
+      ],
+      "native_dimensions_m": [
+        0.4880000054836273,
+        0.2709999978542328,
+        0.6320000886917114
+      ],
+      "material_slots": [
+        "NPC_Dark",
+        "NPC_Primary",
+        "NPC_Light",
+        "NPC_Metal",
+        "NPC_Accent"
+      ],
+      "glb": "Exports/NPC/backpack/LO_NPC_BACKPACK_002_SurveyPack.glb",
+      "obj": "Exports/NPC/backpack/LO_NPC_BACKPACK_002_SurveyPack.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_BACKPACK_003_CargoPack",
+      "category": "npc",
+      "slot": "backpack",
+      "index": 3,
+      "biome_id": null,
+      "label_ko": "운송 배낭",
+      "blender_object": "LO_NPC_BACKPACK_003_CargoPack",
+      "blender_mesh": "LO_NPC_BACKPACK_003_CargoPack",
+      "vertices": 128,
+      "editable_faces": 124,
+      "export_triangles": 232,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.30799999833106995,
+          0.171999990940094,
+          0.7000000476837158
+        ],
+        [
+          0.20000000298023224,
+          0.4945000112056732,
+          1.149999976158142
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5080000013113022,
+        0.3225000202655792,
+        0.44999992847442627
+      ],
+      "material_slots": [
+        "NPC_Dark",
+        "NPC_Secondary",
+        "NPC_Accent",
+        "NPC_Primary"
+      ],
+      "glb": "Exports/NPC/backpack/LO_NPC_BACKPACK_003_CargoPack.glb",
+      "obj": "Exports/NPC/backpack/LO_NPC_BACKPACK_003_CargoPack.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_ACCESSORY_000_WristScanner",
+      "category": "npc",
+      "slot": "accessory",
+      "index": 0,
+      "biome_id": null,
+      "label_ko": "손목 스캐너",
+      "blender_object": "LO_NPC_ACCESSORY_000_WristScanner",
+      "blender_mesh": "LO_NPC_ACCESSORY_000_WristScanner",
+      "vertices": 48,
+      "editable_faces": 52,
+      "export_triangles": 88,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5049999952316284,
+          -0.13050000369548798,
+          0.7730000019073486
+        ],
+        [
+          -0.375,
+          -0.04349999874830246,
+          0.8730000257492065
+        ]
+      ],
+      "native_dimensions_m": [
+        0.12999999523162842,
+        0.08700000494718552,
+        0.10000002384185791
+      ],
+      "material_slots": [
+        "NPC_Metal",
+        "NPC_Light"
+      ],
+      "glb": "Exports/NPC/accessory/LO_NPC_ACCESSORY_000_WristScanner.glb",
+      "obj": "Exports/NPC/accessory/LO_NPC_ACCESSORY_000_WristScanner.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_ACCESSORY_001_BeltSatchel",
+      "category": "npc",
+      "slot": "accessory",
+      "index": 1,
+      "biome_id": null,
+      "label_ko": "허리 가방",
+      "blender_object": "LO_NPC_ACCESSORY_001_BeltSatchel",
+      "blender_mesh": "LO_NPC_ACCESSORY_001_BeltSatchel",
+      "vertices": 48,
+      "editable_faces": 52,
+      "export_triangles": 88,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          0.20499999821186066,
+          -0.15599998831748962,
+          0.5299999713897705
+        ],
+        [
+          0.35500001907348633,
+          0.06499999761581421,
+          0.75
+        ]
+      ],
+      "native_dimensions_m": [
+        0.15000002086162567,
+        0.22099998593330383,
+        0.2200000286102295
+      ],
+      "material_slots": [
+        "NPC_Secondary",
+        "NPC_Accent"
+      ],
+      "glb": "Exports/NPC/accessory/LO_NPC_ACCESSORY_001_BeltSatchel.glb",
+      "obj": "Exports/NPC/accessory/LO_NPC_ACCESSORY_001_BeltSatchel.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_ACCESSORY_002_MerchantApron",
+      "category": "npc",
+      "slot": "accessory",
+      "index": 2,
+      "biome_id": null,
+      "label_ko": "상인 앞치마",
+      "blender_object": "LO_NPC_ACCESSORY_002_MerchantApron",
+      "blender_mesh": "LO_NPC_ACCESSORY_002_MerchantApron",
+      "vertices": 96,
+      "editable_faces": 104,
+      "export_triangles": 176,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.18000000715255737,
+          -0.23900000751018524,
+          0.699999988079071
+        ],
+        [
+          0.18000000715255737,
+          -0.16599999368190765,
+          1.090000033378601
+        ]
+      ],
+      "native_dimensions_m": [
+        0.36000001430511475,
+        0.07300001382827759,
+        0.39000004529953003
+      ],
+      "material_slots": [
+        "NPC_Secondary",
+        "NPC_Accent"
+      ],
+      "glb": "Exports/NPC/accessory/LO_NPC_ACCESSORY_002_MerchantApron.glb",
+      "obj": "Exports/NPC/accessory/LO_NPC_ACCESSORY_002_MerchantApron.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_ACCESSORY_003_RankTabs",
+      "category": "npc",
+      "slot": "accessory",
+      "index": 3,
+      "biome_id": null,
+      "label_ko": "계급장",
+      "blender_object": "LO_NPC_ACCESSORY_003_RankTabs",
+      "blender_mesh": "LO_NPC_ACCESSORY_003_RankTabs",
+      "vertices": 192,
+      "editable_faces": 208,
+      "export_triangles": 352,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.20399999618530273,
+          -0.27649998664855957,
+          0.949999988079071
+        ],
+        [
+          0.20399999618530273,
+          -0.15700000524520874,
+          1.0799999237060547
+        ]
+      ],
+      "native_dimensions_m": [
+        0.40799999237060547,
+        0.11949998140335083,
+        0.12999993562698364
+      ],
+      "material_slots": [
+        "NPC_Secondary",
+        "NPC_Accent"
+      ],
+      "glb": "Exports/NPC/accessory/LO_NPC_ACCESSORY_003_RankTabs.glb",
+      "obj": "Exports/NPC/accessory/LO_NPC_ACCESSORY_003_RankTabs.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_ACCESSORY_004_NeckWrap",
+      "category": "npc",
+      "slot": "accessory",
+      "index": 4,
+      "biome_id": null,
+      "label_ko": "목 덮개",
+      "blender_object": "LO_NPC_ACCESSORY_004_NeckWrap",
+      "blender_mesh": "LO_NPC_ACCESSORY_004_NeckWrap",
+      "vertices": 44,
+      "editable_faces": 38,
+      "export_triangles": 80,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.12999999523162842,
+          -0.22099998593330383,
+          0.968999981880188
+        ],
+        [
+          0.12934370338916779,
+          0.13600000739097595,
+          1.2300000190734863
+        ]
+      ],
+      "native_dimensions_m": [
+        0.2593436986207962,
+        0.3569999933242798,
+        0.26100003719329834
+      ],
+      "material_slots": [
+        "NPC_Accent"
+      ],
+      "glb": "Exports/NPC/accessory/LO_NPC_ACCESSORY_004_NeckWrap.glb",
+      "obj": "Exports/NPC/accessory/LO_NPC_ACCESSORY_004_NeckWrap.obj"
+    },
+    {
+      "mesh_name": "LO_NPC_ACCESSORY_005_CourierBadge",
+      "category": "npc",
+      "slot": "accessory",
+      "index": 5,
+      "biome_id": null,
+      "label_ko": "전령 표식",
+      "blender_object": "LO_NPC_ACCESSORY_005_CourierBadge",
+      "blender_mesh": "LO_NPC_ACCESSORY_005_CourierBadge",
+      "vertices": 48,
+      "editable_faces": 52,
+      "export_triangles": 88,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.07999999821186066,
+          -0.2939999997615814,
+          0.9824999570846558
+        ],
+        [
+          0.07999999821186066,
+          -0.164000004529953,
+          1.097499966621399
+        ]
+      ],
+      "native_dimensions_m": [
+        0.1599999964237213,
+        0.12999999523162842,
+        0.11500000953674316
+      ],
+      "material_slots": [
+        "NPC_Secondary",
+        "NPC_Accent"
+      ],
+      "glb": "Exports/NPC/accessory/LO_NPC_ACCESSORY_005_CourierBadge.glb",
+      "obj": "Exports/NPC/accessory/LO_NPC_ACCESSORY_005_CourierBadge.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_VER_000_Building_Habitat",
+      "category": "environment",
+      "slot": null,
+      "index": 0,
+      "biome_id": 0,
+      "label_ko": "주거 모듈",
+      "blender_object": "LO_ENV_VER_000_Building_Habitat",
+      "blender_mesh": "LO_ENV_VER_000_Building_Habitat",
+      "vertices": 624,
+      "editable_faces": 676,
+      "export_triangles": 1144,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.649999976158142,
+          -1.8899999856948853,
+          0.0
+        ],
+        [
+          1.649999976158142,
+          1.375,
+          3.0174999237060547
+        ]
+      ],
+      "native_dimensions_m": [
+        3.299999952316284,
+        3.2649999856948853,
+        3.0174999237060547
+      ],
+      "material_slots": [
+        "VER_metal",
+        "VER_primary",
+        "VER_secondary",
+        "VER_glow",
+        "VER_accent",
+        "VER_window",
+        "VER_rock"
+      ],
+      "glb": "Exports/Environment/VER/LO_ENV_VER_000_Building_Habitat.glb",
+      "obj": "Exports/Environment/VER/LO_ENV_VER_000_Building_Habitat.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_VER_001_Building_Facility",
+      "category": "environment",
+      "slot": null,
+      "index": 1,
+      "biome_id": 0,
+      "label_ko": "행성 특화 시설",
+      "blender_object": "LO_ENV_VER_001_Building_Facility",
+      "blender_mesh": "LO_ENV_VER_001_Building_Facility",
+      "vertices": 692,
+      "editable_faces": 746,
+      "export_triangles": 1272,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -2.0999999046325684,
+          -2.0900001525878906,
+          0.0
+        ],
+        [
+          2.0999999046325684,
+          1.5750000476837158,
+          3.580000162124634
+        ]
+      ],
+      "native_dimensions_m": [
+        4.199999809265137,
+        3.6650002002716064,
+        3.580000162124634
+      ],
+      "material_slots": [
+        "VER_metal",
+        "VER_primary",
+        "VER_secondary",
+        "VER_glow",
+        "VER_accent",
+        "VER_window",
+        "VER_rock"
+      ],
+      "glb": "Exports/Environment/VER/LO_ENV_VER_001_Building_Facility.glb",
+      "obj": "Exports/Environment/VER/LO_ENV_VER_001_Building_Facility.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_VER_002_Tree_Canopy",
+      "category": "environment",
+      "slot": null,
+      "index": 2,
+      "biome_id": 0,
+      "label_ko": "수목/수직 생태 구조",
+      "blender_object": "LO_ENV_VER_002_Tree_Canopy",
+      "blender_mesh": "LO_ENV_VER_002_Tree_Canopy",
+      "vertices": 328,
+      "editable_faces": 310,
+      "export_triangles": 592,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.6372778415679932,
+          -1.6113359928131104,
+          -0.02822021394968033
+        ],
+        [
+          1.8045039176940918,
+          1.3705377578735352,
+          3.869999885559082
+        ]
+      ],
+      "native_dimensions_m": [
+        3.441781759262085,
+        2.9818737506866455,
+        3.8982200995087624
+      ],
+      "material_slots": [
+        "VER_secondary",
+        "VER_foliage2",
+        "VER_glow",
+        "VER_foliage"
+      ],
+      "glb": "Exports/Environment/VER/LO_ENV_VER_002_Tree_Canopy.glb",
+      "obj": "Exports/Environment/VER/LO_ENV_VER_002_Tree_Canopy.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_VER_003_Tree_Sapling",
+      "category": "environment",
+      "slot": null,
+      "index": 3,
+      "biome_id": 0,
+      "label_ko": "소형 수목/구조",
+      "blender_object": "LO_ENV_VER_003_Tree_Sapling",
+      "blender_mesh": "LO_ENV_VER_003_Tree_Sapling",
+      "vertices": 328,
+      "editable_faces": 310,
+      "export_triangles": 592,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.9496211409568787,
+          -0.9345748424530029,
+          -0.016367724165320396
+        ],
+        [
+          1.04661226272583,
+          0.7949118614196777,
+          2.2445998191833496
+        ]
+      ],
+      "native_dimensions_m": [
+        1.9962334036827087,
+        1.7294867038726807,
+        2.26096754334867
+      ],
+      "material_slots": [
+        "VER_secondary",
+        "VER_foliage2",
+        "VER_glow",
+        "VER_foliage"
+      ],
+      "glb": "Exports/Environment/VER/LO_ENV_VER_003_Tree_Sapling.glb",
+      "obj": "Exports/Environment/VER/LO_ENV_VER_003_Tree_Sapling.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_VER_004_Grass_Clump",
+      "category": "environment",
+      "slot": null,
+      "index": 4,
+      "biome_id": 0,
+      "label_ko": "입체 풀/필라멘트 군집",
+      "blender_object": "LO_ENV_VER_004_Grass_Clump",
+      "blender_mesh": "LO_ENV_VER_004_Grass_Clump",
+      "vertices": 96,
+      "editable_faces": 80,
+      "export_triangles": 160,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5169610977172852,
+          -0.43454599380493164,
+          -0.0001862524077296257
+        ],
+        [
+          0.5071366429328918,
+          0.5985345840454102,
+          0.6403651237487793
+        ]
+      ],
+      "native_dimensions_m": [
+        1.024097740650177,
+        1.0330805778503418,
+        0.6405513761565089
+      ],
+      "material_slots": [
+        "VER_foliage2",
+        "VER_foliage"
+      ],
+      "glb": "Exports/Environment/VER/LO_ENV_VER_004_Grass_Clump.glb",
+      "obj": "Exports/Environment/VER/LO_ENV_VER_004_Grass_Clump.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_VER_005_Shrub_Cluster",
+      "category": "environment",
+      "slot": null,
+      "index": 5,
+      "biome_id": 0,
+      "label_ko": "관목/군체",
+      "blender_object": "LO_ENV_VER_005_Shrub_Cluster",
+      "blender_mesh": "LO_ENV_VER_005_Shrub_Cluster",
+      "vertices": 310,
+      "editable_faces": 335,
+      "export_triangles": 560,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.659892737865448,
+          -0.5977837443351746,
+          -0.012464597821235657
+        ],
+        [
+          0.6652519702911377,
+          0.6686576008796692,
+          0.6699999570846558
+        ]
+      ],
+      "native_dimensions_m": [
+        1.3251447081565857,
+        1.2664413452148438,
+        0.6824645549058914
+      ],
+      "material_slots": [
+        "VER_secondary",
+        "VER_foliage2",
+        "VER_accent",
+        "VER_foliage"
+      ],
+      "glb": "Exports/Environment/VER/LO_ENV_VER_005_Shrub_Cluster.glb",
+      "obj": "Exports/Environment/VER/LO_ENV_VER_005_Shrub_Cluster.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_VER_006_Rock_Boulder",
+      "category": "environment",
+      "slot": null,
+      "index": 6,
+      "biome_id": 0,
+      "label_ko": "대형 바위/잔해",
+      "blender_object": "LO_ENV_VER_006_Rock_Boulder",
+      "blender_mesh": "LO_ENV_VER_006_Rock_Boulder",
+      "vertices": 30,
+      "editable_faces": 35,
+      "export_triangles": 56,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.6701127290725708,
+          -0.6387836337089539,
+          -0.11279025673866272
+        ],
+        [
+          0.7328208088874817,
+          0.6713162064552307,
+          0.8119654655456543
+        ]
+      ],
+      "native_dimensions_m": [
+        1.4029335379600525,
+        1.3100998401641846,
+        0.924755722284317
+      ],
+      "material_slots": [
+        "VER_rock"
+      ],
+      "glb": "Exports/Environment/VER/LO_ENV_VER_006_Rock_Boulder.glb",
+      "obj": "Exports/Environment/VER/LO_ENV_VER_006_Rock_Boulder.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_VER_007_Rock_Cluster",
+      "category": "environment",
+      "slot": null,
+      "index": 7,
+      "biome_id": 0,
+      "label_ko": "소형 바위/잔해 군집",
+      "blender_object": "LO_ENV_VER_007_Rock_Cluster",
+      "blender_mesh": "LO_ENV_VER_007_Rock_Cluster",
+      "vertices": 120,
+      "editable_faces": 140,
+      "export_triangles": 224,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.7792088985443115,
+          -0.7603339552879333,
+          -0.07155510783195496
+        ],
+        [
+          0.836724579334259,
+          0.761672854423523,
+          0.5151178240776062
+        ]
+      ],
+      "native_dimensions_m": [
+        1.6159334778785706,
+        1.5220068097114563,
+        0.5866729319095612
+      ],
+      "material_slots": [
+        "VER_rock"
+      ],
+      "glb": "Exports/Environment/VER/LO_ENV_VER_007_Rock_Cluster.glb",
+      "obj": "Exports/Environment/VER/LO_ENV_VER_007_Rock_Cluster.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_VER_008_Resource_Node",
+      "category": "environment",
+      "slot": null,
+      "index": 8,
+      "biome_id": 0,
+      "label_ko": "자원 결정 노드",
+      "blender_object": "LO_ENV_VER_008_Resource_Node",
+      "blender_mesh": "LO_ENV_VER_008_Resource_Node",
+      "vertices": 170,
+      "editable_faces": 175,
+      "export_triangles": 304,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.7792088985443115,
+          -0.7603339552879333,
+          -0.07155510783195496
+        ],
+        [
+          0.836724579334259,
+          0.761672854423523,
+          1.1704713106155396
+        ]
+      ],
+      "native_dimensions_m": [
+        1.6159334778785706,
+        1.5220068097114563,
+        1.2420264184474945
+      ],
+      "material_slots": [
+        "VER_rock",
+        "VER_glow"
+      ],
+      "glb": "Exports/Environment/VER/LO_ENV_VER_008_Resource_Node.glb",
+      "obj": "Exports/Environment/VER/LO_ENV_VER_008_Resource_Node.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_VER_009_Ruin_Pillar",
+      "category": "environment",
+      "slot": null,
+      "index": 9,
+      "biome_id": 0,
+      "label_ko": "조절망 유적 기둥",
+      "blender_object": "LO_ENV_VER_009_Ruin_Pillar",
+      "blender_mesh": "LO_ENV_VER_009_Ruin_Pillar",
+      "vertices": 100,
+      "editable_faces": 90,
+      "export_triangles": 184,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.484974205493927,
+          -0.5600000023841858,
+          -2.2351741790771484e-08
+        ],
+        [
+          0.484974205493927,
+          0.5600000023841858,
+          2.009999990463257
+        ]
+      ],
+      "native_dimensions_m": [
+        0.969948410987854,
+        1.1200000047683716,
+        2.0100000128149986
+      ],
+      "material_slots": [
+        "VER_metal",
+        "VER_rock",
+        "VER_glow",
+        "VER_accent"
+      ],
+      "glb": "Exports/Environment/VER/LO_ENV_VER_009_Ruin_Pillar.glb",
+      "obj": "Exports/Environment/VER/LO_ENV_VER_009_Ruin_Pillar.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_VER_010_Ground_Tile",
+      "category": "environment",
+      "slot": null,
+      "index": 10,
+      "biome_id": 0,
+      "label_ko": "지면 조립 타일",
+      "blender_object": "LO_ENV_VER_010_Ground_Tile",
+      "blender_mesh": "LO_ENV_VER_010_Ground_Tile",
+      "vertices": 24,
+      "editable_faces": 26,
+      "export_triangles": 44,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -6.0,
+          -5.0,
+          -0.23999999463558197
+        ],
+        [
+          6.0,
+          5.0,
+          0.0
+        ]
+      ],
+      "native_dimensions_m": [
+        12.0,
+        10.0,
+        0.23999999463558197
+      ],
+      "material_slots": [
+        "VER_ground"
+      ],
+      "glb": "Exports/Environment/VER/LO_ENV_VER_010_Ground_Tile.glb",
+      "obj": "Exports/Environment/VER/LO_ENV_VER_010_Ground_Tile.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_VER_011_Prop_Beacon",
+      "category": "environment",
+      "slot": null,
+      "index": 11,
+      "biome_id": 0,
+      "label_ko": "행성 표지 장치",
+      "blender_object": "LO_ENV_VER_011_Prop_Beacon",
+      "blender_mesh": "LO_ENV_VER_011_Prop_Beacon",
+      "vertices": 98,
+      "editable_faces": 94,
+      "export_triangles": 180,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.27000001072883606,
+          -0.27000001072883606,
+          -1.4901161193847656e-08
+        ],
+        [
+          0.27000001072883606,
+          0.27000001072883606,
+          1.309999942779541
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5400000214576721,
+        0.5400000214576721,
+        1.3099999576807022
+      ],
+      "material_slots": [
+        "VER_metal",
+        "VER_secondary",
+        "VER_glow",
+        "VER_accent"
+      ],
+      "glb": "Exports/Environment/VER/LO_ENV_VER_011_Prop_Beacon.glb",
+      "obj": "Exports/Environment/VER/LO_ENV_VER_011_Prop_Beacon.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NIV_000_Building_Habitat",
+      "category": "environment",
+      "slot": null,
+      "index": 0,
+      "biome_id": 1,
+      "label_ko": "주거 모듈",
+      "blender_object": "LO_ENV_NIV_000_Building_Habitat",
+      "blender_mesh": "LO_ENV_NIV_000_Building_Habitat",
+      "vertices": 736,
+      "editable_faces": 772,
+      "export_triangles": 1368,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.8100000619888306,
+          -1.8899999856948853,
+          0.0
+        ],
+        [
+          1.8100000619888306,
+          1.375,
+          3.0174999237060547
+        ]
+      ],
+      "native_dimensions_m": [
+        3.620000123977661,
+        3.2649999856948853,
+        3.0174999237060547
+      ],
+      "material_slots": [
+        "NIV_metal",
+        "NIV_primary",
+        "NIV_secondary",
+        "NIV_glow",
+        "NIV_accent",
+        "NIV_window",
+        "NIV_rock",
+        "NIV_foliage2"
+      ],
+      "glb": "Exports/Environment/NIV/LO_ENV_NIV_000_Building_Habitat.glb",
+      "obj": "Exports/Environment/NIV/LO_ENV_NIV_000_Building_Habitat.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NIV_001_Building_Facility",
+      "category": "environment",
+      "slot": null,
+      "index": 1,
+      "biome_id": 1,
+      "label_ko": "행성 특화 시설",
+      "blender_object": "LO_ENV_NIV_001_Building_Facility",
+      "blender_mesh": "LO_ENV_NIV_001_Building_Facility",
+      "vertices": 792,
+      "editable_faces": 822,
+      "export_triangles": 1476,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -2.259999990463257,
+          -2.0900001525878906,
+          0.0
+        ],
+        [
+          2.259999990463257,
+          1.5750000476837158,
+          3.7300000190734863
+        ]
+      ],
+      "native_dimensions_m": [
+        4.519999980926514,
+        3.6650002002716064,
+        3.7300000190734863
+      ],
+      "material_slots": [
+        "NIV_metal",
+        "NIV_primary",
+        "NIV_secondary",
+        "NIV_glow",
+        "NIV_accent",
+        "NIV_window",
+        "NIV_rock",
+        "NIV_foliage2"
+      ],
+      "glb": "Exports/Environment/NIV/LO_ENV_NIV_001_Building_Facility.glb",
+      "obj": "Exports/Environment/NIV/LO_ENV_NIV_001_Building_Facility.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NIV_002_Tree_Canopy",
+      "category": "environment",
+      "slot": null,
+      "index": 2,
+      "biome_id": 1,
+      "label_ko": "수목/수직 생태 구조",
+      "blender_object": "LO_ENV_NIV_002_Tree_Canopy",
+      "blender_mesh": "LO_ENV_NIV_002_Tree_Canopy",
+      "vertices": 196,
+      "editable_faces": 187,
+      "export_triangles": 368,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.8999998569488525,
+          -0.7200000286102295,
+          -0.059999980032444
+        ],
+        [
+          0.8999999165534973,
+          0.7200000286102295,
+          2.549999952316284
+        ]
+      ],
+      "native_dimensions_m": [
+        1.7999997735023499,
+        1.440000057220459,
+        2.609999932348728
+      ],
+      "material_slots": [
+        "NIV_rock",
+        "NIV_foliage2",
+        "NIV_foliage"
+      ],
+      "glb": "Exports/Environment/NIV/LO_ENV_NIV_002_Tree_Canopy.glb",
+      "obj": "Exports/Environment/NIV/LO_ENV_NIV_002_Tree_Canopy.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NIV_003_Tree_Sapling",
+      "category": "environment",
+      "slot": null,
+      "index": 3,
+      "biome_id": 1,
+      "label_ko": "소형 수목/구조",
+      "blender_object": "LO_ENV_NIV_003_Tree_Sapling",
+      "blender_mesh": "LO_ENV_NIV_003_Tree_Sapling",
+      "vertices": 196,
+      "editable_faces": 187,
+      "export_triangles": 368,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5219998955726624,
+          -0.41760000586509705,
+          -0.03479998558759689
+        ],
+        [
+          0.5219999551773071,
+          0.41760000586509705,
+          1.4789999723434448
+        ]
+      ],
+      "native_dimensions_m": [
+        1.0439998507499695,
+        0.8352000117301941,
+        1.5137999579310417
+      ],
+      "material_slots": [
+        "NIV_rock",
+        "NIV_foliage2",
+        "NIV_foliage"
+      ],
+      "glb": "Exports/Environment/NIV/LO_ENV_NIV_003_Tree_Sapling.glb",
+      "obj": "Exports/Environment/NIV/LO_ENV_NIV_003_Tree_Sapling.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NIV_004_Grass_Clump",
+      "category": "environment",
+      "slot": null,
+      "index": 4,
+      "biome_id": 1,
+      "label_ko": "입체 풀/필라멘트 군집",
+      "blender_object": "LO_ENV_NIV_004_Grass_Clump",
+      "blender_mesh": "LO_ENV_NIV_004_Grass_Clump",
+      "vertices": 80,
+      "editable_faces": 56,
+      "export_triangles": 128,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5176587700843811,
+          -0.43530526757240295,
+          -0.039073362946510315
+        ],
+        [
+          0.507153332233429,
+          0.5985332131385803,
+          0.640479564666748
+        ]
+      ],
+      "native_dimensions_m": [
+        1.02481210231781,
+        1.0338384807109833,
+        0.6795529276132584
+      ],
+      "material_slots": [
+        "NIV_foliage2",
+        "NIV_foliage"
+      ],
+      "glb": "Exports/Environment/NIV/LO_ENV_NIV_004_Grass_Clump.glb",
+      "obj": "Exports/Environment/NIV/LO_ENV_NIV_004_Grass_Clump.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NIV_005_Shrub_Cluster",
+      "category": "environment",
+      "slot": null,
+      "index": 5,
+      "biome_id": 1,
+      "label_ko": "관목/군체",
+      "blender_object": "LO_ENV_NIV_005_Shrub_Cluster",
+      "blender_mesh": "LO_ENV_NIV_005_Shrub_Cluster",
+      "vertices": 110,
+      "editable_faces": 77,
+      "export_triangles": 176,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5177402496337891,
+          -0.4353402554988861,
+          -0.031787216663360596
+        ],
+        [
+          0.5642623901367188,
+          0.598598062992096,
+          0.8643782734870911
+        ]
+      ],
+      "native_dimensions_m": [
+        1.0820026397705078,
+        1.033938318490982,
+        0.8961654901504517
+      ],
+      "material_slots": [
+        "NIV_foliage2",
+        "NIV_foliage"
+      ],
+      "glb": "Exports/Environment/NIV/LO_ENV_NIV_005_Shrub_Cluster.glb",
+      "obj": "Exports/Environment/NIV/LO_ENV_NIV_005_Shrub_Cluster.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NIV_006_Rock_Boulder",
+      "category": "environment",
+      "slot": null,
+      "index": 6,
+      "biome_id": 1,
+      "label_ko": "대형 바위/잔해",
+      "blender_object": "LO_ENV_NIV_006_Rock_Boulder",
+      "blender_mesh": "LO_ENV_NIV_006_Rock_Boulder",
+      "vertices": 53,
+      "editable_faces": 63,
+      "export_triangles": 98,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.6986297965049744,
+          -0.6201937198638916,
+          -0.11279025673866272
+        ],
+        [
+          0.6799174547195435,
+          0.5758616328239441,
+          0.8119654655456543
+        ]
+      ],
+      "native_dimensions_m": [
+        1.3785472512245178,
+        1.1960553526878357,
+        0.924755722284317
+      ],
+      "material_slots": [
+        "NIV_rock",
+        "NIV_foliage2"
+      ],
+      "glb": "Exports/Environment/NIV/LO_ENV_NIV_006_Rock_Boulder.glb",
+      "obj": "Exports/Environment/NIV/LO_ENV_NIV_006_Rock_Boulder.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NIV_007_Rock_Cluster",
+      "category": "environment",
+      "slot": null,
+      "index": 7,
+      "biome_id": 1,
+      "label_ko": "소형 바위/잔해 군집",
+      "blender_object": "LO_ENV_NIV_007_Rock_Cluster",
+      "blender_mesh": "LO_ENV_NIV_007_Rock_Cluster",
+      "vertices": 212,
+      "editable_faces": 252,
+      "export_triangles": 392,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.825447142124176,
+          -0.7339202761650085,
+          -0.07155510783195496
+        ],
+        [
+          0.7934610843658447,
+          0.7870335578918457,
+          0.5151178240776062
+        ]
+      ],
+      "native_dimensions_m": [
+        1.6189082264900208,
+        1.5209538340568542,
+        0.5866729319095612
+      ],
+      "material_slots": [
+        "NIV_rock",
+        "NIV_foliage2"
+      ],
+      "glb": "Exports/Environment/NIV/LO_ENV_NIV_007_Rock_Cluster.glb",
+      "obj": "Exports/Environment/NIV/LO_ENV_NIV_007_Rock_Cluster.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NIV_008_Resource_Node",
+      "category": "environment",
+      "slot": null,
+      "index": 8,
+      "biome_id": 1,
+      "label_ko": "자원 결정 노드",
+      "blender_object": "LO_ENV_NIV_008_Resource_Node",
+      "blender_mesh": "LO_ENV_NIV_008_Resource_Node",
+      "vertices": 262,
+      "editable_faces": 287,
+      "export_triangles": 472,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.825447142124176,
+          -0.7339202761650085,
+          -0.07155510783195496
+        ],
+        [
+          0.7934610843658447,
+          0.7870335578918457,
+          1.1704713106155396
+        ]
+      ],
+      "native_dimensions_m": [
+        1.6189082264900208,
+        1.5209538340568542,
+        1.2420264184474945
+      ],
+      "material_slots": [
+        "NIV_rock",
+        "NIV_foliage2",
+        "NIV_glow"
+      ],
+      "glb": "Exports/Environment/NIV/LO_ENV_NIV_008_Resource_Node.glb",
+      "obj": "Exports/Environment/NIV/LO_ENV_NIV_008_Resource_Node.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NIV_009_Ruin_Pillar",
+      "category": "environment",
+      "slot": null,
+      "index": 9,
+      "biome_id": 1,
+      "label_ko": "조절망 유적 기둥",
+      "blender_object": "LO_ENV_NIV_009_Ruin_Pillar",
+      "blender_mesh": "LO_ENV_NIV_009_Ruin_Pillar",
+      "vertices": 100,
+      "editable_faces": 90,
+      "export_triangles": 184,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.484974205493927,
+          -0.5600000023841858,
+          -2.2351741790771484e-08
+        ],
+        [
+          0.484974205493927,
+          0.5600000023841858,
+          2.009999990463257
+        ]
+      ],
+      "native_dimensions_m": [
+        0.969948410987854,
+        1.1200000047683716,
+        2.0100000128149986
+      ],
+      "material_slots": [
+        "NIV_metal",
+        "NIV_rock",
+        "NIV_glow",
+        "NIV_accent"
+      ],
+      "glb": "Exports/Environment/NIV/LO_ENV_NIV_009_Ruin_Pillar.glb",
+      "obj": "Exports/Environment/NIV/LO_ENV_NIV_009_Ruin_Pillar.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NIV_010_Ground_Tile",
+      "category": "environment",
+      "slot": null,
+      "index": 10,
+      "biome_id": 1,
+      "label_ko": "지면 조립 타일",
+      "blender_object": "LO_ENV_NIV_010_Ground_Tile",
+      "blender_mesh": "LO_ENV_NIV_010_Ground_Tile",
+      "vertices": 24,
+      "editable_faces": 26,
+      "export_triangles": 44,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -6.0,
+          -5.0,
+          -0.23999999463558197
+        ],
+        [
+          6.0,
+          5.0,
+          0.0
+        ]
+      ],
+      "native_dimensions_m": [
+        12.0,
+        10.0,
+        0.23999999463558197
+      ],
+      "material_slots": [
+        "NIV_ground"
+      ],
+      "glb": "Exports/Environment/NIV/LO_ENV_NIV_010_Ground_Tile.glb",
+      "obj": "Exports/Environment/NIV/LO_ENV_NIV_010_Ground_Tile.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NIV_011_Prop_Beacon",
+      "category": "environment",
+      "slot": null,
+      "index": 11,
+      "biome_id": 1,
+      "label_ko": "행성 표지 장치",
+      "blender_object": "LO_ENV_NIV_011_Prop_Beacon",
+      "blender_mesh": "LO_ENV_NIV_011_Prop_Beacon",
+      "vertices": 98,
+      "editable_faces": 94,
+      "export_triangles": 180,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.27000001072883606,
+          -0.27000001072883606,
+          -1.4901161193847656e-08
+        ],
+        [
+          0.27000001072883606,
+          0.27000001072883606,
+          1.309999942779541
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5400000214576721,
+        0.5400000214576721,
+        1.3099999576807022
+      ],
+      "material_slots": [
+        "NIV_metal",
+        "NIV_secondary",
+        "NIV_glow",
+        "NIV_accent"
+      ],
+      "glb": "Exports/Environment/NIV/LO_ENV_NIV_011_Prop_Beacon.glb",
+      "obj": "Exports/Environment/NIV/LO_ENV_NIV_011_Prop_Beacon.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_SOL_000_Building_Habitat",
+      "category": "environment",
+      "slot": null,
+      "index": 0,
+      "biome_id": 2,
+      "label_ko": "주거 모듈",
+      "blender_object": "LO_ENV_SOL_000_Building_Habitat",
+      "blender_mesh": "LO_ENV_SOL_000_Building_Habitat",
+      "vertices": 600,
+      "editable_faces": 640,
+      "export_triangles": 1096,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.7000000476837158,
+          -1.8899999856948853,
+          0.0
+        ],
+        [
+          1.7000000476837158,
+          1.375,
+          3.125
+        ]
+      ],
+      "native_dimensions_m": [
+        3.4000000953674316,
+        3.2649999856948853,
+        3.125
+      ],
+      "material_slots": [
+        "SOL_metal",
+        "SOL_primary",
+        "SOL_secondary",
+        "SOL_glow",
+        "SOL_accent",
+        "SOL_window",
+        "SOL_rock"
+      ],
+      "glb": "Exports/Environment/SOL/LO_ENV_SOL_000_Building_Habitat.glb",
+      "obj": "Exports/Environment/SOL/LO_ENV_SOL_000_Building_Habitat.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_SOL_001_Building_Facility",
+      "category": "environment",
+      "slot": null,
+      "index": 1,
+      "biome_id": 2,
+      "label_ko": "행성 특화 시설",
+      "blender_object": "LO_ENV_SOL_001_Building_Facility",
+      "blender_mesh": "LO_ENV_SOL_001_Building_Facility",
+      "vertices": 654,
+      "editable_faces": 696,
+      "export_triangles": 1196,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -2.1500000953674316,
+          -2.0900001525878906,
+          0.0
+        ],
+        [
+          2.1500000953674316,
+          1.5750000476837158,
+          4.150000095367432
+        ]
+      ],
+      "native_dimensions_m": [
+        4.300000190734863,
+        3.6650002002716064,
+        4.150000095367432
+      ],
+      "material_slots": [
+        "SOL_metal",
+        "SOL_primary",
+        "SOL_secondary",
+        "SOL_glow",
+        "SOL_accent",
+        "SOL_window",
+        "SOL_rock"
+      ],
+      "glb": "Exports/Environment/SOL/LO_ENV_SOL_001_Building_Facility.glb",
+      "obj": "Exports/Environment/SOL/LO_ENV_SOL_001_Building_Facility.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_SOL_002_Tree_Canopy",
+      "category": "environment",
+      "slot": null,
+      "index": 2,
+      "biome_id": 2,
+      "label_ko": "수목/수직 생태 구조",
+      "blender_object": "LO_ENV_SOL_002_Tree_Canopy",
+      "blender_mesh": "LO_ENV_SOL_002_Tree_Canopy",
+      "vertices": 206,
+      "editable_faces": 161,
+      "export_triangles": 344,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.9127193093299866,
+          -1.019400715827942,
+          -0.005198240280151367
+        ],
+        [
+          1.1675281524658203,
+          1.1771960258483887,
+          2.4511842727661133
+        ]
+      ],
+      "native_dimensions_m": [
+        2.080247461795807,
+        2.1965967416763306,
+        2.4563825130462646
+      ],
+      "material_slots": [
+        "SOL_secondary",
+        "SOL_foliage2",
+        "SOL_foliage"
+      ],
+      "glb": "Exports/Environment/SOL/LO_ENV_SOL_002_Tree_Canopy.glb",
+      "obj": "Exports/Environment/SOL/LO_ENV_SOL_002_Tree_Canopy.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_SOL_003_Tree_Sapling",
+      "category": "environment",
+      "slot": null,
+      "index": 3,
+      "biome_id": 2,
+      "label_ko": "소형 수목/구조",
+      "blender_object": "LO_ENV_SOL_003_Tree_Sapling",
+      "blender_mesh": "LO_ENV_SOL_003_Tree_Sapling",
+      "vertices": 206,
+      "editable_faces": 161,
+      "export_triangles": 344,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5293771624565125,
+          -0.5912523865699768,
+          -0.003014979185536504
+        ],
+        [
+          0.6771662831306458,
+          0.6827736496925354,
+          1.4216868877410889
+        ]
+      ],
+      "native_dimensions_m": [
+        1.2065434455871582,
+        1.2740260362625122,
+        1.4247018669266254
+      ],
+      "material_slots": [
+        "SOL_secondary",
+        "SOL_foliage2",
+        "SOL_foliage"
+      ],
+      "glb": "Exports/Environment/SOL/LO_ENV_SOL_003_Tree_Sapling.glb",
+      "obj": "Exports/Environment/SOL/LO_ENV_SOL_003_Tree_Sapling.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_SOL_004_Grass_Clump",
+      "category": "environment",
+      "slot": null,
+      "index": 4,
+      "biome_id": 2,
+      "label_ko": "입체 풀/필라멘트 군집",
+      "blender_object": "LO_ENV_SOL_004_Grass_Clump",
+      "blender_mesh": "LO_ENV_SOL_004_Grass_Clump",
+      "vertices": 96,
+      "editable_faces": 80,
+      "export_triangles": 160,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5169610977172852,
+          -0.43454599380493164,
+          -0.0001862524077296257
+        ],
+        [
+          0.5071366429328918,
+          0.5985345840454102,
+          0.6403651237487793
+        ]
+      ],
+      "native_dimensions_m": [
+        1.024097740650177,
+        1.0330805778503418,
+        0.6405513761565089
+      ],
+      "material_slots": [
+        "SOL_foliage2",
+        "SOL_foliage"
+      ],
+      "glb": "Exports/Environment/SOL/LO_ENV_SOL_004_Grass_Clump.glb",
+      "obj": "Exports/Environment/SOL/LO_ENV_SOL_004_Grass_Clump.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_SOL_005_Shrub_Cluster",
+      "category": "environment",
+      "slot": null,
+      "index": 5,
+      "biome_id": 2,
+      "label_ko": "관목/군체",
+      "blender_object": "LO_ENV_SOL_005_Shrub_Cluster",
+      "blender_mesh": "LO_ENV_SOL_005_Shrub_Cluster",
+      "vertices": 132,
+      "editable_faces": 110,
+      "export_triangles": 220,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5169610977172852,
+          -0.43454599380493164,
+          0.0013929186388850212
+        ],
+        [
+          0.5644637942314148,
+          0.5985987186431885,
+          0.8642920851707458
+        ]
+      ],
+      "native_dimensions_m": [
+        1.0814248919487,
+        1.0331447124481201,
+        0.8628991665318608
+      ],
+      "material_slots": [
+        "SOL_foliage2",
+        "SOL_foliage"
+      ],
+      "glb": "Exports/Environment/SOL/LO_ENV_SOL_005_Shrub_Cluster.glb",
+      "obj": "Exports/Environment/SOL/LO_ENV_SOL_005_Shrub_Cluster.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_SOL_006_Rock_Boulder",
+      "category": "environment",
+      "slot": null,
+      "index": 6,
+      "biome_id": 2,
+      "label_ko": "대형 바위/잔해",
+      "blender_object": "LO_ENV_SOL_006_Rock_Boulder",
+      "blender_mesh": "LO_ENV_SOL_006_Rock_Boulder",
+      "vertices": 30,
+      "editable_faces": 35,
+      "export_triangles": 56,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.6590069532394409,
+          -0.632355809211731,
+          -0.11279025673866272
+        ],
+        [
+          0.7406733632087708,
+          0.6163301467895508,
+          0.8119654655456543
+        ]
+      ],
+      "native_dimensions_m": [
+        1.3996803164482117,
+        1.2486859560012817,
+        0.924755722284317
+      ],
+      "material_slots": [
+        "SOL_rock"
+      ],
+      "glb": "Exports/Environment/SOL/LO_ENV_SOL_006_Rock_Boulder.glb",
+      "obj": "Exports/Environment/SOL/LO_ENV_SOL_006_Rock_Boulder.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_SOL_007_Rock_Cluster",
+      "category": "environment",
+      "slot": null,
+      "index": 7,
+      "biome_id": 2,
+      "label_ko": "소형 바위/잔해 군집",
+      "blender_object": "LO_ENV_SOL_007_Rock_Cluster",
+      "blender_mesh": "LO_ENV_SOL_007_Rock_Cluster",
+      "vertices": 120,
+      "editable_faces": 140,
+      "export_triangles": 224,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.7700503468513489,
+          -0.7833526730537415,
+          -0.07155510783195496
+        ],
+        [
+          0.8456905484199524,
+          0.7442528009414673,
+          0.5151178240776062
+        ]
+      ],
+      "native_dimensions_m": [
+        1.6157408952713013,
+        1.5276054739952087,
+        0.5866729319095612
+      ],
+      "material_slots": [
+        "SOL_rock"
+      ],
+      "glb": "Exports/Environment/SOL/LO_ENV_SOL_007_Rock_Cluster.glb",
+      "obj": "Exports/Environment/SOL/LO_ENV_SOL_007_Rock_Cluster.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_SOL_008_Resource_Node",
+      "category": "environment",
+      "slot": null,
+      "index": 8,
+      "biome_id": 2,
+      "label_ko": "자원 결정 노드",
+      "blender_object": "LO_ENV_SOL_008_Resource_Node",
+      "blender_mesh": "LO_ENV_SOL_008_Resource_Node",
+      "vertices": 170,
+      "editable_faces": 175,
+      "export_triangles": 304,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.7700503468513489,
+          -0.7833526730537415,
+          -0.07155510783195496
+        ],
+        [
+          0.8456905484199524,
+          0.7442528009414673,
+          1.1704713106155396
+        ]
+      ],
+      "native_dimensions_m": [
+        1.6157408952713013,
+        1.5276054739952087,
+        1.2420264184474945
+      ],
+      "material_slots": [
+        "SOL_rock",
+        "SOL_glow"
+      ],
+      "glb": "Exports/Environment/SOL/LO_ENV_SOL_008_Resource_Node.glb",
+      "obj": "Exports/Environment/SOL/LO_ENV_SOL_008_Resource_Node.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_SOL_009_Ruin_Pillar",
+      "category": "environment",
+      "slot": null,
+      "index": 9,
+      "biome_id": 2,
+      "label_ko": "조절망 유적 기둥",
+      "blender_object": "LO_ENV_SOL_009_Ruin_Pillar",
+      "blender_mesh": "LO_ENV_SOL_009_Ruin_Pillar",
+      "vertices": 100,
+      "editable_faces": 90,
+      "export_triangles": 184,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.484974205493927,
+          -0.5600000023841858,
+          -2.2351741790771484e-08
+        ],
+        [
+          0.484974205493927,
+          0.5600000023841858,
+          2.009999990463257
+        ]
+      ],
+      "native_dimensions_m": [
+        0.969948410987854,
+        1.1200000047683716,
+        2.0100000128149986
+      ],
+      "material_slots": [
+        "SOL_metal",
+        "SOL_rock",
+        "SOL_glow",
+        "SOL_accent"
+      ],
+      "glb": "Exports/Environment/SOL/LO_ENV_SOL_009_Ruin_Pillar.glb",
+      "obj": "Exports/Environment/SOL/LO_ENV_SOL_009_Ruin_Pillar.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_SOL_010_Ground_Tile",
+      "category": "environment",
+      "slot": null,
+      "index": 10,
+      "biome_id": 2,
+      "label_ko": "지면 조립 타일",
+      "blender_object": "LO_ENV_SOL_010_Ground_Tile",
+      "blender_mesh": "LO_ENV_SOL_010_Ground_Tile",
+      "vertices": 24,
+      "editable_faces": 26,
+      "export_triangles": 44,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -6.0,
+          -5.0,
+          -0.23999999463558197
+        ],
+        [
+          6.0,
+          5.0,
+          0.0
+        ]
+      ],
+      "native_dimensions_m": [
+        12.0,
+        10.0,
+        0.23999999463558197
+      ],
+      "material_slots": [
+        "SOL_ground"
+      ],
+      "glb": "Exports/Environment/SOL/LO_ENV_SOL_010_Ground_Tile.glb",
+      "obj": "Exports/Environment/SOL/LO_ENV_SOL_010_Ground_Tile.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_SOL_011_Prop_Beacon",
+      "category": "environment",
+      "slot": null,
+      "index": 11,
+      "biome_id": 2,
+      "label_ko": "행성 표지 장치",
+      "blender_object": "LO_ENV_SOL_011_Prop_Beacon",
+      "blender_mesh": "LO_ENV_SOL_011_Prop_Beacon",
+      "vertices": 98,
+      "editable_faces": 94,
+      "export_triangles": 180,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.27000001072883606,
+          -0.27000001072883606,
+          -1.4901161193847656e-08
+        ],
+        [
+          0.27000001072883606,
+          0.27000001072883606,
+          1.309999942779541
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5400000214576721,
+        0.5400000214576721,
+        1.3099999576807022
+      ],
+      "material_slots": [
+        "SOL_metal",
+        "SOL_secondary",
+        "SOL_glow",
+        "SOL_accent"
+      ],
+      "glb": "Exports/Environment/SOL/LO_ENV_SOL_011_Prop_Beacon.glb",
+      "obj": "Exports/Environment/SOL/LO_ENV_SOL_011_Prop_Beacon.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_MYC_000_Building_Habitat",
+      "category": "environment",
+      "slot": null,
+      "index": 0,
+      "biome_id": 3,
+      "label_ko": "주거 모듈",
+      "blender_object": "LO_ENV_MYC_000_Building_Habitat",
+      "blender_mesh": "LO_ENV_MYC_000_Building_Habitat",
+      "vertices": 896,
+      "editable_faces": 938,
+      "export_triangles": 1668,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.649999976158142,
+          -2.1610000133514404,
+          0.0
+        ],
+        [
+          1.649999976158142,
+          1.375,
+          3.2699999809265137
+        ]
+      ],
+      "native_dimensions_m": [
+        3.299999952316284,
+        3.5360000133514404,
+        3.2699999809265137
+      ],
+      "material_slots": [
+        "MYC_metal",
+        "MYC_primary",
+        "MYC_secondary",
+        "MYC_glow",
+        "MYC_accent",
+        "MYC_window",
+        "MYC_rock"
+      ],
+      "glb": "Exports/Environment/MYC/LO_ENV_MYC_000_Building_Habitat.glb",
+      "obj": "Exports/Environment/MYC/LO_ENV_MYC_000_Building_Habitat.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_MYC_001_Building_Facility",
+      "category": "environment",
+      "slot": null,
+      "index": 1,
+      "biome_id": 3,
+      "label_ko": "행성 특화 시설",
+      "blender_object": "LO_ENV_MYC_001_Building_Facility",
+      "blender_mesh": "LO_ENV_MYC_001_Building_Facility",
+      "vertices": 1000,
+      "editable_faces": 1058,
+      "export_triangles": 1868,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -2.0999999046325684,
+          -2.3610000610351562,
+          0.0
+        ],
+        [
+          2.0999999046325684,
+          1.5750000476837158,
+          3.2699999809265137
+        ]
+      ],
+      "native_dimensions_m": [
+        4.199999809265137,
+        3.936000108718872,
+        3.2699999809265137
+      ],
+      "material_slots": [
+        "MYC_metal",
+        "MYC_primary",
+        "MYC_secondary",
+        "MYC_glow",
+        "MYC_accent",
+        "MYC_window",
+        "MYC_rock",
+        "MYC_foliage"
+      ],
+      "glb": "Exports/Environment/MYC/LO_ENV_MYC_001_Building_Facility.glb",
+      "obj": "Exports/Environment/MYC/LO_ENV_MYC_001_Building_Facility.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_MYC_002_Tree_Canopy",
+      "category": "environment",
+      "slot": null,
+      "index": 2,
+      "biome_id": 3,
+      "label_ko": "수목/수직 생태 구조",
+      "blender_object": "LO_ENV_MYC_002_Tree_Canopy",
+      "blender_mesh": "LO_ENV_MYC_002_Tree_Canopy",
+      "vertices": 559,
+      "editable_faces": 568,
+      "export_triangles": 972,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.1200000047683716,
+          -1.2000000476837158,
+          -0.00752568244934082
+        ],
+        [
+          1.5499999523162842,
+          1.2000000476837158,
+          2.8500001430511475
+        ]
+      ],
+      "native_dimensions_m": [
+        2.6699999570846558,
+        2.4000000953674316,
+        2.8575258255004883
+      ],
+      "material_slots": [
+        "MYC_foliage2",
+        "MYC_glow",
+        "MYC_foliage"
+      ],
+      "glb": "Exports/Environment/MYC/LO_ENV_MYC_002_Tree_Canopy.glb",
+      "obj": "Exports/Environment/MYC/LO_ENV_MYC_002_Tree_Canopy.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_MYC_003_Tree_Sapling",
+      "category": "environment",
+      "slot": null,
+      "index": 3,
+      "biome_id": 3,
+      "label_ko": "소형 수목/구조",
+      "blender_object": "LO_ENV_MYC_003_Tree_Sapling",
+      "blender_mesh": "LO_ENV_MYC_003_Tree_Sapling",
+      "vertices": 559,
+      "editable_faces": 568,
+      "export_triangles": 972,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.6495999693870544,
+          -0.6959999799728394,
+          -0.004364895634353161
+        ],
+        [
+          0.8989999294281006,
+          0.6959999799728394,
+          1.652999997138977
+        ]
+      ],
+      "native_dimensions_m": [
+        1.548599898815155,
+        1.3919999599456787,
+        1.6573648927733302
+      ],
+      "material_slots": [
+        "MYC_foliage2",
+        "MYC_glow",
+        "MYC_foliage"
+      ],
+      "glb": "Exports/Environment/MYC/LO_ENV_MYC_003_Tree_Sapling.glb",
+      "obj": "Exports/Environment/MYC/LO_ENV_MYC_003_Tree_Sapling.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_MYC_004_Grass_Clump",
+      "category": "environment",
+      "slot": null,
+      "index": 4,
+      "biome_id": 3,
+      "label_ko": "입체 풀/필라멘트 군집",
+      "blender_object": "LO_ENV_MYC_004_Grass_Clump",
+      "blender_mesh": "LO_ENV_MYC_004_Grass_Clump",
+      "vertices": 96,
+      "editable_faces": 80,
+      "export_triangles": 160,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5169610977172852,
+          -0.43454599380493164,
+          -0.0001862524077296257
+        ],
+        [
+          0.5071366429328918,
+          0.5985345840454102,
+          0.6403651237487793
+        ]
+      ],
+      "native_dimensions_m": [
+        1.024097740650177,
+        1.0330805778503418,
+        0.6405513761565089
+      ],
+      "material_slots": [
+        "MYC_foliage2",
+        "MYC_foliage"
+      ],
+      "glb": "Exports/Environment/MYC/LO_ENV_MYC_004_Grass_Clump.glb",
+      "obj": "Exports/Environment/MYC/LO_ENV_MYC_004_Grass_Clump.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_MYC_005_Shrub_Cluster",
+      "category": "environment",
+      "slot": null,
+      "index": 5,
+      "biome_id": 3,
+      "label_ko": "관목/군체",
+      "blender_object": "LO_ENV_MYC_005_Shrub_Cluster",
+      "blender_mesh": "LO_ENV_MYC_005_Shrub_Cluster",
+      "vertices": 228,
+      "editable_faces": 240,
+      "export_triangles": 408,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.6632626056671143,
+          -0.5792138576507568,
+          0.0
+        ],
+        [
+          0.6699999570846558,
+          0.6683124303817749,
+          0.6200000047683716
+        ]
+      ],
+      "native_dimensions_m": [
+        1.33326256275177,
+        1.2475262880325317,
+        0.6200000047683716
+      ],
+      "material_slots": [
+        "MYC_foliage2",
+        "MYC_glow",
+        "MYC_foliage"
+      ],
+      "glb": "Exports/Environment/MYC/LO_ENV_MYC_005_Shrub_Cluster.glb",
+      "obj": "Exports/Environment/MYC/LO_ENV_MYC_005_Shrub_Cluster.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_MYC_006_Rock_Boulder",
+      "category": "environment",
+      "slot": null,
+      "index": 6,
+      "biome_id": 3,
+      "label_ko": "대형 바위/잔해",
+      "blender_object": "LO_ENV_MYC_006_Rock_Boulder",
+      "blender_mesh": "LO_ENV_MYC_006_Rock_Boulder",
+      "vertices": 30,
+      "editable_faces": 35,
+      "export_triangles": 56,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.7201457023620605,
+          -0.6078310012817383,
+          -0.11279025673866272
+        ],
+        [
+          0.7632614374160767,
+          0.5799832344055176,
+          0.8119654655456543
+        ]
+      ],
+      "native_dimensions_m": [
+        1.4834071397781372,
+        1.1878142356872559,
+        0.924755722284317
+      ],
+      "material_slots": [
+        "MYC_rock"
+      ],
+      "glb": "Exports/Environment/MYC/LO_ENV_MYC_006_Rock_Boulder.glb",
+      "obj": "Exports/Environment/MYC/LO_ENV_MYC_006_Rock_Boulder.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_MYC_007_Rock_Cluster",
+      "category": "environment",
+      "slot": null,
+      "index": 7,
+      "biome_id": 3,
+      "label_ko": "소형 바위/잔해 군집",
+      "blender_object": "LO_ENV_MYC_007_Rock_Cluster",
+      "blender_mesh": "LO_ENV_MYC_007_Rock_Cluster",
+      "vertices": 120,
+      "editable_faces": 140,
+      "export_triangles": 224,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.7768135666847229,
+          -0.7523230910301208,
+          -0.07155510783195496
+        ],
+        [
+          0.8714812397956848,
+          0.7639610767364502,
+          0.5151178240776062
+        ]
+      ],
+      "native_dimensions_m": [
+        1.6482948064804077,
+        1.516284167766571,
+        0.5866729319095612
+      ],
+      "material_slots": [
+        "MYC_rock"
+      ],
+      "glb": "Exports/Environment/MYC/LO_ENV_MYC_007_Rock_Cluster.glb",
+      "obj": "Exports/Environment/MYC/LO_ENV_MYC_007_Rock_Cluster.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_MYC_008_Resource_Node",
+      "category": "environment",
+      "slot": null,
+      "index": 8,
+      "biome_id": 3,
+      "label_ko": "자원 결정 노드",
+      "blender_object": "LO_ENV_MYC_008_Resource_Node",
+      "blender_mesh": "LO_ENV_MYC_008_Resource_Node",
+      "vertices": 170,
+      "editable_faces": 175,
+      "export_triangles": 304,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.7768135666847229,
+          -0.7523230910301208,
+          -0.07155510783195496
+        ],
+        [
+          0.8714812397956848,
+          0.7639610767364502,
+          1.1704713106155396
+        ]
+      ],
+      "native_dimensions_m": [
+        1.6482948064804077,
+        1.516284167766571,
+        1.2420264184474945
+      ],
+      "material_slots": [
+        "MYC_rock",
+        "MYC_glow"
+      ],
+      "glb": "Exports/Environment/MYC/LO_ENV_MYC_008_Resource_Node.glb",
+      "obj": "Exports/Environment/MYC/LO_ENV_MYC_008_Resource_Node.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_MYC_009_Ruin_Pillar",
+      "category": "environment",
+      "slot": null,
+      "index": 9,
+      "biome_id": 3,
+      "label_ko": "조절망 유적 기둥",
+      "blender_object": "LO_ENV_MYC_009_Ruin_Pillar",
+      "blender_mesh": "LO_ENV_MYC_009_Ruin_Pillar",
+      "vertices": 100,
+      "editable_faces": 90,
+      "export_triangles": 184,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.484974205493927,
+          -0.5600000023841858,
+          -2.2351741790771484e-08
+        ],
+        [
+          0.484974205493927,
+          0.5600000023841858,
+          2.009999990463257
+        ]
+      ],
+      "native_dimensions_m": [
+        0.969948410987854,
+        1.1200000047683716,
+        2.0100000128149986
+      ],
+      "material_slots": [
+        "MYC_metal",
+        "MYC_rock",
+        "MYC_glow",
+        "MYC_accent"
+      ],
+      "glb": "Exports/Environment/MYC/LO_ENV_MYC_009_Ruin_Pillar.glb",
+      "obj": "Exports/Environment/MYC/LO_ENV_MYC_009_Ruin_Pillar.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_MYC_010_Ground_Tile",
+      "category": "environment",
+      "slot": null,
+      "index": 10,
+      "biome_id": 3,
+      "label_ko": "지면 조립 타일",
+      "blender_object": "LO_ENV_MYC_010_Ground_Tile",
+      "blender_mesh": "LO_ENV_MYC_010_Ground_Tile",
+      "vertices": 24,
+      "editable_faces": 26,
+      "export_triangles": 44,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -6.0,
+          -5.0,
+          -0.23999999463558197
+        ],
+        [
+          6.0,
+          5.0,
+          0.0
+        ]
+      ],
+      "native_dimensions_m": [
+        12.0,
+        10.0,
+        0.23999999463558197
+      ],
+      "material_slots": [
+        "MYC_ground"
+      ],
+      "glb": "Exports/Environment/MYC/LO_ENV_MYC_010_Ground_Tile.glb",
+      "obj": "Exports/Environment/MYC/LO_ENV_MYC_010_Ground_Tile.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_MYC_011_Prop_Beacon",
+      "category": "environment",
+      "slot": null,
+      "index": 11,
+      "biome_id": 3,
+      "label_ko": "행성 표지 장치",
+      "blender_object": "LO_ENV_MYC_011_Prop_Beacon",
+      "blender_mesh": "LO_ENV_MYC_011_Prop_Beacon",
+      "vertices": 98,
+      "editable_faces": 94,
+      "export_triangles": 180,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.27000001072883606,
+          -0.27000001072883606,
+          -1.4901161193847656e-08
+        ],
+        [
+          0.27000001072883606,
+          0.27000001072883606,
+          1.309999942779541
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5400000214576721,
+        0.5400000214576721,
+        1.3099999576807022
+      ],
+      "material_slots": [
+        "MYC_metal",
+        "MYC_secondary",
+        "MYC_glow",
+        "MYC_accent"
+      ],
+      "glb": "Exports/Environment/MYC/LO_ENV_MYC_011_Prop_Beacon.glb",
+      "obj": "Exports/Environment/MYC/LO_ENV_MYC_011_Prop_Beacon.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_ORB_000_Building_Habitat",
+      "category": "environment",
+      "slot": null,
+      "index": 0,
+      "biome_id": 4,
+      "label_ko": "주거 모듈",
+      "blender_object": "LO_ENV_ORB_000_Building_Habitat",
+      "blender_mesh": "LO_ENV_ORB_000_Building_Habitat",
+      "vertices": 648,
+      "editable_faces": 702,
+      "export_triangles": 1188,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.649999976158142,
+          -1.8899999856948853,
+          0.0
+        ],
+        [
+          1.649999976158142,
+          1.375,
+          3.122499942779541
+        ]
+      ],
+      "native_dimensions_m": [
+        3.299999952316284,
+        3.2649999856948853,
+        3.122499942779541
+      ],
+      "material_slots": [
+        "ORB_metal",
+        "ORB_primary",
+        "ORB_secondary",
+        "ORB_glow",
+        "ORB_accent",
+        "ORB_window",
+        "ORB_rock"
+      ],
+      "glb": "Exports/Environment/ORB/LO_ENV_ORB_000_Building_Habitat.glb",
+      "obj": "Exports/Environment/ORB/LO_ENV_ORB_000_Building_Habitat.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_ORB_001_Building_Facility",
+      "category": "environment",
+      "slot": null,
+      "index": 1,
+      "biome_id": 4,
+      "label_ko": "행성 특화 시설",
+      "blender_object": "LO_ENV_ORB_001_Building_Facility",
+      "blender_mesh": "LO_ENV_ORB_001_Building_Facility",
+      "vertices": 720,
+      "editable_faces": 776,
+      "export_triangles": 1328,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -2.0999999046325684,
+          -2.0900001525878906,
+          0.0
+        ],
+        [
+          2.0999999046325684,
+          1.5750000476837158,
+          4.369999885559082
+        ]
+      ],
+      "native_dimensions_m": [
+        4.199999809265137,
+        3.6650002002716064,
+        4.369999885559082
+      ],
+      "material_slots": [
+        "ORB_metal",
+        "ORB_primary",
+        "ORB_secondary",
+        "ORB_glow",
+        "ORB_accent",
+        "ORB_window",
+        "ORB_rock"
+      ],
+      "glb": "Exports/Environment/ORB/LO_ENV_ORB_001_Building_Facility.glb",
+      "obj": "Exports/Environment/ORB/LO_ENV_ORB_001_Building_Facility.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_ORB_002_Tree_Canopy",
+      "category": "environment",
+      "slot": null,
+      "index": 2,
+      "biome_id": 4,
+      "label_ko": "수목/수직 생태 구조",
+      "blender_object": "LO_ENV_ORB_002_Tree_Canopy",
+      "blender_mesh": "LO_ENV_ORB_002_Tree_Canopy",
+      "vertices": 408,
+      "editable_faces": 402,
+      "export_triangles": 732,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.0449999570846558,
+          -0.4000000059604645,
+          0.0
+        ],
+        [
+          1.0449999570846558,
+          0.4000000059604645,
+          3.430000066757202
+        ]
+      ],
+      "native_dimensions_m": [
+        2.0899999141693115,
+        0.800000011920929,
+        3.430000066757202
+      ],
+      "material_slots": [
+        "ORB_metal",
+        "ORB_secondary",
+        "ORB_foliage",
+        "ORB_glow"
+      ],
+      "glb": "Exports/Environment/ORB/LO_ENV_ORB_002_Tree_Canopy.glb",
+      "obj": "Exports/Environment/ORB/LO_ENV_ORB_002_Tree_Canopy.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_ORB_003_Tree_Sapling",
+      "category": "environment",
+      "slot": null,
+      "index": 3,
+      "biome_id": 4,
+      "label_ko": "소형 수목/구조",
+      "blender_object": "LO_ENV_ORB_003_Tree_Sapling",
+      "blender_mesh": "LO_ENV_ORB_003_Tree_Sapling",
+      "vertices": 408,
+      "editable_faces": 402,
+      "export_triangles": 732,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.6060999631881714,
+          -0.23199999332427979,
+          0.0
+        ],
+        [
+          0.6060999631881714,
+          0.23199999332427979,
+          1.989400029182434
+        ]
+      ],
+      "native_dimensions_m": [
+        1.2121999263763428,
+        0.46399998664855957,
+        1.989400029182434
+      ],
+      "material_slots": [
+        "ORB_metal",
+        "ORB_secondary",
+        "ORB_foliage",
+        "ORB_glow"
+      ],
+      "glb": "Exports/Environment/ORB/LO_ENV_ORB_003_Tree_Sapling.glb",
+      "obj": "Exports/Environment/ORB/LO_ENV_ORB_003_Tree_Sapling.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_ORB_004_Grass_Clump",
+      "category": "environment",
+      "slot": null,
+      "index": 4,
+      "biome_id": 4,
+      "label_ko": "입체 풀/필라멘트 군집",
+      "blender_object": "LO_ENV_ORB_004_Grass_Clump",
+      "blender_mesh": "LO_ENV_ORB_004_Grass_Clump",
+      "vertices": 240,
+      "editable_faces": 248,
+      "export_triangles": 416,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.545539915561676,
+          -0.4675459861755371,
+          -0.008041679859161377
+        ],
+        [
+          0.5348911881446838,
+          0.6306987404823303,
+          0.6899999976158142
+        ]
+      ],
+      "native_dimensions_m": [
+        1.0804311037063599,
+        1.0982447266578674,
+        0.6980416774749756
+      ],
+      "material_slots": [
+        "ORB_metal",
+        "ORB_glow"
+      ],
+      "glb": "Exports/Environment/ORB/LO_ENV_ORB_004_Grass_Clump.glb",
+      "obj": "Exports/Environment/ORB/LO_ENV_ORB_004_Grass_Clump.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_ORB_005_Shrub_Cluster",
+      "category": "environment",
+      "slot": null,
+      "index": 5,
+      "biome_id": 4,
+      "label_ko": "관목/군체",
+      "blender_object": "LO_ENV_ORB_005_Shrub_Cluster",
+      "blender_mesh": "LO_ENV_ORB_005_Shrub_Cluster",
+      "vertices": 330,
+      "editable_faces": 341,
+      "export_triangles": 572,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.545539915561676,
+          -0.4675459861755371,
+          -0.005362957715988159
+        ],
+        [
+          0.5921110510826111,
+          0.6306987404823303,
+          0.9140000343322754
+        ]
+      ],
+      "native_dimensions_m": [
+        1.137650966644287,
+        1.0982447266578674,
+        0.9193629920482635
+      ],
+      "material_slots": [
+        "ORB_metal",
+        "ORB_glow"
+      ],
+      "glb": "Exports/Environment/ORB/LO_ENV_ORB_005_Shrub_Cluster.glb",
+      "obj": "Exports/Environment/ORB/LO_ENV_ORB_005_Shrub_Cluster.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_ORB_006_Rock_Boulder",
+      "category": "environment",
+      "slot": null,
+      "index": 6,
+      "biome_id": 4,
+      "label_ko": "대형 바위/잔해",
+      "blender_object": "LO_ENV_ORB_006_Rock_Boulder",
+      "blender_mesh": "LO_ENV_ORB_006_Rock_Boulder",
+      "vertices": 48,
+      "editable_faces": 52,
+      "export_triangles": 88,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.6742500066757202,
+          -0.5115000009536743,
+          -0.004649996757507324
+        ],
+        [
+          0.6742500066757202,
+          0.5115000009536743,
+          0.6717000007629395
+        ]
+      ],
+      "native_dimensions_m": [
+        1.3485000133514404,
+        1.0230000019073486,
+        0.6763499975204468
+      ],
+      "material_slots": [
+        "ORB_rock",
+        "ORB_metal"
+      ],
+      "glb": "Exports/Environment/ORB/LO_ENV_ORB_006_Rock_Boulder.glb",
+      "obj": "Exports/Environment/ORB/LO_ENV_ORB_006_Rock_Boulder.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_ORB_007_Rock_Cluster",
+      "category": "environment",
+      "slot": null,
+      "index": 7,
+      "biome_id": 4,
+      "label_ko": "소형 바위/잔해 군집",
+      "blender_object": "LO_ENV_ORB_007_Rock_Cluster",
+      "blender_mesh": "LO_ENV_ORB_007_Rock_Cluster",
+      "vertices": 192,
+      "editable_faces": 208,
+      "export_triangles": 352,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.7595771551132202,
+          -0.6816505193710327,
+          -0.0029499977827072144
+        ],
+        [
+          0.7907500267028809,
+          0.706774115562439,
+          0.43709999322891235
+        ]
+      ],
+      "native_dimensions_m": [
+        1.550327181816101,
+        1.3884246349334717,
+        0.44004999101161957
+      ],
+      "material_slots": [
+        "ORB_rock",
+        "ORB_metal"
+      ],
+      "glb": "Exports/Environment/ORB/LO_ENV_ORB_007_Rock_Cluster.glb",
+      "obj": "Exports/Environment/ORB/LO_ENV_ORB_007_Rock_Cluster.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_ORB_008_Resource_Node",
+      "category": "environment",
+      "slot": null,
+      "index": 8,
+      "biome_id": 4,
+      "label_ko": "자원 결정 노드",
+      "blender_object": "LO_ENV_ORB_008_Resource_Node",
+      "blender_mesh": "LO_ENV_ORB_008_Resource_Node",
+      "vertices": 242,
+      "editable_faces": 243,
+      "export_triangles": 432,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.7595771551132202,
+          -0.6816505193710327,
+          -0.0029499977827072144
+        ],
+        [
+          0.7907500267028809,
+          0.706774115562439,
+          1.1704713106155396
+        ]
+      ],
+      "native_dimensions_m": [
+        1.550327181816101,
+        1.3884246349334717,
+        1.1734213083982468
+      ],
+      "material_slots": [
+        "ORB_rock",
+        "ORB_metal",
+        "ORB_glow"
+      ],
+      "glb": "Exports/Environment/ORB/LO_ENV_ORB_008_Resource_Node.glb",
+      "obj": "Exports/Environment/ORB/LO_ENV_ORB_008_Resource_Node.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_ORB_009_Ruin_Pillar",
+      "category": "environment",
+      "slot": null,
+      "index": 9,
+      "biome_id": 4,
+      "label_ko": "조절망 유적 기둥",
+      "blender_object": "LO_ENV_ORB_009_Ruin_Pillar",
+      "blender_mesh": "LO_ENV_ORB_009_Ruin_Pillar",
+      "vertices": 100,
+      "editable_faces": 90,
+      "export_triangles": 184,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.484974205493927,
+          -0.5600000023841858,
+          -2.2351741790771484e-08
+        ],
+        [
+          0.484974205493927,
+          0.5600000023841858,
+          2.009999990463257
+        ]
+      ],
+      "native_dimensions_m": [
+        0.969948410987854,
+        1.1200000047683716,
+        2.0100000128149986
+      ],
+      "material_slots": [
+        "ORB_metal",
+        "ORB_rock",
+        "ORB_glow",
+        "ORB_accent"
+      ],
+      "glb": "Exports/Environment/ORB/LO_ENV_ORB_009_Ruin_Pillar.glb",
+      "obj": "Exports/Environment/ORB/LO_ENV_ORB_009_Ruin_Pillar.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_ORB_010_Ground_Tile",
+      "category": "environment",
+      "slot": null,
+      "index": 10,
+      "biome_id": 4,
+      "label_ko": "지면 조립 타일",
+      "blender_object": "LO_ENV_ORB_010_Ground_Tile",
+      "blender_mesh": "LO_ENV_ORB_010_Ground_Tile",
+      "vertices": 240,
+      "editable_faces": 260,
+      "export_triangles": 440,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -6.0,
+          -5.0,
+          -0.23999999463558197
+        ],
+        [
+          6.0,
+          5.0,
+          0.014000000432133675
+        ]
+      ],
+      "native_dimensions_m": [
+        12.0,
+        10.0,
+        0.25399999506771564
+      ],
+      "material_slots": [
+        "ORB_ground",
+        "ORB_metal"
+      ],
+      "glb": "Exports/Environment/ORB/LO_ENV_ORB_010_Ground_Tile.glb",
+      "obj": "Exports/Environment/ORB/LO_ENV_ORB_010_Ground_Tile.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_ORB_011_Prop_Beacon",
+      "category": "environment",
+      "slot": null,
+      "index": 11,
+      "biome_id": 4,
+      "label_ko": "행성 표지 장치",
+      "blender_object": "LO_ENV_ORB_011_Prop_Beacon",
+      "blender_mesh": "LO_ENV_ORB_011_Prop_Beacon",
+      "vertices": 98,
+      "editable_faces": 94,
+      "export_triangles": 180,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.27000001072883606,
+          -0.27000001072883606,
+          -1.4901161193847656e-08
+        ],
+        [
+          0.27000001072883606,
+          0.27000001072883606,
+          1.309999942779541
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5400000214576721,
+        0.5400000214576721,
+        1.3099999576807022
+      ],
+      "material_slots": [
+        "ORB_metal",
+        "ORB_secondary",
+        "ORB_glow",
+        "ORB_accent"
+      ],
+      "glb": "Exports/Environment/ORB/LO_ENV_ORB_011_Prop_Beacon.glb",
+      "obj": "Exports/Environment/ORB/LO_ENV_ORB_011_Prop_Beacon.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NEX_000_Building_Habitat",
+      "category": "environment",
+      "slot": null,
+      "index": 0,
+      "biome_id": 5,
+      "label_ko": "주거 모듈",
+      "blender_object": "LO_ENV_NEX_000_Building_Habitat",
+      "blender_mesh": "LO_ENV_NEX_000_Building_Habitat",
+      "vertices": 600,
+      "editable_faces": 630,
+      "export_triangles": 1092,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.649999976158142,
+          -1.8899999856948853,
+          0.0
+        ],
+        [
+          1.649999976158142,
+          1.375,
+          3.6312148571014404
+        ]
+      ],
+      "native_dimensions_m": [
+        3.299999952316284,
+        3.2649999856948853,
+        3.6312148571014404
+      ],
+      "material_slots": [
+        "NEX_metal",
+        "NEX_primary",
+        "NEX_secondary",
+        "NEX_glow",
+        "NEX_accent",
+        "NEX_window",
+        "NEX_rock"
+      ],
+      "glb": "Exports/Environment/NEX/LO_ENV_NEX_000_Building_Habitat.glb",
+      "obj": "Exports/Environment/NEX/LO_ENV_NEX_000_Building_Habitat.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NEX_001_Building_Facility",
+      "category": "environment",
+      "slot": null,
+      "index": 1,
+      "biome_id": 5,
+      "label_ko": "행성 특화 시설",
+      "blender_object": "LO_ENV_NEX_001_Building_Facility",
+      "blender_mesh": "LO_ENV_NEX_001_Building_Facility",
+      "vertices": 690,
+      "editable_faces": 726,
+      "export_triangles": 1268,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -2.0999999046325684,
+          -2.0900001525878906,
+          0.0
+        ],
+        [
+          2.0999999046325684,
+          1.5750000476837158,
+          4.730000019073486
+        ]
+      ],
+      "native_dimensions_m": [
+        4.199999809265137,
+        3.6650002002716064,
+        4.730000019073486
+      ],
+      "material_slots": [
+        "NEX_metal",
+        "NEX_primary",
+        "NEX_secondary",
+        "NEX_glow",
+        "NEX_accent",
+        "NEX_window",
+        "NEX_rock"
+      ],
+      "glb": "Exports/Environment/NEX/LO_ENV_NEX_001_Building_Facility.glb",
+      "obj": "Exports/Environment/NEX/LO_ENV_NEX_001_Building_Facility.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NEX_002_Tree_Canopy",
+      "category": "environment",
+      "slot": null,
+      "index": 2,
+      "biome_id": 5,
+      "label_ko": "수목/수직 생태 구조",
+      "blender_object": "LO_ENV_NEX_002_Tree_Canopy",
+      "blender_mesh": "LO_ENV_NEX_002_Tree_Canopy",
+      "vertices": 160,
+      "editable_faces": 141,
+      "export_triangles": 292,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.9496204257011414,
+          -0.41453540325164795,
+          -0.020214080810546875
+        ],
+        [
+          0.9496204257011414,
+          0.4228675365447998,
+          3.2184386253356934
+        ]
+      ],
+      "native_dimensions_m": [
+        1.8992408514022827,
+        0.8374029397964478,
+        3.2386527061462402
+      ],
+      "material_slots": [
+        "NEX_foliage",
+        "NEX_metal",
+        "NEX_glow"
+      ],
+      "glb": "Exports/Environment/NEX/LO_ENV_NEX_002_Tree_Canopy.glb",
+      "obj": "Exports/Environment/NEX/LO_ENV_NEX_002_Tree_Canopy.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NEX_003_Tree_Sapling",
+      "category": "environment",
+      "slot": null,
+      "index": 3,
+      "biome_id": 5,
+      "label_ko": "소형 수목/구조",
+      "blender_object": "LO_ENV_NEX_003_Tree_Sapling",
+      "blender_mesh": "LO_ENV_NEX_003_Tree_Sapling",
+      "vertices": 160,
+      "editable_faces": 141,
+      "export_triangles": 292,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.5507798194885254,
+          -0.2404305338859558,
+          -0.011724166572093964
+        ],
+        [
+          0.5507798194885254,
+          0.24526315927505493,
+          1.8666943311691284
+        ]
+      ],
+      "native_dimensions_m": [
+        1.1015596389770508,
+        0.48569369316101074,
+        1.8784184977412224
+      ],
+      "material_slots": [
+        "NEX_foliage",
+        "NEX_metal",
+        "NEX_glow"
+      ],
+      "glb": "Exports/Environment/NEX/LO_ENV_NEX_003_Tree_Sapling.glb",
+      "obj": "Exports/Environment/NEX/LO_ENV_NEX_003_Tree_Sapling.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NEX_004_Grass_Clump",
+      "category": "environment",
+      "slot": null,
+      "index": 4,
+      "biome_id": 5,
+      "label_ko": "입체 풀/필라멘트 군집",
+      "blender_object": "LO_ENV_NEX_004_Grass_Clump",
+      "blender_mesh": "LO_ENV_NEX_004_Grass_Clump",
+      "vertices": 240,
+      "editable_faces": 248,
+      "export_triangles": 416,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.545539915561676,
+          -0.4675459861755371,
+          -0.013093337416648865
+        ],
+        [
+          0.5348911881446838,
+          0.6306987404823303,
+          0.6899999976158142
+        ]
+      ],
+      "native_dimensions_m": [
+        1.0804311037063599,
+        1.0982447266578674,
+        0.7030933350324631
+      ],
+      "material_slots": [
+        "NEX_foliage",
+        "NEX_glow"
+      ],
+      "glb": "Exports/Environment/NEX/LO_ENV_NEX_004_Grass_Clump.glb",
+      "obj": "Exports/Environment/NEX/LO_ENV_NEX_004_Grass_Clump.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NEX_005_Shrub_Cluster",
+      "category": "environment",
+      "slot": null,
+      "index": 5,
+      "biome_id": 5,
+      "label_ko": "관목/군체",
+      "blender_object": "LO_ENV_NEX_005_Shrub_Cluster",
+      "blender_mesh": "LO_ENV_NEX_005_Shrub_Cluster",
+      "vertices": 330,
+      "editable_faces": 341,
+      "export_triangles": 572,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.545539915561676,
+          -0.4675459861755371,
+          -0.009664580225944519
+        ],
+        [
+          0.5921110510826111,
+          0.6306987404823303,
+          0.9140000343322754
+        ]
+      ],
+      "native_dimensions_m": [
+        1.137650966644287,
+        1.0982447266578674,
+        0.9236646145582199
+      ],
+      "material_slots": [
+        "NEX_foliage",
+        "NEX_glow"
+      ],
+      "glb": "Exports/Environment/NEX/LO_ENV_NEX_005_Shrub_Cluster.glb",
+      "obj": "Exports/Environment/NEX/LO_ENV_NEX_005_Shrub_Cluster.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NEX_006_Rock_Boulder",
+      "category": "environment",
+      "slot": null,
+      "index": 6,
+      "biome_id": 5,
+      "label_ko": "대형 바위/잔해",
+      "blender_object": "LO_ENV_NEX_006_Rock_Boulder",
+      "blender_mesh": "LO_ENV_NEX_006_Rock_Boulder",
+      "vertices": 78,
+      "editable_faces": 87,
+      "export_triangles": 144,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.6742500066757202,
+          -0.5115000009536743,
+          -0.004649996757507324
+        ],
+        [
+          0.6742500066757202,
+          0.5115000009536743,
+          0.6717000007629395
+        ]
+      ],
+      "native_dimensions_m": [
+        1.3485000133514404,
+        1.0230000019073486,
+        0.6763499975204468
+      ],
+      "material_slots": [
+        "NEX_rock",
+        "NEX_metal",
+        "NEX_foliage"
+      ],
+      "glb": "Exports/Environment/NEX/LO_ENV_NEX_006_Rock_Boulder.glb",
+      "obj": "Exports/Environment/NEX/LO_ENV_NEX_006_Rock_Boulder.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NEX_007_Rock_Cluster",
+      "category": "environment",
+      "slot": null,
+      "index": 7,
+      "biome_id": 5,
+      "label_ko": "소형 바위/잔해 군집",
+      "blender_object": "LO_ENV_NEX_007_Rock_Cluster",
+      "blender_mesh": "LO_ENV_NEX_007_Rock_Cluster",
+      "vertices": 312,
+      "editable_faces": 348,
+      "export_triangles": 576,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.7595771551132202,
+          -0.6816505193710327,
+          -0.0029499977827072144
+        ],
+        [
+          0.7907500267028809,
+          0.706774115562439,
+          0.43709999322891235
+        ]
+      ],
+      "native_dimensions_m": [
+        1.550327181816101,
+        1.3884246349334717,
+        0.44004999101161957
+      ],
+      "material_slots": [
+        "NEX_rock",
+        "NEX_metal",
+        "NEX_foliage"
+      ],
+      "glb": "Exports/Environment/NEX/LO_ENV_NEX_007_Rock_Cluster.glb",
+      "obj": "Exports/Environment/NEX/LO_ENV_NEX_007_Rock_Cluster.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NEX_008_Resource_Node",
+      "category": "environment",
+      "slot": null,
+      "index": 8,
+      "biome_id": 5,
+      "label_ko": "자원 결정 노드",
+      "blender_object": "LO_ENV_NEX_008_Resource_Node",
+      "blender_mesh": "LO_ENV_NEX_008_Resource_Node",
+      "vertices": 362,
+      "editable_faces": 383,
+      "export_triangles": 656,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.7595771551132202,
+          -0.6816505193710327,
+          -0.0029499977827072144
+        ],
+        [
+          0.7907500267028809,
+          0.706774115562439,
+          1.1704713106155396
+        ]
+      ],
+      "native_dimensions_m": [
+        1.550327181816101,
+        1.3884246349334717,
+        1.1734213083982468
+      ],
+      "material_slots": [
+        "NEX_rock",
+        "NEX_metal",
+        "NEX_foliage",
+        "NEX_glow"
+      ],
+      "glb": "Exports/Environment/NEX/LO_ENV_NEX_008_Resource_Node.glb",
+      "obj": "Exports/Environment/NEX/LO_ENV_NEX_008_Resource_Node.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NEX_009_Ruin_Pillar",
+      "category": "environment",
+      "slot": null,
+      "index": 9,
+      "biome_id": 5,
+      "label_ko": "조절망 유적 기둥",
+      "blender_object": "LO_ENV_NEX_009_Ruin_Pillar",
+      "blender_mesh": "LO_ENV_NEX_009_Ruin_Pillar",
+      "vertices": 100,
+      "editable_faces": 90,
+      "export_triangles": 184,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.484974205493927,
+          -0.5600000023841858,
+          -2.2351741790771484e-08
+        ],
+        [
+          0.484974205493927,
+          0.5600000023841858,
+          2.009999990463257
+        ]
+      ],
+      "native_dimensions_m": [
+        0.969948410987854,
+        1.1200000047683716,
+        2.0100000128149986
+      ],
+      "material_slots": [
+        "NEX_metal",
+        "NEX_rock",
+        "NEX_glow",
+        "NEX_accent"
+      ],
+      "glb": "Exports/Environment/NEX/LO_ENV_NEX_009_Ruin_Pillar.glb",
+      "obj": "Exports/Environment/NEX/LO_ENV_NEX_009_Ruin_Pillar.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NEX_010_Ground_Tile",
+      "category": "environment",
+      "slot": null,
+      "index": 10,
+      "biome_id": 5,
+      "label_ko": "지면 조립 타일",
+      "blender_object": "LO_ENV_NEX_010_Ground_Tile",
+      "blender_mesh": "LO_ENV_NEX_010_Ground_Tile",
+      "vertices": 240,
+      "editable_faces": 260,
+      "export_triangles": 440,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -6.0,
+          -5.0,
+          -0.23999999463558197
+        ],
+        [
+          6.0,
+          5.0,
+          0.014000000432133675
+        ]
+      ],
+      "native_dimensions_m": [
+        12.0,
+        10.0,
+        0.25399999506771564
+      ],
+      "material_slots": [
+        "NEX_ground",
+        "NEX_metal"
+      ],
+      "glb": "Exports/Environment/NEX/LO_ENV_NEX_010_Ground_Tile.glb",
+      "obj": "Exports/Environment/NEX/LO_ENV_NEX_010_Ground_Tile.obj"
+    },
+    {
+      "mesh_name": "LO_ENV_NEX_011_Prop_Beacon",
+      "category": "environment",
+      "slot": null,
+      "index": 11,
+      "biome_id": 5,
+      "label_ko": "행성 표지 장치",
+      "blender_object": "LO_ENV_NEX_011_Prop_Beacon",
+      "blender_mesh": "LO_ENV_NEX_011_Prop_Beacon",
+      "vertices": 98,
+      "editable_faces": 94,
+      "export_triangles": 180,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.27000001072883606,
+          -0.27000001072883606,
+          -1.4901161193847656e-08
+        ],
+        [
+          0.27000001072883606,
+          0.27000001072883606,
+          1.309999942779541
+        ]
+      ],
+      "native_dimensions_m": [
+        0.5400000214576721,
+        0.5400000214576721,
+        1.3099999576807022
+      ],
+      "material_slots": [
+        "NEX_metal",
+        "NEX_secondary",
+        "NEX_glow",
+        "NEX_accent"
+      ],
+      "glb": "Exports/Environment/NEX/LO_ENV_NEX_011_Prop_Beacon.glb",
+      "obj": "Exports/Environment/NEX/LO_ENV_NEX_011_Prop_Beacon.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_000_Market",
+      "category": "shared",
+      "slot": null,
+      "index": 0,
+      "biome_id": null,
+      "label_ko": "시장",
+      "blender_object": "LO_SHARED_000_Market",
+      "blender_mesh": "LO_SHARED_000_Market",
+      "vertices": 884,
+      "editable_faces": 964,
+      "export_triangles": 1612,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.649999976158142,
+          -2.6500000953674316,
+          0.0
+        ],
+        [
+          1.649999976158142,
+          1.375,
+          3.0174999237060547
+        ]
+      ],
+      "native_dimensions_m": [
+        3.299999952316284,
+        4.025000095367432,
+        3.0174999237060547
+      ],
+      "material_slots": [
+        "Common_metal",
+        "Common_primary",
+        "Common_secondary",
+        "Common_glow",
+        "Common_accent",
+        "Common_window",
+        "Common_rock",
+        "Common_Secondary",
+        "Common_Metal",
+        "Common_Primary",
+        "Common_Dark",
+        "Common_Accent"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_000_Market.glb",
+      "obj": "Exports/Shared/LO_SHARED_000_Market.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_001_PostOffice",
+      "category": "shared",
+      "slot": null,
+      "index": 1,
+      "biome_id": null,
+      "label_ko": "우체국",
+      "blender_object": "LO_SHARED_001_PostOffice",
+      "blender_mesh": "LO_SHARED_001_PostOffice",
+      "vertices": 728,
+      "editable_faces": 774,
+      "export_triangles": 1332,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -2.0,
+          -1.8899999856948853,
+          0.0
+        ],
+        [
+          2.0,
+          1.375,
+          3.0174999237060547
+        ]
+      ],
+      "native_dimensions_m": [
+        4.0,
+        3.2649999856948853,
+        3.0174999237060547
+      ],
+      "material_slots": [
+        "Common_metal",
+        "Common_primary",
+        "Common_secondary",
+        "Common_glow",
+        "Common_accent",
+        "Common_window",
+        "Common_rock",
+        "Common_Secondary",
+        "Common_Accent",
+        "Common_Metal"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_001_PostOffice.glb",
+      "obj": "Exports/Shared/LO_SHARED_001_PostOffice.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_002_Observatory",
+      "category": "shared",
+      "slot": null,
+      "index": 2,
+      "biome_id": null,
+      "label_ko": "관측소",
+      "blender_object": "LO_SHARED_002_Observatory",
+      "blender_mesh": "LO_SHARED_002_Observatory",
+      "vertices": 294,
+      "editable_faces": 300,
+      "export_triangles": 560,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.0299999713897705,
+          -1.159999966621399,
+          -4.470348358154297e-08
+        ],
+        [
+          1.0299999713897705,
+          1.0499999523162842,
+          3.2049999237060547
+        ]
+      ],
+      "native_dimensions_m": [
+        2.059999942779541,
+        2.209999918937683,
+        3.2049999684095383
+      ],
+      "material_slots": [
+        "Common_Dark",
+        "Common_Primary",
+        "Common_Secondary",
+        "Common_Metal",
+        "Common_Window",
+        "Common_Accent"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_002_Observatory.glb",
+      "obj": "Exports/Shared/LO_SHARED_002_Observatory.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_003_Greenhouse",
+      "category": "shared",
+      "slot": null,
+      "index": 3,
+      "biome_id": null,
+      "label_ko": "온실",
+      "blender_object": "LO_SHARED_003_Greenhouse",
+      "blender_mesh": "LO_SHARED_003_Greenhouse",
+      "vertices": 288,
+      "editable_faces": 288,
+      "export_triangles": 512,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.899999976158142,
+          -1.4600000381469727,
+          0.0
+        ],
+        [
+          1.899999976158142,
+          1.2999999523162842,
+          2.5899999141693115
+        ]
+      ],
+      "native_dimensions_m": [
+        3.799999952316284,
+        2.759999990463257,
+        2.5899999141693115
+      ],
+      "material_slots": [
+        "Common_Dark",
+        "Common_Window",
+        "Common_Primary",
+        "Common_Green"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_003_Greenhouse.glb",
+      "obj": "Exports/Shared/LO_SHARED_003_Greenhouse.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_004_OxygenGenerator",
+      "category": "shared",
+      "slot": null,
+      "index": 4,
+      "biome_id": null,
+      "label_ko": "산소 생성기",
+      "blender_object": "LO_SHARED_004_OxygenGenerator",
+      "blender_mesh": "LO_SHARED_004_OxygenGenerator",
+      "vertices": 288,
+      "editable_faces": 286,
+      "export_triangles": 540,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.8300000429153442,
+          -0.6000000238418579,
+          0.0
+        ],
+        [
+          0.8300000429153442,
+          0.6000000238418579,
+          1.2300000190734863
+        ]
+      ],
+      "native_dimensions_m": [
+        1.6600000858306885,
+        1.2000000476837158,
+        1.2300000190734863
+      ],
+      "material_slots": [
+        "Common_Dark",
+        "Common_Primary",
+        "Common_Secondary",
+        "Common_Accent",
+        "Common_Light",
+        "Common_Metal"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_004_OxygenGenerator.glb",
+      "obj": "Exports/Shared/LO_SHARED_004_OxygenGenerator.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_005_BatteryBank",
+      "category": "shared",
+      "slot": null,
+      "index": 5,
+      "biome_id": null,
+      "label_ko": "배터리",
+      "blender_object": "LO_SHARED_005_BatteryBank",
+      "blender_mesh": "LO_SHARED_005_BatteryBank",
+      "vertices": 240,
+      "editable_faces": 260,
+      "export_triangles": 440,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.8999999761581421,
+          -0.44999998807907104,
+          0.0
+        ],
+        [
+          0.8999999761581421,
+          0.44999998807907104,
+          1.2299998998641968
+        ]
+      ],
+      "native_dimensions_m": [
+        1.7999999523162842,
+        0.8999999761581421,
+        1.2299998998641968
+      ],
+      "material_slots": [
+        "Common_Dark",
+        "Common_Secondary",
+        "Common_Light",
+        "Common_Accent"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_005_BatteryBank.glb",
+      "obj": "Exports/Shared/LO_SHARED_005_BatteryBank.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_006_SolarArray",
+      "category": "shared",
+      "slot": null,
+      "index": 6,
+      "biome_id": null,
+      "label_ko": "태양광",
+      "blender_object": "LO_SHARED_006_SolarArray",
+      "blender_mesh": "LO_SHARED_006_SolarArray",
+      "vertices": 344,
+      "editable_faces": 358,
+      "export_triangles": 628,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.3199999332427979,
+          -0.7749999761581421,
+          0.0
+        ],
+        [
+          1.3199999332427979,
+          0.7749999761581421,
+          1.2315000295639038
+        ]
+      ],
+      "native_dimensions_m": [
+        2.6399998664855957,
+        1.5499999523162842,
+        1.2315000295639038
+      ],
+      "material_slots": [
+        "Common_Dark",
+        "Common_Metal",
+        "Common_Panel"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_006_SolarArray.glb",
+      "obj": "Exports/Shared/LO_SHARED_006_SolarArray.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_007_WindTurbine",
+      "category": "shared",
+      "slot": null,
+      "index": 7,
+      "biome_id": null,
+      "label_ko": "풍력",
+      "blender_object": "LO_SHARED_007_WindTurbine",
+      "blender_mesh": "LO_SHARED_007_WindTurbine",
+      "vertices": 152,
+      "editable_faces": 146,
+      "export_triangles": 276,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.6100000143051147,
+          -0.6100000143051147,
+          -2.9802322387695312e-08
+        ],
+        [
+          1.2000000476837158,
+          0.6100000143051147,
+          4.639730453491211
+        ]
+      ],
+      "native_dimensions_m": [
+        1.8100000619888306,
+        1.2200000286102295,
+        4.639730483293533
+      ],
+      "material_slots": [
+        "Common_Dark",
+        "Common_Primary",
+        "Common_Metal",
+        "Common_Accent"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_007_WindTurbine.glb",
+      "obj": "Exports/Shared/LO_SHARED_007_WindTurbine.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_008_FuelGenerator",
+      "category": "shared",
+      "slot": null,
+      "index": 8,
+      "biome_id": null,
+      "label_ko": "연료 발전기",
+      "blender_object": "LO_SHARED_008_FuelGenerator",
+      "blender_mesh": "LO_SHARED_008_FuelGenerator",
+      "vertices": 416,
+      "editable_faces": 420,
+      "export_triangles": 792,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.0499999523162842,
+          -0.699999988079071,
+          0.0
+        ],
+        [
+          1.0499999523162842,
+          0.699999988079071,
+          1.5799999237060547
+        ]
+      ],
+      "native_dimensions_m": [
+        2.0999999046325684,
+        1.399999976158142,
+        1.5799999237060547
+      ],
+      "material_slots": [
+        "Common_Dark",
+        "Common_Primary",
+        "Common_Metal",
+        "Common_Secondary",
+        "Common_Accent"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_008_FuelGenerator.glb",
+      "obj": "Exports/Shared/LO_SHARED_008_FuelGenerator.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_009_GeothermalGenerator",
+      "category": "shared",
+      "slot": null,
+      "index": 9,
+      "biome_id": null,
+      "label_ko": "지열 발전기",
+      "blender_object": "LO_SHARED_009_GeothermalGenerator",
+      "blender_mesh": "LO_SHARED_009_GeothermalGenerator",
+      "vertices": 416,
+      "editable_faces": 420,
+      "export_triangles": 792,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.0499999523162842,
+          -0.699999988079071,
+          0.0
+        ],
+        [
+          1.0499999523162842,
+          0.699999988079071,
+          2.0199999809265137
+        ]
+      ],
+      "native_dimensions_m": [
+        2.0999999046325684,
+        1.399999976158142,
+        2.0199999809265137
+      ],
+      "material_slots": [
+        "Common_Dark",
+        "Common_Primary",
+        "Common_Metal",
+        "Common_Secondary",
+        "Common_Accent"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_009_GeothermalGenerator.glb",
+      "obj": "Exports/Shared/LO_SHARED_009_GeothermalGenerator.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_010_Workshop",
+      "category": "shared",
+      "slot": null,
+      "index": 10,
+      "biome_id": null,
+      "label_ko": "작업장",
+      "blender_object": "LO_SHARED_010_Workshop",
+      "blender_mesh": "LO_SHARED_010_Workshop",
+      "vertices": 664,
+      "editable_faces": 712,
+      "export_triangles": 1216,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.649999976158142,
+          -1.8899999856948853,
+          0.0
+        ],
+        [
+          2.1499998569488525,
+          1.375,
+          3.6500000953674316
+        ]
+      ],
+      "native_dimensions_m": [
+        3.7999998331069946,
+        3.2649999856948853,
+        3.6500000953674316
+      ],
+      "material_slots": [
+        "Common_metal",
+        "Common_primary",
+        "Common_secondary",
+        "Common_glow",
+        "Common_accent",
+        "Common_window",
+        "Common_rock",
+        "Common_Metal",
+        "Common_Accent",
+        "Common_Dark"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_010_Workshop.glb",
+      "obj": "Exports/Shared/LO_SHARED_010_Workshop.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_011_MedicalStation",
+      "category": "shared",
+      "slot": null,
+      "index": 11,
+      "biome_id": null,
+      "label_ko": "의료소",
+      "blender_object": "LO_SHARED_011_MedicalStation",
+      "blender_mesh": "LO_SHARED_011_MedicalStation",
+      "vertices": 624,
+      "editable_faces": 676,
+      "export_triangles": 1144,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -1.649999976158142,
+          -1.8899999856948853,
+          0.0
+        ],
+        [
+          1.649999976158142,
+          1.375,
+          3.0174999237060547
+        ]
+      ],
+      "native_dimensions_m": [
+        3.299999952316284,
+        3.2649999856948853,
+        3.0174999237060547
+      ],
+      "material_slots": [
+        "Common_metal",
+        "Common_primary",
+        "Common_secondary",
+        "Common_glow",
+        "Common_accent",
+        "Common_window",
+        "Common_rock",
+        "Common_Secondary",
+        "Common_Light"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_011_MedicalStation.glb",
+      "obj": "Exports/Shared/LO_SHARED_011_MedicalStation.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_012_StorageCrate",
+      "category": "shared",
+      "slot": null,
+      "index": 12,
+      "biome_id": null,
+      "label_ko": "화물 상자",
+      "blender_object": "LO_SHARED_012_StorageCrate",
+      "blender_mesh": "LO_SHARED_012_StorageCrate",
+      "vertices": 120,
+      "editable_faces": 130,
+      "export_triangles": 220,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.6899999976158142,
+          -0.5174999833106995,
+          -0.025000005960464478
+        ],
+        [
+          0.6899999976158142,
+          0.5099999904632568,
+          1.0199999809265137
+        ]
+      ],
+      "native_dimensions_m": [
+        1.3799999952316284,
+        1.0274999737739563,
+        1.0449999868869781
+      ],
+      "material_slots": [
+        "Common_Primary",
+        "Common_Secondary",
+        "Common_Accent",
+        "Common_Metal"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_012_StorageCrate.glb",
+      "obj": "Exports/Shared/LO_SHARED_012_StorageCrate.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_013_CoreGenerator",
+      "category": "shared",
+      "slot": null,
+      "index": 13,
+      "biome_id": null,
+      "label_ko": "코어 발전기",
+      "blender_object": "LO_SHARED_013_CoreGenerator",
+      "blender_mesh": "LO_SHARED_013_CoreGenerator",
+      "vertices": 324,
+      "editable_faces": 306,
+      "export_triangles": 628,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.8559508919715881,
+          -0.8999999761581421,
+          -3.725290298461914e-08
+        ],
+        [
+          0.8559508919715881,
+          0.8999999761581421,
+          1.9049999713897705
+        ]
+      ],
+      "native_dimensions_m": [
+        1.7119017839431763,
+        1.7999999523162842,
+        1.9050000086426735
+      ],
+      "material_slots": [
+        "Common_Dark",
+        "Common_Metal",
+        "Common_Light",
+        "Common_Secondary",
+        "Common_Accent"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_013_CoreGenerator.glb",
+      "obj": "Exports/Shared/LO_SHARED_013_CoreGenerator.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_014_TetherPost",
+      "category": "shared",
+      "slot": null,
+      "index": 14,
+      "biome_id": null,
+      "label_ko": "테더",
+      "blender_object": "LO_SHARED_014_TetherPost",
+      "blender_mesh": "LO_SHARED_014_TetherPost",
+      "vertices": 122,
+      "editable_faces": 112,
+      "export_triangles": 224,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.17305541038513184,
+          -0.2736823558807373,
+          -0.01979859173297882
+        ],
+        [
+          0.312097430229187,
+          0.27368229627609253,
+          1.0099999904632568
+        ]
+      ],
+      "native_dimensions_m": [
+        0.48515284061431885,
+        0.5473646521568298,
+        1.0297985821962357
+      ],
+      "material_slots": [
+        "Common_Metal",
+        "Common_Primary",
+        "Common_Light",
+        "Common_Accent"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_014_TetherPost.glb",
+      "obj": "Exports/Shared/LO_SHARED_014_TetherPost.obj"
+    },
+    {
+      "mesh_name": "LO_SHARED_015_AirlockCorridor",
+      "category": "shared",
+      "slot": null,
+      "index": 15,
+      "biome_id": null,
+      "label_ko": "에어록 연결 통로",
+      "blender_object": "LO_SHARED_015_AirlockCorridor",
+      "blender_mesh": "LO_SHARED_015_AirlockCorridor",
+      "vertices": 192,
+      "editable_faces": 208,
+      "export_triangles": 352,
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "pivot_m": [
+        0,
+        0,
+        0
+      ],
+      "native_bounds_m": [
+        [
+          -0.7749999761581421,
+          -1.75,
+          0.0
+        ],
+        [
+          0.7749999761581421,
+          1.75,
+          2.6500000953674316
+        ]
+      ],
+      "native_dimensions_m": [
+        1.5499999523162842,
+        3.5,
+        2.6500000953674316
+      ],
+      "material_slots": [
+        "Common_Dark",
+        "Common_Primary",
+        "Common_Metal",
+        "Common_Secondary",
+        "Common_Light"
+      ],
+      "glb": "Exports/Shared/LO_SHARED_015_AirlockCorridor.glb",
+      "obj": "Exports/Shared/LO_SHARED_015_AirlockCorridor.obj"
+    }
+  ]
+}

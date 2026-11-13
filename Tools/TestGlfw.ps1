@@ -14,15 +14,10 @@ foreach($item in $cases)
     Push-Location $logs
     try
     {
-        foreach($mode in @('colony','quarry'))
-        {
-            $arguments=@('--smoke','--no-monitor')
-            if($mode -eq 'quarry'){$arguments+='--quarry'}
-            $tag="$platform-$configuration-$mode"
-            & $executable @arguments > "$tag.log" 2> "$tag-error.log"
-            if($LASTEXITCODE -ne 0){throw "Runtime failed: $tag"}
-            if(-not(Select-String -LiteralPath "$tag.log" -Pattern 'OpenGL frame captured: OK' -Quiet)){throw "No frame: $tag"}
-        }
+        $tag="$platform-$configuration-sandbox"
+        & $executable --smoke > "$tag.log" 2> "$tag-error.log"
+        if($LASTEXITCODE -ne 0){throw "Runtime failed: $tag"}
+        if(-not(Select-String -LiteralPath "$tag.log" -Pattern 'OpenGL frame captured: OK' -Quiet)){throw "No frame: $tag"}
     }
     finally { Pop-Location }
 }
@@ -30,9 +25,9 @@ $executable=Join-Path $workspace 'x64/Release/SimpleGame.exe'
 Push-Location $logs
 try
 {
-    & $executable --window-test --no-monitor > 'window-test.log' 2> 'window-test-error.log'
+    & $executable --window-test > 'window-test.log' 2> 'window-test-error.log'
     if($LASTEXITCODE -ne 0){throw 'GLFW window lifecycle test failed.'}
     if(-not(Select-String -LiteralPath 'window-test.log' -Pattern '\[WindowTest\] PASS' -Quiet)){throw 'Window lifecycle result missing.'}
 }
 finally{Pop-Location}
-Write-Output 'PASS: GLFW builds, both modes, render capture, resize, iconify/restore, GL cleanup'
+Write-Output 'PASS: GLFW builds, sandbox render capture, resize, iconify/restore, GL cleanup'

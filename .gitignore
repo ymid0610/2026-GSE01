@@ -16,7 +16,6 @@
 *.ilk
 *.pdb
 *.obj
-!SimpleGame/Assets/Models/*.obj
 *.log
 *.pch
 *.idb
@@ -36,14 +35,10 @@
 **/Profiling/
 **/__pycache__/
 
-# Open-world smoke capture
-/x64/Release/open-world-preview.bmp
-
-# Monitoring test outputs and isolated browser profiles
+# Generated test outputs
 /x64/Tests/
-/monitoring-fixture.json
 
-# Copied monitoring dashboard
+# Legacy copied output directories
 /Debug/Monitoring/
 /Release/Monitoring/
 /x64/Debug/Monitoring/
@@ -51,3 +46,12 @@
 
 # GLFW intermediates; distributable glfw3.lib files are intentionally tracked
 /ThirdParty/GLFW/build/
+
+# Local pre-reset backup and copied runtime content
+/.local-backups/
+/Debug/Assets/
+/Release/Assets/
+/x64/Debug/Assets/
+/x64/Release/Assets/
+**/sandbox-preview.bmp
+!SimpleGame/Assets/Models/**/*.obj

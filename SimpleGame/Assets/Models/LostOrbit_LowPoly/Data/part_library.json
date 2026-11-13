@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "index_policy": "slot-local stable zero-based; append only; -1 is no mesh for optional slots",
+  "body_height_m": 1.8,
+  "head_height_m": 0.6,
+  "proportion_heads": 3,
+  "pose": "relaxed A pose",
+  "shared_root_m": [
+    0,
+    0,
+    0
+  ],
+  "slots": {
+    "body": [
+      {
+        "index": 0,
+        "mesh_name": "LO_NPC_BODY_000_Male",
+        "glb": "NPC/body/LO_NPC_BODY_000_Male.glb"
+      },
+      {
+        "index": 1,
+        "mesh_name": "LO_NPC_BODY_001_Female",
+        "glb": "NPC/body/LO_NPC_BODY_001_Female.glb"
+      }
+    ],
+    "hair": [
+      {
+        "index": 0,
+        "mesh_name": "LO_NPC_HAIR_000_ShortCrop",
+        "glb": "NPC/hair/LO_NPC_HAIR_000_ShortCrop.glb"
+      },
+      {
+        "index": 1,
+        "mesh_name": "LO_NPC_HAIR_001_ShortSweep",
+        "glb": "NPC/hair/LO_NPC_HAIR_001_ShortSweep.glb"
+      },
+      {
+        "index": 2,
+        "mesh_name": "LO_NPC_HAIR_002_Bob",
+        "glb": "NPC/hair/LO_NPC_HAIR_002_Bob.glb"
+      },
+      {
+        "index": 3,
+        "mesh_name": "LO_NPC_HAIR_003_LongLoose",
+        "glb": "NPC/hair/LO_NPC_HAIR_003_LongLoose.glb"
+      },
+      {
+        "index": 4,
+        "mesh_name": "LO_NPC_HAIR_004_Ponytail",
+        "glb": "NPC/hair/LO_NPC_HAIR_004_Ponytail.glb"
+      },
+      {
+        "index": 5,
+        "mesh_name": "LO_NPC_HAIR_005_Braid",
+        "glb": "NPC/hair/LO_NPC_HAIR_005_Braid.glb"
+      }
+    ],
+    "face": [
+      {
+        "index": 0,
+        "mesh_name": "LO_NPC_FACE_000_Calm",
+        "glb": "NPC/face/LO_NPC_FACE_000_Calm.glb"
+      },
+      {
+        "index": 1,
+        "mesh_name": "LO_NPC_FACE_001_Determined",
+        "glb": "NPC/face/LO_NPC_FACE_001_Determined.glb"
+      },
+      {
+        "index": 2,
+        "mesh_name": "LO_NPC_FACE_002_Friendly",
+        "glb": "NPC/face/LO_NPC_FACE_002_Friendly.glb"
+      }
+    ],
+    "upper": [
+      {
+        "index": 0,
+        "mesh_name": "LO_NPC_UPPER_000_UtilityJacket",
+        "glb": "NPC/upper/LO_NPC_UPPER_000_UtilityJacket.glb"
+      },
+      {
+        "index": 1,
+        "mesh_name": "LO_NPC_UPPER_001_WorkJacket",
+        "glb": "NPC/upper/LO_NPC_UPPER_001_WorkJacket.glb"
+      },
+      {
+        "index": 2,
+        "mesh_name": "LO_NPC_UPPER_002_Armor",
+        "glb": "NPC/upper/LO_NPC_UPPER_002_Armor.glb"
+      },
+      {
+        "index": 3,
+        "mesh_name": "LO_NPC_UPPER_003_Military",
+        "glb": "NPC/upper/LO_NPC_UPPER_003_Military.glb"
+      },
+      {
+        "index": 4,
+        "mesh_name": "LO_NPC_UPPER_004_ResearchCoat",
+        "glb": "NPC/upper/LO_NPC_UPPER_004_ResearchCoat.glb"
+      },
+      {
+        "index": 5,
+        "mesh_name": "LO_NPC_UPPER_005_InsulatedSuit",
+        "glb": "NPC/upper/LO_NPC_UPPER_005_InsulatedSuit.glb"
+      }
+    ],
+    "lower": [
+      {
+        "index": 0,
+        "mesh_name": "LO_NPC_LOWER_000_UtilityTrousers",
+        "glb": "NPC/lower/LO_NPC_LOWER_000_UtilityTrousers.glb"
+      },
+      {
+        "index": 1,
+        "mesh_name": "LO_NPC_LOWER_001_CargoTrousers",
+        "glb": "NPC/lower/LO_NPC_LOWER_001_CargoTrousers.glb"
+      },
+      {
+        "index": 2,
+        "mesh_name": "LO_NPC_LOWER_002_ArmoredTrousers",
+        "glb": "NPC/lower/LO_NPC_LOWER_002_ArmoredTrousers.glb"
+      },
+      {
+        "index": 3,
+        "mesh_name": "LO_NPC_LOWER_003_MilitaryTrousers",
+        "glb": "NPC/lower/LO_NPC_LOWER_003_MilitaryTrousers.glb"
+      }
+    ],
+    "footwear": [
+      {
+        "index": 0,
+        "mesh_name": "LO_NPC_FOOTWEAR_000_UtilityBoots",
+        "glb": "NPC/footwear/LO_NPC_FOOTWEAR_000_UtilityBoots.glb"
+      },
+      {
+        "index": 1,
+        "mesh_name": "LO_NPC_FOOTWEAR_001_ArmorBoots",
+        "glb": "NPC/footwear/LO_NPC_FOOTWEAR_001_ArmorBoots.glb"
+      },
+      {
+        "index": 2,
+        "mesh_name": "LO_NPC_FOOTWEAR_002_WinterBoots",
+        "glb": "NPC/footwear/LO_NPC_FOOTWEAR_002_WinterBoots.glb"
+      }
+    ],
+    "headgear": [
+      {
+        "index": 0,
+        "mesh_name": "LO_NPC_HEADGEAR_000_ExpeditionHelmet",
+        "glb": "NPC/headgear/LO_NPC_HEADGEAR_000_ExpeditionHelmet.glb"
+      },
+      {
+        "index": 1,
+        "mesh_name": "LO_NPC_HEADGEAR_001_FilterHelmet",
+        "glb": "NPC/headgear/LO_NPC_HEADGEAR_001_FilterHelmet.glb"
+      },
+      {
+        "index": 2,
+        "mesh_name": "LO_NPC_HEADGEAR_002_ShieldHelmet",
+        "glb": "NPC/headgear/LO_NPC_HEADGEAR_002_ShieldHelmet.glb"
+      }
+    ],
+    "backpack": [
+      {
+        "index": 0,
+        "mesh_name": "LO_NPC_BACKPACK_000_OxygenPack",
+        "glb": "NPC/backpack/LO_NPC_BACKPACK_000_OxygenPack.glb"
+      },
+      {
+        "index": 1,
+        "mesh_name": "LO_NPC_BACKPACK_001_ExtendedOxygenPack",
+        "glb": "NPC/backpack/LO_NPC_BACKPACK_001_ExtendedOxygenPack.glb"
+      },
+      {
+        "index": 2,
+        "mesh_name": "LO_NPC_BACKPACK_002_SurveyPack",
+        "glb": "NPC/backpack/LO_NPC_BACKPACK_002_SurveyPack.glb"
+      },
+      {
+        "index": 3,
+        "mesh_name": "LO_NPC_BACKPACK_003_CargoPack",
+        "glb": "NPC/backpack/LO_NPC_BACKPACK_003_CargoPack.glb"
+      }
+    ],
+    "accessory": [
+      {
+        "index": 0,
+        "mesh_name": "LO_NPC_ACCESSORY_000_WristScanner",
+        "glb": "NPC/accessory/LO_NPC_ACCESSORY_000_WristScanner.glb"
+      },
+      {
+        "index": 1,
+        "mesh_name": "LO_NPC_ACCESSORY_001_BeltSatchel",
+        "glb": "NPC/accessory/LO_NPC_ACCESSORY_001_BeltSatchel.glb"
+      },
+      {
+        "index": 2,
+        "mesh_name": "LO_NPC_ACCESSORY_002_MerchantApron",
+        "glb": "NPC/accessory/LO_NPC_ACCESSORY_002_MerchantApron.glb"
+      },
+      {
+        "index": 3,
+        "mesh_name": "LO_NPC_ACCESSORY_003_RankTabs",
+        "glb": "NPC/accessory/LO_NPC_ACCESSORY_003_RankTabs.glb"
+      },
+      {
+        "index": 4,
+        "mesh_name": "LO_NPC_ACCESSORY_004_NeckWrap",
+        "glb": "NPC/accessory/LO_NPC_ACCESSORY_004_NeckWrap.glb"
+      },
+      {
+        "index": 5,
+        "mesh_name": "LO_NPC_ACCESSORY_005_CourierBadge",
+        "glb": "NPC/accessory/LO_NPC_ACCESSORY_005_CourierBadge.glb"
+      }
+    ]
+  },
+  "required_slots": [
+    "body",
+    "face",
+    "upper",
+    "lower",
+    "footwear"
+  ],
+  "optional_slots": [
+    "hair",
+    "headgear",
+    "backpack",
+    "accessory"
+  ],
+  "body_compatibility": "all outfit/hair/face parts fit body 0 and 1",
+  "context_rules": {
+    "exterior": {
+      "visible_headgear": true,
+      "hidden_slots": [
+        "hair"
+      ],
+      "require_backpack": true
+    },
+    "habitat": {
+      "hidden_slots": [
+        "headgear",
+        "backpack"
+      ],
+      "show_hair": true
+    }
+  },
+  "fit_notes": [
+    "Head occupies Y=1.2..1.8; hair and helmet extend the nominal height.",
+    "Body geometry contains the head, neck and hands; upper contains both sleeves.",
+    "Upper and lower overlap at the belt; lower and footwear overlap at boot cuffs.",
+    "NPC_Skin, NPC_Hair and clothing material overrides do not duplicate geometry.",
+    "Static models have no skeleton, skin weights, animation, collision or UV textures."
+  ]
+}

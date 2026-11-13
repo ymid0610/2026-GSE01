@@ -76,6 +76,7 @@ namespace GlfwInput
         }
     }
 
+    // GLFW의 물리 키를 게임 입력으로 변환하고 눌림/해제 상태를 추적한다.
     class State
     {
     public:
@@ -115,7 +116,7 @@ namespace GlfwInput
         }
 
     private:
-        // Release the exact character pressed even if Shift changes before key-up.
+        // Shift를 먼저 떼어도 누를 때의 문자로 해제 이벤트를 보내기 위해 저장한다.
         std::array<Event, GLFW_KEY_LAST + 1> held = {};
     };
 }

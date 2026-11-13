@@ -1,0 +1,6313 @@
+{
+  "schema_version": 1,
+  "status": "asset handoff; not loaded by the game",
+  "source": "SimpleGame/SettlementSociety.cpp: World::InitializeSettlements; 7 towns x 30 residents; agent IDs 1..210",
+  "current_planet_note": "All existing settlements stay on Verda. No existing town is reassigned to another planet.",
+  "material_palette_note": "primary_color_index selects a resident color palette, not a planet ID.",
+  "context_rules_source": "part_library.json",
+  "npcs": [
+    {
+      "npc_id": "NPC_0001",
+      "agent_id": 1,
+      "display_name": "사냥꾼 1",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 0,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 0,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 0,
+        "primary_color_index": 0,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0001"
+    },
+    {
+      "npc_id": "NPC_0002",
+      "agent_id": 2,
+      "display_name": "사냥꾼 2",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 1,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 0,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 1,
+        "primary_color_index": 0,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0002"
+    },
+    {
+      "npc_id": "NPC_0003",
+      "agent_id": 3,
+      "display_name": "사냥꾼 3",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 2,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 0,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 2,
+        "primary_color_index": 0,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0003"
+    },
+    {
+      "npc_id": "NPC_0004",
+      "agent_id": 4,
+      "display_name": "약탈자 4",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 3,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 0,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 3,
+        "primary_color_index": 0,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0004"
+    },
+    {
+      "npc_id": "NPC_0005",
+      "agent_id": 5,
+      "display_name": "상인 5",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 4,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 0,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 5,
+        "primary_color_index": 0,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0005"
+    },
+    {
+      "npc_id": "NPC_0006",
+      "agent_id": 6,
+      "display_name": "상인 6",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 5,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 0,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 0,
+        "primary_color_index": 0,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0006"
+    },
+    {
+      "npc_id": "NPC_0007",
+      "agent_id": 7,
+      "display_name": "탐구자 7",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 6,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 1,
+        "upper": 4,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 1,
+        "primary_color_index": 0,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0007"
+    },
+    {
+      "npc_id": "NPC_0008",
+      "agent_id": 8,
+      "display_name": "경비병 8",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 7,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 1,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 2,
+        "primary_color_index": 0,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0008"
+    },
+    {
+      "npc_id": "NPC_0009",
+      "agent_id": 9,
+      "display_name": "전령 9",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 8,
+      "job": "Courier",
+      "job_enum_index": 7,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 1,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 3,
+        "primary_color_index": 0,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0009"
+    },
+    {
+      "npc_id": "NPC_0010",
+      "agent_id": 10,
+      "display_name": "사냥꾼 10",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 9,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 1,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 5,
+        "primary_color_index": 0,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0010"
+    },
+    {
+      "npc_id": "NPC_0011",
+      "agent_id": 11,
+      "display_name": "사냥꾼 11",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 10,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 1,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 0,
+        "primary_color_index": 0,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0011"
+    },
+    {
+      "npc_id": "NPC_0012",
+      "agent_id": 12,
+      "display_name": "상인 12",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 11,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 1,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 1,
+        "primary_color_index": 0,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0012"
+    },
+    {
+      "npc_id": "NPC_0013",
+      "agent_id": 13,
+      "display_name": "탐구자 13",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 12,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 1,
+        "upper": 4,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 2,
+        "primary_color_index": 0,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0013"
+    },
+    {
+      "npc_id": "NPC_0014",
+      "agent_id": 14,
+      "display_name": "약탈자 14",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 13,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 2,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 3,
+        "primary_color_index": 0,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0014"
+    },
+    {
+      "npc_id": "NPC_0015",
+      "agent_id": 15,
+      "display_name": "경비병 15",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 14,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 2,
+        "upper": 3,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 5,
+        "primary_color_index": 0,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0015"
+    },
+    {
+      "npc_id": "NPC_0016",
+      "agent_id": 16,
+      "display_name": "사냥꾼 16",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 15,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 2,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 0,
+        "primary_color_index": 0,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0016"
+    },
+    {
+      "npc_id": "NPC_0017",
+      "agent_id": 17,
+      "display_name": "상인 17",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 16,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 2,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 1,
+        "primary_color_index": 0,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0017"
+    },
+    {
+      "npc_id": "NPC_0018",
+      "agent_id": 18,
+      "display_name": "탐구자 18",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 17,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 2,
+        "upper": 5,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 2,
+        "primary_color_index": 0,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0018"
+    },
+    {
+      "npc_id": "NPC_0019",
+      "agent_id": 19,
+      "display_name": "전령 19",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 18,
+      "job": "Courier",
+      "job_enum_index": 7,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 2,
+        "upper": 0,
+        "lower": 3,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 3,
+        "primary_color_index": 0,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0019"
+    },
+    {
+      "npc_id": "NPC_0020",
+      "agent_id": 20,
+      "display_name": "사냥꾼 20",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 19,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 2,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 5,
+        "primary_color_index": 0,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0020"
+    },
+    {
+      "npc_id": "NPC_0021",
+      "agent_id": 21,
+      "display_name": "사냥꾼 21",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 20,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 0,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 0,
+        "primary_color_index": 0,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0021"
+    },
+    {
+      "npc_id": "NPC_0022",
+      "agent_id": 22,
+      "display_name": "약탈자 22",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 21,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 0,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 1,
+        "primary_color_index": 0,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0022"
+    },
+    {
+      "npc_id": "NPC_0023",
+      "agent_id": 23,
+      "display_name": "상인 23",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 22,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 0,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 2,
+        "primary_color_index": 0,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0023"
+    },
+    {
+      "npc_id": "NPC_0024",
+      "agent_id": 24,
+      "display_name": "탐구자 24",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 23,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 0,
+        "upper": 5,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 3,
+        "primary_color_index": 0,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0024"
+    },
+    {
+      "npc_id": "NPC_0025",
+      "agent_id": 25,
+      "display_name": "경비병 25",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 24,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 0,
+        "upper": 3,
+        "lower": 3,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 5,
+        "primary_color_index": 0,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0025"
+    },
+    {
+      "npc_id": "NPC_0026",
+      "agent_id": 26,
+      "display_name": "사냥꾼 26",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 25,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 0,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 0,
+        "primary_color_index": 0,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0026"
+    },
+    {
+      "npc_id": "NPC_0027",
+      "agent_id": 27,
+      "display_name": "상인 27",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 26,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 0,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 1,
+        "primary_color_index": 0,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0027"
+    },
+    {
+      "npc_id": "NPC_0028",
+      "agent_id": 28,
+      "display_name": "탐구자 28",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 27,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 1,
+        "upper": 5,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 2,
+        "primary_color_index": 0,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0028"
+    },
+    {
+      "npc_id": "NPC_0029",
+      "agent_id": 29,
+      "display_name": "약탈자 29",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 28,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 1,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 3,
+        "primary_color_index": 0,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0029"
+    },
+    {
+      "npc_id": "NPC_0030",
+      "agent_id": 30,
+      "display_name": "사냥꾼 30",
+      "initial_town_index": 0,
+      "initial_town_name": "아르카 정착지",
+      "initial_house_id": 29,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 1,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 5,
+        "primary_color_index": 0,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0030"
+    },
+    {
+      "npc_id": "NPC_0031",
+      "agent_id": 31,
+      "display_name": "사냥꾼 31",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 36,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 1,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 0,
+        "primary_color_index": 1,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0031"
+    },
+    {
+      "npc_id": "NPC_0032",
+      "agent_id": 32,
+      "display_name": "사냥꾼 32",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 37,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 1,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 1,
+        "primary_color_index": 1,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0032"
+    },
+    {
+      "npc_id": "NPC_0033",
+      "agent_id": 33,
+      "display_name": "사냥꾼 33",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 38,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 1,
+        "upper": 0,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 2,
+        "primary_color_index": 1,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0033"
+    },
+    {
+      "npc_id": "NPC_0034",
+      "agent_id": 34,
+      "display_name": "약탈자 34",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 39,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 1,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 3,
+        "primary_color_index": 1,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0034"
+    },
+    {
+      "npc_id": "NPC_0035",
+      "agent_id": 35,
+      "display_name": "상인 35",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 40,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 2,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 5,
+        "primary_color_index": 1,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0035"
+    },
+    {
+      "npc_id": "NPC_0036",
+      "agent_id": 36,
+      "display_name": "상인 36",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 41,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 2,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 0,
+        "primary_color_index": 1,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0036"
+    },
+    {
+      "npc_id": "NPC_0037",
+      "agent_id": 37,
+      "display_name": "탐구자 37",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 42,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 2,
+        "upper": 5,
+        "lower": 0,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 1,
+        "primary_color_index": 1,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0037"
+    },
+    {
+      "npc_id": "NPC_0038",
+      "agent_id": 38,
+      "display_name": "경비병 38",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 43,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 2,
+        "upper": 3,
+        "lower": 3,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 2,
+        "primary_color_index": 1,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0038"
+    },
+    {
+      "npc_id": "NPC_0039",
+      "agent_id": 39,
+      "display_name": "전령 39",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 44,
+      "job": "Courier",
+      "job_enum_index": 7,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 2,
+        "upper": 3,
+        "lower": 3,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 3,
+        "primary_color_index": 1,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0039"
+    },
+    {
+      "npc_id": "NPC_0040",
+      "agent_id": 40,
+      "display_name": "사냥꾼 40",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 45,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 2,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 5,
+        "primary_color_index": 1,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0040"
+    },
+    {
+      "npc_id": "NPC_0041",
+      "agent_id": 41,
+      "display_name": "사냥꾼 41",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 46,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 2,
+        "upper": 2,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 0,
+        "primary_color_index": 1,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0041"
+    },
+    {
+      "npc_id": "NPC_0042",
+      "agent_id": 42,
+      "display_name": "상인 42",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 47,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 0,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 1,
+        "primary_color_index": 1,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0042"
+    },
+    {
+      "npc_id": "NPC_0043",
+      "agent_id": 43,
+      "display_name": "탐구자 43",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 48,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 0,
+        "upper": 5,
+        "lower": 1,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 2,
+        "primary_color_index": 1,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0043"
+    },
+    {
+      "npc_id": "NPC_0044",
+      "agent_id": 44,
+      "display_name": "약탈자 44",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 49,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 0,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 3,
+        "primary_color_index": 1,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0044"
+    },
+    {
+      "npc_id": "NPC_0045",
+      "agent_id": 45,
+      "display_name": "경비병 45",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 50,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 0,
+        "upper": 2,
+        "lower": 3,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 5,
+        "primary_color_index": 1,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0045"
+    },
+    {
+      "npc_id": "NPC_0046",
+      "agent_id": 46,
+      "display_name": "사냥꾼 46",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 51,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 0,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 0,
+        "primary_color_index": 1,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0046"
+    },
+    {
+      "npc_id": "NPC_0047",
+      "agent_id": 47,
+      "display_name": "상인 47",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 52,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 0,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 1,
+        "primary_color_index": 1,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0047"
+    },
+    {
+      "npc_id": "NPC_0048",
+      "agent_id": 48,
+      "display_name": "탐구자 48",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 53,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 0,
+        "upper": 4,
+        "lower": 1,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 2,
+        "primary_color_index": 1,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0048"
+    },
+    {
+      "npc_id": "NPC_0049",
+      "agent_id": 49,
+      "display_name": "전령 49",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 54,
+      "job": "Courier",
+      "job_enum_index": 7,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 1,
+        "upper": 3,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 3,
+        "primary_color_index": 1,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0049"
+    },
+    {
+      "npc_id": "NPC_0050",
+      "agent_id": 50,
+      "display_name": "사냥꾼 50",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 55,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 1,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 5,
+        "primary_color_index": 1,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0050"
+    },
+    {
+      "npc_id": "NPC_0051",
+      "agent_id": 51,
+      "display_name": "사냥꾼 51",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 56,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 1,
+        "upper": 0,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 0,
+        "primary_color_index": 1,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0051"
+    },
+    {
+      "npc_id": "NPC_0052",
+      "agent_id": 52,
+      "display_name": "약탈자 52",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 57,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 1,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 1,
+        "primary_color_index": 1,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0052"
+    },
+    {
+      "npc_id": "NPC_0053",
+      "agent_id": 53,
+      "display_name": "상인 53",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 58,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 1,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 2,
+        "primary_color_index": 1,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0053"
+    },
+    {
+      "npc_id": "NPC_0054",
+      "agent_id": 54,
+      "display_name": "탐구자 54",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 59,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 1,
+        "upper": 4,
+        "lower": 0,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 3,
+        "primary_color_index": 1,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0054"
+    },
+    {
+      "npc_id": "NPC_0055",
+      "agent_id": 55,
+      "display_name": "경비병 55",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 60,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 1,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 5,
+        "primary_color_index": 1,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0055"
+    },
+    {
+      "npc_id": "NPC_0056",
+      "agent_id": 56,
+      "display_name": "사냥꾼 56",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 61,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 2,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 0,
+        "primary_color_index": 1,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0056"
+    },
+    {
+      "npc_id": "NPC_0057",
+      "agent_id": 57,
+      "display_name": "상인 57",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 62,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 2,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 1,
+        "primary_color_index": 1,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0057"
+    },
+    {
+      "npc_id": "NPC_0058",
+      "agent_id": 58,
+      "display_name": "탐구자 58",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 63,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 2,
+        "upper": 4,
+        "lower": 0,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 2,
+        "primary_color_index": 1,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0058"
+    },
+    {
+      "npc_id": "NPC_0059",
+      "agent_id": 59,
+      "display_name": "약탈자 59",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 64,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 2,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 3,
+        "primary_color_index": 1,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0059"
+    },
+    {
+      "npc_id": "NPC_0060",
+      "agent_id": 60,
+      "display_name": "사냥꾼 60",
+      "initial_town_index": 1,
+      "initial_town_name": "협곡 교역소",
+      "initial_house_id": 65,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 2,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 5,
+        "primary_color_index": 1,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0060"
+    },
+    {
+      "npc_id": "NPC_0061",
+      "agent_id": 61,
+      "display_name": "사냥꾼 61",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 72,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 2,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 0,
+        "primary_color_index": 2,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0061"
+    },
+    {
+      "npc_id": "NPC_0062",
+      "agent_id": 62,
+      "display_name": "사냥꾼 62",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 73,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 2,
+        "upper": 0,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 1,
+        "primary_color_index": 2,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0062"
+    },
+    {
+      "npc_id": "NPC_0063",
+      "agent_id": 63,
+      "display_name": "사냥꾼 63",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 74,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 0,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 2,
+        "primary_color_index": 2,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0063"
+    },
+    {
+      "npc_id": "NPC_0064",
+      "agent_id": 64,
+      "display_name": "약탈자 64",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 75,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 0,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 3,
+        "primary_color_index": 2,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0064"
+    },
+    {
+      "npc_id": "NPC_0065",
+      "agent_id": 65,
+      "display_name": "상인 65",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 76,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 0,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 5,
+        "primary_color_index": 2,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0065"
+    },
+    {
+      "npc_id": "NPC_0066",
+      "agent_id": 66,
+      "display_name": "상인 66",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 77,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 0,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 0,
+        "primary_color_index": 2,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0066"
+    },
+    {
+      "npc_id": "NPC_0067",
+      "agent_id": 67,
+      "display_name": "탐구자 67",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 78,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 0,
+        "upper": 4,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 1,
+        "primary_color_index": 2,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0067"
+    },
+    {
+      "npc_id": "NPC_0068",
+      "agent_id": 68,
+      "display_name": "경비병 68",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 79,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 0,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 2,
+        "primary_color_index": 2,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0068"
+    },
+    {
+      "npc_id": "NPC_0069",
+      "agent_id": 69,
+      "display_name": "전령 69",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 80,
+      "job": "Courier",
+      "job_enum_index": 7,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 0,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 3,
+        "primary_color_index": 2,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0069"
+    },
+    {
+      "npc_id": "NPC_0070",
+      "agent_id": 70,
+      "display_name": "사냥꾼 70",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 81,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 1,
+        "upper": 2,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 5,
+        "primary_color_index": 2,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0070"
+    },
+    {
+      "npc_id": "NPC_0071",
+      "agent_id": 71,
+      "display_name": "사냥꾼 71",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 82,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 1,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 0,
+        "primary_color_index": 2,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0071"
+    },
+    {
+      "npc_id": "NPC_0072",
+      "agent_id": 72,
+      "display_name": "상인 72",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 83,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 1,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 1,
+        "primary_color_index": 2,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0072"
+    },
+    {
+      "npc_id": "NPC_0073",
+      "agent_id": 73,
+      "display_name": "탐구자 73",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 84,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 1,
+        "upper": 4,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 2,
+        "primary_color_index": 2,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0073"
+    },
+    {
+      "npc_id": "NPC_0074",
+      "agent_id": 74,
+      "display_name": "약탈자 74",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 85,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 1,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 3,
+        "primary_color_index": 2,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0074"
+    },
+    {
+      "npc_id": "NPC_0075",
+      "agent_id": 75,
+      "display_name": "경비병 75",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 86,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 1,
+        "upper": 3,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 5,
+        "primary_color_index": 2,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0075"
+    },
+    {
+      "npc_id": "NPC_0076",
+      "agent_id": 76,
+      "display_name": "사냥꾼 76",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 87,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 1,
+        "upper": 2,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 0,
+        "primary_color_index": 2,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0076"
+    },
+    {
+      "npc_id": "NPC_0077",
+      "agent_id": 77,
+      "display_name": "상인 77",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 88,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 2,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 1,
+        "primary_color_index": 2,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0077"
+    },
+    {
+      "npc_id": "NPC_0078",
+      "agent_id": 78,
+      "display_name": "탐구자 78",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 89,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 2,
+        "upper": 5,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 2,
+        "primary_color_index": 2,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0078"
+    },
+    {
+      "npc_id": "NPC_0079",
+      "agent_id": 79,
+      "display_name": "전령 79",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 90,
+      "job": "Courier",
+      "job_enum_index": 7,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 2,
+        "upper": 0,
+        "lower": 3,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 3,
+        "primary_color_index": 2,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0079"
+    },
+    {
+      "npc_id": "NPC_0080",
+      "agent_id": 80,
+      "display_name": "사냥꾼 80",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 91,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 2,
+        "upper": 0,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 5,
+        "primary_color_index": 2,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0080"
+    },
+    {
+      "npc_id": "NPC_0081",
+      "agent_id": 81,
+      "display_name": "사냥꾼 81",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 92,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 2,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 0,
+        "primary_color_index": 2,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0081"
+    },
+    {
+      "npc_id": "NPC_0082",
+      "agent_id": 82,
+      "display_name": "약탈자 82",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 93,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 2,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 1,
+        "primary_color_index": 2,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0082"
+    },
+    {
+      "npc_id": "NPC_0083",
+      "agent_id": 83,
+      "display_name": "상인 83",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 94,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 2,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 2,
+        "primary_color_index": 2,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0083"
+    },
+    {
+      "npc_id": "NPC_0084",
+      "agent_id": 84,
+      "display_name": "탐구자 84",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 95,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 0,
+        "upper": 5,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 3,
+        "primary_color_index": 2,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0084"
+    },
+    {
+      "npc_id": "NPC_0085",
+      "agent_id": 85,
+      "display_name": "경비병 85",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 96,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 0,
+        "upper": 3,
+        "lower": 3,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 5,
+        "primary_color_index": 2,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0085"
+    },
+    {
+      "npc_id": "NPC_0086",
+      "agent_id": 86,
+      "display_name": "사냥꾼 86",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 97,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 0,
+        "upper": 0,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 0,
+        "primary_color_index": 2,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0086"
+    },
+    {
+      "npc_id": "NPC_0087",
+      "agent_id": 87,
+      "display_name": "상인 87",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 98,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 0,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 1,
+        "primary_color_index": 2,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0087"
+    },
+    {
+      "npc_id": "NPC_0088",
+      "agent_id": 88,
+      "display_name": "탐구자 88",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 99,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 0,
+        "upper": 5,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 2,
+        "primary_color_index": 2,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0088"
+    },
+    {
+      "npc_id": "NPC_0089",
+      "agent_id": 89,
+      "display_name": "약탈자 89",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 100,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 0,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 3,
+        "primary_color_index": 2,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0089"
+    },
+    {
+      "npc_id": "NPC_0090",
+      "agent_id": 90,
+      "display_name": "사냥꾼 90",
+      "initial_town_index": 2,
+      "initial_town_name": "새벽 관측촌",
+      "initial_house_id": 101,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 0,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 5,
+        "primary_color_index": 2,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0090"
+    },
+    {
+      "npc_id": "NPC_0091",
+      "agent_id": 91,
+      "display_name": "사냥꾼 91",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 108,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 1,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 0,
+        "primary_color_index": 3,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0091"
+    },
+    {
+      "npc_id": "NPC_0092",
+      "agent_id": 92,
+      "display_name": "사냥꾼 92",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 109,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 1,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 1,
+        "primary_color_index": 3,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0092"
+    },
+    {
+      "npc_id": "NPC_0093",
+      "agent_id": 93,
+      "display_name": "사냥꾼 93",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 110,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 1,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 2,
+        "primary_color_index": 3,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0093"
+    },
+    {
+      "npc_id": "NPC_0094",
+      "agent_id": 94,
+      "display_name": "약탈자 94",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 111,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 1,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 3,
+        "primary_color_index": 3,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0094"
+    },
+    {
+      "npc_id": "NPC_0095",
+      "agent_id": 95,
+      "display_name": "상인 95",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 112,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 1,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 5,
+        "primary_color_index": 3,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0095"
+    },
+    {
+      "npc_id": "NPC_0096",
+      "agent_id": 96,
+      "display_name": "상인 96",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 113,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 1,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 0,
+        "primary_color_index": 3,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0096"
+    },
+    {
+      "npc_id": "NPC_0097",
+      "agent_id": 97,
+      "display_name": "탐구자 97",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 114,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 1,
+        "upper": 5,
+        "lower": 0,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 1,
+        "primary_color_index": 3,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0097"
+    },
+    {
+      "npc_id": "NPC_0098",
+      "agent_id": 98,
+      "display_name": "경비병 98",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 115,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 2,
+        "upper": 3,
+        "lower": 3,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 2,
+        "primary_color_index": 3,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0098"
+    },
+    {
+      "npc_id": "NPC_0099",
+      "agent_id": 99,
+      "display_name": "전령 99",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 116,
+      "job": "Courier",
+      "job_enum_index": 7,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 2,
+        "upper": 3,
+        "lower": 3,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 3,
+        "primary_color_index": 3,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0099"
+    },
+    {
+      "npc_id": "NPC_0100",
+      "agent_id": 100,
+      "display_name": "사냥꾼 100",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 117,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 2,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 5,
+        "primary_color_index": 3,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0100"
+    },
+    {
+      "npc_id": "NPC_0101",
+      "agent_id": 101,
+      "display_name": "사냥꾼 101",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 118,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 2,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 0,
+        "primary_color_index": 3,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0101"
+    },
+    {
+      "npc_id": "NPC_0102",
+      "agent_id": 102,
+      "display_name": "상인 102",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 119,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 2,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 1,
+        "primary_color_index": 3,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0102"
+    },
+    {
+      "npc_id": "NPC_0103",
+      "agent_id": 103,
+      "display_name": "탐구자 103",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 120,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 2,
+        "upper": 5,
+        "lower": 1,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 2,
+        "primary_color_index": 3,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0103"
+    },
+    {
+      "npc_id": "NPC_0104",
+      "agent_id": 104,
+      "display_name": "약탈자 104",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 121,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 2,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 3,
+        "primary_color_index": 3,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0104"
+    },
+    {
+      "npc_id": "NPC_0105",
+      "agent_id": 105,
+      "display_name": "경비병 105",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 122,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 0,
+        "upper": 2,
+        "lower": 3,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 5,
+        "primary_color_index": 3,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0105"
+    },
+    {
+      "npc_id": "NPC_0106",
+      "agent_id": 106,
+      "display_name": "사냥꾼 106",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 123,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 0,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 0,
+        "primary_color_index": 3,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0106"
+    },
+    {
+      "npc_id": "NPC_0107",
+      "agent_id": 107,
+      "display_name": "상인 107",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 124,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 0,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 1,
+        "primary_color_index": 3,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0107"
+    },
+    {
+      "npc_id": "NPC_0108",
+      "agent_id": 108,
+      "display_name": "탐구자 108",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 125,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 0,
+        "upper": 4,
+        "lower": 1,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 2,
+        "primary_color_index": 3,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0108"
+    },
+    {
+      "npc_id": "NPC_0109",
+      "agent_id": 109,
+      "display_name": "전령 109",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 126,
+      "job": "Courier",
+      "job_enum_index": 7,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 0,
+        "upper": 3,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 3,
+        "primary_color_index": 3,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0109"
+    },
+    {
+      "npc_id": "NPC_0110",
+      "agent_id": 110,
+      "display_name": "사냥꾼 110",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 127,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 0,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 5,
+        "primary_color_index": 3,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0110"
+    },
+    {
+      "npc_id": "NPC_0111",
+      "agent_id": 111,
+      "display_name": "사냥꾼 111",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 128,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 0,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 0,
+        "primary_color_index": 3,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0111"
+    },
+    {
+      "npc_id": "NPC_0112",
+      "agent_id": 112,
+      "display_name": "약탈자 112",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 129,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 1,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 1,
+        "primary_color_index": 3,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0112"
+    },
+    {
+      "npc_id": "NPC_0113",
+      "agent_id": 113,
+      "display_name": "상인 113",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 130,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 1,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 2,
+        "primary_color_index": 3,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0113"
+    },
+    {
+      "npc_id": "NPC_0114",
+      "agent_id": 114,
+      "display_name": "탐구자 114",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 131,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 1,
+        "upper": 4,
+        "lower": 0,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 3,
+        "primary_color_index": 3,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0114"
+    },
+    {
+      "npc_id": "NPC_0115",
+      "agent_id": 115,
+      "display_name": "경비병 115",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 132,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 1,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 5,
+        "primary_color_index": 3,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0115"
+    },
+    {
+      "npc_id": "NPC_0116",
+      "agent_id": 116,
+      "display_name": "사냥꾼 116",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 133,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 1,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 0,
+        "primary_color_index": 3,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0116"
+    },
+    {
+      "npc_id": "NPC_0117",
+      "agent_id": 117,
+      "display_name": "상인 117",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 134,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 1,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 1,
+        "primary_color_index": 3,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0117"
+    },
+    {
+      "npc_id": "NPC_0118",
+      "agent_id": 118,
+      "display_name": "탐구자 118",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 135,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 1,
+        "upper": 4,
+        "lower": 0,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 2,
+        "primary_color_index": 3,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0118"
+    },
+    {
+      "npc_id": "NPC_0119",
+      "agent_id": 119,
+      "display_name": "약탈자 119",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 136,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 2,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 3,
+        "primary_color_index": 3,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0119"
+    },
+    {
+      "npc_id": "NPC_0120",
+      "agent_id": 120,
+      "display_name": "사냥꾼 120",
+      "initial_town_index": 3,
+      "initial_town_name": "청림 개척촌",
+      "initial_house_id": 137,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 2,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 5,
+        "primary_color_index": 3,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0120"
+    },
+    {
+      "npc_id": "NPC_0121",
+      "agent_id": 121,
+      "display_name": "사냥꾼 121",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 144,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 2,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 0,
+        "primary_color_index": 4,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0121"
+    },
+    {
+      "npc_id": "NPC_0122",
+      "agent_id": 122,
+      "display_name": "사냥꾼 122",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 145,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 2,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 1,
+        "primary_color_index": 4,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0122"
+    },
+    {
+      "npc_id": "NPC_0123",
+      "agent_id": 123,
+      "display_name": "사냥꾼 123",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 146,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 2,
+        "upper": 0,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 2,
+        "primary_color_index": 4,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0123"
+    },
+    {
+      "npc_id": "NPC_0124",
+      "agent_id": 124,
+      "display_name": "약탈자 124",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 147,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 2,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 3,
+        "primary_color_index": 4,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0124"
+    },
+    {
+      "npc_id": "NPC_0125",
+      "agent_id": 125,
+      "display_name": "상인 125",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 148,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 2,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 5,
+        "primary_color_index": 4,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0125"
+    },
+    {
+      "npc_id": "NPC_0126",
+      "agent_id": 126,
+      "display_name": "상인 126",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 149,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 0,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 0,
+        "primary_color_index": 4,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0126"
+    },
+    {
+      "npc_id": "NPC_0127",
+      "agent_id": 127,
+      "display_name": "탐구자 127",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 150,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 0,
+        "upper": 4,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 1,
+        "primary_color_index": 4,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0127"
+    },
+    {
+      "npc_id": "NPC_0128",
+      "agent_id": 128,
+      "display_name": "경비병 128",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 151,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 0,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 2,
+        "primary_color_index": 4,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0128"
+    },
+    {
+      "npc_id": "NPC_0129",
+      "agent_id": 129,
+      "display_name": "전령 129",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 152,
+      "job": "Courier",
+      "job_enum_index": 7,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 0,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 3,
+        "primary_color_index": 4,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0129"
+    },
+    {
+      "npc_id": "NPC_0130",
+      "agent_id": 130,
+      "display_name": "사냥꾼 130",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 153,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 0,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 5,
+        "primary_color_index": 4,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0130"
+    },
+    {
+      "npc_id": "NPC_0131",
+      "agent_id": 131,
+      "display_name": "사냥꾼 131",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 154,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 0,
+        "upper": 2,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 0,
+        "primary_color_index": 4,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0131"
+    },
+    {
+      "npc_id": "NPC_0132",
+      "agent_id": 132,
+      "display_name": "상인 132",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 155,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 0,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 1,
+        "primary_color_index": 4,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0132"
+    },
+    {
+      "npc_id": "NPC_0133",
+      "agent_id": 133,
+      "display_name": "탐구자 133",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 156,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 1,
+        "upper": 4,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 2,
+        "primary_color_index": 4,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0133"
+    },
+    {
+      "npc_id": "NPC_0134",
+      "agent_id": 134,
+      "display_name": "약탈자 134",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 157,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 1,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 3,
+        "primary_color_index": 4,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0134"
+    },
+    {
+      "npc_id": "NPC_0135",
+      "agent_id": 135,
+      "display_name": "경비병 135",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 158,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 1,
+        "upper": 3,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 5,
+        "primary_color_index": 4,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0135"
+    },
+    {
+      "npc_id": "NPC_0136",
+      "agent_id": 136,
+      "display_name": "사냥꾼 136",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 159,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 1,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 0,
+        "primary_color_index": 4,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0136"
+    },
+    {
+      "npc_id": "NPC_0137",
+      "agent_id": 137,
+      "display_name": "상인 137",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 160,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 1,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 1,
+        "primary_color_index": 4,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0137"
+    },
+    {
+      "npc_id": "NPC_0138",
+      "agent_id": 138,
+      "display_name": "탐구자 138",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 161,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 1,
+        "upper": 5,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 2,
+        "primary_color_index": 4,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0138"
+    },
+    {
+      "npc_id": "NPC_0139",
+      "agent_id": 139,
+      "display_name": "전령 139",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 162,
+      "job": "Courier",
+      "job_enum_index": 7,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 1,
+        "upper": 0,
+        "lower": 3,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 3,
+        "primary_color_index": 4,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0139"
+    },
+    {
+      "npc_id": "NPC_0140",
+      "agent_id": 140,
+      "display_name": "사냥꾼 140",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 163,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 2,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 5,
+        "primary_color_index": 4,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0140"
+    },
+    {
+      "npc_id": "NPC_0141",
+      "agent_id": 141,
+      "display_name": "사냥꾼 141",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 164,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 2,
+        "upper": 0,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 0,
+        "primary_color_index": 4,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0141"
+    },
+    {
+      "npc_id": "NPC_0142",
+      "agent_id": 142,
+      "display_name": "약탈자 142",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 165,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 2,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 1,
+        "primary_color_index": 4,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0142"
+    },
+    {
+      "npc_id": "NPC_0143",
+      "agent_id": 143,
+      "display_name": "상인 143",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 166,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 2,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 2,
+        "primary_color_index": 4,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0143"
+    },
+    {
+      "npc_id": "NPC_0144",
+      "agent_id": 144,
+      "display_name": "탐구자 144",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 167,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 2,
+        "upper": 5,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 3,
+        "primary_color_index": 4,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0144"
+    },
+    {
+      "npc_id": "NPC_0145",
+      "agent_id": 145,
+      "display_name": "경비병 145",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 168,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 2,
+        "upper": 3,
+        "lower": 3,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 5,
+        "primary_color_index": 4,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0145"
+    },
+    {
+      "npc_id": "NPC_0146",
+      "agent_id": 146,
+      "display_name": "사냥꾼 146",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 169,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 2,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 0,
+        "primary_color_index": 4,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0146"
+    },
+    {
+      "npc_id": "NPC_0147",
+      "agent_id": 147,
+      "display_name": "상인 147",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 170,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 0,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 1,
+        "primary_color_index": 4,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0147"
+    },
+    {
+      "npc_id": "NPC_0148",
+      "agent_id": 148,
+      "display_name": "탐구자 148",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 171,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 0,
+        "upper": 5,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 2,
+        "primary_color_index": 4,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0148"
+    },
+    {
+      "npc_id": "NPC_0149",
+      "agent_id": 149,
+      "display_name": "약탈자 149",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 172,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 0,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 3,
+        "primary_color_index": 4,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0149"
+    },
+    {
+      "npc_id": "NPC_0150",
+      "agent_id": 150,
+      "display_name": "사냥꾼 150",
+      "initial_town_index": 4,
+      "initial_town_name": "해오름 항구",
+      "initial_house_id": 173,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 0,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 5,
+        "primary_color_index": 4,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0150"
+    },
+    {
+      "npc_id": "NPC_0151",
+      "agent_id": 151,
+      "display_name": "사냥꾼 151",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 180,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 0,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 0,
+        "primary_color_index": 5,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0151"
+    },
+    {
+      "npc_id": "NPC_0152",
+      "agent_id": 152,
+      "display_name": "사냥꾼 152",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 181,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 0,
+        "upper": 0,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 1,
+        "primary_color_index": 5,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0152"
+    },
+    {
+      "npc_id": "NPC_0153",
+      "agent_id": 153,
+      "display_name": "사냥꾼 153",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 182,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 0,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 2,
+        "primary_color_index": 5,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0153"
+    },
+    {
+      "npc_id": "NPC_0154",
+      "agent_id": 154,
+      "display_name": "약탈자 154",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 183,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 1,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 3,
+        "primary_color_index": 5,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0154"
+    },
+    {
+      "npc_id": "NPC_0155",
+      "agent_id": 155,
+      "display_name": "상인 155",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 184,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 1,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 5,
+        "primary_color_index": 5,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0155"
+    },
+    {
+      "npc_id": "NPC_0156",
+      "agent_id": 156,
+      "display_name": "상인 156",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 185,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 1,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 0,
+        "primary_color_index": 5,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0156"
+    },
+    {
+      "npc_id": "NPC_0157",
+      "agent_id": 157,
+      "display_name": "탐구자 157",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 186,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 1,
+        "upper": 5,
+        "lower": 0,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 1,
+        "primary_color_index": 5,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0157"
+    },
+    {
+      "npc_id": "NPC_0158",
+      "agent_id": 158,
+      "display_name": "경비병 158",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 187,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 1,
+        "upper": 3,
+        "lower": 3,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 2,
+        "primary_color_index": 5,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0158"
+    },
+    {
+      "npc_id": "NPC_0159",
+      "agent_id": 159,
+      "display_name": "전령 159",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 188,
+      "job": "Courier",
+      "job_enum_index": 7,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 1,
+        "upper": 3,
+        "lower": 3,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 3,
+        "primary_color_index": 5,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0159"
+    },
+    {
+      "npc_id": "NPC_0160",
+      "agent_id": 160,
+      "display_name": "사냥꾼 160",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 189,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 1,
+        "upper": 2,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 5,
+        "primary_color_index": 5,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0160"
+    },
+    {
+      "npc_id": "NPC_0161",
+      "agent_id": 161,
+      "display_name": "사냥꾼 161",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 190,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 2,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 0,
+        "primary_color_index": 5,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0161"
+    },
+    {
+      "npc_id": "NPC_0162",
+      "agent_id": 162,
+      "display_name": "상인 162",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 191,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 2,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 1,
+        "primary_color_index": 5,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0162"
+    },
+    {
+      "npc_id": "NPC_0163",
+      "agent_id": 163,
+      "display_name": "탐구자 163",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 192,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 2,
+        "upper": 5,
+        "lower": 1,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 2,
+        "primary_color_index": 5,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0163"
+    },
+    {
+      "npc_id": "NPC_0164",
+      "agent_id": 164,
+      "display_name": "약탈자 164",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 193,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 2,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 3,
+        "primary_color_index": 5,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0164"
+    },
+    {
+      "npc_id": "NPC_0165",
+      "agent_id": 165,
+      "display_name": "경비병 165",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 194,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 2,
+        "upper": 2,
+        "lower": 3,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 5,
+        "primary_color_index": 5,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0165"
+    },
+    {
+      "npc_id": "NPC_0166",
+      "agent_id": 166,
+      "display_name": "사냥꾼 166",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 195,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 2,
+        "upper": 2,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 0,
+        "primary_color_index": 5,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0166"
+    },
+    {
+      "npc_id": "NPC_0167",
+      "agent_id": 167,
+      "display_name": "상인 167",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 196,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 2,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 1,
+        "primary_color_index": 5,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0167"
+    },
+    {
+      "npc_id": "NPC_0168",
+      "agent_id": 168,
+      "display_name": "탐구자 168",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 197,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 0,
+        "upper": 4,
+        "lower": 1,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 2,
+        "primary_color_index": 5,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0168"
+    },
+    {
+      "npc_id": "NPC_0169",
+      "agent_id": 169,
+      "display_name": "전령 169",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 198,
+      "job": "Courier",
+      "job_enum_index": 7,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 0,
+        "upper": 3,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 3,
+        "primary_color_index": 5,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0169"
+    },
+    {
+      "npc_id": "NPC_0170",
+      "agent_id": 170,
+      "display_name": "사냥꾼 170",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 199,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 0,
+        "upper": 0,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 5,
+        "primary_color_index": 5,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0170"
+    },
+    {
+      "npc_id": "NPC_0171",
+      "agent_id": 171,
+      "display_name": "사냥꾼 171",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 200,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 0,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 0,
+        "primary_color_index": 5,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0171"
+    },
+    {
+      "npc_id": "NPC_0172",
+      "agent_id": 172,
+      "display_name": "약탈자 172",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 201,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 0,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 1,
+        "primary_color_index": 5,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0172"
+    },
+    {
+      "npc_id": "NPC_0173",
+      "agent_id": 173,
+      "display_name": "상인 173",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 202,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 0,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 2,
+        "primary_color_index": 5,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0173"
+    },
+    {
+      "npc_id": "NPC_0174",
+      "agent_id": 174,
+      "display_name": "탐구자 174",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 203,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 0,
+        "upper": 4,
+        "lower": 0,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 3,
+        "primary_color_index": 5,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0174"
+    },
+    {
+      "npc_id": "NPC_0175",
+      "agent_id": 175,
+      "display_name": "경비병 175",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 204,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 1,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 5,
+        "primary_color_index": 5,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0175"
+    },
+    {
+      "npc_id": "NPC_0176",
+      "agent_id": 176,
+      "display_name": "사냥꾼 176",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 205,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 1,
+        "upper": 0,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 0,
+        "primary_color_index": 5,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0176"
+    },
+    {
+      "npc_id": "NPC_0177",
+      "agent_id": 177,
+      "display_name": "상인 177",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 206,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 1,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 1,
+        "primary_color_index": 5,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0177"
+    },
+    {
+      "npc_id": "NPC_0178",
+      "agent_id": 178,
+      "display_name": "탐구자 178",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 207,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 1,
+        "upper": 4,
+        "lower": 0,
+        "footwear": 2,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 2,
+        "primary_color_index": 5,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0178"
+    },
+    {
+      "npc_id": "NPC_0179",
+      "agent_id": 179,
+      "display_name": "약탈자 179",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 208,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 1,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 3,
+        "primary_color_index": 5,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0179"
+    },
+    {
+      "npc_id": "NPC_0180",
+      "agent_id": 180,
+      "display_name": "사냥꾼 180",
+      "initial_town_index": 5,
+      "initial_town_name": "백야 공방촌",
+      "initial_house_id": 209,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 1,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 5,
+        "primary_color_index": 5,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0180"
+    },
+    {
+      "npc_id": "NPC_0181",
+      "agent_id": 181,
+      "display_name": "사냥꾼 181",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 216,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 1,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 0,
+        "primary_color_index": 6,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0181"
+    },
+    {
+      "npc_id": "NPC_0182",
+      "agent_id": 182,
+      "display_name": "사냥꾼 182",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 217,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 2,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 1,
+        "primary_color_index": 6,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0182"
+    },
+    {
+      "npc_id": "NPC_0183",
+      "agent_id": 183,
+      "display_name": "사냥꾼 183",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 218,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 2,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 2,
+        "primary_color_index": 6,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0183"
+    },
+    {
+      "npc_id": "NPC_0184",
+      "agent_id": 184,
+      "display_name": "약탈자 184",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 219,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 2,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 3,
+        "primary_color_index": 6,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0184"
+    },
+    {
+      "npc_id": "NPC_0185",
+      "agent_id": 185,
+      "display_name": "상인 185",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 220,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 2,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 5,
+        "primary_color_index": 6,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0185"
+    },
+    {
+      "npc_id": "NPC_0186",
+      "agent_id": 186,
+      "display_name": "상인 186",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 221,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 2,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 0,
+        "primary_color_index": 6,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0186"
+    },
+    {
+      "npc_id": "NPC_0187",
+      "agent_id": 187,
+      "display_name": "탐구자 187",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 222,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 2,
+        "upper": 4,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 1,
+        "primary_color_index": 6,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0187"
+    },
+    {
+      "npc_id": "NPC_0188",
+      "agent_id": 188,
+      "display_name": "경비병 188",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 223,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 2,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 2,
+        "primary_color_index": 6,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0188"
+    },
+    {
+      "npc_id": "NPC_0189",
+      "agent_id": 189,
+      "display_name": "전령 189",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 224,
+      "job": "Courier",
+      "job_enum_index": 7,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 0,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 3,
+        "primary_color_index": 6,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0189"
+    },
+    {
+      "npc_id": "NPC_0190",
+      "agent_id": 190,
+      "display_name": "사냥꾼 190",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 225,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 0,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 5,
+        "primary_color_index": 6,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0190"
+    },
+    {
+      "npc_id": "NPC_0191",
+      "agent_id": 191,
+      "display_name": "사냥꾼 191",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 226,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 0,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 0,
+        "primary_color_index": 6,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0191"
+    },
+    {
+      "npc_id": "NPC_0192",
+      "agent_id": 192,
+      "display_name": "상인 192",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 227,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 0,
+        "upper": 1,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 1,
+        "primary_color_index": 6,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0192"
+    },
+    {
+      "npc_id": "NPC_0193",
+      "agent_id": 193,
+      "display_name": "탐구자 193",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 228,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 0,
+        "upper": 4,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 2,
+        "primary_color_index": 6,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0193"
+    },
+    {
+      "npc_id": "NPC_0194",
+      "agent_id": 194,
+      "display_name": "약탈자 194",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 229,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 0,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 3,
+        "primary_color_index": 6,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0194"
+    },
+    {
+      "npc_id": "NPC_0195",
+      "agent_id": 195,
+      "display_name": "경비병 195",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 230,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 0,
+        "upper": 3,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 5,
+        "primary_color_index": 6,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0195"
+    },
+    {
+      "npc_id": "NPC_0196",
+      "agent_id": 196,
+      "display_name": "사냥꾼 196",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 231,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 1,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 0,
+        "primary_color_index": 6,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0196"
+    },
+    {
+      "npc_id": "NPC_0197",
+      "agent_id": 197,
+      "display_name": "상인 197",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 232,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 1,
+        "upper": 0,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 5,
+        "hair_color_index": 1,
+        "primary_color_index": 6,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0197"
+    },
+    {
+      "npc_id": "NPC_0198",
+      "agent_id": 198,
+      "display_name": "탐구자 198",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 233,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 1,
+        "upper": 5,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 2,
+        "primary_color_index": 6,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0198"
+    },
+    {
+      "npc_id": "NPC_0199",
+      "agent_id": 199,
+      "display_name": "전령 199",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 234,
+      "job": "Courier",
+      "job_enum_index": 7,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 3,
+        "face": 1,
+        "upper": 0,
+        "lower": 3,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 3,
+        "primary_color_index": 6,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0199"
+    },
+    {
+      "npc_id": "NPC_0200",
+      "agent_id": 200,
+      "display_name": "사냥꾼 200",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 235,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 4,
+        "face": 1,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 0,
+        "hair_color_index": 5,
+        "primary_color_index": 6,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0200"
+    },
+    {
+      "npc_id": "NPC_0201",
+      "agent_id": 201,
+      "display_name": "사냥꾼 201",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 236,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 4,
+        "face": 1,
+        "upper": 2,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 0,
+        "primary_color_index": 6,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0201"
+    },
+    {
+      "npc_id": "NPC_0202",
+      "agent_id": 202,
+      "display_name": "약탈자 202",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 237,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 5,
+        "face": 1,
+        "upper": 1,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 1,
+        "primary_color_index": 6,
+        "accent_color_index": 6
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0202"
+    },
+    {
+      "npc_id": "NPC_0203",
+      "agent_id": 203,
+      "display_name": "상인 203",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 238,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 5,
+        "face": 2,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 1,
+        "hair_color_index": 2,
+        "primary_color_index": 6,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0203"
+    },
+    {
+      "npc_id": "NPC_0204",
+      "agent_id": 204,
+      "display_name": "탐구자 204",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 239,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 0,
+        "face": 2,
+        "upper": 5,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 3,
+        "primary_color_index": 6,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0204"
+    },
+    {
+      "npc_id": "NPC_0205",
+      "agent_id": 205,
+      "display_name": "경비병 205",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 240,
+      "job": "Guard",
+      "job_enum_index": 5,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 0,
+        "face": 2,
+        "upper": 3,
+        "lower": 3,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 5,
+        "primary_color_index": 6,
+        "accent_color_index": 3
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0205"
+    },
+    {
+      "npc_id": "NPC_0206",
+      "agent_id": 206,
+      "display_name": "사냥꾼 206",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 241,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 1,
+        "face": 2,
+        "upper": 1,
+        "lower": 0,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 2,
+        "hair_color_index": 0,
+        "primary_color_index": 6,
+        "accent_color_index": 4
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0206"
+    },
+    {
+      "npc_id": "NPC_0207",
+      "agent_id": 207,
+      "display_name": "상인 207",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 242,
+      "job": "Merchant",
+      "job_enum_index": 3,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 1,
+        "face": 2,
+        "upper": 0,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 3,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 1,
+        "primary_color_index": 6,
+        "accent_color_index": 5
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0207"
+    },
+    {
+      "npc_id": "NPC_0208",
+      "agent_id": 208,
+      "display_name": "탐구자 208",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 243,
+      "job": "Seeker",
+      "job_enum_index": 4,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 2,
+        "face": 2,
+        "upper": 5,
+        "lower": 1,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 2,
+        "primary_color_index": 6,
+        "accent_color_index": 0
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0208"
+    },
+    {
+      "npc_id": "NPC_0209",
+      "agent_id": 209,
+      "display_name": "약탈자 209",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 244,
+      "job": "Raider",
+      "job_enum_index": 2,
+      "biome_id": 0,
+      "parts": {
+        "body": 1,
+        "hair": 2,
+        "face": 2,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 1,
+        "headgear": 0,
+        "backpack": 1,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin_index": 3,
+        "hair_color_index": 3,
+        "primary_color_index": 6,
+        "accent_color_index": 1
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0209"
+    },
+    {
+      "npc_id": "NPC_0210",
+      "agent_id": 210,
+      "display_name": "사냥꾼 210",
+      "initial_town_index": 6,
+      "initial_town_name": "별샘 연구촌",
+      "initial_house_id": 245,
+      "job": "Hunter",
+      "job_enum_index": 1,
+      "biome_id": 0,
+      "parts": {
+        "body": 0,
+        "hair": 3,
+        "face": 0,
+        "upper": 2,
+        "lower": 2,
+        "footwear": 0,
+        "headgear": 0,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin_index": 4,
+        "hair_color_index": 5,
+        "primary_color_index": 6,
+        "accent_color_index": 2
+      },
+      "context": "exterior",
+      "blender_object": "NPC_0210"
+    }
+  ],
+  "source_blend": "LostOrbit_Modeling_Master.blend",
+  "blender_scene": "04_NPC_RESIDENTS_210",
+  "blender_index_property_prefix": "part_"
+}

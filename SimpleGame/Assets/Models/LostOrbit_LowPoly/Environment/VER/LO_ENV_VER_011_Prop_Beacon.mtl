@@ -1,0 +1,27 @@
+newmtl VER_accent
+Kd 1.000000 0.745098 0.407843
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl VER_glow
+Kd 0.525490 1.000000 0.815686
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl VER_metal
+Kd 0.219608 0.294118 0.301961
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl VER_secondary
+Kd 0.207843 0.423529 0.384314
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

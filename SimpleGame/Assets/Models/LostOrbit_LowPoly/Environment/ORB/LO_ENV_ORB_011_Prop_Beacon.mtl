@@ -1,0 +1,27 @@
+newmtl ORB_accent
+Kd 0.949020 0.701961 0.388235
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl ORB_glow
+Kd 0.384314 0.901961 1.000000
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl ORB_metal
+Kd 0.160784 0.239216 0.309804
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl ORB_secondary
+Kd 0.239216 0.325490 0.396078
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

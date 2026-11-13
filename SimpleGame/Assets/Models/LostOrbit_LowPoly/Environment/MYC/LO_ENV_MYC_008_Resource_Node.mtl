@@ -1,0 +1,13 @@
+newmtl MYC_glow
+Kd 0.529412 1.000000 0.831373
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl MYC_rock
+Kd 0.411765 0.376471 0.458824
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

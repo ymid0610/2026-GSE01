@@ -1,0 +1,27 @@
+newmtl Common_Accent
+Kd 0.960784 0.737255 0.447059
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl Common_Dark
+Kd 0.160784 0.235294 0.270588
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl Common_Light
+Kd 1.000000 0.878431 0.639216
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl Common_Secondary
+Kd 0.262745 0.419608 0.411765
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

@@ -1,0 +1,13 @@
+newmtl ORB_ground
+Kd 0.156863 0.227451 0.286275
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl ORB_metal
+Kd 0.160784 0.239216 0.309804
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2

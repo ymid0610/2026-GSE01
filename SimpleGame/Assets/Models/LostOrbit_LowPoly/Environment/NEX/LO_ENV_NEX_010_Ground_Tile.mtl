@@ -1,0 +1,13 @@
+newmtl NEX_ground
+Kd 0.145098 0.164706 0.239216
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
+
+newmtl NEX_metal
+Kd 0.188235 0.211765 0.286275
+d 1.0000
+Ks 0.1 0.1 0.1
+Ns 20
+illum 2
