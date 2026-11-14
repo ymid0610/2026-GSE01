@@ -244,4 +244,38 @@
     <ClCompile Include="ExplorationScene.cpp" />
     <ClCompile Include="BlenderModels.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="IsometricCamera.h" />
+    <ClInclude Include="CharacterFacing.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Character.h" />
+    <ClCompile Include="Character.cpp" />
+    <ClInclude Include="Inventory.h" />
+    <ClCompile Include="Inventory.cpp" />
+    <ClInclude Include="PartyController.h" />
+    <ClCompile Include="PartyController.cpp" />
+    <ClInclude Include="GameSession.h" />
+    <ClCompile Include="GameSession.cpp" />
+  </ItemGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="GAMEPLAY.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="CanvasCoordinates.h" />
+    <ClInclude Include="ObjectInspector.h" />
+    <ClCompile Include="ObjectInspector.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="BlenderAssetIds.h" />
+    <ClInclude Include="ModelTransform.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="FaunaCatalog.h" />
+  </ItemGroup>
 </Project>

@@ -16,6 +16,7 @@ but WITHOUT ANY WARRANTY.
 #include "Renderer.h"
 #include "ExplorationScene.h"
 #include "RenderProfiler.h"
+#include "CanvasCoordinates.h"
 #include <chrono>
 #include <iostream>
 #include <memory>
@@ -61,7 +62,7 @@ namespace
     std::unique_ptr<Scene> scene;
     bool visible = true, smoke = false, windowTest = false;
     bool benchmarkMoving = false;
-    int benchmarkFrames = 0, renderedFrames = 0, swapInterval = 1;
+    int benchmarkFrames = 0, renderedFrames = 0, swapInterval = 1, assetGallery = 0, assetPage = 1;
     constexpr int BenchmarkWarmup = 120;
     int framebufferWidth = 1280, framebufferHeight = 800;
     int windowTestStage = 0;
@@ -214,6 +215,23 @@ namespace
         }
     }
 
+    void MouseButtonCallback(GLFWwindow* target, int button, int action, int)
+    {
+        if (!scene || button != GLFW_MOUSE_BUTTON_LEFT || action != GLFW_PRESS)
+        {
+            return;
+        }
+        double x = 0, y = 0, canvasX = 0, canvasY = 0;
+        int width = 0, height = 0;
+        glfwGetCursorPos(target, &x, &y);
+        glfwGetWindowSize(target, &width, &height);
+        if (CanvasCoordinates::FromWindow(
+                x, y, width, height, framebufferWidth, framebufferHeight, canvasX, canvasY))
+        {
+            scene->Click(canvasX, canvasY);
+        }
+    }
+
     void RefreshVisibility()
     {
         const bool next = glfwGetWindowAttrib(window, GLFW_VISIBLE) == GLFW_TRUE &&
@@ -324,6 +342,24 @@ namespace
                 smoke = windowTest = true;
             }
 
+            else if (std::strcmp(argv[i], "--asset-page") == 0)
+            {
+                long page = 0;
+                if (++i >= argc || !Integer(argv[i], 1, 100, page))
+                {
+                    return false;
+                }
+                assetPage = static_cast<int>(page);
+            }
+            else if (std::strcmp(argv[i], "--asset-gallery") == 0)
+            {
+                long category = 0;
+                if (++i >= argc || !Integer(argv[i], 1, 6, category))
+                {
+                    return false;
+                }
+                assetGallery = static_cast<int>(category);
+            }
             else if (std::strcmp(argv[i], "--benchmark-moving") == 0)
             {
                 benchmarkMoving = true;
@@ -370,7 +406,8 @@ int main(int argc, char** argv)
     if (!Arguments(argc, argv))
     {
         std::cerr << "Options: --smoke --window-test "
-                     "--vsync <0|1> --benchmark <frames> --benchmark-moving\n";
+                     "--vsync <0|1> --benchmark <frames> --benchmark-moving --asset-gallery <1..6> "
+                     "--asset-page <1..100>\n";
         return 1;
     }
     // 1. 창과 OpenGL 컨텍스트를 만든 뒤 GLEW로 OpenGL 함수 주소를 불러온다.
@@ -426,6 +463,18 @@ int main(int argc, char** argv)
     // 다른 게임씬을 시작하려면 이 생성 지점에서 Scene 구현체를 교체한다.
     scene.reset(new ExplorationScene());
     scene->Update(0);
+    if (assetGallery > 0)
+    {
+        scene->Key('v', true);
+        scene->Key('v', false);
+        scene->Key(static_cast<unsigned char>('0' + assetGallery), true);
+        scene->Key(static_cast<unsigned char>('0' + assetGallery), false);
+        for (int page = 1; page < assetPage; ++page)
+        {
+            scene->Arrow(GameKey::Right, true);
+            scene->Arrow(GameKey::Right, false);
+        }
+    }
 
     PIXELFORMATDESCRIPTOR pixelFormat = {};
     const HDC contextDC = wglGetCurrentDC();
@@ -439,6 +488,7 @@ int main(int argc, char** argv)
     std::cout << "[Window] GLFW " << glfwGetVersionString() << " | vsync=" << swapInterval
               << " | fixed update=60 Hz\n";
     glfwSetKeyCallback(window, KeyCallback);
+    glfwSetMouseButtonCallback(window, MouseButtonCallback);
     glfwSetFramebufferSizeCallback(window, FramebufferCallback);
     glfwSetWindowIconifyCallback(window, IconifyCallback);
     glfwSetWindowFocusCallback(window, FocusCallback);

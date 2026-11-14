@@ -12,6 +12,7 @@ public:
     virtual void Render(Renderer& renderer) = 0;
     virtual void Key(unsigned char key, bool down) = 0;
     virtual void Arrow(int key, bool down) = 0;
+    virtual void Click(double x, double y) = 0; // 1280×800 논리 화면 좌표
     // 포커스를 잃었을 때 눌린 키 상태를 비워 이동이 계속되는 현상을 막는다.
     virtual void ResetInput() = 0;
     // GPU 자원은 창을 닫기 전, OpenGL 컨텍스트가 유효할 때 해제한다.
