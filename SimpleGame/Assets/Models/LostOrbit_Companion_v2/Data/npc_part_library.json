@@ -1,0 +1,484 @@
+{
+  "schema_version": 2,
+  "index_policy": "Stable, zero-based within each group. -1 means optional part absent. Append without reordering.",
+  "head_height_m": 0.6,
+  "base_height_m": 1.8,
+  "head_count": 3,
+  "pose": "relaxed A pose",
+  "parts_share_foot_origin": true,
+  "slots": {
+    "body": [
+      {
+        "index": 0,
+        "asset_id": "LO2_CHR_BODY_000_MaleFrame"
+      },
+      {
+        "index": 1,
+        "asset_id": "LO2_CHR_BODY_001_FemaleFrame"
+      }
+    ],
+    "head": [
+      {
+        "index": 0,
+        "asset_id": "LO2_CHR_HEAD_000_SoftOval"
+      },
+      {
+        "index": 1,
+        "asset_id": "LO2_CHR_HEAD_001_RoundCheeks"
+      },
+      {
+        "index": 2,
+        "asset_id": "LO2_CHR_HEAD_002_SoftSquare"
+      },
+      {
+        "index": 3,
+        "asset_id": "LO2_CHR_HEAD_003_TaperedChin"
+      },
+      {
+        "index": 4,
+        "asset_id": "LO2_CHR_HEAD_004_SyntheticShell"
+      }
+    ],
+    "face": [
+      {
+        "index": 0,
+        "asset_id": "LO2_CHR_FACE_000_Gentle"
+      },
+      {
+        "index": 1,
+        "asset_id": "LO2_CHR_FACE_001_Cheerful"
+      },
+      {
+        "index": 2,
+        "asset_id": "LO2_CHR_FACE_002_Focused"
+      },
+      {
+        "index": 3,
+        "asset_id": "LO2_CHR_FACE_003_Curious"
+      },
+      {
+        "index": 4,
+        "asset_id": "LO2_CHR_FACE_004_SyntheticEyes"
+      }
+    ],
+    "hair": [
+      {
+        "index": 0,
+        "asset_id": "LO2_CHR_HAIR_000_ShortCrop"
+      },
+      {
+        "index": 1,
+        "asset_id": "LO2_CHR_HAIR_001_SideSweep"
+      },
+      {
+        "index": 2,
+        "asset_id": "LO2_CHR_HAIR_002_SoftCurls"
+      },
+      {
+        "index": 3,
+        "asset_id": "LO2_CHR_HAIR_003_PixieBob"
+      },
+      {
+        "index": 4,
+        "asset_id": "LO2_CHR_HAIR_004_LongStraight"
+      },
+      {
+        "index": 5,
+        "asset_id": "LO2_CHR_HAIR_005_Ponytail"
+      },
+      {
+        "index": 6,
+        "asset_id": "LO2_CHR_HAIR_006_LongBraid"
+      },
+      {
+        "index": 7,
+        "asset_id": "LO2_CHR_HAIR_007_LongWaves"
+      }
+    ],
+    "species_detail": [
+      {
+        "index": 0,
+        "asset_id": "LO2_CHR_SPECIES_000_EngineerImplants"
+      },
+      {
+        "index": 1,
+        "asset_id": "LO2_CHR_SPECIES_001_SoldierPorts"
+      },
+      {
+        "index": 2,
+        "asset_id": "LO2_CHR_SPECIES_002_BurrowerEars"
+      },
+      {
+        "index": 3,
+        "asset_id": "LO2_CHR_SPECIES_003_DetoxVents"
+      },
+      {
+        "index": 4,
+        "asset_id": "LO2_CHR_SPECIES_004_FrostFur"
+      },
+      {
+        "index": 5,
+        "asset_id": "LO2_CHR_SPECIES_005_RegeneratorMarks"
+      },
+      {
+        "index": 6,
+        "asset_id": "LO2_CHR_SPECIES_006_SyntheticPanels"
+      }
+    ],
+    "upper": [
+      {
+        "index": 0,
+        "asset_id": "LO2_CHR_UPPER_000_UtilityJacket"
+      },
+      {
+        "index": 1,
+        "asset_id": "LO2_CHR_UPPER_001_MechanicBib"
+      },
+      {
+        "index": 2,
+        "asset_id": "LO2_CHR_UPPER_002_CivilianHoodie"
+      },
+      {
+        "index": 3,
+        "asset_id": "LO2_CHR_UPPER_003_ScoutArmor"
+      },
+      {
+        "index": 4,
+        "asset_id": "LO2_CHR_UPPER_004_HeavyArmor"
+      },
+      {
+        "index": 5,
+        "asset_id": "LO2_CHR_UPPER_005_SoldierJacket"
+      },
+      {
+        "index": 6,
+        "asset_id": "LO2_CHR_UPPER_006_MedicCoat"
+      },
+      {
+        "index": 7,
+        "asset_id": "LO2_CHR_UPPER_007_ThermalParka"
+      }
+    ],
+    "lower": [
+      {
+        "index": 0,
+        "asset_id": "LO2_CHR_LOWER_000_UtilityPants"
+      },
+      {
+        "index": 1,
+        "asset_id": "LO2_CHR_LOWER_001_CargoPants"
+      },
+      {
+        "index": 2,
+        "asset_id": "LO2_CHR_LOWER_002_ArmoredPants"
+      },
+      {
+        "index": 3,
+        "asset_id": "LO2_CHR_LOWER_003_FieldFatigues"
+      },
+      {
+        "index": 4,
+        "asset_id": "LO2_CHR_LOWER_004_ThermalPants"
+      }
+    ],
+    "feet": [
+      {
+        "index": 0,
+        "asset_id": "LO2_CHR_FEET_000_WorkBoots"
+      },
+      {
+        "index": 1,
+        "asset_id": "LO2_CHR_FEET_001_CombatBoots"
+      },
+      {
+        "index": 2,
+        "asset_id": "LO2_CHR_FEET_002_ArmorBoots"
+      },
+      {
+        "index": 3,
+        "asset_id": "LO2_CHR_FEET_003_ThermalBoots"
+      }
+    ],
+    "gloves": [
+      {
+        "index": 0,
+        "asset_id": "LO2_CHR_GLOVES_000_WorkGloves"
+      },
+      {
+        "index": 1,
+        "asset_id": "LO2_CHR_GLOVES_001_CombatGloves"
+      },
+      {
+        "index": 2,
+        "asset_id": "LO2_CHR_GLOVES_002_MedicGloves"
+      }
+    ],
+    "headgear": [
+      {
+        "index": 0,
+        "asset_id": "LO2_CHR_HEADGEAR_000_SurveyHelmet"
+      },
+      {
+        "index": 1,
+        "asset_id": "LO2_CHR_HEADGEAR_001_FilterHelmet"
+      },
+      {
+        "index": 2,
+        "asset_id": "LO2_CHR_HEADGEAR_002_CombatHelmet"
+      },
+      {
+        "index": 3,
+        "asset_id": "LO2_CHR_HEADGEAR_003_MiningHelmet"
+      },
+      {
+        "index": 4,
+        "asset_id": "LO2_CHR_HEADGEAR_004_SoftBeanie"
+      }
+    ],
+    "backpack": [
+      {
+        "index": 0,
+        "asset_id": "LO2_CHR_PACK_000_OxygenPack"
+      },
+      {
+        "index": 1,
+        "asset_id": "LO2_CHR_PACK_001_MedicPack"
+      },
+      {
+        "index": 2,
+        "asset_id": "LO2_CHR_PACK_002_SalvagePack"
+      },
+      {
+        "index": 3,
+        "asset_id": "LO2_CHR_PACK_003_SurveyPack"
+      },
+      {
+        "index": 4,
+        "asset_id": "LO2_CHR_PACK_004_ThermalPack"
+      }
+    ],
+    "accessory": [
+      {
+        "index": 0,
+        "asset_id": "LO2_CHR_ACCESSORY_000_WristScanner"
+      },
+      {
+        "index": 1,
+        "asset_id": "LO2_CHR_ACCESSORY_001_BeltPouches"
+      },
+      {
+        "index": 2,
+        "asset_id": "LO2_CHR_ACCESSORY_002_MerchantApron"
+      },
+      {
+        "index": 3,
+        "asset_id": "LO2_CHR_ACCESSORY_003_MedicBadge"
+      },
+      {
+        "index": 4,
+        "asset_id": "LO2_CHR_ACCESSORY_004_WarmScarf"
+      },
+      {
+        "index": 5,
+        "asset_id": "LO2_CHR_ACCESSORY_005_ShoulderRadio"
+      },
+      {
+        "index": 6,
+        "asset_id": "LO2_CHR_ACCESSORY_006_RaiderBandolier"
+      }
+    ]
+  },
+  "species": [
+    {
+      "index": 0,
+      "id": "human",
+      "label_ko": "일반 인류",
+      "species_detail_index": -1,
+      "needs_oxygen": true
+    },
+    {
+      "index": 1,
+      "id": "engineer",
+      "label_ko": "공학 개조인",
+      "species_detail_index": 0,
+      "needs_oxygen": true
+    },
+    {
+      "index": 2,
+      "id": "soldier",
+      "label_ko": "전투 개조인",
+      "species_detail_index": 1,
+      "needs_oxygen": true
+    },
+    {
+      "index": 3,
+      "id": "burrower",
+      "label_ko": "지하 적응인",
+      "species_detail_index": 2,
+      "needs_oxygen": true
+    },
+    {
+      "index": 4,
+      "id": "detox",
+      "label_ko": "오염 적응인",
+      "species_detail_index": 3,
+      "needs_oxygen": true
+    },
+    {
+      "index": 5,
+      "id": "frost",
+      "label_ko": "한랭 적응인",
+      "species_detail_index": 4,
+      "needs_oxygen": true
+    },
+    {
+      "index": 6,
+      "id": "regenerator",
+      "label_ko": "재생 개조인",
+      "species_detail_index": 5,
+      "needs_oxygen": true
+    },
+    {
+      "index": 7,
+      "id": "synthetic",
+      "label_ko": "합성인",
+      "species_detail_index": 6,
+      "needs_oxygen": false
+    }
+  ],
+  "appearance_values": {
+    "skin": [
+      "#F1C5A5",
+      "#DDA17E",
+      "#C88B66",
+      "#A66C4F",
+      "#805640",
+      "#604435"
+    ],
+    "hair_color": [
+      "#392E2B",
+      "#635043",
+      "#9B744C",
+      "#C2A171",
+      "#CBC6B9",
+      "#9E7067",
+      "#4E6269",
+      "#787287"
+    ],
+    "outfit_palette": [
+      [
+        "#E3D9BC",
+        "#517E86",
+        "#DEA556"
+      ],
+      [
+        "#C8D6D0",
+        "#6A9393",
+        "#D9AA6A"
+      ],
+      [
+        "#DEC6B2",
+        "#A46C54",
+        "#80BAAA"
+      ],
+      [
+        "#CCD2DF",
+        "#7C7DAB",
+        "#D9AD64"
+      ],
+      [
+        "#C9D8C0",
+        "#698D73",
+        "#DAB060"
+      ],
+      [
+        "#E1D2CF",
+        "#AA747D",
+        "#70BDB5"
+      ],
+      [
+        "#D5D4C8",
+        "#53778C",
+        "#D79A57"
+      ],
+      [
+        "#D2CDD9",
+        "#917B9C",
+        "#C8B07B"
+      ]
+    ]
+  },
+  "helmet_visibility_rule": "Sealed helmets 0..3 stow hair/species-detail objects without changing stored indices. Beanie 4 is not sealed.",
+  "synthetic_rule": "Synthetic face/head metal; no oxygen requirement. Other environmental protection is independent.",
+  "sockets_native_m": {
+    "hand_R": [
+      0.476,
+      -0.018,
+      0.695
+    ],
+    "hand_L": [
+      -0.476,
+      -0.018,
+      0.695
+    ],
+    "back": [
+      0,
+      0.2,
+      0.97
+    ],
+    "belt": [
+      0.25,
+      0.02,
+      0.66
+    ]
+  },
+  "rig": false,
+  "animation": false,
+  "gender_frame_width_scale": [
+    1.035,
+    0.965
+  ],
+  "sockets_export_y_up_m": {
+    "hand_R": [
+      0.476,
+      0.695,
+      0.018
+    ],
+    "hand_L": [
+      -0.476,
+      0.695,
+      0.018
+    ],
+    "back": [
+      0,
+      0.97,
+      -0.2
+    ],
+    "belt": [
+      0.25,
+      0.66,
+      -0.02
+    ]
+  },
+  "source_blend": "LostOrbit_Companion_V2_Master.blend",
+  "character_pose_templates": {
+    "standing": {
+      "root_euler_deg": [
+        0,
+        0,
+        0
+      ],
+      "origin": "feet"
+    },
+    "downed": {
+      "root_euler_deg": [
+        -90,
+        0,
+        0
+      ],
+      "root_height_m": 0.29,
+      "animation": false
+    }
+  },
+  "appearance_selector_rule": "Species, frame, skin tone, head shape, expression, hairstyle and clothing are separate selectors. Gender frame width is a root scale and does not duplicate meshes."
+}

@@ -1,0 +1,4 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "All delivery files except checksum manifest itself. Readable relative paths."
+}

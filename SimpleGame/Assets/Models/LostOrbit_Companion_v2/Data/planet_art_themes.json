@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "authority": "v0.6 controls gameplay and species. Six regional art themes retain the requested planetary variation; old v0.4 boss/core progression is not reintroduced.",
+  "themes": [
+    {
+      "id": 0,
+      "code": "VER",
+      "label": "청록 수림",
+      "legacy_name": "베르다",
+      "wall": "#E3DBBC",
+      "trim": "#4E9584",
+      "accent": "#DCA854",
+      "ground": "#4A7161",
+      "plant": "#4AA98E",
+      "plant2": "#97CE9D",
+      "rock": "#7C9484",
+      "glow": "#B3F2B7"
+    },
+    {
+      "id": 1,
+      "code": "NIV",
+      "label": "빙설 개척지",
+      "legacy_name": "니바",
+      "wall": "#E5E7D9",
+      "trim": "#608CA8",
+      "accent": "#D99E65",
+      "ground": "#BBCFD1",
+      "plant": "#93C6CC",
+      "plant2": "#E0ECE0",
+      "rock": "#8CA9BC",
+      "glow": "#B7F0E7"
+    },
+    {
+      "id": 2,
+      "code": "SOL",
+      "label": "건조 사구",
+      "legacy_name": "솔카",
+      "wall": "#DCC39B",
+      "trim": "#AC755C",
+      "accent": "#68B9B1",
+      "ground": "#C59E6A",
+      "plant": "#A8B77C",
+      "plant2": "#D6BD83",
+      "rock": "#A47C5C",
+      "glow": "#ACE3D6"
+    },
+    {
+      "id": 3,
+      "code": "MYC",
+      "label": "균사 격리 구역",
+      "legacy_name": "미코라",
+      "wall": "#D6CED1",
+      "trim": "#91709C",
+      "accent": "#DCAD63",
+      "ground": "#655771",
+      "plant": "#B47EA6",
+      "plant2": "#DCA3B8",
+      "rock": "#8B8197",
+      "glow": "#A7EDC5"
+    },
+    {
+      "id": 4,
+      "code": "ORB",
+      "label": "폐기계 대륙",
+      "legacy_name": "오르비스",
+      "wall": "#B7C8C4",
+      "trim": "#4F7383",
+      "accent": "#D4A45C",
+      "ground": "#4B6270",
+      "plant": "#75AEB4",
+      "plant2": "#B1CAC6",
+      "rock": "#708894",
+      "glow": "#ADE5DF"
+    },
+    {
+      "id": 5,
+      "code": "NEX",
+      "label": "진공 생체 격자",
+      "legacy_name": "넥서스",
+      "wall": "#D7D0CD",
+      "trim": "#80759A",
+      "accent": "#D8B576",
+      "ground": "#55566D",
+      "plant": "#B59AAE",
+      "plant2": "#DDC9BC",
+      "rock": "#8A879D",
+      "glow": "#F1D8AB"
+    }
+  ]
+}

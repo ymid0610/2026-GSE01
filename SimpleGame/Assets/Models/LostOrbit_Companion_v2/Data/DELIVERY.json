@@ -1,0 +1,18 @@
+{
+  "authoritative_source": "LostOrbit_Companion_V2_Master.blend",
+  "application": "Blender 5.2.2 LTS",
+  "asset_count": 262,
+  "npc_parts": 64,
+  "npc_appearance_presets": 128,
+  "building_modules": 36,
+  "building_prefabs": 24,
+  "prefabs_total": 42,
+  "native_library_files": [
+    "Libraries/NPC_Parts.blend",
+    "Libraries/Construction_Prefabs.blend"
+  ],
+  "documentation": "README_KO.md",
+  "runtime_integration": false,
+  "rigging": false,
+  "animation": false
+}

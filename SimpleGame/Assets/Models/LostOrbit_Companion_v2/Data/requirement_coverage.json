@@ -1,0 +1,82 @@
+{
+  "spec": "게임기획서_우주동료생존_v0.6.md",
+  "art_direction": "cute, soft, detailed, three-head low-poly",
+  "requirements": [
+    {
+      "requirement": 1,
+      "summary": "Soft low-poly three-head NPCs",
+      "evidence": [
+        "Data/model_validation.json",
+        "Renders/Characters_8_Species.png"
+      ]
+    },
+    {
+      "requirement": 2,
+      "summary": "v0.6 story plus six regional art themes",
+      "evidence": [
+        "Data/planet_art_themes.json",
+        "Renders/01_Regional_Themes.png"
+      ]
+    },
+    {
+      "requirement": 3,
+      "summary": "Solid 3D nature and buildings",
+      "evidence": [
+        "Data/mesh_catalog.json",
+        "Exports/ENV_VER",
+        "Exports/BUILD_MODULE"
+      ]
+    },
+    {
+      "requirement": 4,
+      "summary": "Canonical object/mesh/file asset IDs and origins",
+      "evidence": [
+        "Data/mesh_catalog.json",
+        "Data/export_validation.json"
+      ]
+    },
+    {
+      "requirement": 5,
+      "summary": "Independent race/frame/skin/head/hair/clothing selectors",
+      "evidence": [
+        "Data/npc_part_library.json",
+        "Libraries/NPC_Parts.blend"
+      ]
+    },
+    {
+      "requirement": 6,
+      "summary": "Per-NPC part and equipment indices, custom properties and JSON/CSV",
+      "evidence": [
+        "Data/npc_appearance_presets.json",
+        "Data/npc_appearance_presets.csv"
+      ]
+    },
+    {
+      "requirement": 7,
+      "summary": "Melee/firearms/tools/medical/taming equipment and grip sockets",
+      "evidence": [
+        "Data/equipment_library.json",
+        "Renders/Weapons_Tools_Projectiles.png"
+      ]
+    },
+    {
+      "requirement": 8,
+      "summary": "24 inventory object models; food/basic-supplies economy preserved",
+      "evidence": [
+        "Exports/ITEM",
+        "Renders/Inventory_Items.png"
+      ]
+    },
+    {
+      "requirement": 9,
+      "summary": "36 construction modules, true openings, 24 building prefab recipes and native collections",
+      "evidence": [
+        "Data/prefab_library.json",
+        "Libraries/Construction_Prefabs.blend",
+        "Renders/03_Construction_and_Interior_Kit.png"
+      ]
+    }
+  ],
+  "game_source_modified": false,
+  "game_build_or_run": false
+}

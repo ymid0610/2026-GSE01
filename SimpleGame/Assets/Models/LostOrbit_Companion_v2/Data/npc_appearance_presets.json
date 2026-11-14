@@ -1,0 +1,4361 @@
+{
+  "schema_version": 2,
+  "status": "modeling appearance presets only; active runtime contains no bound NPC simulation",
+  "count": 128,
+  "scene": "03_NPC_128_APPEARANCE_PRESETS",
+  "id_policy": "new LO2_NPC IDs; do not equate to removed legacy settlement IDs",
+  "profiles": [
+    {
+      "npc_id": "LO2_NPC_0000",
+      "profile_index": 0,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 0,
+        "hair": 0,
+        "species_detail": -1,
+        "upper": 0,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0001",
+      "profile_index": 1,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 0,
+        "face": 0,
+        "hair": 0,
+        "species_detail": -1,
+        "upper": 1,
+        "lower": 1,
+        "feet": 0,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0002",
+      "profile_index": 2,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 0,
+        "hair": 1,
+        "species_detail": -1,
+        "upper": 3,
+        "lower": 1,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0003",
+      "profile_index": 3,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 0,
+        "hair": 1,
+        "species_detail": -1,
+        "upper": 5,
+        "lower": 3,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0004",
+      "profile_index": 4,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 1,
+        "face": 1,
+        "hair": 2,
+        "species_detail": -1,
+        "upper": 6,
+        "lower": 0,
+        "feet": 0,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0005",
+      "profile_index": 5,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 1,
+        "hair": 2,
+        "species_detail": -1,
+        "upper": 2,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0006",
+      "profile_index": 6,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 1,
+        "hair": 3,
+        "species_detail": -1,
+        "upper": 0,
+        "lower": 1,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0007",
+      "profile_index": 7,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 2,
+        "face": 1,
+        "hair": 3,
+        "species_detail": -1,
+        "upper": 7,
+        "lower": 4,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0008",
+      "profile_index": 8,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 2,
+        "hair": 4,
+        "species_detail": -1,
+        "upper": 0,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0009",
+      "profile_index": 9,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 3,
+        "face": 2,
+        "hair": 4,
+        "species_detail": -1,
+        "upper": 1,
+        "lower": 1,
+        "feet": 0,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0010",
+      "profile_index": 10,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 3,
+        "face": 2,
+        "hair": 5,
+        "species_detail": -1,
+        "upper": 3,
+        "lower": 1,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0011",
+      "profile_index": 11,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 3,
+        "face": 2,
+        "hair": 5,
+        "species_detail": -1,
+        "upper": 5,
+        "lower": 3,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0012",
+      "profile_index": 12,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 3,
+        "hair": 6,
+        "species_detail": -1,
+        "upper": 6,
+        "lower": 0,
+        "feet": 0,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0013",
+      "profile_index": 13,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 0,
+        "face": 3,
+        "hair": 6,
+        "species_detail": -1,
+        "upper": 2,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0014",
+      "profile_index": 14,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 3,
+        "hair": 7,
+        "species_detail": -1,
+        "upper": 0,
+        "lower": 1,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0015",
+      "profile_index": 15,
+      "race_index": 0,
+      "race_id": "human",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 3,
+        "hair": 7,
+        "species_detail": -1,
+        "upper": 7,
+        "lower": 4,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0016",
+      "profile_index": 16,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 1,
+        "face": 1,
+        "hair": 0,
+        "species_detail": 0,
+        "upper": 0,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0017",
+      "profile_index": 17,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 1,
+        "hair": 0,
+        "species_detail": 0,
+        "upper": 1,
+        "lower": 1,
+        "feet": 0,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0018",
+      "profile_index": 18,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 1,
+        "face": 1,
+        "hair": 1,
+        "species_detail": 0,
+        "upper": 3,
+        "lower": 1,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0019",
+      "profile_index": 19,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 2,
+        "face": 1,
+        "hair": 1,
+        "species_detail": 0,
+        "upper": 5,
+        "lower": 3,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0020",
+      "profile_index": 20,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 2,
+        "hair": 2,
+        "species_detail": 0,
+        "upper": 6,
+        "lower": 0,
+        "feet": 0,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0021",
+      "profile_index": 21,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 2,
+        "face": 2,
+        "hair": 2,
+        "species_detail": 0,
+        "upper": 2,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0022",
+      "profile_index": 22,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 3,
+        "face": 2,
+        "hair": 3,
+        "species_detail": 0,
+        "upper": 0,
+        "lower": 1,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0023",
+      "profile_index": 23,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 3,
+        "face": 2,
+        "hair": 3,
+        "species_detail": 0,
+        "upper": 7,
+        "lower": 4,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0024",
+      "profile_index": 24,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 3,
+        "face": 3,
+        "hair": 4,
+        "species_detail": 0,
+        "upper": 0,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0025",
+      "profile_index": 25,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 0,
+        "face": 3,
+        "hair": 4,
+        "species_detail": 0,
+        "upper": 1,
+        "lower": 1,
+        "feet": 0,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0026",
+      "profile_index": 26,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 3,
+        "hair": 5,
+        "species_detail": 0,
+        "upper": 3,
+        "lower": 1,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0027",
+      "profile_index": 27,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 0,
+        "face": 3,
+        "hair": 5,
+        "species_detail": 0,
+        "upper": 5,
+        "lower": 3,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0028",
+      "profile_index": 28,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 1,
+        "face": 0,
+        "hair": 6,
+        "species_detail": 0,
+        "upper": 6,
+        "lower": 0,
+        "feet": 0,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0029",
+      "profile_index": 29,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 0,
+        "hair": 6,
+        "species_detail": 0,
+        "upper": 2,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0030",
+      "profile_index": 30,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 1,
+        "face": 0,
+        "hair": 7,
+        "species_detail": 0,
+        "upper": 0,
+        "lower": 1,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0031",
+      "profile_index": 31,
+      "race_index": 1,
+      "race_id": "engineer",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 2,
+        "face": 0,
+        "hair": 7,
+        "species_detail": 0,
+        "upper": 7,
+        "lower": 4,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0032",
+      "profile_index": 32,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 2,
+        "hair": 0,
+        "species_detail": 1,
+        "upper": 0,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0033",
+      "profile_index": 33,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 2,
+        "face": 2,
+        "hair": 0,
+        "species_detail": 1,
+        "upper": 1,
+        "lower": 1,
+        "feet": 0,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0034",
+      "profile_index": 34,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 2,
+        "hair": 1,
+        "species_detail": 1,
+        "upper": 3,
+        "lower": 1,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0035",
+      "profile_index": 35,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 3,
+        "face": 2,
+        "hair": 1,
+        "species_detail": 1,
+        "upper": 5,
+        "lower": 3,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0036",
+      "profile_index": 36,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 3,
+        "face": 3,
+        "hair": 2,
+        "species_detail": 1,
+        "upper": 6,
+        "lower": 0,
+        "feet": 0,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0037",
+      "profile_index": 37,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 3,
+        "face": 3,
+        "hair": 2,
+        "species_detail": 1,
+        "upper": 2,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0038",
+      "profile_index": 38,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 3,
+        "hair": 3,
+        "species_detail": 1,
+        "upper": 0,
+        "lower": 1,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0039",
+      "profile_index": 39,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 0,
+        "face": 3,
+        "hair": 3,
+        "species_detail": 1,
+        "upper": 7,
+        "lower": 4,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0040",
+      "profile_index": 40,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 0,
+        "hair": 4,
+        "species_detail": 1,
+        "upper": 0,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0041",
+      "profile_index": 41,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 0,
+        "hair": 4,
+        "species_detail": 1,
+        "upper": 1,
+        "lower": 1,
+        "feet": 0,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0042",
+      "profile_index": 42,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 1,
+        "face": 0,
+        "hair": 5,
+        "species_detail": 1,
+        "upper": 3,
+        "lower": 1,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0043",
+      "profile_index": 43,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 0,
+        "hair": 5,
+        "species_detail": 1,
+        "upper": 5,
+        "lower": 3,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0044",
+      "profile_index": 44,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 1,
+        "hair": 6,
+        "species_detail": 1,
+        "upper": 6,
+        "lower": 0,
+        "feet": 0,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0045",
+      "profile_index": 45,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 2,
+        "face": 1,
+        "hair": 6,
+        "species_detail": 1,
+        "upper": 2,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0046",
+      "profile_index": 46,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 1,
+        "hair": 7,
+        "species_detail": 1,
+        "upper": 0,
+        "lower": 1,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0047",
+      "profile_index": 47,
+      "race_index": 2,
+      "race_id": "soldier",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 3,
+        "face": 1,
+        "hair": 7,
+        "species_detail": 1,
+        "upper": 7,
+        "lower": 4,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0048",
+      "profile_index": 48,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 3,
+        "face": 3,
+        "hair": 0,
+        "species_detail": 2,
+        "upper": 0,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0049",
+      "profile_index": 49,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 3,
+        "face": 3,
+        "hair": 0,
+        "species_detail": 2,
+        "upper": 1,
+        "lower": 1,
+        "feet": 0,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0050",
+      "profile_index": 50,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 3,
+        "face": 3,
+        "hair": 1,
+        "species_detail": 2,
+        "upper": 3,
+        "lower": 1,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0051",
+      "profile_index": 51,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 0,
+        "face": 3,
+        "hair": 1,
+        "species_detail": 2,
+        "upper": 5,
+        "lower": 3,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0052",
+      "profile_index": 52,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 0,
+        "hair": 2,
+        "species_detail": 2,
+        "upper": 6,
+        "lower": 0,
+        "feet": 0,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0053",
+      "profile_index": 53,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 0,
+        "face": 0,
+        "hair": 2,
+        "species_detail": 2,
+        "upper": 2,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0054",
+      "profile_index": 54,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 1,
+        "face": 0,
+        "hair": 3,
+        "species_detail": 2,
+        "upper": 0,
+        "lower": 1,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0055",
+      "profile_index": 55,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 0,
+        "hair": 3,
+        "species_detail": 2,
+        "upper": 7,
+        "lower": 4,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0056",
+      "profile_index": 56,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 1,
+        "face": 1,
+        "hair": 4,
+        "species_detail": 2,
+        "upper": 0,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0057",
+      "profile_index": 57,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 2,
+        "face": 1,
+        "hair": 4,
+        "species_detail": 2,
+        "upper": 1,
+        "lower": 1,
+        "feet": 0,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0058",
+      "profile_index": 58,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 1,
+        "hair": 5,
+        "species_detail": 2,
+        "upper": 3,
+        "lower": 1,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0059",
+      "profile_index": 59,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 2,
+        "face": 1,
+        "hair": 5,
+        "species_detail": 2,
+        "upper": 5,
+        "lower": 3,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0060",
+      "profile_index": 60,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 3,
+        "face": 2,
+        "hair": 6,
+        "species_detail": 2,
+        "upper": 6,
+        "lower": 0,
+        "feet": 0,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0061",
+      "profile_index": 61,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 3,
+        "face": 2,
+        "hair": 6,
+        "species_detail": 2,
+        "upper": 2,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0062",
+      "profile_index": 62,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 3,
+        "face": 2,
+        "hair": 7,
+        "species_detail": 2,
+        "upper": 0,
+        "lower": 1,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0063",
+      "profile_index": 63,
+      "race_index": 3,
+      "race_id": "burrower",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 0,
+        "face": 2,
+        "hair": 7,
+        "species_detail": 2,
+        "upper": 7,
+        "lower": 4,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0064",
+      "profile_index": 64,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 0,
+        "hair": 0,
+        "species_detail": 3,
+        "upper": 0,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0065",
+      "profile_index": 65,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 0,
+        "face": 0,
+        "hair": 0,
+        "species_detail": 3,
+        "upper": 1,
+        "lower": 1,
+        "feet": 0,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0066",
+      "profile_index": 66,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 0,
+        "hair": 1,
+        "species_detail": 3,
+        "upper": 3,
+        "lower": 1,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0067",
+      "profile_index": 67,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 0,
+        "hair": 1,
+        "species_detail": 3,
+        "upper": 5,
+        "lower": 3,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0068",
+      "profile_index": 68,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 1,
+        "face": 1,
+        "hair": 2,
+        "species_detail": 3,
+        "upper": 6,
+        "lower": 0,
+        "feet": 0,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0069",
+      "profile_index": 69,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 1,
+        "hair": 2,
+        "species_detail": 3,
+        "upper": 2,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0070",
+      "profile_index": 70,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 1,
+        "hair": 3,
+        "species_detail": 3,
+        "upper": 0,
+        "lower": 1,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0071",
+      "profile_index": 71,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 2,
+        "face": 1,
+        "hair": 3,
+        "species_detail": 3,
+        "upper": 7,
+        "lower": 4,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0072",
+      "profile_index": 72,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 2,
+        "hair": 4,
+        "species_detail": 3,
+        "upper": 0,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0073",
+      "profile_index": 73,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 3,
+        "face": 2,
+        "hair": 4,
+        "species_detail": 3,
+        "upper": 1,
+        "lower": 1,
+        "feet": 0,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0074",
+      "profile_index": 74,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 3,
+        "face": 2,
+        "hair": 5,
+        "species_detail": 3,
+        "upper": 3,
+        "lower": 1,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0075",
+      "profile_index": 75,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 3,
+        "face": 2,
+        "hair": 5,
+        "species_detail": 3,
+        "upper": 5,
+        "lower": 3,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0076",
+      "profile_index": 76,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 3,
+        "hair": 6,
+        "species_detail": 3,
+        "upper": 6,
+        "lower": 0,
+        "feet": 0,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0077",
+      "profile_index": 77,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 0,
+        "face": 3,
+        "hair": 6,
+        "species_detail": 3,
+        "upper": 2,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0078",
+      "profile_index": 78,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 3,
+        "hair": 7,
+        "species_detail": 3,
+        "upper": 0,
+        "lower": 1,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0079",
+      "profile_index": 79,
+      "race_index": 4,
+      "race_id": "detox",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 3,
+        "hair": 7,
+        "species_detail": 3,
+        "upper": 7,
+        "lower": 4,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0080",
+      "profile_index": 80,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 1,
+        "face": 1,
+        "hair": 0,
+        "species_detail": 4,
+        "upper": 0,
+        "lower": 0,
+        "feet": 3,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0081",
+      "profile_index": 81,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 1,
+        "hair": 0,
+        "species_detail": 4,
+        "upper": 1,
+        "lower": 1,
+        "feet": 3,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0082",
+      "profile_index": 82,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 1,
+        "face": 1,
+        "hair": 1,
+        "species_detail": 4,
+        "upper": 3,
+        "lower": 1,
+        "feet": 3,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0083",
+      "profile_index": 83,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 2,
+        "face": 1,
+        "hair": 1,
+        "species_detail": 4,
+        "upper": 5,
+        "lower": 3,
+        "feet": 3,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 5,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0084",
+      "profile_index": 84,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 2,
+        "hair": 2,
+        "species_detail": 4,
+        "upper": 6,
+        "lower": 0,
+        "feet": 3,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0085",
+      "profile_index": 85,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 2,
+        "face": 2,
+        "hair": 2,
+        "species_detail": 4,
+        "upper": 2,
+        "lower": 0,
+        "feet": 3,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0086",
+      "profile_index": 86,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 3,
+        "face": 2,
+        "hair": 3,
+        "species_detail": 4,
+        "upper": 0,
+        "lower": 1,
+        "feet": 3,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0087",
+      "profile_index": 87,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 3,
+        "face": 2,
+        "hair": 3,
+        "species_detail": 4,
+        "upper": 7,
+        "lower": 4,
+        "feet": 3,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0088",
+      "profile_index": 88,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 3,
+        "face": 3,
+        "hair": 4,
+        "species_detail": 4,
+        "upper": 0,
+        "lower": 0,
+        "feet": 3,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0089",
+      "profile_index": 89,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 0,
+        "face": 3,
+        "hair": 4,
+        "species_detail": 4,
+        "upper": 1,
+        "lower": 1,
+        "feet": 3,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0090",
+      "profile_index": 90,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 3,
+        "hair": 5,
+        "species_detail": 4,
+        "upper": 3,
+        "lower": 1,
+        "feet": 3,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0091",
+      "profile_index": 91,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 0,
+        "face": 3,
+        "hair": 5,
+        "species_detail": 4,
+        "upper": 5,
+        "lower": 3,
+        "feet": 3,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0092",
+      "profile_index": 92,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 1,
+        "face": 0,
+        "hair": 6,
+        "species_detail": 4,
+        "upper": 6,
+        "lower": 0,
+        "feet": 3,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0093",
+      "profile_index": 93,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 0,
+        "hair": 6,
+        "species_detail": 4,
+        "upper": 2,
+        "lower": 0,
+        "feet": 3,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0094",
+      "profile_index": 94,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 1,
+        "face": 0,
+        "hair": 7,
+        "species_detail": 4,
+        "upper": 0,
+        "lower": 1,
+        "feet": 3,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0095",
+      "profile_index": 95,
+      "race_index": 5,
+      "race_id": "frost",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 2,
+        "face": 0,
+        "hair": 7,
+        "species_detail": 4,
+        "upper": 7,
+        "lower": 4,
+        "feet": 3,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0096",
+      "profile_index": 96,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 2,
+        "hair": 0,
+        "species_detail": 5,
+        "upper": 0,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0097",
+      "profile_index": 97,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 2,
+        "face": 2,
+        "hair": 0,
+        "species_detail": 5,
+        "upper": 1,
+        "lower": 1,
+        "feet": 0,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0098",
+      "profile_index": 98,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 2,
+        "hair": 1,
+        "species_detail": 5,
+        "upper": 3,
+        "lower": 1,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0099",
+      "profile_index": 99,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 3,
+        "face": 2,
+        "hair": 1,
+        "species_detail": 5,
+        "upper": 5,
+        "lower": 3,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 0,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0100",
+      "profile_index": 100,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 3,
+        "face": 3,
+        "hair": 2,
+        "species_detail": 5,
+        "upper": 6,
+        "lower": 0,
+        "feet": 0,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0101",
+      "profile_index": 101,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 3,
+        "face": 3,
+        "hair": 2,
+        "species_detail": 5,
+        "upper": 2,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0102",
+      "profile_index": 102,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 3,
+        "hair": 3,
+        "species_detail": 5,
+        "upper": 0,
+        "lower": 1,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0103",
+      "profile_index": 103,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 0,
+        "face": 3,
+        "hair": 3,
+        "species_detail": 5,
+        "upper": 7,
+        "lower": 4,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0104",
+      "profile_index": 104,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 0,
+        "face": 0,
+        "hair": 4,
+        "species_detail": 5,
+        "upper": 0,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0105",
+      "profile_index": 105,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 0,
+        "hair": 4,
+        "species_detail": 5,
+        "upper": 1,
+        "lower": 1,
+        "feet": 0,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0106",
+      "profile_index": 106,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 1,
+        "face": 0,
+        "hair": 5,
+        "species_detail": 5,
+        "upper": 3,
+        "lower": 1,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0107",
+      "profile_index": 107,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 1,
+        "face": 0,
+        "hair": 5,
+        "species_detail": 5,
+        "upper": 5,
+        "lower": 3,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0108",
+      "profile_index": 108,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 1,
+        "hair": 6,
+        "species_detail": 5,
+        "upper": 6,
+        "lower": 0,
+        "feet": 0,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0109",
+      "profile_index": 109,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 2,
+        "face": 1,
+        "hair": 6,
+        "species_detail": 5,
+        "upper": 2,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0110",
+      "profile_index": 110,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 2,
+        "face": 1,
+        "hair": 7,
+        "species_detail": 5,
+        "upper": 0,
+        "lower": 1,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0111",
+      "profile_index": 111,
+      "race_index": 6,
+      "race_id": "regenerator",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 3,
+        "face": 1,
+        "hair": 7,
+        "species_detail": 5,
+        "upper": 7,
+        "lower": 4,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": true,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0112",
+      "profile_index": 112,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 4,
+        "face": 4,
+        "hair": 0,
+        "species_detail": 6,
+        "upper": 0,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0113",
+      "profile_index": 113,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 4,
+        "face": 4,
+        "hair": 0,
+        "species_detail": 6,
+        "upper": 1,
+        "lower": 1,
+        "feet": 0,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 7,
+        "outfit_palette": 7
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0114",
+      "profile_index": 114,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 4,
+        "face": 4,
+        "hair": 1,
+        "species_detail": 6,
+        "upper": 3,
+        "lower": 1,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0115",
+      "profile_index": 115,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 4,
+        "face": 4,
+        "hair": 1,
+        "species_detail": 6,
+        "upper": 5,
+        "lower": 3,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 1,
+        "hair_color": 0,
+        "outfit_palette": 0
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0116",
+      "profile_index": 116,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 4,
+        "face": 4,
+        "hair": 2,
+        "species_detail": 6,
+        "upper": 6,
+        "lower": 0,
+        "feet": 0,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0117",
+      "profile_index": 117,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 4,
+        "face": 4,
+        "hair": 2,
+        "species_detail": 6,
+        "upper": 2,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 1,
+        "outfit_palette": 1
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0118",
+      "profile_index": 118,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 4,
+        "face": 4,
+        "hair": 3,
+        "species_detail": 6,
+        "upper": 0,
+        "lower": 1,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0119",
+      "profile_index": 119,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 4,
+        "face": 4,
+        "hair": 3,
+        "species_detail": 6,
+        "upper": 7,
+        "lower": 4,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 2,
+        "hair_color": 2,
+        "outfit_palette": 2
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0120",
+      "profile_index": 120,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 0,
+      "role": "Survivor",
+      "parts": {
+        "body": 0,
+        "head": 4,
+        "face": 4,
+        "hair": 4,
+        "species_detail": 6,
+        "upper": 0,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 1
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 0,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0121",
+      "profile_index": 121,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 1,
+      "role": "Mechanic",
+      "parts": {
+        "body": 1,
+        "head": 4,
+        "face": 4,
+        "hair": 4,
+        "species_detail": 6,
+        "upper": 1,
+        "lower": 1,
+        "feet": 0,
+        "gloves": 0,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 3,
+        "outfit_palette": 3
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 18,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0122",
+      "profile_index": 122,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 0,
+      "role": "Scout",
+      "parts": {
+        "body": 0,
+        "head": 4,
+        "face": 4,
+        "hair": 5,
+        "species_detail": 6,
+        "upper": 3,
+        "lower": 1,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 12,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0123",
+      "profile_index": 123,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 1,
+      "role": "Guard",
+      "parts": {
+        "body": 1,
+        "head": 4,
+        "face": 4,
+        "hair": 5,
+        "species_detail": 6,
+        "upper": 5,
+        "lower": 3,
+        "feet": 1,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 0,
+        "accessory": 5
+      },
+      "appearance": {
+        "skin": 3,
+        "hair_color": 4,
+        "outfit_palette": 4
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 11,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0124",
+      "profile_index": 124,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 0,
+      "role": "Medic",
+      "parts": {
+        "body": 0,
+        "head": 4,
+        "face": 4,
+        "hair": 6,
+        "species_detail": 6,
+        "upper": 6,
+        "lower": 0,
+        "feet": 0,
+        "gloves": 2,
+        "headgear": -1,
+        "backpack": 1,
+        "accessory": 3
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 22,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0125",
+      "profile_index": 125,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 1,
+      "role": "Trader",
+      "parts": {
+        "body": 1,
+        "head": 4,
+        "face": 4,
+        "hair": 6,
+        "species_detail": 6,
+        "upper": 2,
+        "lower": 0,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 2,
+        "accessory": 2
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 5,
+        "outfit_palette": 5
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0126",
+      "profile_index": 126,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 0,
+      "role": "Researcher",
+      "parts": {
+        "body": 0,
+        "head": 4,
+        "face": 4,
+        "hair": 7,
+        "species_detail": 6,
+        "upper": 0,
+        "lower": 1,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 3,
+        "accessory": 0
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 21,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    },
+    {
+      "npc_id": "LO2_NPC_0127",
+      "profile_index": 127,
+      "race_index": 7,
+      "race_id": "synthetic",
+      "gender_index": 1,
+      "role": "Refugee",
+      "parts": {
+        "body": 1,
+        "head": 4,
+        "face": 4,
+        "hair": 7,
+        "species_detail": 6,
+        "upper": 7,
+        "lower": 4,
+        "feet": 0,
+        "gloves": -1,
+        "headgear": -1,
+        "backpack": 4,
+        "accessory": 4
+      },
+      "appearance": {
+        "skin": 4,
+        "hair_color": 6,
+        "outfit_palette": 6
+      },
+      "needs_oxygen": false,
+      "context": "pressurized",
+      "equipment": {
+        "main_hand": 26,
+        "off_hand": -1
+      },
+      "source_status": "modeling-only appearance preset; no runtime NPC instantiated"
+    }
+  ]
+}

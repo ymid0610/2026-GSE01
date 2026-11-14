@@ -1,0 +1,277 @@
+{
+  "method": "Independent structural reading of Blender GLB/OBJ output; not a Khronos validator run",
+  "asset_glb_files": 262,
+  "asset_obj_mtl_pairs": 262,
+  "prefab_glb_files": 42,
+  "unique_geometry_triangles": 130956,
+  "checks": {
+    "headers_and_buffers": true,
+    "names": true,
+    "triangle_counts": true,
+    "finite_vertices": true,
+    "unit_normals": true,
+    "nondegenerate_faces": true,
+    "native_to_game_axes": true,
+    "mtl_files": true,
+    "prefab_asset_references": true,
+    "prefab_transforms": true,
+    "shared_prefab_geometry_buffers": true,
+    "npc_index_references": true,
+    "npc_csv_count": true
+  },
+  "prefab_reuse": [
+    {
+      "prefab_id": "LO2_PF_000_RefugeHub",
+      "mesh_buffers": 18,
+      "mesh_instances": 57,
+      "reused_instances": 39
+    },
+    {
+      "prefab_id": "LO2_PF_001_Habitat",
+      "mesh_buffers": 16,
+      "mesh_instances": 42,
+      "reused_instances": 26
+    },
+    {
+      "prefab_id": "LO2_PF_002_Warehouse",
+      "mesh_buffers": 14,
+      "mesh_instances": 70,
+      "reused_instances": 56
+    },
+    {
+      "prefab_id": "LO2_PF_003_Dormitory",
+      "mesh_buffers": 15,
+      "mesh_instances": 71,
+      "reused_instances": 56
+    },
+    {
+      "prefab_id": "LO2_PF_004_Workshop",
+      "mesh_buffers": 15,
+      "mesh_instances": 55,
+      "reused_instances": 40
+    },
+    {
+      "prefab_id": "LO2_PF_005_Infirmary",
+      "mesh_buffers": 17,
+      "mesh_instances": 71,
+      "reused_instances": 54
+    },
+    {
+      "prefab_id": "LO2_PF_006_TradePost",
+      "mesh_buffers": 16,
+      "mesh_instances": 54,
+      "reused_instances": 38
+    },
+    {
+      "prefab_id": "LO2_PF_007_ResearchLab",
+      "mesh_buffers": 15,
+      "mesh_instances": 55,
+      "reused_instances": 40
+    },
+    {
+      "prefab_id": "LO2_PF_008_KitchenMess",
+      "mesh_buffers": 16,
+      "mesh_instances": 42,
+      "reused_instances": 26
+    },
+    {
+      "prefab_id": "LO2_PF_009_Checkpoint",
+      "mesh_buffers": 15,
+      "mesh_instances": 41,
+      "reused_instances": 26
+    },
+    {
+      "prefab_id": "LO2_PF_010_SyntheticBay",
+      "mesh_buffers": 14,
+      "mesh_instances": 32,
+      "reused_instances": 18
+    },
+    {
+      "prefab_id": "LO2_PF_011_Greenhouse",
+      "mesh_buffers": 10,
+      "mesh_instances": 49,
+      "reused_instances": 39
+    },
+    {
+      "prefab_id": "LO2_PF_012_QuarantineWard",
+      "mesh_buffers": 16,
+      "mesh_instances": 70,
+      "reused_instances": 54
+    },
+    {
+      "prefab_id": "LO2_PF_013_PowerService",
+      "mesh_buffers": 15,
+      "mesh_instances": 33,
+      "reused_instances": 18
+    },
+    {
+      "prefab_id": "LO2_PF_014_AbandonedHabitat",
+      "mesh_buffers": 15,
+      "mesh_instances": 40,
+      "reused_instances": 25
+    },
+    {
+      "prefab_id": "LO2_PF_015_RescueOutpost",
+      "mesh_buffers": 15,
+      "mesh_instances": 41,
+      "reused_instances": 26
+    },
+    {
+      "prefab_id": "LO2_PF_016_Refuge_VER",
+      "mesh_buffers": 20,
+      "mesh_instances": 60,
+      "reused_instances": 40
+    },
+    {
+      "prefab_id": "LO2_PF_017_Refuge_NIV",
+      "mesh_buffers": 21,
+      "mesh_instances": 63,
+      "reused_instances": 42
+    },
+    {
+      "prefab_id": "LO2_PF_018_Refuge_SOL",
+      "mesh_buffers": 19,
+      "mesh_instances": 62,
+      "reused_instances": 43
+    },
+    {
+      "prefab_id": "LO2_PF_019_Refuge_MYC",
+      "mesh_buffers": 21,
+      "mesh_instances": 63,
+      "reused_instances": 42
+    },
+    {
+      "prefab_id": "LO2_PF_020_Refuge_ORB",
+      "mesh_buffers": 21,
+      "mesh_instances": 64,
+      "reused_instances": 43
+    },
+    {
+      "prefab_id": "LO2_PF_021_Refuge_NEX",
+      "mesh_buffers": 20,
+      "mesh_instances": 60,
+      "reused_instances": 40
+    },
+    {
+      "prefab_id": "LO2_PF_022_DamagedWarehouse",
+      "mesh_buffers": 15,
+      "mesh_instances": 70,
+      "reused_instances": 55
+    },
+    {
+      "prefab_id": "LO2_PF_023_FrontierBarracks",
+      "mesh_buffers": 16,
+      "mesh_instances": 72,
+      "reused_instances": 56
+    },
+    {
+      "prefab_id": "LO2_PF_024_ScoutDrone",
+      "mesh_buffers": 3,
+      "mesh_instances": 6,
+      "reused_instances": 3
+    },
+    {
+      "prefab_id": "LO2_PF_025_DefenseDrone",
+      "mesh_buffers": 4,
+      "mesh_instances": 8,
+      "reused_instances": 4
+    },
+    {
+      "prefab_id": "LO2_PF_026_SecurityWalker",
+      "mesh_buffers": 4,
+      "mesh_instances": 8,
+      "reused_instances": 4
+    },
+    {
+      "prefab_id": "LO2_PF_027_SecurityTurret",
+      "mesh_buffers": 4,
+      "mesh_instances": 4,
+      "reused_instances": 0
+    },
+    {
+      "prefab_id": "LO2_PF_028_AlienGrazer",
+      "mesh_buffers": 1,
+      "mesh_instances": 1,
+      "reused_instances": 0
+    },
+    {
+      "prefab_id": "LO2_PF_029_CompanionHound",
+      "mesh_buffers": 2,
+      "mesh_instances": 2,
+      "reused_instances": 0
+    },
+    {
+      "prefab_id": "LO2_PF_030_FrostGrazer",
+      "mesh_buffers": 2,
+      "mesh_instances": 2,
+      "reused_instances": 0
+    },
+    {
+      "prefab_id": "LO2_PF_031_SporeCrawler",
+      "mesh_buffers": 1,
+      "mesh_instances": 1,
+      "reused_instances": 0
+    },
+    {
+      "prefab_id": "LO2_PF_032_SporeSlug",
+      "mesh_buffers": 1,
+      "mesh_instances": 1,
+      "reused_instances": 0
+    },
+    {
+      "prefab_id": "LO2_PF_033_InfectedWorker",
+      "mesh_buffers": 8,
+      "mesh_instances": 8,
+      "reused_instances": 0
+    },
+    {
+      "prefab_id": "LO2_PF_034_InfectedGuard",
+      "mesh_buffers": 8,
+      "mesh_instances": 8,
+      "reused_instances": 0
+    },
+    {
+      "prefab_id": "LO2_PF_035_ExplorationShuttle",
+      "mesh_buffers": 6,
+      "mesh_instances": 11,
+      "reused_instances": 5
+    },
+    {
+      "prefab_id": "LO2_PF_036_SalvageRover",
+      "mesh_buffers": 4,
+      "mesh_instances": 7,
+      "reused_instances": 3
+    },
+    {
+      "prefab_id": "LO2_PF_037_EmergencyDropPod",
+      "mesh_buffers": 3,
+      "mesh_instances": 3,
+      "reused_instances": 0
+    },
+    {
+      "prefab_id": "LO2_PF_038_Downed_human",
+      "mesh_buffers": 7,
+      "mesh_instances": 7,
+      "reused_instances": 0
+    },
+    {
+      "prefab_id": "LO2_PF_039_Downed_synthetic",
+      "mesh_buffers": 8,
+      "mesh_instances": 8,
+      "reused_instances": 0
+    },
+    {
+      "prefab_id": "LO2_PF_040_HumanRaider",
+      "mesh_buffers": 11,
+      "mesh_instances": 11,
+      "reused_instances": 0
+    },
+    {
+      "prefab_id": "LO2_PF_041_DetoxRaider",
+      "mesh_buffers": 12,
+      "mesh_instances": 12,
+      "reused_instances": 0
+    }
+  ],
+  "game_build_or_run": false
+}

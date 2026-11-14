@@ -1,0 +1,3028 @@
+{
+  "schema_version": 2,
+  "grip_origin_m": [
+    0,
+    0,
+    0
+  ],
+  "hand_socket_native_m": [
+    0.476,
+    -0.018,
+    0.695
+  ],
+  "equipment": [
+    {
+      "asset_id": "LO2_EQUIPMENT_000_UtilityKnife",
+      "group": "EQUIPMENT",
+      "index": 0,
+      "label_ko": "근접 / 탐사 칼",
+      "source_object": "LO2_EQUIPMENT_000_UtilityKnife",
+      "source_mesh": "LO2_EQUIPMENT_000_UtilityKnife",
+      "triangles": 596,
+      "vertices": 304,
+      "bounds_native_m": [
+        [
+          -0.07999999821186066,
+          -0.03804226219654083,
+          -0.10499999672174454
+        ],
+        [
+          0.07999999821186066,
+          0.03804226219654083,
+          0.4399999976158142
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Leather",
+        "Dark",
+        "Steel"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "melee",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_000_UtilityKnife.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_000_UtilityKnife.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_001_Crowbar",
+      "group": "EQUIPMENT",
+      "index": 1,
+      "label_ko": "근접 / 지렛대",
+      "source_object": "LO2_EQUIPMENT_001_Crowbar",
+      "source_mesh": "LO2_EQUIPMENT_001_Crowbar",
+      "triangles": 608,
+      "vertices": 312,
+      "bounds_native_m": [
+        [
+          -0.03999999910593033,
+          -0.03804226219654083,
+          -0.10499999672174454
+        ],
+        [
+          0.17441201210021973,
+          0.03804226219654083,
+          0.6178538203239441
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Leather",
+        "Dark",
+        "Steel"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "melee",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_001_Crowbar.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_001_Crowbar.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_002_Baton",
+      "group": "EQUIPMENT",
+      "index": 2,
+      "label_ko": "근접 / 경비 봉",
+      "source_object": "LO2_EQUIPMENT_002_Baton",
+      "source_mesh": "LO2_EQUIPMENT_002_Baton",
+      "triangles": 652,
+      "vertices": 332,
+      "bounds_native_m": [
+        [
+          -0.04184649512171745,
+          -0.04400000348687172,
+          -0.10499999672174454
+        ],
+        [
+          0.041846491396427155,
+          0.04399999976158142,
+          0.5600000023841858
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Leather",
+        "Dark"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "melee",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_002_Baton.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_002_Baton.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_003_Hatchet",
+      "group": "EQUIPMENT",
+      "index": 3,
+      "label_ko": "근접 / 손도끼",
+      "source_object": "LO2_EQUIPMENT_003_Hatchet",
+      "source_mesh": "LO2_EQUIPMENT_003_Hatchet",
+      "triangles": 632,
+      "vertices": 324,
+      "bounds_native_m": [
+        [
+          -0.03999999910593033,
+          -0.03804226219654083,
+          -0.10499999672174454
+        ],
+        [
+          0.2604961395263672,
+          0.03804226219654083,
+          0.5699999928474426
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Leather",
+        "Dark",
+        "Wood",
+        "Steel"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "melee",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_003_Hatchet.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_003_Hatchet.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_004_Machete",
+      "group": "EQUIPMENT",
+      "index": 4,
+      "label_ko": "근접 / 개척 마체테",
+      "source_object": "LO2_EQUIPMENT_004_Machete",
+      "source_mesh": "LO2_EQUIPMENT_004_Machete",
+      "triangles": 596,
+      "vertices": 304,
+      "bounds_native_m": [
+        [
+          -0.07999999821186066,
+          -0.03804226219654083,
+          -0.10499999672174454
+        ],
+        [
+          0.07999999821186066,
+          0.03804226219654083,
+          0.7099999785423279
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Leather",
+        "Dark",
+        "Steel"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "melee",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_004_Machete.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_004_Machete.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_005_ShockBaton",
+      "group": "EQUIPMENT",
+      "index": 5,
+      "label_ko": "근접 / 전기 봉",
+      "source_object": "LO2_EQUIPMENT_005_ShockBaton",
+      "source_mesh": "LO2_EQUIPMENT_005_ShockBaton",
+      "triangles": 1084,
+      "vertices": 548,
+      "bounds_native_m": [
+        [
+          -0.05999999865889549,
+          -0.05999999865889549,
+          -0.10499999672174454
+        ],
+        [
+          0.05999999865889549,
+          0.05999999865889549,
+          0.5900000333786011
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Leather",
+        "Dark",
+        "Glow",
+        "Steel"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "melee",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_005_ShockBaton.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_005_ShockBaton.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_006_Sledgehammer",
+      "group": "EQUIPMENT",
+      "index": 6,
+      "label_ko": "근접 / 대형 해머",
+      "source_object": "LO2_EQUIPMENT_006_Sledgehammer",
+      "source_mesh": "LO2_EQUIPMENT_006_Sledgehammer",
+      "triangles": 672,
+      "vertices": 344,
+      "bounds_native_m": [
+        [
+          -0.1550000011920929,
+          -0.08500000089406967,
+          -0.10499999672174454
+        ],
+        [
+          0.1550000011920929,
+          0.08500000089406967,
+          0.6200000047683716
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Leather",
+        "Dark",
+        "Wood",
+        "Steel",
+        "Accent"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "melee",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_006_Sledgehammer.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_006_Sledgehammer.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_007_PoweredBlade",
+      "group": "EQUIPMENT",
+      "index": 7,
+      "label_ko": "근접 / 동력 검",
+      "source_object": "LO2_EQUIPMENT_007_PoweredBlade",
+      "source_mesh": "LO2_EQUIPMENT_007_PoweredBlade",
+      "triangles": 616,
+      "vertices": 316,
+      "bounds_native_m": [
+        [
+          -0.07999999821186066,
+          -0.03804226219654083,
+          -0.10499999672174454
+        ],
+        [
+          0.07999999821186066,
+          0.03804226219654083,
+          0.8399999737739563
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Leather",
+        "Dark",
+        "Steel",
+        "Glow"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "melee",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_007_PoweredBlade.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_007_PoweredBlade.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_008_Pistol",
+      "group": "EQUIPMENT",
+      "index": 8,
+      "label_ko": "총 / 권총",
+      "source_object": "LO2_EQUIPMENT_008_Pistol",
+      "source_mesh": "LO2_EQUIPMENT_008_Pistol",
+      "triangles": 572,
+      "vertices": 298,
+      "bounds_native_m": [
+        [
+          -0.07000000029802322,
+          -0.3586602509021759,
+          -0.12999999523162842
+        ],
+        [
+          0.0804000049829483,
+          0.054999999701976776,
+          0.25049999356269836
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Leather",
+        "Steel",
+        "Dark",
+        "Accent"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "firearm",
+        "pivot": "grip center",
+        "aim_axis": "-Y",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_008_Pistol.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_008_Pistol.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_009_SMG",
+      "group": "EQUIPMENT",
+      "index": 9,
+      "label_ko": "총 / 기관단총",
+      "source_object": "LO2_EQUIPMENT_009_SMG",
+      "source_mesh": "LO2_EQUIPMENT_009_SMG",
+      "triangles": 900,
+      "vertices": 474,
+      "bounds_native_m": [
+        [
+          -0.07999999821186066,
+          -0.5174999833106995,
+          -0.1599999964237213
+        ],
+        [
+          0.0804000049829483,
+          0.3100000023841858,
+          0.25049999356269836
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Leather",
+        "Steel",
+        "Dark",
+        "Accent"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "firearm",
+        "pivot": "grip center",
+        "aim_axis": "-Y",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_009_SMG.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_009_SMG.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_010_Shotgun",
+      "group": "EQUIPMENT",
+      "index": 10,
+      "label_ko": "총 / 산탄총",
+      "source_object": "LO2_EQUIPMENT_010_Shotgun",
+      "source_mesh": "LO2_EQUIPMENT_010_Shotgun",
+      "triangles": 756,
+      "vertices": 398,
+      "bounds_native_m": [
+        [
+          -0.07000000029802322,
+          -0.7286602854728699,
+          -0.12999999523162842
+        ],
+        [
+          0.0804000049829483,
+          0.3100000023841858,
+          0.25049999356269836
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Leather",
+        "Steel",
+        "Dark",
+        "Accent",
+        "Wood"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "firearm",
+        "pivot": "grip center",
+        "aim_axis": "-Y",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_010_Shotgun.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_010_Shotgun.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_011_PulseRifle",
+      "group": "EQUIPMENT",
+      "index": 11,
+      "label_ko": "총 / 펄스 소총",
+      "source_object": "LO2_EQUIPMENT_011_PulseRifle",
+      "source_mesh": "LO2_EQUIPMENT_011_PulseRifle",
+      "triangles": 960,
+      "vertices": 506,
+      "bounds_native_m": [
+        [
+          -0.07999999821186066,
+          -0.6786602735519409,
+          -0.1599999964237213
+        ],
+        [
+          0.08799999952316284,
+          0.3100000023841858,
+          0.25049999356269836
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Leather",
+        "Steel",
+        "Dark",
+        "Accent",
+        "Glow"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "firearm",
+        "pivot": "grip center",
+        "aim_axis": "-Y",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_011_PulseRifle.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_011_PulseRifle.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_012_ScoutRifle",
+      "group": "EQUIPMENT",
+      "index": 12,
+      "label_ko": "총 / 정찰 소총",
+      "source_object": "LO2_EQUIPMENT_012_ScoutRifle",
+      "source_mesh": "LO2_EQUIPMENT_012_ScoutRifle",
+      "triangles": 984,
+      "vertices": 510,
+      "bounds_native_m": [
+        [
+          -0.07000000029802322,
+          -0.8586602807044983,
+          -0.12999999523162842
+        ],
+        [
+          0.0804000049829483,
+          0.3100000023841858,
+          0.3610000014305115
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Leather",
+        "Steel",
+        "Dark",
+        "Accent"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "firearm",
+        "pivot": "grip center",
+        "aim_axis": "-Y",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_012_ScoutRifle.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_012_ScoutRifle.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_013_RotaryGun",
+      "group": "EQUIPMENT",
+      "index": 13,
+      "label_ko": "총 / 회전포",
+      "source_object": "LO2_EQUIPMENT_013_RotaryGun",
+      "source_mesh": "LO2_EQUIPMENT_013_RotaryGun",
+      "triangles": 1056,
+      "vertices": 558,
+      "bounds_native_m": [
+        [
+          -0.12999999523162842,
+          -0.7586602568626404,
+          -0.12999999523162842
+        ],
+        [
+          0.12999999523162842,
+          0.3100000023841858,
+          0.3199999928474426
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Leather",
+        "Steel",
+        "Dark",
+        "Accent",
+        "Ivory"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "firearm",
+        "pivot": "grip center",
+        "aim_axis": "-Y",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_013_RotaryGun.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_013_RotaryGun.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_014_FlareLauncher",
+      "group": "EQUIPMENT",
+      "index": 14,
+      "label_ko": "총 / 신호탄 발사기",
+      "source_object": "LO2_EQUIPMENT_014_FlareLauncher",
+      "source_mesh": "LO2_EQUIPMENT_014_FlareLauncher",
+      "triangles": 872,
+      "vertices": 454,
+      "bounds_native_m": [
+        [
+          -0.09000000357627869,
+          -0.44299039244651794,
+          -0.12999999523162842
+        ],
+        [
+          0.10079999268054962,
+          0.3100000023841858,
+          0.28481873869895935
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Leather",
+        "Steel",
+        "Dark",
+        "Accent",
+        "Orange"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "firearm",
+        "pivot": "grip center",
+        "aim_axis": "-Y",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_014_FlareLauncher.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_014_FlareLauncher.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_015_EnergyCarbine",
+      "group": "EQUIPMENT",
+      "index": 15,
+      "label_ko": "총 / 에너지 카빈",
+      "source_object": "LO2_EQUIPMENT_015_EnergyCarbine",
+      "source_mesh": "LO2_EQUIPMENT_015_EnergyCarbine",
+      "triangles": 960,
+      "vertices": 506,
+      "bounds_native_m": [
+        [
+          -0.07999999821186066,
+          -0.5886602401733398,
+          -0.1599999964237213
+        ],
+        [
+          0.08799999952316284,
+          0.3100000023841858,
+          0.25049999356269836
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Leather",
+        "Steel",
+        "Dark",
+        "Accent",
+        "Ivory",
+        "Glow"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "firearm",
+        "pivot": "grip center",
+        "aim_axis": "-Y",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_015_EnergyCarbine.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_015_EnergyCarbine.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_016_MiningPick",
+      "group": "EQUIPMENT",
+      "index": 16,
+      "label_ko": "도구 / 곡괭이",
+      "source_object": "LO2_EQUIPMENT_016_MiningPick",
+      "source_mesh": "LO2_EQUIPMENT_016_MiningPick",
+      "triangles": 608,
+      "vertices": 310,
+      "bounds_native_m": [
+        [
+          -0.2514002323150635,
+          -0.0430000014603138,
+          -0.10499999672174454
+        ],
+        [
+          0.2514002323150635,
+          0.0430000014603138,
+          0.5918126702308655
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Leather",
+        "Dark",
+        "Wood",
+        "Steel"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "tool",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_016_MiningPick.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_016_MiningPick.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_017_HandDrill",
+      "group": "EQUIPMENT",
+      "index": 17,
+      "label_ko": "도구 / 휴대 드릴",
+      "source_object": "LO2_EQUIPMENT_017_HandDrill",
+      "source_mesh": "LO2_EQUIPMENT_017_HandDrill",
+      "triangles": 156,
+      "vertices": 84,
+      "bounds_native_m": [
+        [
+          -0.10000000149011612,
+          -0.49000000953674316,
+          -0.09000000357627869
+        ],
+        [
+          0.10000000149011612,
+          0.05999999865889549,
+          0.29500001668930054
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Dark",
+        "Accent",
+        "Steel"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "tool",
+        "pivot": "grip center",
+        "aim_axis": "-Y",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_017_HandDrill.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_017_HandDrill.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_018_RepairWrench",
+      "group": "EQUIPMENT",
+      "index": 18,
+      "label_ko": "도구 / 정비 렌치",
+      "source_object": "LO2_EQUIPMENT_018_RepairWrench",
+      "source_mesh": "LO2_EQUIPMENT_018_RepairWrench",
+      "triangles": 752,
+      "vertices": 382,
+      "bounds_native_m": [
+        [
+          -0.1132831946015358,
+          -0.03804226219654083,
+          -0.10499999672174454
+        ],
+        [
+          0.11400000005960464,
+          0.03804226219654083,
+          0.6432831883430481
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Leather",
+        "Dark",
+        "Steel"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "tool",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_018_RepairWrench.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_018_RepairWrench.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_019_WeldingTorch",
+      "group": "EQUIPMENT",
+      "index": 19,
+      "label_ko": "도구 / 용접기",
+      "source_object": "LO2_EQUIPMENT_019_WeldingTorch",
+      "source_mesh": "LO2_EQUIPMENT_019_WeldingTorch",
+      "triangles": 92,
+      "vertices": 52,
+      "bounds_native_m": [
+        [
+          -0.040895432233810425,
+          -0.20999999344348907,
+          -0.09999999403953552
+        ],
+        [
+          0.040895432233810425,
+          0.0430000014603138,
+          0.29824456572532654
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Teal",
+        "Steel",
+        "Accent"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "tool",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_019_WeldingTorch.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_019_WeldingTorch.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_020_MultiTool",
+      "group": "EQUIPMENT",
+      "index": 20,
+      "label_ko": "도구 / 멀티툴",
+      "source_object": "LO2_EQUIPMENT_020_MultiTool",
+      "source_mesh": "LO2_EQUIPMENT_020_MultiTool",
+      "triangles": 296,
+      "vertices": 160,
+      "bounds_native_m": [
+        [
+          -0.09000000357627869,
+          -0.08900000154972076,
+          -0.04999999701976776
+        ],
+        [
+          0.11268486082553864,
+          0.03999999910593033,
+          0.34906062483787537
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Dark",
+        "Glow",
+        "Accent",
+        "Steel"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "tool",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_020_MultiTool.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_020_MultiTool.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_021_Scanner",
+      "group": "EQUIPMENT",
+      "index": 21,
+      "label_ko": "도구 / 탐사 스캐너",
+      "source_object": "LO2_EQUIPMENT_021_Scanner",
+      "source_mesh": "LO2_EQUIPMENT_021_Scanner",
+      "triangles": 316,
+      "vertices": 172,
+      "bounds_native_m": [
+        [
+          -0.09530115127563477,
+          -0.08900000154972076,
+          -0.04999999701976776
+        ],
+        [
+          0.09530115127563477,
+          0.03999999910593033,
+          0.35137349367141724
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Dark",
+        "Glow",
+        "Accent",
+        "Steel"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "tool",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_021_Scanner.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_021_Scanner.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_022_MedicInjector",
+      "group": "EQUIPMENT",
+      "index": 22,
+      "label_ko": "도구 / 의료 주입기",
+      "source_object": "LO2_EQUIPMENT_022_MedicInjector",
+      "source_mesh": "LO2_EQUIPMENT_022_MedicInjector",
+      "triangles": 196,
+      "vertices": 108,
+      "bounds_native_m": [
+        [
+          -0.052308108657598495,
+          -0.054999999701976776,
+          -0.12999999523162842
+        ],
+        [
+          0.052308108657598495,
+          0.054999999701976776,
+          0.3499999940395355
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Ivory",
+        "Teal",
+        "Steel",
+        "Red"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "medical",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_022_MedicInjector.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_022_MedicInjector.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_023_Tranquilizer",
+      "group": "EQUIPMENT",
+      "index": 23,
+      "label_ko": "도구 / 조련용 발사기",
+      "source_object": "LO2_EQUIPMENT_023_Tranquilizer",
+      "source_mesh": "LO2_EQUIPMENT_023_Tranquilizer",
+      "triangles": 1044,
+      "vertices": 542,
+      "bounds_native_m": [
+        [
+          -0.07000000029802322,
+          -0.6586602330207825,
+          -0.12999999523162842
+        ],
+        [
+          0.10450000315904617,
+          0.3100000023841858,
+          0.3610000014305115
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Leather",
+        "Steel",
+        "Dark",
+        "Accent",
+        "Teal"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "taming",
+        "pivot": "grip center",
+        "aim_axis": "-Y",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_023_Tranquilizer.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_023_Tranquilizer.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_024_TamingBeacon",
+      "group": "EQUIPMENT",
+      "index": 24,
+      "label_ko": "도구 / 조련 비콘",
+      "source_object": "LO2_EQUIPMENT_024_TamingBeacon",
+      "source_mesh": "LO2_EQUIPMENT_024_TamingBeacon",
+      "triangles": 316,
+      "vertices": 172,
+      "bounds_native_m": [
+        [
+          -0.09530115127563477,
+          -0.08900000154972076,
+          -0.04999999701976776
+        ],
+        [
+          0.09530115127563477,
+          0.03999999910593033,
+          0.35137349367141724
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Teal",
+        "Dark",
+        "Glow",
+        "Accent",
+        "Steel"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "taming",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_024_TamingBeacon.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_024_TamingBeacon.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_025_SalvageCutter",
+      "group": "EQUIPMENT",
+      "index": 25,
+      "label_ko": "도구 / 회수 절단기",
+      "source_object": "LO2_EQUIPMENT_025_SalvageCutter",
+      "source_mesh": "LO2_EQUIPMENT_025_SalvageCutter",
+      "triangles": 384,
+      "vertices": 200,
+      "bounds_native_m": [
+        [
+          -0.10000000149011612,
+          -0.5429999828338623,
+          -0.09000000357627869
+        ],
+        [
+          0.10000000149011612,
+          0.05999999865889549,
+          0.3491639792919159
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Dark",
+        "Teal",
+        "Steel",
+        "Fabric"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "tool",
+        "pivot": "grip center",
+        "aim_axis": "-Y",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_025_SalvageCutter.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_025_SalvageCutter.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_026_Flashlight",
+      "group": "EQUIPMENT",
+      "index": 26,
+      "label_ko": "도구 / 손전등",
+      "source_object": "LO2_EQUIPMENT_026_Flashlight",
+      "source_mesh": "LO2_EQUIPMENT_026_Flashlight",
+      "triangles": 122,
+      "vertices": 60,
+      "bounds_native_m": [
+        [
+          -0.0729999989271164,
+          -0.0729999989271164,
+          -0.09999999403953552
+        ],
+        [
+          0.0729999989271164,
+          0.0729999989271164,
+          0.24899999797344208
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Steel",
+        "Glow"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "tool",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_026_Flashlight.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_026_Flashlight.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "asset_id": "LO2_EQUIPMENT_027_RepairHammer",
+      "group": "EQUIPMENT",
+      "index": 27,
+      "label_ko": "도구 / 수리 망치",
+      "source_object": "LO2_EQUIPMENT_027_RepairHammer",
+      "source_mesh": "LO2_EQUIPMENT_027_RepairHammer",
+      "triangles": 612,
+      "vertices": 312,
+      "bounds_native_m": [
+        [
+          -0.11500000208616257,
+          -0.07500000298023224,
+          -0.10499999672174454
+        ],
+        [
+          0.11500000208616257,
+          0.07500000298023224,
+          0.445000022649765
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Leather",
+        "Dark",
+        "Wood",
+        "Steel"
+      ],
+      "sockets": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "notes": {
+        "kind": "tool",
+        "pivot": "grip center",
+        "aim_axis": "+Z",
+        "fictional_game_prop": true
+      },
+      "glb": "Exports/EQUIPMENT/LO2_EQUIPMENT_027_RepairHammer.glb",
+      "obj": "Exports/EQUIPMENT/LO2_EQUIPMENT_027_RepairHammer.obj",
+      "sockets_export_y_up_m": {
+        "grip": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "asset_id": "LO2_ITEM_000_FoodPack",
+      "group": "ITEM",
+      "index": 0,
+      "label_ko": "밀봉 식량",
+      "source_object": "LO2_ITEM_000_FoodPack",
+      "source_mesh": "LO2_ITEM_000_FoodPack",
+      "triangles": 240,
+      "vertices": 128,
+      "bounds_native_m": [
+        [
+          -0.10999999940395355,
+          -0.04700000211596489,
+          0.0
+        ],
+        [
+          0.10999999940395355,
+          0.0364999994635582,
+          0.30000001192092896
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Ivory",
+        "Food",
+        "Fabric"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "food",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_000_FoodPack.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_000_FoodPack.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_001_FoodTin",
+      "group": "ITEM",
+      "index": 1,
+      "label_ko": "통조림",
+      "source_object": "LO2_ITEM_001_FoodTin",
+      "source_mesh": "LO2_ITEM_001_FoodTin",
+      "triangles": 332,
+      "vertices": 172,
+      "bounds_native_m": [
+        [
+          -0.10529221594333649,
+          -0.1080000028014183,
+          0.0
+        ],
+        [
+          0.10529221594333649,
+          0.1080000028014183,
+          0.2290000021457672
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Steel",
+        "Food",
+        "Dark"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "food",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_001_FoodTin.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_001_FoodTin.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_002_WaterPouch",
+      "group": "ITEM",
+      "index": 2,
+      "label_ko": "음식용 음료 파우치",
+      "source_object": "LO2_ITEM_002_WaterPouch",
+      "source_mesh": "LO2_ITEM_002_WaterPouch",
+      "triangles": 268,
+      "vertices": 144,
+      "bounds_native_m": [
+        [
+          -0.10999999940395355,
+          -0.04700000211596489,
+          0.0
+        ],
+        [
+          0.10999999940395355,
+          0.0364999994635582,
+          0.3399999737739563
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Teal",
+        "Food",
+        "Fabric",
+        "Steel"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "food",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_002_WaterPouch.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_002_WaterPouch.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_003_NutritionBar",
+      "group": "ITEM",
+      "index": 3,
+      "label_ko": "영양 바",
+      "source_object": "LO2_ITEM_003_NutritionBar",
+      "source_mesh": "LO2_ITEM_003_NutritionBar",
+      "triangles": 240,
+      "vertices": 128,
+      "bounds_native_m": [
+        [
+          -0.13500000536441803,
+          -0.04700000211596489,
+          0.0
+        ],
+        [
+          0.13500000536441803,
+          0.0364999994635582,
+          0.12999999523162842
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Ivory",
+        "Food",
+        "Fabric"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "food",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_003_NutritionBar.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_003_NutritionBar.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_004_MushroomMeal",
+      "group": "ITEM",
+      "index": 4,
+      "label_ko": "정제 균류 식사",
+      "source_object": "LO2_ITEM_004_MushroomMeal",
+      "source_mesh": "LO2_ITEM_004_MushroomMeal",
+      "triangles": 420,
+      "vertices": 220,
+      "bounds_native_m": [
+        [
+          -0.15000000596046448,
+          -0.11500000208616257,
+          0.0
+        ],
+        [
+          0.15000000596046448,
+          0.11500000208616257,
+          0.16250000894069672
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Ivory",
+        "Food",
+        "Glass"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "food",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_004_MushroomMeal.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_004_MushroomMeal.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_005_SeedsPacket",
+      "group": "ITEM",
+      "index": 5,
+      "label_ko": "재배용 종실 연출",
+      "source_object": "LO2_ITEM_005_SeedsPacket",
+      "source_mesh": "LO2_ITEM_005_SeedsPacket",
+      "triangles": 240,
+      "vertices": 128,
+      "bounds_native_m": [
+        [
+          -0.10999999940395355,
+          -0.04700000211596489,
+          0.0
+        ],
+        [
+          0.10999999940395355,
+          0.0364999994635582,
+          0.12999999523162842
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Ivory",
+        "Leaf",
+        "Fabric"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "food",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_005_SeedsPacket.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_005_SeedsPacket.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_006_SuppliesBundle",
+      "group": "ITEM",
+      "index": 6,
+      "label_ko": "기본 물자 꾸러미",
+      "source_object": "LO2_ITEM_006_SuppliesBundle",
+      "source_mesh": "LO2_ITEM_006_SuppliesBundle",
+      "triangles": 360,
+      "vertices": 192,
+      "bounds_native_m": [
+        [
+          -0.17000000178813934,
+          -0.1420000046491623,
+          -0.005000002682209015
+        ],
+        [
+          0.1850000023841858,
+          0.125,
+          0.24500000476837158
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Leather",
+        "Accent"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "supplies",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_006_SuppliesBundle.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_006_SuppliesBundle.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_007_ScrapBundle",
+      "group": "ITEM",
+      "index": 7,
+      "label_ko": "고철 연출",
+      "source_object": "LO2_ITEM_007_ScrapBundle",
+      "source_mesh": "LO2_ITEM_007_ScrapBundle",
+      "triangles": 360,
+      "vertices": 192,
+      "bounds_native_m": [
+        [
+          -0.17000000178813934,
+          -0.1420000046491623,
+          -0.005000002682209015
+        ],
+        [
+          0.1850000023841858,
+          0.125,
+          0.24500000476837158
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Steel",
+        "Leather",
+        "Accent"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "supplies",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_007_ScrapBundle.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_007_ScrapBundle.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_008_Electronics",
+      "group": "ITEM",
+      "index": 8,
+      "label_ko": "전자 부품 연출",
+      "source_object": "LO2_ITEM_008_Electronics",
+      "source_mesh": "LO2_ITEM_008_Electronics",
+      "triangles": 420,
+      "vertices": 224,
+      "bounds_native_m": [
+        [
+          -0.14000000059604645,
+          -0.11500000208616257,
+          0.0
+        ],
+        [
+          0.14000000059604645,
+          0.11500000208616257,
+          0.09749999642372131
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Teal",
+        "Dark",
+        "Accent"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "supplies",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_008_Electronics.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_008_Electronics.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_009_CreditTokens",
+      "group": "ITEM",
+      "index": 9,
+      "label_ko": "교환 토큰 연출",
+      "source_object": "LO2_ITEM_009_CreditTokens",
+      "source_mesh": "LO2_ITEM_009_CreditTokens",
+      "triangles": 220,
+      "vertices": 120,
+      "bounds_native_m": [
+        [
+          -0.0949999988079071,
+          -0.07000000029802322,
+          0.0
+        ],
+        [
+          0.0949999988079071,
+          0.07000000029802322,
+          0.1080000102519989
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Accent"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "supplies",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_009_CreditTokens.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_009_CreditTokens.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_010_MedicineCase",
+      "group": "ITEM",
+      "index": 10,
+      "label_ko": "의료 물자 케이스",
+      "source_object": "LO2_ITEM_010_MedicineCase",
+      "source_mesh": "LO2_ITEM_010_MedicineCase",
+      "triangles": 240,
+      "vertices": 128,
+      "bounds_native_m": [
+        [
+          -0.14499999582767487,
+          -0.1210000067949295,
+          0.0
+        ],
+        [
+          0.14499999582767487,
+          0.10000000149011612,
+          0.23849999904632568
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Ivory",
+        "Steel",
+        "Red"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "supplies",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_010_MedicineCase.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_010_MedicineCase.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_011_BandageRoll",
+      "group": "ITEM",
+      "index": 11,
+      "label_ko": "붕대 연출",
+      "source_object": "LO2_ITEM_011_BandageRoll",
+      "source_mesh": "LO2_ITEM_011_BandageRoll",
+      "triangles": 148,
+      "vertices": 80,
+      "bounds_native_m": [
+        [
+          -0.08774351328611374,
+          -0.09000000357627869,
+          0.0
+        ],
+        [
+          0.18000000715255737,
+          0.09000000357627869,
+          0.12300000339746475
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fur",
+        "Dark"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "supplies",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_011_BandageRoll.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_011_BandageRoll.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_012_RepairCase",
+      "group": "ITEM",
+      "index": 12,
+      "label_ko": "수리 물자 케이스",
+      "source_object": "LO2_ITEM_012_RepairCase",
+      "source_mesh": "LO2_ITEM_012_RepairCase",
+      "triangles": 264,
+      "vertices": 136,
+      "bounds_native_m": [
+        [
+          -0.14499999582767487,
+          -0.12139230966567993,
+          0.0
+        ],
+        [
+          0.14499999582767487,
+          0.10000000149011612,
+          0.23849999904632568
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Steel",
+        "Accent"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "supplies",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_012_RepairCase.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_012_RepairCase.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_013_BatteryCell",
+      "group": "ITEM",
+      "index": 13,
+      "label_ko": "동력 전지",
+      "source_object": "LO2_ITEM_013_BatteryCell",
+      "source_mesh": "LO2_ITEM_013_BatteryCell",
+      "triangles": 428,
+      "vertices": 220,
+      "bounds_native_m": [
+        [
+          -0.08100000023841858,
+          -0.08100000023841858,
+          0.0
+        ],
+        [
+          0.08100000023841858,
+          0.08100000023841858,
+          0.26499998569488525
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Ivory",
+        "Fabric",
+        "Steel",
+        "Glow"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "equipment",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_013_BatteryCell.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_013_BatteryCell.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_014_OxygenCanister",
+      "group": "ITEM",
+      "index": 14,
+      "label_ko": "휴대 산소통",
+      "source_object": "LO2_ITEM_014_OxygenCanister",
+      "source_mesh": "LO2_ITEM_014_OxygenCanister",
+      "triangles": 428,
+      "vertices": 220,
+      "bounds_native_m": [
+        [
+          -0.09000000357627869,
+          -0.09000000357627869,
+          0.0
+        ],
+        [
+          0.09000000357627869,
+          0.09000000357627869,
+          0.43549999594688416
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Ivory",
+        "Fabric",
+        "Steel",
+        "Accent"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "equipment",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_014_OxygenCanister.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_014_OxygenCanister.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_015_FilterCartridge",
+      "group": "ITEM",
+      "index": 15,
+      "label_ko": "교체 필터",
+      "source_object": "LO2_ITEM_015_FilterCartridge",
+      "source_mesh": "LO2_ITEM_015_FilterCartridge",
+      "triangles": 800,
+      "vertices": 404,
+      "bounds_native_m": [
+        [
+          -0.08100000023841858,
+          -0.08100000023841858,
+          0.0
+        ],
+        [
+          0.08100000023841858,
+          0.08100000023841858,
+          0.26499998569488525
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Ivory",
+        "Fabric",
+        "Steel",
+        "Dark"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "equipment",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_015_FilterCartridge.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_015_FilterCartridge.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_016_RifleMagazine",
+      "group": "ITEM",
+      "index": 16,
+      "label_ko": "소총 탄창",
+      "source_object": "LO2_ITEM_016_RifleMagazine",
+      "source_mesh": "LO2_ITEM_016_RifleMagazine",
+      "triangles": 300,
+      "vertices": 160,
+      "bounds_native_m": [
+        [
+          -0.04500000178813934,
+          -0.05999999865889549,
+          0.0
+        ],
+        [
+          0.04500000178813934,
+          0.05999999865889549,
+          0.23250000178813934
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Dark",
+        "Steel",
+        "Accent"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "equipment",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_016_RifleMagazine.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_016_RifleMagazine.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_017_PistolMagazine",
+      "group": "ITEM",
+      "index": 17,
+      "label_ko": "권총 탄창",
+      "source_object": "LO2_ITEM_017_PistolMagazine",
+      "source_mesh": "LO2_ITEM_017_PistolMagazine",
+      "triangles": 300,
+      "vertices": 160,
+      "bounds_native_m": [
+        [
+          -0.04500000178813934,
+          -0.05999999865889549,
+          0.0
+        ],
+        [
+          0.04500000178813934,
+          0.05999999865889549,
+          0.16250000894069672
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Dark",
+        "Steel",
+        "Accent"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "equipment",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_017_PistolMagazine.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_017_PistolMagazine.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_018_ShellBox",
+      "group": "ITEM",
+      "index": 18,
+      "label_ko": "탄약 상자",
+      "source_object": "LO2_ITEM_018_ShellBox",
+      "source_mesh": "LO2_ITEM_018_ShellBox",
+      "triangles": 228,
+      "vertices": 124,
+      "bounds_native_m": [
+        [
+          -0.12999999523162842,
+          -0.0949999988079071,
+          0.0
+        ],
+        [
+          0.12999999523162842,
+          0.0949999988079071,
+          0.23999997973442078
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Ivory",
+        "Accent"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "equipment",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_018_ShellBox.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_018_ShellBox.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_019_EnergyCell",
+      "group": "ITEM",
+      "index": 19,
+      "label_ko": "에너지 셀",
+      "source_object": "LO2_ITEM_019_EnergyCell",
+      "source_mesh": "LO2_ITEM_019_EnergyCell",
+      "triangles": 428,
+      "vertices": 220,
+      "bounds_native_m": [
+        [
+          -0.08100000023841858,
+          -0.08100000023841858,
+          0.0
+        ],
+        [
+          0.08100000023841858,
+          0.08100000023841858,
+          0.26499998569488525
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Teal",
+        "Fabric",
+        "Steel",
+        "Glow"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "equipment",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_019_EnergyCell.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_019_EnergyCell.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_020_ResearchTablet",
+      "group": "ITEM",
+      "index": 20,
+      "label_ko": "연구 기록 패드",
+      "source_object": "LO2_ITEM_020_ResearchTablet",
+      "source_mesh": "LO2_ITEM_020_ResearchTablet",
+      "triangles": 120,
+      "vertices": 64,
+      "bounds_native_m": [
+        [
+          -0.10999999940395355,
+          -0.03200000151991844,
+          0.0
+        ],
+        [
+          0.10999999940395355,
+          0.019999999552965164,
+          0.28999999165534973
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Glow"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "record",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_020_ResearchTablet.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_020_ResearchTablet.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_021_RescueBeacon",
+      "group": "ITEM",
+      "index": 21,
+      "label_ko": "구조 신호기",
+      "source_object": "LO2_ITEM_021_RescueBeacon",
+      "source_mesh": "LO2_ITEM_021_RescueBeacon",
+      "triangles": 224,
+      "vertices": 120,
+      "bounds_native_m": [
+        [
+          -0.09000000357627869,
+          -0.09000000357627869,
+          0.0
+        ],
+        [
+          0.09000000357627869,
+          0.09000000357627869,
+          0.38999998569488525
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Dark",
+        "Accent",
+        "Glow",
+        "Steel"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "equipment",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_021_RescueBeacon.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_021_RescueBeacon.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_022_Keycard",
+      "group": "ITEM",
+      "index": 22,
+      "label_ko": "출입 카드",
+      "source_object": "LO2_ITEM_022_Keycard",
+      "source_mesh": "LO2_ITEM_022_Keycard",
+      "triangles": 180,
+      "vertices": 96,
+      "bounds_native_m": [
+        [
+          -0.07500000298023224,
+          -0.03799999877810478,
+          0.0
+        ],
+        [
+          0.07500000298023224,
+          0.019999999552965164,
+          0.10000000149011612
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Accent",
+        "Dark"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "record",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_022_Keycard.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_022_Keycard.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_ITEM_023_DataCore",
+      "group": "ITEM",
+      "index": 23,
+      "label_ko": "기록 코어",
+      "source_object": "LO2_ITEM_023_DataCore",
+      "source_mesh": "LO2_ITEM_023_DataCore",
+      "triangles": 240,
+      "vertices": 128,
+      "bounds_native_m": [
+        [
+          -0.10999999940395355,
+          -0.13050000369548798,
+          0.0
+        ],
+        [
+          0.10999999940395355,
+          0.10999999940395355,
+          0.20000000298023224
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Steel",
+        "Glow"
+      ],
+      "sockets": {},
+      "notes": {
+        "kind": "record",
+        "origin_convention": "bottom center",
+        "resource_rule": "Food or BasicSupplies only; equipment and records are individual objects"
+      },
+      "glb": "Exports/ITEM/LO2_ITEM_023_DataCore.glb",
+      "obj": "Exports/ITEM/LO2_ITEM_023_DataCore.obj",
+      "sockets_export_y_up_m": {}
+    }
+  ],
+  "projectiles": [
+    {
+      "asset_id": "LO2_PROJECTILE_000_KineticRound",
+      "group": "PROJECTILE",
+      "index": 0,
+      "label_ko": "운동탄 시각 모델",
+      "source_object": "LO2_PROJECTILE_000_KineticRound",
+      "source_mesh": "LO2_PROJECTILE_000_KineticRound",
+      "triangles": 64,
+      "vertices": 30,
+      "bounds_native_m": [
+        [
+          -0.016167962923645973,
+          -0.07500000298023224,
+          -0.017000002786517143
+        ],
+        [
+          0.016167962923645973,
+          0.04500000178813934,
+          0.017000002786517143
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Accent",
+        "Steel"
+      ],
+      "sockets": {},
+      "notes": {
+        "pivot": "center",
+        "forward_axis": "-Y",
+        "purpose": "static game visual; no VFX animation or simulation"
+      },
+      "glb": "Exports/PROJECTILE/LO2_PROJECTILE_000_KineticRound.glb",
+      "obj": "Exports/PROJECTILE/LO2_PROJECTILE_000_KineticRound.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_PROJECTILE_001_PlasmaBolt",
+      "group": "PROJECTILE",
+      "index": 1,
+      "label_ko": "플라스마 투사체",
+      "source_object": "LO2_PROJECTILE_001_PlasmaBolt",
+      "source_mesh": "LO2_PROJECTILE_001_PlasmaBolt",
+      "triangles": 168,
+      "vertices": 86,
+      "bounds_native_m": [
+        [
+          -0.04500000178813934,
+          -0.12999999523162842,
+          -0.04500000178813934
+        ],
+        [
+          0.04500000178813934,
+          0.12999999523162842,
+          0.04500000178813934
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Glow"
+      ],
+      "sockets": {},
+      "notes": {
+        "pivot": "center",
+        "forward_axis": "-Y",
+        "purpose": "static game visual; no VFX animation or simulation"
+      },
+      "glb": "Exports/PROJECTILE/LO2_PROJECTILE_001_PlasmaBolt.glb",
+      "obj": "Exports/PROJECTILE/LO2_PROJECTILE_001_PlasmaBolt.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_PROJECTILE_002_TranquilizerDart",
+      "group": "PROJECTILE",
+      "index": 2,
+      "label_ko": "조련용 다트",
+      "source_object": "LO2_PROJECTILE_002_TranquilizerDart",
+      "source_mesh": "LO2_PROJECTILE_002_TranquilizerDart",
+      "triangles": 88,
+      "vertices": 52,
+      "bounds_native_m": [
+        [
+          -0.01949230395257473,
+          -0.09000000357627869,
+          -0.0308108888566494
+        ],
+        [
+          0.03549613803625107,
+          0.07086824625730515,
+          0.0308108888566494
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Steel",
+        "Teal"
+      ],
+      "sockets": {},
+      "notes": {
+        "pivot": "center",
+        "forward_axis": "-Y",
+        "purpose": "static game visual; no VFX animation or simulation"
+      },
+      "glb": "Exports/PROJECTILE/LO2_PROJECTILE_002_TranquilizerDart.glb",
+      "obj": "Exports/PROJECTILE/LO2_PROJECTILE_002_TranquilizerDart.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_PROJECTILE_003_SignalFlare",
+      "group": "PROJECTILE",
+      "index": 3,
+      "label_ko": "신호탄",
+      "source_object": "LO2_PROJECTILE_003_SignalFlare",
+      "source_mesh": "LO2_PROJECTILE_003_SignalFlare",
+      "triangles": 176,
+      "vertices": 92,
+      "bounds_native_m": [
+        [
+          -0.033286985009908676,
+          -0.17000000178813934,
+          -0.03500000014901161
+        ],
+        [
+          0.03328698128461838,
+          0.09000000357627869,
+          0.03500000014901161
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Orange",
+        "Glow"
+      ],
+      "sockets": {},
+      "notes": {
+        "pivot": "center",
+        "forward_axis": "-Y",
+        "purpose": "static game visual; no VFX animation or simulation"
+      },
+      "glb": "Exports/PROJECTILE/LO2_PROJECTILE_003_SignalFlare.glb",
+      "obj": "Exports/PROJECTILE/LO2_PROJECTILE_003_SignalFlare.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_PROJECTILE_004_PulseGrenade",
+      "group": "PROJECTILE",
+      "index": 4,
+      "label_ko": "펄스 투척 장비",
+      "source_object": "LO2_PROJECTILE_004_PulseGrenade",
+      "source_mesh": "LO2_PROJECTILE_004_PulseGrenade",
+      "triangles": 396,
+      "vertices": 202,
+      "bounds_native_m": [
+        [
+          -0.09000000357627869,
+          -0.08774351328611374,
+          -0.0949999988079071
+        ],
+        [
+          0.09000000357627869,
+          0.08774351328611374,
+          0.11250000447034836
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Fabric",
+        "Glow",
+        "Steel"
+      ],
+      "sockets": {},
+      "notes": {
+        "pivot": "center",
+        "forward_axis": "-Y",
+        "purpose": "static game visual; no VFX animation or simulation"
+      },
+      "glb": "Exports/PROJECTILE/LO2_PROJECTILE_004_PulseGrenade.glb",
+      "obj": "Exports/PROJECTILE/LO2_PROJECTILE_004_PulseGrenade.obj",
+      "sockets_export_y_up_m": {}
+    },
+    {
+      "asset_id": "LO2_PROJECTILE_005_StunDisc",
+      "group": "PROJECTILE",
+      "index": 5,
+      "label_ko": "기절 디스크",
+      "source_object": "LO2_PROJECTILE_005_StunDisc",
+      "source_mesh": "LO2_PROJECTILE_005_StunDisc",
+      "triangles": 320,
+      "vertices": 164,
+      "bounds_native_m": [
+        [
+          -0.09749279171228409,
+          -0.10000000149011612,
+          -0.014999999664723873
+        ],
+        [
+          0.09749279171228409,
+          0.10000000149011612,
+          0.052000001072883606
+        ]
+      ],
+      "origin_m": [
+        0,
+        0,
+        0
+      ],
+      "native_up": "+Z",
+      "native_forward": "-Y",
+      "export_up": "+Y",
+      "export_forward": "+Z",
+      "materials": [
+        "Steel",
+        "Teal",
+        "Glow"
+      ],
+      "sockets": {},
+      "notes": {
+        "pivot": "center",
+        "forward_axis": "-Y",
+        "purpose": "static game visual; no VFX animation or simulation"
+      },
+      "glb": "Exports/PROJECTILE/LO2_PROJECTILE_005_StunDisc.glb",
+      "obj": "Exports/PROJECTILE/LO2_PROJECTILE_005_StunDisc.obj",
+      "sockets_export_y_up_m": {}
+    }
+  ]
+}
