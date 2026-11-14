@@ -1,0 +1,2399 @@
+{
+  "color_space": "base_color_linear_rgba and emission are linear. srgb_hex is a display/design reference, not a second multiplier.",
+  "materials": [
+    {
+      "material_id": "EyeDark",
+      "base_color_linear_rgba": [
+        0.016807375475764275,
+        0.03433980792760849,
+        0.04373503103852272,
+        1.0
+      ],
+      "base_color_srgb_hex": "#23343B",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "EyeWhite",
+      "base_color_linear_rgba": [
+        0.9301108717918396,
+        0.8796223998069763,
+        0.7379103899002075,
+        1.0
+      ],
+      "base_color_srgb_hex": "#F7F1DF",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "Highlight",
+      "base_color_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "base_color_srgb_hex": "#FFFFFF",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_Accent",
+      "base_color_linear_rgba": [
+        0.4019777774810791,
+        0.7605245113372803,
+        0.5088813304901123,
+        1.0
+      ],
+      "base_color_srgb_hex": "#AAE2BD",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_Armor",
+      "base_color_linear_rgba": [
+        0.14702726900577545,
+        0.12213877588510513,
+        0.20507873594760895,
+        1.0
+      ],
+      "base_color_srgb_hex": "#6B627D",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_Belly",
+      "base_color_linear_rgba": [
+        0.7835378050804138,
+        0.577580451965332,
+        0.5972017645835876,
+        1.0
+      ],
+      "base_color_srgb_hex": "#E5C8CB",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_Claw",
+      "base_color_linear_rgba": [
+        0.1946178376674652,
+        0.2158605009317398,
+        0.19120168685913086,
+        1.0
+      ],
+      "base_color_srgb_hex": "#7A8079",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_Coat",
+      "base_color_linear_rgba": [
+        0.3277781009674072,
+        0.2015562504529953,
+        0.3915724754333496,
+        1.0
+      ],
+      "base_color_srgb_hex": "#9B7CA8",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_Glow",
+      "base_color_linear_rgba": [
+        0.38642942905426025,
+        0.8468732237815857,
+        0.5583403706550598,
+        1.0
+      ],
+      "base_color_srgb_hex": "#A7EDC5",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        0.38642942905426025,
+        0.8468732237815857,
+        0.5583403706550598,
+        1.0
+      ],
+      "emission_strength": 0.3499999940395355,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_P1_Accent",
+      "base_color_linear_rgba": [
+        0.4019777774810791,
+        0.7605245113372803,
+        0.5088813304901123,
+        1.0
+      ],
+      "base_color_srgb_hex": "#AAE2BD",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_P1_Armor",
+      "base_color_linear_rgba": [
+        0.3277781009674072,
+        0.2015562504529953,
+        0.3915724754333496,
+        1.0
+      ],
+      "base_color_srgb_hex": "#9B7CA8",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_P1_Belly",
+      "base_color_linear_rgba": [
+        0.9046611785888672,
+        0.7991027235984802,
+        0.6239603757858276,
+        1.0
+      ],
+      "base_color_srgb_hex": "#F4E7CF",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_P1_Coat",
+      "base_color_linear_rgba": [
+        0.7835378050804138,
+        0.577580451965332,
+        0.5972017645835876,
+        1.0
+      ],
+      "base_color_srgb_hex": "#E5C8CB",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_P1_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_P2_Accent",
+      "base_color_linear_rgba": [
+        0.715693473815918,
+        0.366252601146698,
+        0.4793201684951782,
+        1.0
+      ],
+      "base_color_srgb_hex": "#DCA3B8",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_P2_Armor",
+      "base_color_linear_rgba": [
+        0.03433980792760849,
+        0.07036009430885315,
+        0.08650045841932297,
+        1.0
+      ],
+      "base_color_srgb_hex": "#344B53",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_P2_Belly",
+      "base_color_linear_rgba": [
+        0.3277781009674072,
+        0.2015562504529953,
+        0.3915724754333496,
+        1.0
+      ],
+      "base_color_srgb_hex": "#9B7CA8",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_P2_Coat",
+      "base_color_linear_rgba": [
+        0.14702726900577545,
+        0.12213877588510513,
+        0.20507873594760895,
+        1.0
+      ],
+      "base_color_srgb_hex": "#6B627D",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "MYC_P2_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_Accent",
+      "base_color_linear_rgba": [
+        0.5840784311294556,
+        0.7912979125976562,
+        0.5972017645835876,
+        1.0
+      ],
+      "base_color_srgb_hex": "#C9E6CB",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_Armor",
+      "base_color_linear_rgba": [
+        0.13286831974983215,
+        0.13563333451747894,
+        0.21952620148658752,
+        1.0
+      ],
+      "base_color_srgb_hex": "#666781",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_Belly",
+      "base_color_linear_rgba": [
+        0.7758222222328186,
+        0.6583748459815979,
+        0.5149176716804504,
+        1.0
+      ],
+      "base_color_srgb_hex": "#E4D4BE",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_Claw",
+      "base_color_linear_rgba": [
+        0.1946178376674652,
+        0.2158605009317398,
+        0.19120168685913086,
+        1.0
+      ],
+      "base_color_srgb_hex": "#7A8079",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_Coat",
+      "base_color_linear_rgba": [
+        0.34191441535949707,
+        0.26635560393333435,
+        0.42869049310684204,
+        1.0
+      ],
+      "base_color_srgb_hex": "#9E8DAF",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_Glow",
+      "base_color_linear_rgba": [
+        0.8796223998069763,
+        0.68668532371521,
+        0.40724021196365356,
+        1.0
+      ],
+      "base_color_srgb_hex": "#F1D8AB",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        0.8796223998069763,
+        0.68668532371521,
+        0.40724021196365356,
+        1.0
+      ],
+      "emission_strength": 0.3499999940395355,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_Membrane",
+      "base_color_linear_rgba": [
+        0.7230551242828369,
+        0.5840784311294556,
+        0.5028864741325378,
+        1.0
+      ],
+      "base_color_srgb_hex": "#DDC9BC",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_P1_Accent",
+      "base_color_linear_rgba": [
+        0.5840784311294556,
+        0.7912979125976562,
+        0.5972017645835876,
+        1.0
+      ],
+      "base_color_srgb_hex": "#C9E6CB",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_P1_Armor",
+      "base_color_linear_rgba": [
+        0.34191441535949707,
+        0.26635560393333435,
+        0.42869049310684204,
+        1.0
+      ],
+      "base_color_srgb_hex": "#9E8DAF",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_P1_Belly",
+      "base_color_linear_rgba": [
+        0.9046611785888672,
+        0.7991027235984802,
+        0.6239603757858276,
+        1.0
+      ],
+      "base_color_srgb_hex": "#F4E7CF",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_P1_Coat",
+      "base_color_linear_rgba": [
+        0.7758222222328186,
+        0.6583748459815979,
+        0.5149176716804504,
+        1.0
+      ],
+      "base_color_srgb_hex": "#E4D4BE",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_P1_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_P1_Membrane",
+      "base_color_linear_rgba": [
+        0.7758222222328186,
+        0.6583748459815979,
+        0.5149176716804504,
+        1.0
+      ],
+      "base_color_srgb_hex": "#E4D4BE",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_P2_Accent",
+      "base_color_linear_rgba": [
+        0.7230551242828369,
+        0.5840784311294556,
+        0.5028864741325378,
+        1.0
+      ],
+      "base_color_srgb_hex": "#DDC9BC",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_P2_Armor",
+      "base_color_linear_rgba": [
+        0.03433980792760849,
+        0.07036009430885315,
+        0.08650045841932297,
+        1.0
+      ],
+      "base_color_srgb_hex": "#344B53",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_P2_Belly",
+      "base_color_linear_rgba": [
+        0.34191441535949707,
+        0.26635560393333435,
+        0.42869049310684204,
+        1.0
+      ],
+      "base_color_srgb_hex": "#9E8DAF",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_P2_Coat",
+      "base_color_linear_rgba": [
+        0.13286831974983215,
+        0.13563333451747894,
+        0.21952620148658752,
+        1.0
+      ],
+      "base_color_srgb_hex": "#666781",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_P2_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NEX_P2_Membrane",
+      "base_color_linear_rgba": [
+        0.13286831974983215,
+        0.13563333451747894,
+        0.21952620148658752,
+        1.0
+      ],
+      "base_color_srgb_hex": "#666781",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_Accent",
+      "base_color_linear_rgba": [
+        0.4564110338687897,
+        0.7083757519721985,
+        0.6307571530342102,
+        1.0
+      ],
+      "base_color_srgb_hex": "#B4DBD0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_Armor",
+      "base_color_linear_rgba": [
+        0.2581828534603119,
+        0.41788506507873535,
+        0.533276379108429,
+        1.0
+      ],
+      "base_color_srgb_hex": "#8BADC1",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_Belly",
+      "base_color_linear_rgba": [
+        0.9046611785888672,
+        0.8468732237815857,
+        0.68668532371521,
+        1.0
+      ],
+      "base_color_srgb_hex": "#F4EDD8",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_Claw",
+      "base_color_linear_rgba": [
+        0.1946178376674652,
+        0.2158605009317398,
+        0.19120168685913086,
+        1.0
+      ],
+      "base_color_srgb_hex": "#7A8079",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_Coat",
+      "base_color_linear_rgba": [
+        0.7011018991470337,
+        0.7758222222328186,
+        0.7454041838645935,
+        1.0
+      ],
+      "base_color_srgb_hex": "#DAE4E0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_Glow",
+      "base_color_linear_rgba": [
+        0.47353148460388184,
+        0.8713670969009399,
+        0.7991027235984802,
+        1.0
+      ],
+      "base_color_srgb_hex": "#B7F0E7",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        0.47353148460388184,
+        0.8713670969009399,
+        0.7991027235984802,
+        1.0
+      ],
+      "emission_strength": 0.3499999940395355,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_Horn",
+      "base_color_linear_rgba": [
+        0.5711248517036438,
+        0.42869049310684204,
+        0.24228112399578094,
+        1.0
+      ],
+      "base_color_srgb_hex": "#C7AF87",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_P1_Accent",
+      "base_color_linear_rgba": [
+        0.4564110338687897,
+        0.7083757519721985,
+        0.6307571530342102,
+        1.0
+      ],
+      "base_color_srgb_hex": "#B4DBD0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_P1_Armor",
+      "base_color_linear_rgba": [
+        0.7011018991470337,
+        0.7758222222328186,
+        0.7454041838645935,
+        1.0
+      ],
+      "base_color_srgb_hex": "#DAE4E0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_P1_Belly",
+      "base_color_linear_rgba": [
+        0.9046611785888672,
+        0.7991027235984802,
+        0.6239603757858276,
+        1.0
+      ],
+      "base_color_srgb_hex": "#F4E7CF",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_P1_Coat",
+      "base_color_linear_rgba": [
+        0.9046611785888672,
+        0.8468732237815857,
+        0.68668532371521,
+        1.0
+      ],
+      "base_color_srgb_hex": "#F4EDD8",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_P1_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_P2_Accent",
+      "base_color_linear_rgba": [
+        0.7454041838645935,
+        0.838798999786377,
+        0.7454041838645935,
+        1.0
+      ],
+      "base_color_srgb_hex": "#E0ECE0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_P2_Armor",
+      "base_color_linear_rgba": [
+        0.03433980792760849,
+        0.07036009430885315,
+        0.08650045841932297,
+        1.0
+      ],
+      "base_color_srgb_hex": "#344B53",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_P2_Belly",
+      "base_color_linear_rgba": [
+        0.7011018991470337,
+        0.7758222222328186,
+        0.7454041838645935,
+        1.0
+      ],
+      "base_color_srgb_hex": "#DAE4E0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_P2_Coat",
+      "base_color_linear_rgba": [
+        0.2581828534603119,
+        0.41788506507873535,
+        0.533276379108429,
+        1.0
+      ],
+      "base_color_srgb_hex": "#8BADC1",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "NIV_P2_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "Nose",
+      "base_color_linear_rgba": [
+        0.08865558356046677,
+        0.05780543014407158,
+        0.06301001459360123,
+        1.0
+      ],
+      "base_color_srgb_hex": "#544447",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_Accent",
+      "base_color_linear_rgba": [
+        0.5711248517036438,
+        0.31854677200317383,
+        0.11697066575288773,
+        1.0
+      ],
+      "base_color_srgb_hex": "#C79960",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_Armor",
+      "base_color_linear_rgba": [
+        0.05126945674419403,
+        0.109461709856987,
+        0.1384316086769104,
+        1.0
+      ],
+      "base_color_srgb_hex": "#405D68",
+      "metallic": 0.20000000298023224,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_Belly",
+      "base_color_linear_rgba": [
+        0.637596845626831,
+        0.577580451965332,
+        0.40724021196365356,
+        1.0
+      ],
+      "base_color_srgb_hex": "#D1C8AB",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_Claw",
+      "base_color_linear_rgba": [
+        0.1946178376674652,
+        0.2158605009317398,
+        0.19120168685913086,
+        1.0
+      ],
+      "base_color_srgb_hex": "#7A8079",
+      "metallic": 0.20000000298023224,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_Coat",
+      "base_color_linear_rgba": [
+        0.16826939582824707,
+        0.27049779891967773,
+        0.2961382567882538,
+        1.0
+      ],
+      "base_color_srgb_hex": "#728E94",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_Glow",
+      "base_color_linear_rgba": [
+        0.41788506507873535,
+        0.7835378050804138,
+        0.7379103899002075,
+        1.0
+      ],
+      "base_color_srgb_hex": "#ADE5DF",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        0.41788506507873535,
+        0.7835378050804138,
+        0.7379103899002075,
+        1.0
+      ],
+      "emission_strength": 0.3499999940395355,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_P1_Accent",
+      "base_color_linear_rgba": [
+        0.5711248517036438,
+        0.31854677200317383,
+        0.11697066575288773,
+        1.0
+      ],
+      "base_color_srgb_hex": "#C79960",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_P1_Armor",
+      "base_color_linear_rgba": [
+        0.16826939582824707,
+        0.27049779891967773,
+        0.2961382567882538,
+        1.0
+      ],
+      "base_color_srgb_hex": "#728E94",
+      "metallic": 0.20000000298023224,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_P1_Belly",
+      "base_color_linear_rgba": [
+        0.9046611785888672,
+        0.7991027235984802,
+        0.6239603757858276,
+        1.0
+      ],
+      "base_color_srgb_hex": "#F4E7CF",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_P1_Coat",
+      "base_color_linear_rgba": [
+        0.637596845626831,
+        0.577580451965332,
+        0.40724021196365356,
+        1.0
+      ],
+      "base_color_srgb_hex": "#D1C8AB",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_P1_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_P2_Accent",
+      "base_color_linear_rgba": [
+        0.43965718150138855,
+        0.5906188488006592,
+        0.5647115111351013,
+        1.0
+      ],
+      "base_color_srgb_hex": "#B1CAC6",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_P2_Armor",
+      "base_color_linear_rgba": [
+        0.03433980792760849,
+        0.07036009430885315,
+        0.08650045841932297,
+        1.0
+      ],
+      "base_color_srgb_hex": "#344B53",
+      "metallic": 0.20000000298023224,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_P2_Belly",
+      "base_color_linear_rgba": [
+        0.16826939582824707,
+        0.27049779891967773,
+        0.2961382567882538,
+        1.0
+      ],
+      "base_color_srgb_hex": "#728E94",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_P2_Coat",
+      "base_color_linear_rgba": [
+        0.05126945674419403,
+        0.109461709856987,
+        0.1384316086769104,
+        1.0
+      ],
+      "base_color_srgb_hex": "#405D68",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "ORB_P2_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_Accent",
+      "base_color_linear_rgba": [
+        0.20507873594760895,
+        0.3915724754333496,
+        0.32314321398735046,
+        1.0
+      ],
+      "base_color_srgb_hex": "#7DA89A",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_Armor",
+      "base_color_linear_rgba": [
+        0.2961382567882538,
+        0.14995978772640228,
+        0.08650045841932297,
+        1.0
+      ],
+      "base_color_srgb_hex": "#946C53",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_Belly",
+      "base_color_linear_rgba": [
+        0.8148465752601624,
+        0.6444796919822693,
+        0.3915724754333496,
+        1.0
+      ],
+      "base_color_srgb_hex": "#E9D2A8",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_Claw",
+      "base_color_linear_rgba": [
+        0.1946178376674652,
+        0.2158605009317398,
+        0.19120168685913086,
+        1.0
+      ],
+      "base_color_srgb_hex": "#7A8079",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_Coat",
+      "base_color_linear_rgba": [
+        0.5583403706550598,
+        0.3324515223503113,
+        0.1384316086769104,
+        1.0
+      ],
+      "base_color_srgb_hex": "#C59C68",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_Membrane",
+      "base_color_linear_rgba": [
+        0.672443151473999,
+        0.5088813304901123,
+        0.22696587443351746,
+        1.0
+      ],
+      "base_color_srgb_hex": "#D6BD83",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_P1_Accent",
+      "base_color_linear_rgba": [
+        0.20507873594760895,
+        0.3915724754333496,
+        0.32314321398735046,
+        1.0
+      ],
+      "base_color_srgb_hex": "#7DA89A",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_P1_Armor",
+      "base_color_linear_rgba": [
+        0.5583403706550598,
+        0.3324515223503113,
+        0.1384316086769104,
+        1.0
+      ],
+      "base_color_srgb_hex": "#C59C68",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_P1_Belly",
+      "base_color_linear_rgba": [
+        0.9046611785888672,
+        0.7991027235984802,
+        0.6239603757858276,
+        1.0
+      ],
+      "base_color_srgb_hex": "#F4E7CF",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_P1_Coat",
+      "base_color_linear_rgba": [
+        0.8148465752601624,
+        0.6444796919822693,
+        0.3915724754333496,
+        1.0
+      ],
+      "base_color_srgb_hex": "#E9D2A8",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_P1_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_P1_Membrane",
+      "base_color_linear_rgba": [
+        0.8148465752601624,
+        0.6444796919822693,
+        0.3915724754333496,
+        1.0
+      ],
+      "base_color_srgb_hex": "#E9D2A8",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_P2_Accent",
+      "base_color_linear_rgba": [
+        0.672443151473999,
+        0.5088813304901123,
+        0.22696587443351746,
+        1.0
+      ],
+      "base_color_srgb_hex": "#D6BD83",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_P2_Armor",
+      "base_color_linear_rgba": [
+        0.03433980792760849,
+        0.07036009430885315,
+        0.08650045841932297,
+        1.0
+      ],
+      "base_color_srgb_hex": "#344B53",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_P2_Belly",
+      "base_color_linear_rgba": [
+        0.5583403706550598,
+        0.3324515223503113,
+        0.1384316086769104,
+        1.0
+      ],
+      "base_color_srgb_hex": "#C59C68",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_P2_Coat",
+      "base_color_linear_rgba": [
+        0.2961382567882538,
+        0.14995978772640228,
+        0.08650045841932297,
+        1.0
+      ],
+      "base_color_srgb_hex": "#946C53",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_P2_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "SOL_P2_Membrane",
+      "base_color_linear_rgba": [
+        0.2961382567882538,
+        0.14995978772640228,
+        0.08650045841932297,
+        1.0
+      ],
+      "base_color_srgb_hex": "#946C53",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_Accent",
+      "base_color_linear_rgba": [
+        0.672443151473999,
+        0.4019777774810791,
+        0.13286831974983215,
+        1.0
+      ],
+      "base_color_srgb_hex": "#D6AA66",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_Armor",
+      "base_color_linear_rgba": [
+        0.07036009430885315,
+        0.16826939582824707,
+        0.09530746936798096,
+        1.0
+      ],
+      "base_color_srgb_hex": "#4B7257",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_Belly",
+      "base_color_linear_rgba": [
+        0.68668532371521,
+        0.715693473815918,
+        0.5271151065826416,
+        1.0
+      ],
+      "base_color_srgb_hex": "#D8DCC0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_Coat",
+      "base_color_linear_rgba": [
+        0.16513219475746155,
+        0.3324515223503113,
+        0.22322796285152435,
+        1.0
+      ],
+      "base_color_srgb_hex": "#719C82",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_Horn",
+      "base_color_linear_rgba": [
+        0.5711248517036438,
+        0.42869049310684204,
+        0.24228112399578094,
+        1.0
+      ],
+      "base_color_srgb_hex": "#C7AF87",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_Membrane",
+      "base_color_linear_rgba": [
+        0.30946892499923706,
+        0.6172065734863281,
+        0.33716362714767456,
+        1.0
+      ],
+      "base_color_srgb_hex": "#97CE9D",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_P1_Accent",
+      "base_color_linear_rgba": [
+        0.672443151473999,
+        0.4019777774810791,
+        0.13286831974983215,
+        1.0
+      ],
+      "base_color_srgb_hex": "#D6AA66",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_P1_Armor",
+      "base_color_linear_rgba": [
+        0.16513219475746155,
+        0.3324515223503113,
+        0.22322796285152435,
+        1.0
+      ],
+      "base_color_srgb_hex": "#719C82",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_P1_Belly",
+      "base_color_linear_rgba": [
+        0.9046611785888672,
+        0.7991027235984802,
+        0.6239603757858276,
+        1.0
+      ],
+      "base_color_srgb_hex": "#F4E7CF",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_P1_Coat",
+      "base_color_linear_rgba": [
+        0.68668532371521,
+        0.715693473815918,
+        0.5271151065826416,
+        1.0
+      ],
+      "base_color_srgb_hex": "#D8DCC0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_P1_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_P1_Membrane",
+      "base_color_linear_rgba": [
+        0.68668532371521,
+        0.715693473815918,
+        0.5271151065826416,
+        1.0
+      ],
+      "base_color_srgb_hex": "#D8DCC0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_P2_Accent",
+      "base_color_linear_rgba": [
+        0.30946892499923706,
+        0.6172065734863281,
+        0.33716362714767456,
+        1.0
+      ],
+      "base_color_srgb_hex": "#97CE9D",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_P2_Armor",
+      "base_color_linear_rgba": [
+        0.03433980792760849,
+        0.07036009430885315,
+        0.08650045841932297,
+        1.0
+      ],
+      "base_color_srgb_hex": "#344B53",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_P2_Belly",
+      "base_color_linear_rgba": [
+        0.16513219475746155,
+        0.3324515223503113,
+        0.22322796285152435,
+        1.0
+      ],
+      "base_color_srgb_hex": "#719C82",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_P2_Coat",
+      "base_color_linear_rgba": [
+        0.07036009430885315,
+        0.16826939582824707,
+        0.09530746936798096,
+        1.0
+      ],
+      "base_color_srgb_hex": "#4B7257",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_P2_Inner",
+      "base_color_linear_rgba": [
+        0.6239603757858276,
+        0.3915724754333496,
+        0.35153260827064514,
+        1.0
+      ],
+      "base_color_srgb_hex": "#CFA8A0",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    },
+    {
+      "material_id": "VER_P2_Membrane",
+      "base_color_linear_rgba": [
+        0.07036009430885315,
+        0.16826939582824707,
+        0.09530746936798096,
+        1.0
+      ],
+      "base_color_srgb_hex": "#4B7257",
+      "metallic": 0.0,
+      "roughness": 0.6399999856948853,
+      "emission_linear_rgba": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha_mode": "OPAQUE",
+      "external_textures": false
+    }
+  ]
+}

@@ -1,0 +1,1672 @@
+{
+  "count": 72,
+  "mesh_duplication": false,
+  "exported_species_files_use_palette": 0,
+  "presets": [
+    {
+      "appearance_id": "LOF_VER_000_MossAntler_P0",
+      "species_index": 0,
+      "asset_id": "LOF_VER_000_MossAntler",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_VER_000_MossAntler__Body",
+        "LOF_VER_000_MossAntler__ForeLeg_L",
+        "LOF_VER_000_MossAntler__HindLeg_L",
+        "LOF_VER_000_MossAntler__ForeLeg_R",
+        "LOF_VER_000_MossAntler__HindLeg_R",
+        "LOF_VER_000_MossAntler__Head",
+        "LOF_VER_000_MossAntler__Face",
+        "LOF_VER_000_MossAntler__Ears",
+        "LOF_VER_000_MossAntler__Antlers",
+        "LOF_VER_000_MossAntler__MossMantle",
+        "LOF_VER_000_MossAntler__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_VER_000_MossAntler_P1",
+      "species_index": 0,
+      "asset_id": "LOF_VER_000_MossAntler",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "VER_P1_Coat",
+        "Belly": "VER_P1_Belly",
+        "Armor": "VER_P1_Armor",
+        "Accent": "VER_P1_Accent",
+        "Inner": "VER_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_VER_000_MossAntler__Body",
+        "LOF_VER_000_MossAntler__ForeLeg_L",
+        "LOF_VER_000_MossAntler__HindLeg_L",
+        "LOF_VER_000_MossAntler__ForeLeg_R",
+        "LOF_VER_000_MossAntler__HindLeg_R",
+        "LOF_VER_000_MossAntler__Head",
+        "LOF_VER_000_MossAntler__Face",
+        "LOF_VER_000_MossAntler__Ears",
+        "LOF_VER_000_MossAntler__Antlers",
+        "LOF_VER_000_MossAntler__MossMantle",
+        "LOF_VER_000_MossAntler__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_VER_000_MossAntler_P2",
+      "species_index": 0,
+      "asset_id": "LOF_VER_000_MossAntler",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "VER_P2_Coat",
+        "Belly": "VER_P2_Belly",
+        "Armor": "VER_P2_Armor",
+        "Accent": "VER_P2_Accent",
+        "Inner": "VER_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_VER_000_MossAntler__Body",
+        "LOF_VER_000_MossAntler__ForeLeg_L",
+        "LOF_VER_000_MossAntler__HindLeg_L",
+        "LOF_VER_000_MossAntler__ForeLeg_R",
+        "LOF_VER_000_MossAntler__HindLeg_R",
+        "LOF_VER_000_MossAntler__Head",
+        "LOF_VER_000_MossAntler__Face",
+        "LOF_VER_000_MossAntler__Ears",
+        "LOF_VER_000_MossAntler__Antlers",
+        "LOF_VER_000_MossAntler__MossMantle",
+        "LOF_VER_000_MossAntler__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_VER_001_LeafHare_P0",
+      "species_index": 1,
+      "asset_id": "LOF_VER_001_LeafHare",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_VER_001_LeafHare__Body",
+        "LOF_VER_001_LeafHare__HindLeg_L",
+        "LOF_VER_001_LeafHare__ForeLeg_L",
+        "LOF_VER_001_LeafHare__HindLeg_R",
+        "LOF_VER_001_LeafHare__ForeLeg_R",
+        "LOF_VER_001_LeafHare__Head",
+        "LOF_VER_001_LeafHare__Face",
+        "LOF_VER_001_LeafHare__Ears",
+        "LOF_VER_001_LeafHare__Tail",
+        "LOF_VER_001_LeafHare__LeafWhiskers"
+      ]
+    },
+    {
+      "appearance_id": "LOF_VER_001_LeafHare_P1",
+      "species_index": 1,
+      "asset_id": "LOF_VER_001_LeafHare",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "VER_P1_Coat",
+        "Belly": "VER_P1_Belly",
+        "Accent": "VER_P1_Accent",
+        "Inner": "VER_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_VER_001_LeafHare__Body",
+        "LOF_VER_001_LeafHare__HindLeg_L",
+        "LOF_VER_001_LeafHare__ForeLeg_L",
+        "LOF_VER_001_LeafHare__HindLeg_R",
+        "LOF_VER_001_LeafHare__ForeLeg_R",
+        "LOF_VER_001_LeafHare__Head",
+        "LOF_VER_001_LeafHare__Face",
+        "LOF_VER_001_LeafHare__Ears",
+        "LOF_VER_001_LeafHare__Tail",
+        "LOF_VER_001_LeafHare__LeafWhiskers"
+      ]
+    },
+    {
+      "appearance_id": "LOF_VER_001_LeafHare_P2",
+      "species_index": 1,
+      "asset_id": "LOF_VER_001_LeafHare",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "VER_P2_Coat",
+        "Belly": "VER_P2_Belly",
+        "Accent": "VER_P2_Accent",
+        "Inner": "VER_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_VER_001_LeafHare__Body",
+        "LOF_VER_001_LeafHare__HindLeg_L",
+        "LOF_VER_001_LeafHare__ForeLeg_L",
+        "LOF_VER_001_LeafHare__HindLeg_R",
+        "LOF_VER_001_LeafHare__ForeLeg_R",
+        "LOF_VER_001_LeafHare__Head",
+        "LOF_VER_001_LeafHare__Face",
+        "LOF_VER_001_LeafHare__Ears",
+        "LOF_VER_001_LeafHare__Tail",
+        "LOF_VER_001_LeafHare__LeafWhiskers"
+      ]
+    },
+    {
+      "appearance_id": "LOF_VER_002_RootBoar_P0",
+      "species_index": 2,
+      "asset_id": "LOF_VER_002_RootBoar",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_VER_002_RootBoar__Body",
+        "LOF_VER_002_RootBoar__ForeLeg_L",
+        "LOF_VER_002_RootBoar__HindLeg_L",
+        "LOF_VER_002_RootBoar__ForeLeg_R",
+        "LOF_VER_002_RootBoar__HindLeg_R",
+        "LOF_VER_002_RootBoar__Head",
+        "LOF_VER_002_RootBoar__Face",
+        "LOF_VER_002_RootBoar__Ears",
+        "LOF_VER_002_RootBoar__Tusks",
+        "LOF_VER_002_RootBoar__RootBack",
+        "LOF_VER_002_RootBoar__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_VER_002_RootBoar_P1",
+      "species_index": 2,
+      "asset_id": "LOF_VER_002_RootBoar",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "VER_P1_Coat",
+        "Belly": "VER_P1_Belly",
+        "Armor": "VER_P1_Armor",
+        "Inner": "VER_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_VER_002_RootBoar__Body",
+        "LOF_VER_002_RootBoar__ForeLeg_L",
+        "LOF_VER_002_RootBoar__HindLeg_L",
+        "LOF_VER_002_RootBoar__ForeLeg_R",
+        "LOF_VER_002_RootBoar__HindLeg_R",
+        "LOF_VER_002_RootBoar__Head",
+        "LOF_VER_002_RootBoar__Face",
+        "LOF_VER_002_RootBoar__Ears",
+        "LOF_VER_002_RootBoar__Tusks",
+        "LOF_VER_002_RootBoar__RootBack",
+        "LOF_VER_002_RootBoar__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_VER_002_RootBoar_P2",
+      "species_index": 2,
+      "asset_id": "LOF_VER_002_RootBoar",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "VER_P2_Coat",
+        "Belly": "VER_P2_Belly",
+        "Armor": "VER_P2_Armor",
+        "Inner": "VER_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_VER_002_RootBoar__Body",
+        "LOF_VER_002_RootBoar__ForeLeg_L",
+        "LOF_VER_002_RootBoar__HindLeg_L",
+        "LOF_VER_002_RootBoar__ForeLeg_R",
+        "LOF_VER_002_RootBoar__HindLeg_R",
+        "LOF_VER_002_RootBoar__Head",
+        "LOF_VER_002_RootBoar__Face",
+        "LOF_VER_002_RootBoar__Ears",
+        "LOF_VER_002_RootBoar__Tusks",
+        "LOF_VER_002_RootBoar__RootBack",
+        "LOF_VER_002_RootBoar__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_VER_003_CanopyGlider_P0",
+      "species_index": 3,
+      "asset_id": "LOF_VER_003_CanopyGlider",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_VER_003_CanopyGlider__Body",
+        "LOF_VER_003_CanopyGlider__Head",
+        "LOF_VER_003_CanopyGlider__Face",
+        "LOF_VER_003_CanopyGlider__Ears",
+        "LOF_VER_003_CanopyGlider__GlideWing_L",
+        "LOF_VER_003_CanopyGlider__GlideWing_R",
+        "LOF_VER_003_CanopyGlider__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_VER_003_CanopyGlider_P1",
+      "species_index": 3,
+      "asset_id": "LOF_VER_003_CanopyGlider",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "VER_P1_Coat",
+        "Belly": "VER_P1_Belly",
+        "Membrane": "VER_P1_Membrane",
+        "Inner": "VER_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_VER_003_CanopyGlider__Body",
+        "LOF_VER_003_CanopyGlider__Head",
+        "LOF_VER_003_CanopyGlider__Face",
+        "LOF_VER_003_CanopyGlider__Ears",
+        "LOF_VER_003_CanopyGlider__GlideWing_L",
+        "LOF_VER_003_CanopyGlider__GlideWing_R",
+        "LOF_VER_003_CanopyGlider__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_VER_003_CanopyGlider_P2",
+      "species_index": 3,
+      "asset_id": "LOF_VER_003_CanopyGlider",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "VER_P2_Coat",
+        "Belly": "VER_P2_Belly",
+        "Membrane": "VER_P2_Membrane",
+        "Inner": "VER_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_VER_003_CanopyGlider__Body",
+        "LOF_VER_003_CanopyGlider__Head",
+        "LOF_VER_003_CanopyGlider__Face",
+        "LOF_VER_003_CanopyGlider__Ears",
+        "LOF_VER_003_CanopyGlider__GlideWing_L",
+        "LOF_VER_003_CanopyGlider__GlideWing_R",
+        "LOF_VER_003_CanopyGlider__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NIV_000_FrostYak_P0",
+      "species_index": 4,
+      "asset_id": "LOF_NIV_000_FrostYak",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_NIV_000_FrostYak__Body",
+        "LOF_NIV_000_FrostYak__ForeLeg_L",
+        "LOF_NIV_000_FrostYak__HindLeg_L",
+        "LOF_NIV_000_FrostYak__ForeLeg_R",
+        "LOF_NIV_000_FrostYak__HindLeg_R",
+        "LOF_NIV_000_FrostYak__Head",
+        "LOF_NIV_000_FrostYak__Face",
+        "LOF_NIV_000_FrostYak__Ears",
+        "LOF_NIV_000_FrostYak__FleeceMantle",
+        "LOF_NIV_000_FrostYak__Horns",
+        "LOF_NIV_000_FrostYak__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NIV_000_FrostYak_P1",
+      "species_index": 4,
+      "asset_id": "LOF_NIV_000_FrostYak",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "NIV_P1_Coat",
+        "Belly": "NIV_P1_Belly",
+        "Armor": "NIV_P1_Armor",
+        "Inner": "NIV_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_NIV_000_FrostYak__Body",
+        "LOF_NIV_000_FrostYak__ForeLeg_L",
+        "LOF_NIV_000_FrostYak__HindLeg_L",
+        "LOF_NIV_000_FrostYak__ForeLeg_R",
+        "LOF_NIV_000_FrostYak__HindLeg_R",
+        "LOF_NIV_000_FrostYak__Head",
+        "LOF_NIV_000_FrostYak__Face",
+        "LOF_NIV_000_FrostYak__Ears",
+        "LOF_NIV_000_FrostYak__FleeceMantle",
+        "LOF_NIV_000_FrostYak__Horns",
+        "LOF_NIV_000_FrostYak__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NIV_000_FrostYak_P2",
+      "species_index": 4,
+      "asset_id": "LOF_NIV_000_FrostYak",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "NIV_P2_Coat",
+        "Belly": "NIV_P2_Belly",
+        "Armor": "NIV_P2_Armor",
+        "Inner": "NIV_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_NIV_000_FrostYak__Body",
+        "LOF_NIV_000_FrostYak__ForeLeg_L",
+        "LOF_NIV_000_FrostYak__HindLeg_L",
+        "LOF_NIV_000_FrostYak__ForeLeg_R",
+        "LOF_NIV_000_FrostYak__HindLeg_R",
+        "LOF_NIV_000_FrostYak__Head",
+        "LOF_NIV_000_FrostYak__Face",
+        "LOF_NIV_000_FrostYak__Ears",
+        "LOF_NIV_000_FrostYak__FleeceMantle",
+        "LOF_NIV_000_FrostYak__Horns",
+        "LOF_NIV_000_FrostYak__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NIV_001_AuroraFox_P0",
+      "species_index": 5,
+      "asset_id": "LOF_NIV_001_AuroraFox",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_NIV_001_AuroraFox__Body",
+        "LOF_NIV_001_AuroraFox__ForeLeg_L",
+        "LOF_NIV_001_AuroraFox__HindLeg_L",
+        "LOF_NIV_001_AuroraFox__ForeLeg_R",
+        "LOF_NIV_001_AuroraFox__HindLeg_R",
+        "LOF_NIV_001_AuroraFox__Head",
+        "LOF_NIV_001_AuroraFox__Face",
+        "LOF_NIV_001_AuroraFox__Ears",
+        "LOF_NIV_001_AuroraFox__Tail",
+        "LOF_NIV_001_AuroraFox__AuroraMarkings"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NIV_001_AuroraFox_P1",
+      "species_index": 5,
+      "asset_id": "LOF_NIV_001_AuroraFox",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "NIV_P1_Coat",
+        "Belly": "NIV_P1_Belly",
+        "Inner": "NIV_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_NIV_001_AuroraFox__Body",
+        "LOF_NIV_001_AuroraFox__ForeLeg_L",
+        "LOF_NIV_001_AuroraFox__HindLeg_L",
+        "LOF_NIV_001_AuroraFox__ForeLeg_R",
+        "LOF_NIV_001_AuroraFox__HindLeg_R",
+        "LOF_NIV_001_AuroraFox__Head",
+        "LOF_NIV_001_AuroraFox__Face",
+        "LOF_NIV_001_AuroraFox__Ears",
+        "LOF_NIV_001_AuroraFox__Tail",
+        "LOF_NIV_001_AuroraFox__AuroraMarkings"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NIV_001_AuroraFox_P2",
+      "species_index": 5,
+      "asset_id": "LOF_NIV_001_AuroraFox",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "NIV_P2_Coat",
+        "Belly": "NIV_P2_Belly",
+        "Inner": "NIV_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_NIV_001_AuroraFox__Body",
+        "LOF_NIV_001_AuroraFox__ForeLeg_L",
+        "LOF_NIV_001_AuroraFox__HindLeg_L",
+        "LOF_NIV_001_AuroraFox__ForeLeg_R",
+        "LOF_NIV_001_AuroraFox__HindLeg_R",
+        "LOF_NIV_001_AuroraFox__Head",
+        "LOF_NIV_001_AuroraFox__Face",
+        "LOF_NIV_001_AuroraFox__Ears",
+        "LOF_NIV_001_AuroraFox__Tail",
+        "LOF_NIV_001_AuroraFox__AuroraMarkings"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NIV_002_IcePenguin_P0",
+      "species_index": 6,
+      "asset_id": "LOF_NIV_002_IcePenguin",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_NIV_002_IcePenguin__Body",
+        "LOF_NIV_002_IcePenguin__Head",
+        "LOF_NIV_002_IcePenguin__Face",
+        "LOF_NIV_002_IcePenguin__Flipper_L",
+        "LOF_NIV_002_IcePenguin__Foot_L",
+        "LOF_NIV_002_IcePenguin__Flipper_R",
+        "LOF_NIV_002_IcePenguin__Foot_R",
+        "LOF_NIV_002_IcePenguin__IceCrest",
+        "LOF_NIV_002_IcePenguin__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NIV_002_IcePenguin_P1",
+      "species_index": 6,
+      "asset_id": "LOF_NIV_002_IcePenguin",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "NIV_P1_Coat",
+        "Belly": "NIV_P1_Belly",
+        "Armor": "NIV_P1_Armor",
+        "Accent": "NIV_P1_Accent"
+      },
+      "source_meshes": [
+        "LOF_NIV_002_IcePenguin__Body",
+        "LOF_NIV_002_IcePenguin__Head",
+        "LOF_NIV_002_IcePenguin__Face",
+        "LOF_NIV_002_IcePenguin__Flipper_L",
+        "LOF_NIV_002_IcePenguin__Foot_L",
+        "LOF_NIV_002_IcePenguin__Flipper_R",
+        "LOF_NIV_002_IcePenguin__Foot_R",
+        "LOF_NIV_002_IcePenguin__IceCrest",
+        "LOF_NIV_002_IcePenguin__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NIV_002_IcePenguin_P2",
+      "species_index": 6,
+      "asset_id": "LOF_NIV_002_IcePenguin",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "NIV_P2_Coat",
+        "Belly": "NIV_P2_Belly",
+        "Armor": "NIV_P2_Armor",
+        "Accent": "NIV_P2_Accent"
+      },
+      "source_meshes": [
+        "LOF_NIV_002_IcePenguin__Body",
+        "LOF_NIV_002_IcePenguin__Head",
+        "LOF_NIV_002_IcePenguin__Face",
+        "LOF_NIV_002_IcePenguin__Flipper_L",
+        "LOF_NIV_002_IcePenguin__Foot_L",
+        "LOF_NIV_002_IcePenguin__Flipper_R",
+        "LOF_NIV_002_IcePenguin__Foot_R",
+        "LOF_NIV_002_IcePenguin__IceCrest",
+        "LOF_NIV_002_IcePenguin__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NIV_003_SnowSeal_P0",
+      "species_index": 7,
+      "asset_id": "LOF_NIV_003_SnowSeal",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_NIV_003_SnowSeal__Body",
+        "LOF_NIV_003_SnowSeal__Head",
+        "LOF_NIV_003_SnowSeal__Face",
+        "LOF_NIV_003_SnowSeal__ForeFlipper_L",
+        "LOF_NIV_003_SnowSeal__TailFlipper_L",
+        "LOF_NIV_003_SnowSeal__ForeFlipper_R",
+        "LOF_NIV_003_SnowSeal__TailFlipper_R",
+        "LOF_NIV_003_SnowSeal__Whiskers"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NIV_003_SnowSeal_P1",
+      "species_index": 7,
+      "asset_id": "LOF_NIV_003_SnowSeal",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "NIV_P1_Coat",
+        "Belly": "NIV_P1_Belly",
+        "Armor": "NIV_P1_Armor",
+        "Inner": "NIV_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_NIV_003_SnowSeal__Body",
+        "LOF_NIV_003_SnowSeal__Head",
+        "LOF_NIV_003_SnowSeal__Face",
+        "LOF_NIV_003_SnowSeal__ForeFlipper_L",
+        "LOF_NIV_003_SnowSeal__TailFlipper_L",
+        "LOF_NIV_003_SnowSeal__ForeFlipper_R",
+        "LOF_NIV_003_SnowSeal__TailFlipper_R",
+        "LOF_NIV_003_SnowSeal__Whiskers"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NIV_003_SnowSeal_P2",
+      "species_index": 7,
+      "asset_id": "LOF_NIV_003_SnowSeal",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "NIV_P2_Coat",
+        "Belly": "NIV_P2_Belly",
+        "Armor": "NIV_P2_Armor",
+        "Inner": "NIV_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_NIV_003_SnowSeal__Body",
+        "LOF_NIV_003_SnowSeal__Head",
+        "LOF_NIV_003_SnowSeal__Face",
+        "LOF_NIV_003_SnowSeal__ForeFlipper_L",
+        "LOF_NIV_003_SnowSeal__TailFlipper_L",
+        "LOF_NIV_003_SnowSeal__ForeFlipper_R",
+        "LOF_NIV_003_SnowSeal__TailFlipper_R",
+        "LOF_NIV_003_SnowSeal__Whiskers"
+      ]
+    },
+    {
+      "appearance_id": "LOF_SOL_000_DuneCamel_P0",
+      "species_index": 8,
+      "asset_id": "LOF_SOL_000_DuneCamel",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_SOL_000_DuneCamel__Body",
+        "LOF_SOL_000_DuneCamel__ForeLeg_L",
+        "LOF_SOL_000_DuneCamel__HindLeg_L",
+        "LOF_SOL_000_DuneCamel__ForeLeg_R",
+        "LOF_SOL_000_DuneCamel__HindLeg_R",
+        "LOF_SOL_000_DuneCamel__Head",
+        "LOF_SOL_000_DuneCamel__Face",
+        "LOF_SOL_000_DuneCamel__Ears",
+        "LOF_SOL_000_DuneCamel__WaterHumps",
+        "LOF_SOL_000_DuneCamel__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_SOL_000_DuneCamel_P1",
+      "species_index": 8,
+      "asset_id": "LOF_SOL_000_DuneCamel",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "SOL_P1_Coat",
+        "Belly": "SOL_P1_Belly",
+        "Armor": "SOL_P1_Armor",
+        "Inner": "SOL_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_SOL_000_DuneCamel__Body",
+        "LOF_SOL_000_DuneCamel__ForeLeg_L",
+        "LOF_SOL_000_DuneCamel__HindLeg_L",
+        "LOF_SOL_000_DuneCamel__ForeLeg_R",
+        "LOF_SOL_000_DuneCamel__HindLeg_R",
+        "LOF_SOL_000_DuneCamel__Head",
+        "LOF_SOL_000_DuneCamel__Face",
+        "LOF_SOL_000_DuneCamel__Ears",
+        "LOF_SOL_000_DuneCamel__WaterHumps",
+        "LOF_SOL_000_DuneCamel__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_SOL_000_DuneCamel_P2",
+      "species_index": 8,
+      "asset_id": "LOF_SOL_000_DuneCamel",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "SOL_P2_Coat",
+        "Belly": "SOL_P2_Belly",
+        "Armor": "SOL_P2_Armor",
+        "Inner": "SOL_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_SOL_000_DuneCamel__Body",
+        "LOF_SOL_000_DuneCamel__ForeLeg_L",
+        "LOF_SOL_000_DuneCamel__HindLeg_L",
+        "LOF_SOL_000_DuneCamel__ForeLeg_R",
+        "LOF_SOL_000_DuneCamel__HindLeg_R",
+        "LOF_SOL_000_DuneCamel__Head",
+        "LOF_SOL_000_DuneCamel__Face",
+        "LOF_SOL_000_DuneCamel__Ears",
+        "LOF_SOL_000_DuneCamel__WaterHumps",
+        "LOF_SOL_000_DuneCamel__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_SOL_001_SailLizard_P0",
+      "species_index": 9,
+      "asset_id": "LOF_SOL_001_SailLizard",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_SOL_001_SailLizard__Body",
+        "LOF_SOL_001_SailLizard__Head",
+        "LOF_SOL_001_SailLizard__Face",
+        "LOF_SOL_001_SailLizard__ForeLeg_L",
+        "LOF_SOL_001_SailLizard__HindLeg_L",
+        "LOF_SOL_001_SailLizard__ForeLeg_R",
+        "LOF_SOL_001_SailLizard__HindLeg_R",
+        "LOF_SOL_001_SailLizard__Tail",
+        "LOF_SOL_001_SailLizard__Sail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_SOL_001_SailLizard_P1",
+      "species_index": 9,
+      "asset_id": "LOF_SOL_001_SailLizard",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "SOL_P1_Coat",
+        "Belly": "SOL_P1_Belly",
+        "Accent": "SOL_P1_Accent",
+        "Membrane": "SOL_P1_Membrane",
+        "Inner": "SOL_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_SOL_001_SailLizard__Body",
+        "LOF_SOL_001_SailLizard__Head",
+        "LOF_SOL_001_SailLizard__Face",
+        "LOF_SOL_001_SailLizard__ForeLeg_L",
+        "LOF_SOL_001_SailLizard__HindLeg_L",
+        "LOF_SOL_001_SailLizard__ForeLeg_R",
+        "LOF_SOL_001_SailLizard__HindLeg_R",
+        "LOF_SOL_001_SailLizard__Tail",
+        "LOF_SOL_001_SailLizard__Sail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_SOL_001_SailLizard_P2",
+      "species_index": 9,
+      "asset_id": "LOF_SOL_001_SailLizard",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "SOL_P2_Coat",
+        "Belly": "SOL_P2_Belly",
+        "Accent": "SOL_P2_Accent",
+        "Membrane": "SOL_P2_Membrane",
+        "Inner": "SOL_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_SOL_001_SailLizard__Body",
+        "LOF_SOL_001_SailLizard__Head",
+        "LOF_SOL_001_SailLizard__Face",
+        "LOF_SOL_001_SailLizard__ForeLeg_L",
+        "LOF_SOL_001_SailLizard__HindLeg_L",
+        "LOF_SOL_001_SailLizard__ForeLeg_R",
+        "LOF_SOL_001_SailLizard__HindLeg_R",
+        "LOF_SOL_001_SailLizard__Tail",
+        "LOF_SOL_001_SailLizard__Sail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_SOL_002_SandRoller_P0",
+      "species_index": 10,
+      "asset_id": "LOF_SOL_002_SandRoller",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_SOL_002_SandRoller__Body",
+        "LOF_SOL_002_SandRoller__ForeLeg_L",
+        "LOF_SOL_002_SandRoller__HindLeg_L",
+        "LOF_SOL_002_SandRoller__ForeLeg_R",
+        "LOF_SOL_002_SandRoller__HindLeg_R",
+        "LOF_SOL_002_SandRoller__Head",
+        "LOF_SOL_002_SandRoller__Face",
+        "LOF_SOL_002_SandRoller__Shell",
+        "LOF_SOL_002_SandRoller__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_SOL_002_SandRoller_P1",
+      "species_index": 10,
+      "asset_id": "LOF_SOL_002_SandRoller",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "SOL_P1_Coat",
+        "Belly": "SOL_P1_Belly",
+        "Armor": "SOL_P1_Armor",
+        "Inner": "SOL_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_SOL_002_SandRoller__Body",
+        "LOF_SOL_002_SandRoller__ForeLeg_L",
+        "LOF_SOL_002_SandRoller__HindLeg_L",
+        "LOF_SOL_002_SandRoller__ForeLeg_R",
+        "LOF_SOL_002_SandRoller__HindLeg_R",
+        "LOF_SOL_002_SandRoller__Head",
+        "LOF_SOL_002_SandRoller__Face",
+        "LOF_SOL_002_SandRoller__Shell",
+        "LOF_SOL_002_SandRoller__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_SOL_002_SandRoller_P2",
+      "species_index": 10,
+      "asset_id": "LOF_SOL_002_SandRoller",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "SOL_P2_Coat",
+        "Belly": "SOL_P2_Belly",
+        "Armor": "SOL_P2_Armor",
+        "Inner": "SOL_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_SOL_002_SandRoller__Body",
+        "LOF_SOL_002_SandRoller__ForeLeg_L",
+        "LOF_SOL_002_SandRoller__HindLeg_L",
+        "LOF_SOL_002_SandRoller__ForeLeg_R",
+        "LOF_SOL_002_SandRoller__HindLeg_R",
+        "LOF_SOL_002_SandRoller__Head",
+        "LOF_SOL_002_SandRoller__Face",
+        "LOF_SOL_002_SandRoller__Shell",
+        "LOF_SOL_002_SandRoller__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_SOL_003_StiltRunner_P0",
+      "species_index": 11,
+      "asset_id": "LOF_SOL_003_StiltRunner",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_SOL_003_StiltRunner__Body",
+        "LOF_SOL_003_StiltRunner__Neck",
+        "LOF_SOL_003_StiltRunner__Head",
+        "LOF_SOL_003_StiltRunner__Face",
+        "LOF_SOL_003_StiltRunner__Leg_L",
+        "LOF_SOL_003_StiltRunner__Wing_L",
+        "LOF_SOL_003_StiltRunner__Leg_R",
+        "LOF_SOL_003_StiltRunner__Wing_R",
+        "LOF_SOL_003_StiltRunner__Tail",
+        "LOF_SOL_003_StiltRunner__Crest"
+      ]
+    },
+    {
+      "appearance_id": "LOF_SOL_003_StiltRunner_P1",
+      "species_index": 11,
+      "asset_id": "LOF_SOL_003_StiltRunner",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "SOL_P1_Coat",
+        "Belly": "SOL_P1_Belly",
+        "Armor": "SOL_P1_Armor",
+        "Accent": "SOL_P1_Accent"
+      },
+      "source_meshes": [
+        "LOF_SOL_003_StiltRunner__Body",
+        "LOF_SOL_003_StiltRunner__Neck",
+        "LOF_SOL_003_StiltRunner__Head",
+        "LOF_SOL_003_StiltRunner__Face",
+        "LOF_SOL_003_StiltRunner__Leg_L",
+        "LOF_SOL_003_StiltRunner__Wing_L",
+        "LOF_SOL_003_StiltRunner__Leg_R",
+        "LOF_SOL_003_StiltRunner__Wing_R",
+        "LOF_SOL_003_StiltRunner__Tail",
+        "LOF_SOL_003_StiltRunner__Crest"
+      ]
+    },
+    {
+      "appearance_id": "LOF_SOL_003_StiltRunner_P2",
+      "species_index": 11,
+      "asset_id": "LOF_SOL_003_StiltRunner",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "SOL_P2_Coat",
+        "Belly": "SOL_P2_Belly",
+        "Armor": "SOL_P2_Armor",
+        "Accent": "SOL_P2_Accent"
+      },
+      "source_meshes": [
+        "LOF_SOL_003_StiltRunner__Body",
+        "LOF_SOL_003_StiltRunner__Neck",
+        "LOF_SOL_003_StiltRunner__Head",
+        "LOF_SOL_003_StiltRunner__Face",
+        "LOF_SOL_003_StiltRunner__Leg_L",
+        "LOF_SOL_003_StiltRunner__Wing_L",
+        "LOF_SOL_003_StiltRunner__Leg_R",
+        "LOF_SOL_003_StiltRunner__Wing_R",
+        "LOF_SOL_003_StiltRunner__Tail",
+        "LOF_SOL_003_StiltRunner__Crest"
+      ]
+    },
+    {
+      "appearance_id": "LOF_MYC_000_LanternSnail_P0",
+      "species_index": 12,
+      "asset_id": "LOF_MYC_000_LanternSnail",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_MYC_000_LanternSnail__Body",
+        "LOF_MYC_000_LanternSnail__Face",
+        "LOF_MYC_000_LanternSnail__Shell",
+        "LOF_MYC_000_LanternSnail__Eyestalks",
+        "LOF_MYC_000_LanternSnail__LanternSpots"
+      ]
+    },
+    {
+      "appearance_id": "LOF_MYC_000_LanternSnail_P1",
+      "species_index": 12,
+      "asset_id": "LOF_MYC_000_LanternSnail",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "MYC_P1_Coat",
+        "Belly": "MYC_P1_Belly",
+        "Armor": "MYC_P1_Armor",
+        "Accent": "MYC_P1_Accent",
+        "Inner": "MYC_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_MYC_000_LanternSnail__Body",
+        "LOF_MYC_000_LanternSnail__Face",
+        "LOF_MYC_000_LanternSnail__Shell",
+        "LOF_MYC_000_LanternSnail__Eyestalks",
+        "LOF_MYC_000_LanternSnail__LanternSpots"
+      ]
+    },
+    {
+      "appearance_id": "LOF_MYC_000_LanternSnail_P2",
+      "species_index": 12,
+      "asset_id": "LOF_MYC_000_LanternSnail",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "MYC_P2_Coat",
+        "Belly": "MYC_P2_Belly",
+        "Armor": "MYC_P2_Armor",
+        "Accent": "MYC_P2_Accent",
+        "Inner": "MYC_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_MYC_000_LanternSnail__Body",
+        "LOF_MYC_000_LanternSnail__Face",
+        "LOF_MYC_000_LanternSnail__Shell",
+        "LOF_MYC_000_LanternSnail__Eyestalks",
+        "LOF_MYC_000_LanternSnail__LanternSpots"
+      ]
+    },
+    {
+      "appearance_id": "LOF_MYC_001_SporeBeetle_P0",
+      "species_index": 13,
+      "asset_id": "LOF_MYC_001_SporeBeetle",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_MYC_001_SporeBeetle__Body",
+        "LOF_MYC_001_SporeBeetle__Head",
+        "LOF_MYC_001_SporeBeetle__Face",
+        "LOF_MYC_001_SporeBeetle__Leg1_L",
+        "LOF_MYC_001_SporeBeetle__Leg2_L",
+        "LOF_MYC_001_SporeBeetle__Leg3_L",
+        "LOF_MYC_001_SporeBeetle__Leg1_R",
+        "LOF_MYC_001_SporeBeetle__Leg2_R",
+        "LOF_MYC_001_SporeBeetle__Leg3_R",
+        "LOF_MYC_001_SporeBeetle__WingShell_L",
+        "LOF_MYC_001_SporeBeetle__WingShell_R",
+        "LOF_MYC_001_SporeBeetle__SporeOrgans",
+        "LOF_MYC_001_SporeBeetle__Antennae"
+      ]
+    },
+    {
+      "appearance_id": "LOF_MYC_001_SporeBeetle_P1",
+      "species_index": 13,
+      "asset_id": "LOF_MYC_001_SporeBeetle",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "MYC_P1_Coat",
+        "Belly": "MYC_P1_Belly",
+        "Armor": "MYC_P1_Armor",
+        "Accent": "MYC_P1_Accent",
+        "Inner": "MYC_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_MYC_001_SporeBeetle__Body",
+        "LOF_MYC_001_SporeBeetle__Head",
+        "LOF_MYC_001_SporeBeetle__Face",
+        "LOF_MYC_001_SporeBeetle__Leg1_L",
+        "LOF_MYC_001_SporeBeetle__Leg2_L",
+        "LOF_MYC_001_SporeBeetle__Leg3_L",
+        "LOF_MYC_001_SporeBeetle__Leg1_R",
+        "LOF_MYC_001_SporeBeetle__Leg2_R",
+        "LOF_MYC_001_SporeBeetle__Leg3_R",
+        "LOF_MYC_001_SporeBeetle__WingShell_L",
+        "LOF_MYC_001_SporeBeetle__WingShell_R",
+        "LOF_MYC_001_SporeBeetle__SporeOrgans",
+        "LOF_MYC_001_SporeBeetle__Antennae"
+      ]
+    },
+    {
+      "appearance_id": "LOF_MYC_001_SporeBeetle_P2",
+      "species_index": 13,
+      "asset_id": "LOF_MYC_001_SporeBeetle",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "MYC_P2_Coat",
+        "Belly": "MYC_P2_Belly",
+        "Armor": "MYC_P2_Armor",
+        "Accent": "MYC_P2_Accent",
+        "Inner": "MYC_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_MYC_001_SporeBeetle__Body",
+        "LOF_MYC_001_SporeBeetle__Head",
+        "LOF_MYC_001_SporeBeetle__Face",
+        "LOF_MYC_001_SporeBeetle__Leg1_L",
+        "LOF_MYC_001_SporeBeetle__Leg2_L",
+        "LOF_MYC_001_SporeBeetle__Leg3_L",
+        "LOF_MYC_001_SporeBeetle__Leg1_R",
+        "LOF_MYC_001_SporeBeetle__Leg2_R",
+        "LOF_MYC_001_SporeBeetle__Leg3_R",
+        "LOF_MYC_001_SporeBeetle__WingShell_L",
+        "LOF_MYC_001_SporeBeetle__WingShell_R",
+        "LOF_MYC_001_SporeBeetle__SporeOrgans",
+        "LOF_MYC_001_SporeBeetle__Antennae"
+      ]
+    },
+    {
+      "appearance_id": "LOF_MYC_002_FrillNewt_P0",
+      "species_index": 14,
+      "asset_id": "LOF_MYC_002_FrillNewt",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_MYC_002_FrillNewt__Body",
+        "LOF_MYC_002_FrillNewt__Head",
+        "LOF_MYC_002_FrillNewt__Face",
+        "LOF_MYC_002_FrillNewt__ForeLeg_L",
+        "LOF_MYC_002_FrillNewt__HindLeg_L",
+        "LOF_MYC_002_FrillNewt__ForeLeg_R",
+        "LOF_MYC_002_FrillNewt__HindLeg_R",
+        "LOF_MYC_002_FrillNewt__Tail",
+        "LOF_MYC_002_FrillNewt__ExternalGills"
+      ]
+    },
+    {
+      "appearance_id": "LOF_MYC_002_FrillNewt_P1",
+      "species_index": 14,
+      "asset_id": "LOF_MYC_002_FrillNewt",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "MYC_P1_Coat",
+        "Belly": "MYC_P1_Belly",
+        "Accent": "MYC_P1_Accent",
+        "Inner": "MYC_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_MYC_002_FrillNewt__Body",
+        "LOF_MYC_002_FrillNewt__Head",
+        "LOF_MYC_002_FrillNewt__Face",
+        "LOF_MYC_002_FrillNewt__ForeLeg_L",
+        "LOF_MYC_002_FrillNewt__HindLeg_L",
+        "LOF_MYC_002_FrillNewt__ForeLeg_R",
+        "LOF_MYC_002_FrillNewt__HindLeg_R",
+        "LOF_MYC_002_FrillNewt__Tail",
+        "LOF_MYC_002_FrillNewt__ExternalGills"
+      ]
+    },
+    {
+      "appearance_id": "LOF_MYC_002_FrillNewt_P2",
+      "species_index": 14,
+      "asset_id": "LOF_MYC_002_FrillNewt",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "MYC_P2_Coat",
+        "Belly": "MYC_P2_Belly",
+        "Accent": "MYC_P2_Accent",
+        "Inner": "MYC_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_MYC_002_FrillNewt__Body",
+        "LOF_MYC_002_FrillNewt__Head",
+        "LOF_MYC_002_FrillNewt__Face",
+        "LOF_MYC_002_FrillNewt__ForeLeg_L",
+        "LOF_MYC_002_FrillNewt__HindLeg_L",
+        "LOF_MYC_002_FrillNewt__ForeLeg_R",
+        "LOF_MYC_002_FrillNewt__HindLeg_R",
+        "LOF_MYC_002_FrillNewt__Tail",
+        "LOF_MYC_002_FrillNewt__ExternalGills"
+      ]
+    },
+    {
+      "appearance_id": "LOF_MYC_003_CapHopper_P0",
+      "species_index": 15,
+      "asset_id": "LOF_MYC_003_CapHopper",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_MYC_003_CapHopper__Body",
+        "LOF_MYC_003_CapHopper__HindLeg_L",
+        "LOF_MYC_003_CapHopper__ForeLeg_L",
+        "LOF_MYC_003_CapHopper__HindLeg_R",
+        "LOF_MYC_003_CapHopper__ForeLeg_R",
+        "LOF_MYC_003_CapHopper__Head",
+        "LOF_MYC_003_CapHopper__Face",
+        "LOF_MYC_003_CapHopper__Ears",
+        "LOF_MYC_003_CapHopper__Tail",
+        "LOF_MYC_003_CapHopper__MushroomCrest"
+      ]
+    },
+    {
+      "appearance_id": "LOF_MYC_003_CapHopper_P1",
+      "species_index": 15,
+      "asset_id": "LOF_MYC_003_CapHopper",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "MYC_P1_Coat",
+        "Belly": "MYC_P1_Belly",
+        "Armor": "MYC_P1_Armor",
+        "Inner": "MYC_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_MYC_003_CapHopper__Body",
+        "LOF_MYC_003_CapHopper__HindLeg_L",
+        "LOF_MYC_003_CapHopper__ForeLeg_L",
+        "LOF_MYC_003_CapHopper__HindLeg_R",
+        "LOF_MYC_003_CapHopper__ForeLeg_R",
+        "LOF_MYC_003_CapHopper__Head",
+        "LOF_MYC_003_CapHopper__Face",
+        "LOF_MYC_003_CapHopper__Ears",
+        "LOF_MYC_003_CapHopper__Tail",
+        "LOF_MYC_003_CapHopper__MushroomCrest"
+      ]
+    },
+    {
+      "appearance_id": "LOF_MYC_003_CapHopper_P2",
+      "species_index": 15,
+      "asset_id": "LOF_MYC_003_CapHopper",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "MYC_P2_Coat",
+        "Belly": "MYC_P2_Belly",
+        "Armor": "MYC_P2_Armor",
+        "Inner": "MYC_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_MYC_003_CapHopper__Body",
+        "LOF_MYC_003_CapHopper__HindLeg_L",
+        "LOF_MYC_003_CapHopper__ForeLeg_L",
+        "LOF_MYC_003_CapHopper__HindLeg_R",
+        "LOF_MYC_003_CapHopper__ForeLeg_R",
+        "LOF_MYC_003_CapHopper__Head",
+        "LOF_MYC_003_CapHopper__Face",
+        "LOF_MYC_003_CapHopper__Ears",
+        "LOF_MYC_003_CapHopper__Tail",
+        "LOF_MYC_003_CapHopper__MushroomCrest"
+      ]
+    },
+    {
+      "appearance_id": "LOF_ORB_000_ScrapTortoise_P0",
+      "species_index": 16,
+      "asset_id": "LOF_ORB_000_ScrapTortoise",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_ORB_000_ScrapTortoise__Body",
+        "LOF_ORB_000_ScrapTortoise__ForeLeg_L",
+        "LOF_ORB_000_ScrapTortoise__HindLeg_L",
+        "LOF_ORB_000_ScrapTortoise__ForeLeg_R",
+        "LOF_ORB_000_ScrapTortoise__HindLeg_R",
+        "LOF_ORB_000_ScrapTortoise__Head",
+        "LOF_ORB_000_ScrapTortoise__Face",
+        "LOF_ORB_000_ScrapTortoise__Shell",
+        "LOF_ORB_000_ScrapTortoise__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_ORB_000_ScrapTortoise_P1",
+      "species_index": 16,
+      "asset_id": "LOF_ORB_000_ScrapTortoise",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "ORB_P1_Coat",
+        "Belly": "ORB_P1_Belly",
+        "Armor": "ORB_P1_Armor",
+        "Accent": "ORB_P1_Accent",
+        "Inner": "ORB_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_ORB_000_ScrapTortoise__Body",
+        "LOF_ORB_000_ScrapTortoise__ForeLeg_L",
+        "LOF_ORB_000_ScrapTortoise__HindLeg_L",
+        "LOF_ORB_000_ScrapTortoise__ForeLeg_R",
+        "LOF_ORB_000_ScrapTortoise__HindLeg_R",
+        "LOF_ORB_000_ScrapTortoise__Head",
+        "LOF_ORB_000_ScrapTortoise__Face",
+        "LOF_ORB_000_ScrapTortoise__Shell",
+        "LOF_ORB_000_ScrapTortoise__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_ORB_000_ScrapTortoise_P2",
+      "species_index": 16,
+      "asset_id": "LOF_ORB_000_ScrapTortoise",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "ORB_P2_Coat",
+        "Belly": "ORB_P2_Belly",
+        "Armor": "ORB_P2_Armor",
+        "Accent": "ORB_P2_Accent",
+        "Inner": "ORB_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_ORB_000_ScrapTortoise__Body",
+        "LOF_ORB_000_ScrapTortoise__ForeLeg_L",
+        "LOF_ORB_000_ScrapTortoise__HindLeg_L",
+        "LOF_ORB_000_ScrapTortoise__ForeLeg_R",
+        "LOF_ORB_000_ScrapTortoise__HindLeg_R",
+        "LOF_ORB_000_ScrapTortoise__Head",
+        "LOF_ORB_000_ScrapTortoise__Face",
+        "LOF_ORB_000_ScrapTortoise__Shell",
+        "LOF_ORB_000_ScrapTortoise__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_ORB_001_CableMarten_P0",
+      "species_index": 17,
+      "asset_id": "LOF_ORB_001_CableMarten",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_ORB_001_CableMarten__Body",
+        "LOF_ORB_001_CableMarten__ForeLeg_L",
+        "LOF_ORB_001_CableMarten__HindLeg_L",
+        "LOF_ORB_001_CableMarten__ForeLeg_R",
+        "LOF_ORB_001_CableMarten__HindLeg_R",
+        "LOF_ORB_001_CableMarten__Head",
+        "LOF_ORB_001_CableMarten__Face",
+        "LOF_ORB_001_CableMarten__Ears",
+        "LOF_ORB_001_CableMarten__Tail",
+        "LOF_ORB_001_CableMarten__CoilMarkings"
+      ]
+    },
+    {
+      "appearance_id": "LOF_ORB_001_CableMarten_P1",
+      "species_index": 17,
+      "asset_id": "LOF_ORB_001_CableMarten",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "ORB_P1_Coat",
+        "Belly": "ORB_P1_Belly",
+        "Armor": "ORB_P1_Armor",
+        "Accent": "ORB_P1_Accent",
+        "Inner": "ORB_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_ORB_001_CableMarten__Body",
+        "LOF_ORB_001_CableMarten__ForeLeg_L",
+        "LOF_ORB_001_CableMarten__HindLeg_L",
+        "LOF_ORB_001_CableMarten__ForeLeg_R",
+        "LOF_ORB_001_CableMarten__HindLeg_R",
+        "LOF_ORB_001_CableMarten__Head",
+        "LOF_ORB_001_CableMarten__Face",
+        "LOF_ORB_001_CableMarten__Ears",
+        "LOF_ORB_001_CableMarten__Tail",
+        "LOF_ORB_001_CableMarten__CoilMarkings"
+      ]
+    },
+    {
+      "appearance_id": "LOF_ORB_001_CableMarten_P2",
+      "species_index": 17,
+      "asset_id": "LOF_ORB_001_CableMarten",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "ORB_P2_Coat",
+        "Belly": "ORB_P2_Belly",
+        "Armor": "ORB_P2_Armor",
+        "Accent": "ORB_P2_Accent",
+        "Inner": "ORB_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_ORB_001_CableMarten__Body",
+        "LOF_ORB_001_CableMarten__ForeLeg_L",
+        "LOF_ORB_001_CableMarten__HindLeg_L",
+        "LOF_ORB_001_CableMarten__ForeLeg_R",
+        "LOF_ORB_001_CableMarten__HindLeg_R",
+        "LOF_ORB_001_CableMarten__Head",
+        "LOF_ORB_001_CableMarten__Face",
+        "LOF_ORB_001_CableMarten__Ears",
+        "LOF_ORB_001_CableMarten__Tail",
+        "LOF_ORB_001_CableMarten__CoilMarkings"
+      ]
+    },
+    {
+      "appearance_id": "LOF_ORB_002_RivetMagpie_P0",
+      "species_index": 18,
+      "asset_id": "LOF_ORB_002_RivetMagpie",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_ORB_002_RivetMagpie__Body",
+        "LOF_ORB_002_RivetMagpie__Head",
+        "LOF_ORB_002_RivetMagpie__Face",
+        "LOF_ORB_002_RivetMagpie__Leg_L",
+        "LOF_ORB_002_RivetMagpie__Wing_L",
+        "LOF_ORB_002_RivetMagpie__Leg_R",
+        "LOF_ORB_002_RivetMagpie__Wing_R",
+        "LOF_ORB_002_RivetMagpie__Tail",
+        "LOF_ORB_002_RivetMagpie__Crest"
+      ]
+    },
+    {
+      "appearance_id": "LOF_ORB_002_RivetMagpie_P1",
+      "species_index": 18,
+      "asset_id": "LOF_ORB_002_RivetMagpie",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "ORB_P1_Coat",
+        "Belly": "ORB_P1_Belly",
+        "Armor": "ORB_P1_Armor",
+        "Accent": "ORB_P1_Accent"
+      },
+      "source_meshes": [
+        "LOF_ORB_002_RivetMagpie__Body",
+        "LOF_ORB_002_RivetMagpie__Head",
+        "LOF_ORB_002_RivetMagpie__Face",
+        "LOF_ORB_002_RivetMagpie__Leg_L",
+        "LOF_ORB_002_RivetMagpie__Wing_L",
+        "LOF_ORB_002_RivetMagpie__Leg_R",
+        "LOF_ORB_002_RivetMagpie__Wing_R",
+        "LOF_ORB_002_RivetMagpie__Tail",
+        "LOF_ORB_002_RivetMagpie__Crest"
+      ]
+    },
+    {
+      "appearance_id": "LOF_ORB_002_RivetMagpie_P2",
+      "species_index": 18,
+      "asset_id": "LOF_ORB_002_RivetMagpie",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "ORB_P2_Coat",
+        "Belly": "ORB_P2_Belly",
+        "Armor": "ORB_P2_Armor",
+        "Accent": "ORB_P2_Accent"
+      },
+      "source_meshes": [
+        "LOF_ORB_002_RivetMagpie__Body",
+        "LOF_ORB_002_RivetMagpie__Head",
+        "LOF_ORB_002_RivetMagpie__Face",
+        "LOF_ORB_002_RivetMagpie__Leg_L",
+        "LOF_ORB_002_RivetMagpie__Wing_L",
+        "LOF_ORB_002_RivetMagpie__Leg_R",
+        "LOF_ORB_002_RivetMagpie__Wing_R",
+        "LOF_ORB_002_RivetMagpie__Tail",
+        "LOF_ORB_002_RivetMagpie__Crest"
+      ]
+    },
+    {
+      "appearance_id": "LOF_ORB_003_CellCrab_P0",
+      "species_index": 19,
+      "asset_id": "LOF_ORB_003_CellCrab",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_ORB_003_CellCrab__Body",
+        "LOF_ORB_003_CellCrab__Head",
+        "LOF_ORB_003_CellCrab__Face",
+        "LOF_ORB_003_CellCrab__Leg1_L",
+        "LOF_ORB_003_CellCrab__Leg2_L",
+        "LOF_ORB_003_CellCrab__Leg3_L",
+        "LOF_ORB_003_CellCrab__Leg4_L",
+        "LOF_ORB_003_CellCrab__Leg1_R",
+        "LOF_ORB_003_CellCrab__Leg2_R",
+        "LOF_ORB_003_CellCrab__Leg3_R",
+        "LOF_ORB_003_CellCrab__Leg4_R",
+        "LOF_ORB_003_CellCrab__Claw_L",
+        "LOF_ORB_003_CellCrab__Claw_R",
+        "LOF_ORB_003_CellCrab__MineralCells",
+        "LOF_ORB_003_CellCrab__Antennae"
+      ]
+    },
+    {
+      "appearance_id": "LOF_ORB_003_CellCrab_P1",
+      "species_index": 19,
+      "asset_id": "LOF_ORB_003_CellCrab",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "ORB_P1_Coat",
+        "Armor": "ORB_P1_Armor",
+        "Accent": "ORB_P1_Accent",
+        "Inner": "ORB_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_ORB_003_CellCrab__Body",
+        "LOF_ORB_003_CellCrab__Head",
+        "LOF_ORB_003_CellCrab__Face",
+        "LOF_ORB_003_CellCrab__Leg1_L",
+        "LOF_ORB_003_CellCrab__Leg2_L",
+        "LOF_ORB_003_CellCrab__Leg3_L",
+        "LOF_ORB_003_CellCrab__Leg4_L",
+        "LOF_ORB_003_CellCrab__Leg1_R",
+        "LOF_ORB_003_CellCrab__Leg2_R",
+        "LOF_ORB_003_CellCrab__Leg3_R",
+        "LOF_ORB_003_CellCrab__Leg4_R",
+        "LOF_ORB_003_CellCrab__Claw_L",
+        "LOF_ORB_003_CellCrab__Claw_R",
+        "LOF_ORB_003_CellCrab__MineralCells",
+        "LOF_ORB_003_CellCrab__Antennae"
+      ]
+    },
+    {
+      "appearance_id": "LOF_ORB_003_CellCrab_P2",
+      "species_index": 19,
+      "asset_id": "LOF_ORB_003_CellCrab",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "ORB_P2_Coat",
+        "Armor": "ORB_P2_Armor",
+        "Accent": "ORB_P2_Accent",
+        "Inner": "ORB_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_ORB_003_CellCrab__Body",
+        "LOF_ORB_003_CellCrab__Head",
+        "LOF_ORB_003_CellCrab__Face",
+        "LOF_ORB_003_CellCrab__Leg1_L",
+        "LOF_ORB_003_CellCrab__Leg2_L",
+        "LOF_ORB_003_CellCrab__Leg3_L",
+        "LOF_ORB_003_CellCrab__Leg4_L",
+        "LOF_ORB_003_CellCrab__Leg1_R",
+        "LOF_ORB_003_CellCrab__Leg2_R",
+        "LOF_ORB_003_CellCrab__Leg3_R",
+        "LOF_ORB_003_CellCrab__Leg4_R",
+        "LOF_ORB_003_CellCrab__Claw_L",
+        "LOF_ORB_003_CellCrab__Claw_R",
+        "LOF_ORB_003_CellCrab__MineralCells",
+        "LOF_ORB_003_CellCrab__Antennae"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NEX_000_LatticeRay_P0",
+      "species_index": 20,
+      "asset_id": "LOF_NEX_000_LatticeRay",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_NEX_000_LatticeRay__Body",
+        "LOF_NEX_000_LatticeRay__Face",
+        "LOF_NEX_000_LatticeRay__Wing_L",
+        "LOF_NEX_000_LatticeRay__Wing_R",
+        "LOF_NEX_000_LatticeRay__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NEX_000_LatticeRay_P1",
+      "species_index": 20,
+      "asset_id": "LOF_NEX_000_LatticeRay",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "NEX_P1_Coat",
+        "Belly": "NEX_P1_Belly",
+        "Armor": "NEX_P1_Armor",
+        "Accent": "NEX_P1_Accent",
+        "Membrane": "NEX_P1_Membrane",
+        "Inner": "NEX_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_NEX_000_LatticeRay__Body",
+        "LOF_NEX_000_LatticeRay__Face",
+        "LOF_NEX_000_LatticeRay__Wing_L",
+        "LOF_NEX_000_LatticeRay__Wing_R",
+        "LOF_NEX_000_LatticeRay__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NEX_000_LatticeRay_P2",
+      "species_index": 20,
+      "asset_id": "LOF_NEX_000_LatticeRay",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "NEX_P2_Coat",
+        "Belly": "NEX_P2_Belly",
+        "Armor": "NEX_P2_Armor",
+        "Accent": "NEX_P2_Accent",
+        "Membrane": "NEX_P2_Membrane",
+        "Inner": "NEX_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_NEX_000_LatticeRay__Body",
+        "LOF_NEX_000_LatticeRay__Face",
+        "LOF_NEX_000_LatticeRay__Wing_L",
+        "LOF_NEX_000_LatticeRay__Wing_R",
+        "LOF_NEX_000_LatticeRay__Tail"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NEX_001_PrismGecko_P0",
+      "species_index": 21,
+      "asset_id": "LOF_NEX_001_PrismGecko",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_NEX_001_PrismGecko__Body",
+        "LOF_NEX_001_PrismGecko__Head",
+        "LOF_NEX_001_PrismGecko__Face",
+        "LOF_NEX_001_PrismGecko__ForeLeg_L",
+        "LOF_NEX_001_PrismGecko__HindLeg_L",
+        "LOF_NEX_001_PrismGecko__ForeLeg_R",
+        "LOF_NEX_001_PrismGecko__HindLeg_R",
+        "LOF_NEX_001_PrismGecko__Tail",
+        "LOF_NEX_001_PrismGecko__PrismCrest"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NEX_001_PrismGecko_P1",
+      "species_index": 21,
+      "asset_id": "LOF_NEX_001_PrismGecko",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "NEX_P1_Coat",
+        "Belly": "NEX_P1_Belly",
+        "Accent": "NEX_P1_Accent",
+        "Inner": "NEX_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_NEX_001_PrismGecko__Body",
+        "LOF_NEX_001_PrismGecko__Head",
+        "LOF_NEX_001_PrismGecko__Face",
+        "LOF_NEX_001_PrismGecko__ForeLeg_L",
+        "LOF_NEX_001_PrismGecko__HindLeg_L",
+        "LOF_NEX_001_PrismGecko__ForeLeg_R",
+        "LOF_NEX_001_PrismGecko__HindLeg_R",
+        "LOF_NEX_001_PrismGecko__Tail",
+        "LOF_NEX_001_PrismGecko__PrismCrest"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NEX_001_PrismGecko_P2",
+      "species_index": 21,
+      "asset_id": "LOF_NEX_001_PrismGecko",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "NEX_P2_Coat",
+        "Belly": "NEX_P2_Belly",
+        "Accent": "NEX_P2_Accent",
+        "Inner": "NEX_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_NEX_001_PrismGecko__Body",
+        "LOF_NEX_001_PrismGecko__Head",
+        "LOF_NEX_001_PrismGecko__Face",
+        "LOF_NEX_001_PrismGecko__ForeLeg_L",
+        "LOF_NEX_001_PrismGecko__HindLeg_L",
+        "LOF_NEX_001_PrismGecko__ForeLeg_R",
+        "LOF_NEX_001_PrismGecko__HindLeg_R",
+        "LOF_NEX_001_PrismGecko__Tail",
+        "LOF_NEX_001_PrismGecko__PrismCrest"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NEX_002_RingbackWalker_P0",
+      "species_index": 22,
+      "asset_id": "LOF_NEX_002_RingbackWalker",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_NEX_002_RingbackWalker__Body",
+        "LOF_NEX_002_RingbackWalker__Head",
+        "LOF_NEX_002_RingbackWalker__Face",
+        "LOF_NEX_002_RingbackWalker__Leg1_L",
+        "LOF_NEX_002_RingbackWalker__Leg2_L",
+        "LOF_NEX_002_RingbackWalker__Leg3_L",
+        "LOF_NEX_002_RingbackWalker__Leg1_R",
+        "LOF_NEX_002_RingbackWalker__Leg2_R",
+        "LOF_NEX_002_RingbackWalker__Leg3_R",
+        "LOF_NEX_002_RingbackWalker__RingOrgan",
+        "LOF_NEX_002_RingbackWalker__Antennae"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NEX_002_RingbackWalker_P1",
+      "species_index": 22,
+      "asset_id": "LOF_NEX_002_RingbackWalker",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "NEX_P1_Coat",
+        "Armor": "NEX_P1_Armor",
+        "Accent": "NEX_P1_Accent",
+        "Inner": "NEX_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_NEX_002_RingbackWalker__Body",
+        "LOF_NEX_002_RingbackWalker__Head",
+        "LOF_NEX_002_RingbackWalker__Face",
+        "LOF_NEX_002_RingbackWalker__Leg1_L",
+        "LOF_NEX_002_RingbackWalker__Leg2_L",
+        "LOF_NEX_002_RingbackWalker__Leg3_L",
+        "LOF_NEX_002_RingbackWalker__Leg1_R",
+        "LOF_NEX_002_RingbackWalker__Leg2_R",
+        "LOF_NEX_002_RingbackWalker__Leg3_R",
+        "LOF_NEX_002_RingbackWalker__RingOrgan",
+        "LOF_NEX_002_RingbackWalker__Antennae"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NEX_002_RingbackWalker_P2",
+      "species_index": 22,
+      "asset_id": "LOF_NEX_002_RingbackWalker",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "NEX_P2_Coat",
+        "Armor": "NEX_P2_Armor",
+        "Accent": "NEX_P2_Accent",
+        "Inner": "NEX_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_NEX_002_RingbackWalker__Body",
+        "LOF_NEX_002_RingbackWalker__Head",
+        "LOF_NEX_002_RingbackWalker__Face",
+        "LOF_NEX_002_RingbackWalker__Leg1_L",
+        "LOF_NEX_002_RingbackWalker__Leg2_L",
+        "LOF_NEX_002_RingbackWalker__Leg3_L",
+        "LOF_NEX_002_RingbackWalker__Leg1_R",
+        "LOF_NEX_002_RingbackWalker__Leg2_R",
+        "LOF_NEX_002_RingbackWalker__Leg3_R",
+        "LOF_NEX_002_RingbackWalker__RingOrgan",
+        "LOF_NEX_002_RingbackWalker__Antennae"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NEX_003_LanternFloater_P0",
+      "species_index": 23,
+      "asset_id": "LOF_NEX_003_LanternFloater",
+      "palette_index": 0,
+      "label_ko": "기본색",
+      "material_overrides": {},
+      "source_meshes": [
+        "LOF_NEX_003_LanternFloater__Body",
+        "LOF_NEX_003_LanternFloater__Face",
+        "LOF_NEX_003_LanternFloater__Crown",
+        "LOF_NEX_003_LanternFloater__Tendril_01",
+        "LOF_NEX_003_LanternFloater__Tendril_02",
+        "LOF_NEX_003_LanternFloater__Tendril_03",
+        "LOF_NEX_003_LanternFloater__Tendril_04",
+        "LOF_NEX_003_LanternFloater__Tendril_05",
+        "LOF_NEX_003_LanternFloater__Tendril_06"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NEX_003_LanternFloater_P1",
+      "species_index": 23,
+      "asset_id": "LOF_NEX_003_LanternFloater",
+      "palette_index": 1,
+      "label_ko": "밝은색",
+      "material_overrides": {
+        "Coat": "NEX_P1_Coat",
+        "Belly": "NEX_P1_Belly",
+        "Armor": "NEX_P1_Armor",
+        "Accent": "NEX_P1_Accent",
+        "Inner": "NEX_P1_Inner"
+      },
+      "source_meshes": [
+        "LOF_NEX_003_LanternFloater__Body",
+        "LOF_NEX_003_LanternFloater__Face",
+        "LOF_NEX_003_LanternFloater__Crown",
+        "LOF_NEX_003_LanternFloater__Tendril_01",
+        "LOF_NEX_003_LanternFloater__Tendril_02",
+        "LOF_NEX_003_LanternFloater__Tendril_03",
+        "LOF_NEX_003_LanternFloater__Tendril_04",
+        "LOF_NEX_003_LanternFloater__Tendril_05",
+        "LOF_NEX_003_LanternFloater__Tendril_06"
+      ]
+    },
+    {
+      "appearance_id": "LOF_NEX_003_LanternFloater_P2",
+      "species_index": 23,
+      "asset_id": "LOF_NEX_003_LanternFloater",
+      "palette_index": 2,
+      "label_ko": "짙은색",
+      "material_overrides": {
+        "Coat": "NEX_P2_Coat",
+        "Belly": "NEX_P2_Belly",
+        "Armor": "NEX_P2_Armor",
+        "Accent": "NEX_P2_Accent",
+        "Inner": "NEX_P2_Inner"
+      },
+      "source_meshes": [
+        "LOF_NEX_003_LanternFloater__Body",
+        "LOF_NEX_003_LanternFloater__Face",
+        "LOF_NEX_003_LanternFloater__Crown",
+        "LOF_NEX_003_LanternFloater__Tendril_01",
+        "LOF_NEX_003_LanternFloater__Tendril_02",
+        "LOF_NEX_003_LanternFloater__Tendril_03",
+        "LOF_NEX_003_LanternFloater__Tendril_04",
+        "LOF_NEX_003_LanternFloater__Tendril_05",
+        "LOF_NEX_003_LanternFloater__Tendril_06"
+      ]
+    }
+  ],
+  "material_catalog": "Data/material_catalog.json",
+  "override_key_rule": "Coat means the source theme-prefixed semantic material e.g VER_Coat. Shared Eye/Nose/Highlight materials are not overridden."
+}

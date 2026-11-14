@@ -1,0 +1,15 @@
+# Blender Asset Catalog Definition File
+VERSION 1
+
+5d42e537-0e0a-522e-a433-ff4dc182f316:LostOrbit_Fauna/VER/Animals:VER_Animals
+bf795ebd-3734-5221-9e2e-e0acae9b2ea8:LostOrbit_Fauna/VER/Parts:VER_Parts
+caf3c9ee-8775-50c1-9a0c-cc264af5ff14:LostOrbit_Fauna/NIV/Animals:NIV_Animals
+1d8375c2-4fca-5f83-9c98-6a3d8761eaf7:LostOrbit_Fauna/NIV/Parts:NIV_Parts
+f219d47a-d09d-576a-aa6a-061c133c0014:LostOrbit_Fauna/SOL/Animals:SOL_Animals
+bd22d6af-beb1-5ff5-b758-04e695026936:LostOrbit_Fauna/SOL/Parts:SOL_Parts
+fd49ac21-fad9-58c0-a09b-376ad257a8d9:LostOrbit_Fauna/MYC/Animals:MYC_Animals
+988e576a-ca91-57d6-b724-3fca5f54f52e:LostOrbit_Fauna/MYC/Parts:MYC_Parts
+0b7e974b-c24c-501e-8bdc-ef61df49c425:LostOrbit_Fauna/ORB/Animals:ORB_Animals
+a4177403-4fcb-5198-a41b-9ce55024e32f:LostOrbit_Fauna/ORB/Parts:ORB_Parts
+45dac5c0-e242-55af-8045-ac948465de20:LostOrbit_Fauna/NEX/Animals:NEX_Animals
+19696d58-7f5d-5e32-9032-dd1fb4aad6e4:LostOrbit_Fauna/NEX/Parts:NEX_Parts

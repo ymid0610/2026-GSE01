@@ -1,0 +1,25 @@
+﻿species_index,theme,local_index,asset_id,label_ko,part_count,triangles,glb,obj
+0,VER,0,LOF_VER_000_MossAntler,이끼뿔 사슴,11,4276,Exports/VER/LOF_VER_000_MossAntler.glb,Exports/VER/LOF_VER_000_MossAntler.obj
+1,VER,1,LOF_VER_001_LeafHare,잎귀 토끼,10,3620,Exports/VER/LOF_VER_001_LeafHare.glb,Exports/VER/LOF_VER_001_LeafHare.obj
+2,VER,2,LOF_VER_002_RootBoar,뿌리멧돼지,11,3004,Exports/VER/LOF_VER_002_RootBoar.glb,Exports/VER/LOF_VER_002_RootBoar.obj
+3,VER,3,LOF_VER_003_CanopyGlider,수관 날다람쥐,7,3064,Exports/VER/LOF_VER_003_CanopyGlider.glb,Exports/VER/LOF_VER_003_CanopyGlider.obj
+4,NIV,0,LOF_NIV_000_FrostYak,눈털 들소,11,4820,Exports/NIV/LOF_NIV_000_FrostYak.glb,Exports/NIV/LOF_NIV_000_FrostYak.obj
+5,NIV,1,LOF_NIV_001_AuroraFox,오로라 여우,10,3412,Exports/NIV/LOF_NIV_001_AuroraFox.glb,Exports/NIV/LOF_NIV_001_AuroraFox.obj
+6,NIV,2,LOF_NIV_002_IcePenguin,얼음볏 펭귄,9,1748,Exports/NIV/LOF_NIV_002_IcePenguin.glb,Exports/NIV/LOF_NIV_002_IcePenguin.obj
+7,NIV,3,LOF_NIV_003_SnowSeal,눈방울 물범,8,2184,Exports/NIV/LOF_NIV_003_SnowSeal.glb,Exports/NIV/LOF_NIV_003_SnowSeal.obj
+8,SOL,0,LOF_SOL_000_DuneCamel,모래등 낙타,10,3212,Exports/SOL/LOF_SOL_000_DuneCamel.glb,Exports/SOL/LOF_SOL_000_DuneCamel.obj
+9,SOL,1,LOF_SOL_001_SailLizard,돛등 도마뱀,9,2272,Exports/SOL/LOF_SOL_001_SailLizard.glb,Exports/SOL/LOF_SOL_001_SailLizard.obj
+10,SOL,2,LOF_SOL_002_SandRoller,사막갑옷 아르마딜로,9,2968,Exports/SOL/LOF_SOL_002_SandRoller.glb,Exports/SOL/LOF_SOL_002_SandRoller.obj
+11,SOL,3,LOF_SOL_003_StiltRunner,모래깃 달음새,10,2956,Exports/SOL/LOF_SOL_003_StiltRunner.glb,Exports/SOL/LOF_SOL_003_StiltRunner.obj
+12,MYC,0,LOF_MYC_000_LanternSnail,등불껍질 달팽이,5,2372,Exports/MYC/LOF_MYC_000_LanternSnail.glb,Exports/MYC/LOF_MYC_000_LanternSnail.obj
+13,MYC,1,LOF_MYC_001_SporeBeetle,포자등 딱정벌레,13,2856,Exports/MYC/LOF_MYC_001_SporeBeetle.glb,Exports/MYC/LOF_MYC_001_SporeBeetle.obj
+14,MYC,2,LOF_MYC_002_FrillNewt,균사아가미 영원,9,3536,Exports/MYC/LOF_MYC_002_FrillNewt.glb,Exports/MYC/LOF_MYC_002_FrillNewt.obj
+15,MYC,3,LOF_MYC_003_CapHopper,버섯모자 깡충이,10,3708,Exports/MYC/LOF_MYC_003_CapHopper.glb,Exports/MYC/LOF_MYC_003_CapHopper.obj
+16,ORB,0,LOF_ORB_000_ScrapTortoise,고철등 거북,9,2888,Exports/ORB/LOF_ORB_000_ScrapTortoise.glb,Exports/ORB/LOF_ORB_000_ScrapTortoise.obj
+17,ORB,1,LOF_ORB_001_CableMarten,전선꼬리 담비,10,3296,Exports/ORB/LOF_ORB_001_CableMarten.glb,Exports/ORB/LOF_ORB_001_CableMarten.obj
+18,ORB,2,LOF_ORB_002_RivetMagpie,리벳깃 까치,9,3200,Exports/ORB/LOF_ORB_002_RivetMagpie.glb,Exports/ORB/LOF_ORB_002_RivetMagpie.obj
+19,ORB,3,LOF_ORB_003_CellCrab,전지등 집게,15,3200,Exports/ORB/LOF_ORB_003_CellCrab.glb,Exports/ORB/LOF_ORB_003_CellCrab.obj
+20,NEX,0,LOF_NEX_000_LatticeRay,격자날개 가오리,5,1512,Exports/NEX/LOF_NEX_000_LatticeRay.glb,Exports/NEX/LOF_NEX_000_LatticeRay.obj
+21,NEX,1,LOF_NEX_001_PrismGecko,프리즘 발도마뱀,9,3128,Exports/NEX/LOF_NEX_001_PrismGecko.glb,Exports/NEX/LOF_NEX_001_PrismGecko.obj
+22,NEX,2,LOF_NEX_002_RingbackWalker,고리등 보행체,11,3184,Exports/NEX/LOF_NEX_002_RingbackWalker.glb,Exports/NEX/LOF_NEX_002_RingbackWalker.obj
+23,NEX,3,LOF_NEX_003_LanternFloater,등불 부유체,9,2764,Exports/NEX/LOF_NEX_003_LanternFloater.glb,Exports/NEX/LOF_NEX_003_LanternFloater.obj

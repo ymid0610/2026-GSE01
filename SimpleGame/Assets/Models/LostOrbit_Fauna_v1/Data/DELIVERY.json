@@ -1,0 +1,15 @@
+{
+  "source_blend": "LostOrbit_Fauna_V1_Master.blend",
+  "application": "Blender 5.2.2 LTS",
+  "species_count": 24,
+  "planet_theme_count": 6,
+  "part_mesh_count": 229,
+  "appearance_presets": 72,
+  "unique_triangles": 73180,
+  "modeling_only": true,
+  "rigging": false,
+  "animation": false,
+  "runtime_integration": false,
+  "game_build_or_run": false,
+  "documentation": "README_KO.md"
+}

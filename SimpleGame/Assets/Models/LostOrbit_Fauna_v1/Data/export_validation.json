@@ -1,0 +1,26 @@
+{
+  "method": "Independent GLB/OBJ structural read, not an official Khronos validator run",
+  "animal_glb_files": 24,
+  "animal_obj_mtl_pairs": 24,
+  "part_glb_files": 229,
+  "unique_triangles": 73180,
+  "triangles_per_animal": {
+    "min": 1512,
+    "max": 4820
+  },
+  "checks": {
+    "glb_headers_buffers": true,
+    "canonical_mesh_names": true,
+    "complete_named_part_hierarchy": true,
+    "part_files_match_assemblies": true,
+    "finite_geometry": true,
+    "unit_normals": true,
+    "nondegenerate_triangles": true,
+    "native_to_export_axes": true,
+    "obj_names_and_faces": true,
+    "obj_bounds": true,
+    "appearance_references": true,
+    "csv_24_records": true
+  },
+  "game_build_or_run": false
+}
