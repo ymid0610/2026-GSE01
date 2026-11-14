@@ -30,6 +30,13 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="$(TestName).cpp" />
+    <ClCompile Include="..\SimpleGame\ObjectInspector.cpp" Condition="'$(TestName)'=='GameSessionTests'" />
+    <ClCompile Include="..\SimpleGame\Character.cpp" Condition="'$(TestName)'=='GameSessionTests'" />
+    <ClCompile Include="..\SimpleGame\Inventory.cpp" Condition="'$(TestName)'=='GameSessionTests'" />
+    <ClCompile Include="..\SimpleGame\PartyController.cpp" Condition="'$(TestName)'=='GameSessionTests'" />
+    <ClCompile Include="..\SimpleGame\GameSession.cpp" Condition="'$(TestName)'=='GameSessionTests'" />
+    <ClCompile Include="..\SimpleGame\ChunkWorld.cpp" Condition="'$(TestName)'=='GameSessionTests'" />
+
     <ClCompile Include="..\SimpleGame\ChunkWorld.cpp" Condition="'$(TestName)'=='ChunkWorldTests'" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

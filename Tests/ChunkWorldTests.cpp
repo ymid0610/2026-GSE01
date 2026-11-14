@@ -1,4 +1,7 @@
 ﻿#include "../SimpleGame/ChunkWorld.h"
+#include "../SimpleGame/FaunaCatalog.h"
+#include <set>
+#include <array>
 #include <iostream>
 #include <stdexcept>
 
@@ -12,7 +15,7 @@ void Check(bool condition, const char* message)
 
 bool Same(const WorldChunk& a, const WorldChunk& b)
 {
-    if (a.x != b.x || a.y != b.y || a.props.size() != b.props.size())
+    if (a.x != b.x || a.y != b.y || a.props.size() != b.props.size() || a.theme != b.theme || a.prefabs.size() != b.prefabs.size())
     {
         return false;
     }
@@ -26,11 +29,50 @@ bool Same(const WorldChunk& a, const WorldChunk& b)
             return false;
         }
     }
+    for (std::size_t i=0;i<a.prefabs.size();++i)
+    {
+        const auto& p=a.prefabs[i]; const auto& q=b.prefabs[i];
+        if (p.index!=q.index || p.position.x!=q.position.x || p.position.y!=q.position.y || p.angle!=q.angle) { return false; }
+    }
     return true;
 }
 
 int main()
 {
+    std::set<int> faunaIds;
+    for (int species=0;species<24;++species)
+    {
+        for (int palette=0;palette<3;++palette)
+        {
+            const int id=FaunaCatalog::Prefab(species,palette);
+            Check(FaunaCatalog::Species(id)==species,"fauna species/palette round trip");
+            faunaIds.insert(id);
+        }
+    }
+    Check(faunaIds.size()==72 && FaunaCatalog::Prefab(-1,0)==-1 &&
+          FaunaCatalog::Prefab(24,0)==-1 && FaunaCatalog::Species(41)==-1 &&
+          FaunaCatalog::Species(BlenderAssets::PrefabCount)==-1,"stable disjoint fauna IDs");
+    std::set<int> spawnedSpecies;
+    ProceduralChunkGenerator faunaGenerator(2026);
+    for (int x=-12;x<=12;++x) for (int y=-12;y<=12;++y)
+    {
+        const auto chunk=faunaGenerator.Generate(x,y);
+        for (const auto& prefab : chunk.prefabs)
+        {
+            const int species=FaunaCatalog::Species(prefab.index);
+            if (species<0) { continue; }
+            Check(species/4==chunk.theme,"animals only spawn in their authored theme");
+            spawnedSpecies.insert(species);
+        }
+    }
+    Check(spawnedSpecies.size()==24,"all authored animal species appear in the infinite world");
+    ProceduralChunkGenerator regions(42);
+    Check(regions.Generate(-1,-1).theme == 0 && regions.Generate(0,0).theme == 0,
+          "starting neighborhood keeps one coherent region theme");
+    for (int i=0;i<6;++i)
+    { Check(regions.Generate(i*4,0).theme == i,"all six themes exist in infinite world"); }
+    Check(!regions.Generate(0,0).prefabs.empty(),"starting chunk contains authored prefab placement");
+
     ProceduralChunkGenerator generator(42), other(43);
     const auto reference = generator.Generate(-1, -1);
     generator.Generate(900, -300);

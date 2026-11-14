@@ -3,7 +3,7 @@ param(
     [ValidateSet('x64','x86')][string]$Platform = 'x64',
     [string]$Project = 'SimpleGame.sln',
     [string]$OutputDirectory,
-    [ValidateSet('GlfwInputTests','ChunkWorldTests')][string]$TestName
+    [ValidateSet('GlfwInputTests','ChunkWorldTests','IsometricCameraTests','GameSessionTests')][string]$TestName
 )
 $ErrorActionPreference='Stop'
 $workspace=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
