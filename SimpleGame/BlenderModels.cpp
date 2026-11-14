@@ -1,6 +1,7 @@
 ﻿#include "stdafx.h"
 #include "BlenderModels.h"
 #include "RenderProfiler.h"
+#include "ModelTransform.h"
 #include <fstream>
 #include <iostream>
 #include <cstddef>
@@ -20,7 +21,7 @@ layout(location=2) in vec3 color;
 layout(location=3) in vec3 location;
 layout(location=4) in vec3 size;
 layout(location=5) in vec3 tint;
-layout(location=6) in float angle;
+layout(location=6) in vec4 orientation;
 layout(location=7) in vec3 skinColor;
 layout(location=8) in vec3 hairColor;
 layout(location=9) in vec3 primaryColor;
@@ -29,25 +30,34 @@ layout(location=11) in vec3 accentColor;
 layout(location=12) in float material;
 layout(location=13) in float opacity;
 layout(location=14) in float glow;
+layout(location=15) in vec3 sixthColor;
+uniform vec2 screenOrigin;
+uniform vec2 canvasSize;
+uniform vec3 projectionScale;
 out vec3 vNormal;
 out vec3 vColor;
 out float vOpacity;
 out float vGlow;
 void main()
 {
-    float c=cos(angle),s=sin(angle);
-    mat3 rotation=mat3(c,0,s, 0,1,0, -s,0,c);
-    vec3 world=rotation*(position*size)+location;
+    vec4 q=orientation;
+    vec3 scaled=position*size;
+    vec3 rotated=scaled+2.*cross(q.xyz,cross(q.xyz,scaled)+q.w*scaled);
+    vec3 world=rotated+location;
     vec3 rel=world; // 위치는 CPU에서 이미 카메라 상대 좌표로 변환했다.
-    vec2 screen=vec2(530+(rel.x-rel.z)*32,390+(rel.x+rel.z)*18.475-rel.y*36.95);
-    gl_Position=vec4(screen.x/640-1,1-screen.y/400,-(rel.x+rel.z+rel.y)/128,1);
-    vNormal=normalize(rotation*(normal/size));
+    vec2 screen=screenOrigin+vec2((rel.x-rel.z)*projectionScale.x,
+                                 (rel.x+rel.z)*projectionScale.y-rel.y*projectionScale.z);
+    gl_Position=vec4(screen.x/(canvasSize.x*.5)-1,1-screen.y/(canvasSize.y*.5),
+                     -(rel.x+rel.z+rel.y)/128,1);
+    vec3 n=normal/size;
+    vNormal=normalize(n+2.*cross(q.xyz,cross(q.xyz,n)+q.w*n));
     vec3 base=color;
     if(material>.5 && material<1.5) base=skinColor;
     else if(material<2.5 && material>1.5) base=hairColor;
     else if(material<3.5 && material>2.5) base=primaryColor;
     else if(material<4.5 && material>3.5) base=secondaryColor;
     else if(material<5.5 && material>4.5) base=accentColor;
+    else if(material<6.5 && material>5.5) base=sixthColor;
     vColor=base*tint;
     vOpacity=opacity;
     vGlow=glow;
@@ -119,62 +129,73 @@ bool BlenderModels::Initialize()
 {
     attempted = true;
     std::vector<Vertex> geometry;
-    static_assert(sizeof(Vertex) == 48, "Blender vertex format");
-    static_assert(sizeof(Instance) == 100, "Blender instance format");
-    static_assert(sizeof(Mesh) == 8, "Blender mesh range format");
-    static_assert(sizeof(Appearance) == 96, "Blender appearance format");
+    static_assert(sizeof(Vertex) == 48 && sizeof(Instance) == 124, "GPU layout");
+    static_assert(sizeof(Appearance) == 136 && sizeof(Metadata) == 100, "asset layout");
+    static_assert(sizeof(Prefab) == 32 && sizeof(Component) == 120, "prefab layout");
     std::ifstream file((Directory() + L"Assets/Models/BlenderRuntime/models.bin").c_str(),
                        std::ios::binary);
     char magic[4] = {};
-    std::uint32_t header[4] = {};
-    file.read(magic, sizeof(magic));
-    file.read(reinterpret_cast<char*>(header), sizeof(header));
-    if (!file || std::memcmp(magic, "LOBM", 4) != 0 || header[0] != 2 || header[1] != Count ||
-        header[2] == 0 || header[2] > 1000000 || header[3] != appearances.size())
+    std::array<unsigned int, 6> header = {};
+    file.read(magic, 4);
+    file.read(reinterpret_cast<char*>(header.data()), sizeof(header));
+    if (!file || std::memcmp(magic, "LOV4", 4) != 0 || header[0] != 4 || header[1] != Count ||
+        header[2] == 0 || header[2] > 2000000 || header[3] != appearances.size() ||
+        header[4] != prefabs.size() || header[5] > 10000)
     {
-        std::cerr << "[Models] Missing/invalid BlenderRuntime/models.bin. "
-                     "Prepare with node Tools/PrepareBlenderModels.mjs, then rebuild.\n";
+        std::cerr << "[Models] Invalid v4 data. Run node Tools/PrepareBlenderModels.mjs\n";
         return false;
     }
-    // 파일을 그대로 구조체에 읽으므로 헤더와 각 배열 범위를 검증한 후 GPU에 업로드한다.
     geometry.resize(header[2]);
+    components.resize(header[5]);
     file.read(reinterpret_cast<char*>(ranges.data()), sizeof(ranges));
     file.read(reinterpret_cast<char*>(geometry.data()), geometry.size() * sizeof(Vertex));
     file.read(reinterpret_cast<char*>(appearances.data()), sizeof(appearances));
-    // 바이너리 v2의 모델 이름도 끝까지 읽어 형식과 UTF-8 데이터가 올바른지 검사한다.
-    for (int i = 0; i < Count; ++i)
+    file.read(reinterpret_cast<char*>(metadata.data()), sizeof(metadata));
+    file.read(reinterpret_cast<char*>(prefabs.data()), sizeof(prefabs));
+    file.read(reinterpret_cast<char*>(components.data()), components.size() * sizeof(Component));
+    const auto text = [&file](std::wstring& result)
     {
-        std::uint8_t bytes = 0;
-        std::array<char, 128> utf8;
-        std::array<wchar_t, 128> wide;
-        file.read(reinterpret_cast<char*>(&bytes), sizeof(bytes));
-        if (!file || bytes == 0 || bytes > utf8.size() || !file.read(utf8.data(), bytes))
+        unsigned short bytes = 0;
+        file.read(reinterpret_cast<char*>(&bytes), 2);
+        if (!file || bytes == 0 || bytes > 512)
         {
-            std::cerr << "[Models] Missing model label data\n";
             return false;
         }
-        const int length = MultiByteToWideChar(CP_UTF8,
-                                               MB_ERR_INVALID_CHARS,
-                                               utf8.data(),
-                                               bytes,
-                                               wide.data(),
-                                               static_cast<int>(wide.size()));
-        if (length == 0)
+        std::string utf8(bytes, '\0');
+        file.read(&utf8[0], bytes);
+        wchar_t wide[512] = {};
+        const int count =
+            MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, utf8.data(), bytes, wide, 512);
+        if (!file || count == 0)
         {
-            std::cerr << "[Models] Invalid model label data\n";
+            return false;
+        }
+        result.assign(wide, count);
+        return true;
+    };
+    for (int i = 0; i < Count; ++i)
+    {
+        if (!text(labels[i]) || !text(names[i]))
+        {
+            return false;
+        }
+    }
+    for (std::size_t i = 0; i < prefabs.size(); ++i)
+    {
+        if (!text(prefabLabels[i]) || !text(prefabNames[i]))
+        {
             return false;
         }
     }
     if (!file || file.peek() != std::char_traits<char>::eof())
     {
-        std::cerr << "[Models] Truncated or incompatible Blender model data\n";
         return false;
     }
     std::size_t end = 0;
     for (const auto& range : ranges)
     {
-        if (range.first < 0 || static_cast<std::size_t>(range.first) != end || range.count <= 0 ||
-            range.count % 3 != 0 || static_cast<std::size_t>(range.count) > geometry.size() - end)
+        if (range.first < 0 || std::size_t(range.first) != end || range.count <= 0 ||
+            range.count % 3 != 0 || std::size_t(range.count) > geometry.size() - end)
         {
             return false;
         }
@@ -198,32 +219,115 @@ bool BlenderModels::Initialize()
                                 vertex.material,
                                 vertex.opacity,
                                 vertex.glow};
-        if (!std::all_of(std::begin(values),
-                         std::end(values),
-                         [](float v)
-                         {
-                             return std::isfinite(v);
-                         }) ||
-            vertex.material < 0 || vertex.material > 5 || vertex.opacity < 0 || vertex.opacity > 1)
+        for (float value : values)
         {
-            return false;
-        }
-    }
-    for (const auto& appearance : appearances)
-    {
-        for (const int part : appearance.parts)
-        {
-            if (part != -1 && (part < PartBegin || part >= PartEnd))
+            if (!std::isfinite(value))
             {
                 return false;
             }
         }
-        for (const float value : appearance.palette)
+        if (vertex.material < 0 || vertex.material > 6 || vertex.opacity < 0 || vertex.opacity > 1)
+        {
+            return false;
+        }
+    }
+    for (std::size_t i = 0; i < appearances.size(); ++i)
+    {
+        const auto& a = appearances[i];
+        for (int part : a.parts)
+        {
+            if (part < -1 || part >= PartEnd)
+            {
+                return false;
+            }
+        }
+        for (float value : a.palette)
         {
             if (!std::isfinite(value) || value < 0 || value > 1)
             {
                 return false;
             }
+        }
+        if (!std::isfinite(a.width) || a.width <= 0 || a.mainHand < -1 || a.mainHand >= 28 ||
+            a.offHand < -1 || a.offHand >= 28 || a.race < 0 || a.race >= 8)
+        {
+            return false;
+        }
+        const wchar_t* species[] = {L"일반 인류",
+                                    L"공학 개조인",
+                                    L"전투 개조인",
+                                    L"지하 적응인",
+                                    L"오염 적응인",
+                                    L"한랭 적응인",
+                                    L"재생 개조인",
+                                    L"합성인"};
+        appearanceLabels[i] = L"NPC " + std::to_wstring(i) + L" / " + species[a.race];
+        const auto profileId = std::to_wstring(i);
+        appearanceNames[i] = L"LO2_NPC_" + std::wstring(4 - profileId.size(), L'0') + profileId;
+    }
+    for (const auto& m : metadata)
+    {
+        for (float v : m.bounds)
+        {
+            if (!std::isfinite(v))
+            {
+                return false;
+            }
+        }
+        for (float v : m.palette)
+        {
+            if (!std::isfinite(v) || v < 0 || v > 1)
+            {
+                return false;
+            }
+        }
+    }
+    for (const auto& p : prefabs)
+    {
+        if (p.first > components.size() || p.count > components.size() - p.first)
+        {
+            return false;
+        }
+    }
+    for (const auto& c : components)
+    {
+        if (c.model < 0 || c.model >= Count)
+        {
+            return false;
+        }
+        float length = 0;
+        for (float v : c.position)
+        {
+            if (!std::isfinite(v))
+            {
+                return false;
+            }
+        }
+        for (float v : c.scale)
+        {
+            if (!std::isfinite(v) || v <= 0)
+            {
+                return false;
+            }
+        }
+        for (float v : c.rotation)
+        {
+            if (!std::isfinite(v))
+            {
+                return false;
+            }
+            length += v * v;
+        }
+        for (float v : c.palette)
+        {
+            if (!std::isfinite(v) || v < 0 || v > 1)
+            {
+                return false;
+            }
+        }
+        if (std::abs(length - 1) > .01f)
+        {
+            return false;
         }
     }
     GLuint vs = Shader(GL_VERTEX_SHADER, VertexSource),
@@ -290,34 +394,36 @@ bool BlenderModels::Initialize()
         glEnableVertexAttribArray(i + 3);
         glVertexAttribPointer(
             i + 3,
-            i == 3 ? 1 : 3,
+            i == 3 ? 4 : 3,
             GL_FLOAT,
             GL_FALSE,
             sizeof(Instance),
             reinterpret_cast<void*>(static_cast<std::size_t>(i) * 3 * sizeof(float)));
         glVertexAttribDivisor(i + 3, 1);
     }
-    for (int i = 0; i < 5; ++i)
+    for (int i = 0; i < 6; ++i)
     {
-        glEnableVertexAttribArray(7 + i);
+        // 12~14번은 정점 재질·투명도·발광 속성이다. 여섯 번째 색은 비어 있는 15번에 연결한다.
+        const GLuint attribute = i == 5 ? 15 : 7 + i;
+        glEnableVertexAttribArray(attribute);
         glVertexAttribPointer(
-            7 + i,
+            attribute,
             3,
             GL_FLOAT,
             GL_FALSE,
             sizeof(Instance),
             reinterpret_cast<void*>(offsetof(Instance, palette) + i * 3 * sizeof(float)));
-        glVertexAttribDivisor(7 + i, 1);
+        glVertexAttribDivisor(attribute, 1);
     }
     glGenRenderbuffers(1, &depth);
     RenderProfiler::Upload(geometry.size() * sizeof(Vertex), true);
-    std::cout << "[Models] Loaded Blender exports: " << Count
-              << " authored meshes; 210 resident appearances, " << geometry.size() / 3
+    std::cout << "[Models] Loaded Blender exports: " << Count << " shared meshes; 128 appearances; "
+              << prefabs.size() << " prefabs; 24 fauna species, " << geometry.size() / 3
               << " triangles\n";
     return true;
 }
 
-void BlenderModels::Begin(WorldPosition focus, bool dark)
+void BlenderModels::Begin(const IsometricCamera& focus, bool dark)
 {
     camera = focus;
     night = dark;
@@ -331,6 +437,30 @@ void BlenderModels::Begin(WorldPosition focus, bool dark)
     }
 }
 
+void BlenderModels::Submit(Model model,
+                           const std::array<float, 3>& p,
+                           const std::array<float, 3>& scale,
+                           const std::array<float, 4>& rotation,
+                           const std::array<float, 18>& palette,
+                           Color tint)
+{
+    if (model < 0 || model >= Count)
+    {
+        return;
+    }
+    instances[model].push_back({p[0],
+                                p[1],
+                                p[2],
+                                scale[0],
+                                scale[1],
+                                scale[2],
+                                tint.r,
+                                tint.g,
+                                tint.b,
+                                rotation,
+                                palette});
+}
+
 void BlenderModels::Add(Model model,
                         WorldPosition p,
                         float height,
@@ -340,48 +470,249 @@ void BlenderModels::Add(Model model,
                         Color tint,
                         float angle)
 {
-    // 큰 월드 좌표에서 float 정밀도가 떨어지지 않도록 double 상태에서 카메라 위치를 뺀다.
-    instances[model].push_back({static_cast<float>(p.x - camera.x),
-                                height,
-                                static_cast<float>(p.y - camera.y),
-                                sx,
-                                sy,
-                                sz,
-                                .5f + .5f * tint.r,
-                                .5f + .5f * tint.g,
-                                .5f + .5f * tint.b,
-                                angle,
-                                {}});
+    if (!Ready() || model < 0 || model >= Count)
+    {
+        return;
+    }
+    Submit(model,
+           {static_cast<float>(p.x - camera.Position().x),
+            height,
+            static_cast<float>(p.y - camera.Position().y)},
+           {sx, sy, sz},
+           ModelTransform::Yaw(angle),
+           metadata[model].palette,
+           tint);
 }
 
-void BlenderModels::AddResident(int agentId, WorldPosition p, float height, float angle)
+void BlenderModels::AddGround(Region region, WorldPosition corner, float span)
 {
     if (!Ready())
     {
         return;
     }
-    // 외형 ID는 Blender 카탈로그의 항목이다. NPC 직업이나 게임 규칙과는 연결하지 않는다.
-    const auto& appearance = appearances[agentId >= 0 && agentId < 211 ? agentId : 0];
-    for (std::size_t slot = 0; slot < appearance.parts.size(); ++slot)
+    const int model = Environment(region, Scenery::GroundTile);
+    const auto& bounds = metadata[model].bounds;
+    // 원본의 베벨이 2m 경계 밖으로 조금 돌출된다. 실제 경계를 맞춰 청크 간 겹침을 없앤다.
+    const float sx = span / (bounds[3] - bounds[0]), sz = span / (bounds[5] - bounds[2]);
+    Add(model, {corner.x - bounds[0] * sx, corner.y - bounds[2] * sz}, -bounds[4], sx, 1, sz);
+}
+
+void BlenderModels::AddResident(
+    int profile, WorldPosition p, float height, float angle, bool downed, int equipment)
+{
+    if (!Ready())
     {
-        const int part = appearance.parts[slot];
-        // 현재 캐릭터 에셋은 헬멧을 사용하므로 머리카락 파츠를 숨긴다.
-        if (slot == 1 || part < 0)
+        return;
+    }
+    profile = std::max(0, std::min(profile, int(appearances.size()) - 1));
+    const auto& a = appearances[profile];
+    const auto rotation = downed ? ModelTransform::Multiply(ModelTransform::Yaw(angle),
+                                                            {-.70710678f, 0, 0, .70710678f})
+                                 : ModelTransform::Yaw(angle);
+    const std::array<float, 3> base{static_cast<float>(p.x - camera.Position().x),
+                                    height + (downed ? .29f : 0),
+                                    static_cast<float>(p.y - camera.Position().y)};
+    const bool sealed =
+        a.parts[9] >= BlenderAssets::CHR_HEADGEAR && a.parts[9] < BlenderAssets::CHR_HEADGEAR + 4;
+    for (std::size_t slot = 0; slot < a.parts.size(); ++slot)
+    {
+        const int part = a.parts[slot];
+        if (part < 0 || (sealed && (slot == 3 || slot == 4)))
         {
             continue;
         }
-        auto& list = instances[part];
-        list.push_back({static_cast<float>(p.x - camera.x),
-                        height,
-                        static_cast<float>(p.y - camera.y),
-                        1,
-                        1,
-                        1,
-                        1,
-                        1,
-                        1,
-                        angle,
-                        appearance.palette});
+        Submit(part, base, {a.width, 1, 1}, rotation, a.palette);
+    }
+    if (downed)
+    {
+        return;
+    }
+    const int main = equipment == -2 ? a.mainHand : equipment;
+    for (int hand = 0; hand < 2; ++hand)
+    {
+        const int item = hand == 0 ? main : a.offHand;
+        if (item < 0 || item >= 28)
+        {
+            continue;
+        }
+        const auto offset = ModelTransform::Rotate(
+            rotation, {(hand == 0 ? .476f : -.476f) * a.width, .695f, .018f});
+        const auto location = ModelTransform::Add(base, offset);
+        Submit(BlenderAssets::EQUIPMENT + item,
+               location,
+               {a.width, 1, 1},
+               rotation,
+               metadata[BlenderAssets::EQUIPMENT + item].palette);
+    }
+}
+
+void BlenderModels::AddPrefab(
+    int index, WorldPosition p, float height, float scale, float angle, bool cutaway, bool fallen)
+{
+    if (!Ready() || index < 0 || index >= int(prefabs.size()))
+    {
+        return;
+    }
+    auto root = ModelTransform::Yaw(angle);
+    if (fallen)
+    {
+        root = ModelTransform::Multiply(root, {.70710678f, 0, 0, .70710678f});
+    }
+    const auto& prefab = prefabs[index];
+    if (fallen)
+    {
+        float lowest = 0;
+        for (int mask = 0; mask < 8; ++mask)
+        {
+            const auto v = ModelTransform::Rotate(root,
+                                                  {prefab.bounds[mask & 1 ? 3 : 0],
+                                                   prefab.bounds[mask & 2 ? 4 : 1],
+                                                   prefab.bounds[mask & 4 ? 5 : 2]});
+            lowest = std::min(lowest, v[1]);
+        }
+        height -= lowest * scale;
+    }
+    const std::array<float, 3> base{static_cast<float>(p.x - camera.Position().x),
+                                    height,
+                                    static_cast<float>(p.y - camera.Position().y)};
+    for (unsigned int i = 0; i < prefab.count; ++i)
+    {
+        const auto& c = components[prefab.first + i];
+        if (cutaway && (c.flags & 1))
+        {
+            continue;
+        }
+        auto offset = c.position;
+        for (auto& v : offset)
+        {
+            v *= scale;
+        }
+        const auto location = ModelTransform::Add(base, ModelTransform::Rotate(root, offset));
+        auto size = c.scale;
+        for (auto& v : size)
+        {
+            v *= scale;
+        }
+        Submit(c.model, location, size, ModelTransform::Multiply(root, c.rotation), c.palette);
+    }
+}
+
+int BlenderModels::Race(int profile) const
+{
+    return appearances[std::max(0, std::min(profile, 127))].race;
+}
+
+const std::wstring& BlenderModels::Label(CatalogKind kind, int index) const
+{
+    static const std::wstring empty;
+    if (index < 0)
+    {
+        return empty;
+    }
+    if (kind == CatalogKind::Mesh && index < Count)
+    {
+        return labels[index];
+    }
+    if (kind == CatalogKind::Prefab && index < static_cast<int>(prefabs.size()))
+    {
+        return prefabLabels[index];
+    }
+    if (kind == CatalogKind::Appearance && index < 128)
+    {
+        return appearanceLabels[index];
+    }
+    return empty;
+}
+
+const std::wstring& BlenderModels::AssetName(CatalogKind kind, int index) const
+{
+    static const std::wstring empty;
+    if (index < 0)
+    {
+        return empty;
+    }
+    if (kind == CatalogKind::Mesh && index < Count)
+    {
+        return names[index];
+    }
+    if (kind == CatalogKind::Prefab && index < static_cast<int>(prefabs.size()))
+    {
+        return prefabNames[index];
+    }
+    if (kind == CatalogKind::Appearance && index < 128)
+    {
+        return appearanceNames[index];
+    }
+    return empty;
+}
+
+void BlenderModels::AddPreview(
+    CatalogKind kind, int index, Point anchor, float width, float height, float angle, bool cutaway)
+{
+    if (!Ready())
+    {
+        return;
+    }
+    std::array<float, 6> bounds = kind == CatalogKind::Mesh ? metadata[index].bounds
+                                  : kind == CatalogKind::Prefab
+                                      ? prefabs[index].bounds
+                                      : std::array<float, 6>{-.7f, 0, -.5f, .7f, 2, .5f};
+    float left = 1e9f, right = -1e9f, top = 1e9f, bottom = -1e9f;
+    for (int mask = 0; mask < 8; ++mask)
+    {
+        const auto v = ModelTransform::Rotate(
+            ModelTransform::Yaw(angle),
+            {bounds[mask & 1 ? 3 : 0], bounds[mask & 2 ? 4 : 1], bounds[mask & 4 ? 5 : 2]});
+        const float x = (v[0] - v[2]) * 32, y = (v[0] + v[2]) * 18.475f - v[1] * 36.95f;
+        left = std::min(left, x);
+        right = std::max(right, x);
+        top = std::min(top, y);
+        bottom = std::max(bottom, y);
+    }
+    const float scale =
+        std::min(width / std::max(1.f, right - left), height / std::max(1.f, bottom - top)) * .9f;
+    const auto origin = camera.ScreenOrigin();
+    const double dx = (anchor.x - origin.x) / 32, sum = (anchor.y - origin.y) / 18.475;
+    const auto center =
+        ModelTransform::Rotate(ModelTransform::Yaw(angle),
+                               {(bounds[0] + bounds[3]) * .5f, 0, (bounds[2] + bounds[5]) * .5f});
+    const WorldPosition position{camera.Position().x + (sum + dx) * .5 - center[0] * scale,
+                                 camera.Position().y + (sum - dx) * .5 - center[2] * scale};
+    const float base = -(bounds[1] + bounds[4]) * .5f * scale;
+    if (kind == CatalogKind::Mesh)
+    {
+        Add(index, position, base, scale, scale, scale, {}, angle);
+    }
+    else if (kind == CatalogKind::Prefab)
+    {
+        AddPrefab(index, position, base, scale, angle, cutaway);
+    }
+    else
+    {
+        // 캐릭터 프리뷰도 원본 공유 부품을 사용하되 화면 맞춤 배율만 적용한다.
+        std::array<std::size_t, Count> before = {};
+        for (int m = 0; m < Count; ++m)
+        {
+            before[m] = instances[m].size();
+        }
+        AddResident(index, position, base, angle);
+        for (int model = 0; model < Count; ++model)
+        {
+            for (std::size_t i = before[model]; i < instances[model].size(); ++i)
+            {
+                auto& instance = instances[model][i];
+                instance.x =
+                    static_cast<float>(position.x - camera.Position().x) +
+                    (instance.x - static_cast<float>(position.x - camera.Position().x)) * scale;
+                instance.y = base + (instance.y - base) * scale;
+                instance.z =
+                    static_cast<float>(position.y - camera.Position().y) +
+                    (instance.z - static_cast<float>(position.y - camera.Position().y)) * scale;
+                instance.sx *= scale;
+                instance.sy *= scale;
+                instance.sz *= scale;
+            }
+        }
     }
 }
 
@@ -413,6 +744,18 @@ void BlenderModels::Draw()
     glClear(GL_DEPTH_BUFFER_BIT);
     glDisable(GL_BLEND);
     glUseProgram(program);
+    // CPU의 화면 밖 판정과 같은 카메라 설정을 셰이더에 전달한다.
+    const auto origin = camera.ScreenOrigin();
+    glUniform2f(glGetUniformLocation(program, "screenOrigin"),
+                static_cast<float>(origin.x),
+                static_cast<float>(origin.y));
+    glUniform2f(glGetUniformLocation(program, "canvasSize"),
+                IsometricCamera::CanvasWidth,
+                IsometricCamera::CanvasHeight);
+    glUniform3f(glGetUniformLocation(program, "projectionScale"),
+                IsometricCamera::HorizontalScale,
+                IsometricCamera::DepthScale,
+                IsometricCamera::HeightScale);
     glUniform1f(glGetUniformLocation(program, "night"), night ? 1.f : 0.f);
     glBindVertexArray(vao);
     for (int i = 0; i < Count; ++i)
