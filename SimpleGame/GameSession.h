@@ -1,0 +1,169 @@
+﻿#pragma once
+#include "Character.h"
+#include "PartyController.h"
+#include "Inventory.h"
+#include "ChunkWorld.h"
+#include <map>
+#include <tuple>
+#include <vector>
+
+struct ResourceKey
+{
+    std::int64_t x = 0, y = 0;
+    int index = 0;
+
+    bool operator<(const ResourceKey& other) const
+    {
+        return std::tie(x, y, index) < std::tie(other.x, other.y, other.index);
+    }
+};
+
+struct ResourceNode
+{
+    ResourceKey key;
+    WorldPosition position;
+    PropKind kind = PropKind::Tree;
+    double hp = 3;
+};
+
+struct ItemDrop
+{
+    WorldPosition position;
+    ItemKind kind = ItemKind::Supplies;
+    int amount = 0;
+    std::wstring label;
+    int id = 0;
+};
+
+// 사망한 인물과 별도로 유지해 적 AI 목록에서 제거해도 시체와 남은 전리품은 사라지지 않는다.
+struct Corpse
+{
+    int appearance = 0, visualPrefab = -1;
+    float heading = 0;
+    int id = 0;
+    std::wstring name;
+    WorldPosition position;
+    CreatureKind kind = CreatureKind::Humanoid;
+    Inventory loot;
+};
+
+enum class InteractionAction
+{
+    Execute,
+    Loot
+};
+
+struct PendingInteraction
+{
+    InteractionAction action;
+    int target;
+    double progress = 0;
+};
+
+// OpenGL과 무관한 게임 상태다. 씬 교체·카메라·청크 언로드가 인물과 보상을 초기화하지 않는다.
+class GameSession
+{
+public:
+    explicit GameSession(bool enemyWaves = true);
+    void Update(double dt, WorldPosition movement = {});
+    bool SelectSlot(int slot);
+    void OrderCompanions(CompanionOrder order);
+    void Interact();
+    void Reset();
+    void Eat();
+    int SpawnEnemy(WorldPosition position, CreatureKind kind = CreatureKind::Monster);
+    bool RescueCharacter(int id);
+    bool ExecuteCharacter(int id);
+    bool LootCorpse(int id);
+    bool HarvestResource(ResourceKey key);
+    const Corpse* FindCorpse(int id) const;
+
+    const std::vector<Corpse>& Corpses() const
+    {
+        return corpses;
+    }
+
+    Character* Find(int id);
+    const Character* Find(int id) const;
+    const Character* Controlled() const;
+
+    const std::vector<Character>& Characters() const
+    {
+        return characters;
+    }
+
+    const std::vector<ItemDrop>& Drops() const
+    {
+        return drops;
+    }
+
+    const std::vector<ResourceNode>& Resources() const
+    {
+        return resources;
+    }
+
+    const ChunkWorld& World() const
+    {
+        return world;
+    }
+
+    const PartyController& Party() const
+    {
+        return party;
+    }
+
+    Inventory& Bag()
+    {
+        return inventory;
+    }
+
+    const Inventory& Bag() const
+    {
+        return inventory;
+    }
+
+    const std::vector<std::wstring>& Messages() const
+    {
+        return messages;
+    }
+
+    double Time() const
+    {
+        return time;
+    }
+
+    double ResourceHealth(ResourceKey key) const;
+
+private:
+    ChunkWorld world;
+    std::vector<Character> characters;
+    PartyController party;
+    Inventory inventory;
+    std::vector<ItemDrop> drops;
+    std::vector<Corpse> corpses;
+    std::map<int, PendingInteraction> interactions;
+    int nextDropId = 1;
+    std::vector<ResourceNode> resources;
+    // 변경한 자원만 기록한다. 아직 방문하지 않은 무한 맵 전체를 메모리에 보관하지 않는다.
+    std::map<ResourceKey, double> resourceChanges;
+    std::map<int, ResourceKey> harvestTargets;
+    std::vector<std::wstring> messages;
+    bool enemyWaves;
+    int nextEnemyId = 100;
+    double time = 0, nextWave = 8;
+    void Log(const std::wstring& message);
+    void SyncResources();
+    void Move(Character& character, WorldPosition target, double dt, double stop = 0);
+    bool Treat(Character& medic, Character& patient, double dt);
+    void UpdateParty(Character& character,
+                     WorldPosition movement,
+                     double dt,
+                     std::vector<int>& claimedPatients);
+    void UpdateEnemy(Character& character, double dt);
+    void Combat();
+    void ProcessDeaths();
+    bool PerformInteraction(Character& character, double dt);
+    void Gather(Character& character, double dt);
+    void CollectDrops(double dt);
+    void SpawnWave(double dt);
+};

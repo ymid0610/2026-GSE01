@@ -22,11 +22,20 @@ struct WorldProp
 };
 
 // 월드를 나누는 관리 단위다. 청크 좌표 (x, y)와 내부 오브젝트를 함께 보관한다.
+struct WorldPrefab
+{
+    int index = 0;
+    WorldPosition position;
+    float angle = 0;
+};
+
 struct WorldChunk
 {
     static constexpr int Size = 16;
     std::int64_t x = 0, y = 0;
+    int theme = 0;
     std::vector<WorldProp> props;
+    std::vector<WorldPrefab> prefabs;
 };
 
 // 생성 규칙만 정의한다. 새 세계관의 생성기를 구현해 ChunkWorld에 전달할 수 있다.

@@ -1,0 +1,79 @@
+﻿#include "stdafx.h"
+#include "Character.h"
+#include <algorithm>
+
+bool Character::Conscious() const
+{
+    return life == LifeState::Conscious;
+}
+
+bool Character::Alive() const
+{
+    return life != LifeState::Dead;
+}
+
+void Character::Damage(double amount)
+{
+    if (!Alive() || amount <= 0)
+    {
+        return;
+    }
+    hurtFlash = .2;
+    treatment = 0; // 피격 중에는 자신이 진행하던 치료가 중단된다.
+    if (life == LifeState::Downed)
+    {
+        bleedRemaining = std::max(0.0, bleedRemaining - amount * .3);
+        if (bleedRemaining <= 0)
+        {
+            life = LifeState::Dead;
+        }
+        return;
+    }
+    hp = std::max(0.0, hp - amount);
+    if (hp <= 0)
+    {
+        life = kind == CreatureKind::Monster ? LifeState::Dead : LifeState::Downed;
+        bleedRemaining = 30;
+        emergencyAidUsed = false;
+        patient = -1;
+        activity = life == LifeState::Dead ? L"사망" : L"기절";
+    }
+}
+
+bool Character::Recover(double amount)
+{
+    if (!Alive() || amount <= 0)
+    {
+        return false;
+    } // 사망자를 치료로 되살리지 않는다.
+    hp = std::min(maximumHp, hp + amount);
+    life = LifeState::Conscious;
+    bleedRemaining = 30;
+    return true;
+}
+
+void Character::Tick(double dt)
+{
+    attackCooldown = std::max(0.0, attackCooldown - dt);
+    treatmentCooldown = std::max(0.0, treatmentCooldown - dt);
+    hurtFlash = std::max(0.0, hurtFlash - dt);
+    attackFlash = std::max(0.0, attackFlash - dt);
+    if (life == LifeState::Downed && discovered)
+    {
+        bleedRemaining = std::max(0.0, bleedRemaining - dt);
+        if (bleedRemaining <= 0)
+        {
+            life = LifeState::Dead;
+            activity = L"사망";
+        }
+    }
+}
+
+void Character::Bond(double amount)
+{
+    affinity = std::min(100.0, affinity + std::max(0.0, amount));
+    if (allegiance == Allegiance::Party && affinity >= 100)
+    {
+        controlUnlocked = true;
+    }
+}

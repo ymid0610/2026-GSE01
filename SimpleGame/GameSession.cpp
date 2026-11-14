@@ -1,0 +1,964 @@
+﻿#include "stdafx.h"
+#include "GameSession.h"
+#include "CharacterFacing.h"
+#include <algorithm>
+#include <cmath>
+#include <limits>
+
+namespace
+{
+    double Distance(WorldPosition a, WorldPosition b)
+    {
+        return std::hypot(a.x - b.x, a.y - b.y);
+    }
+}
+
+GameSession::GameSession(bool enemyWaves)
+    : world(std::unique_ptr<ChunkGenerator>(new ProceduralChunkGenerator())),
+      enemyWaves(enemyWaves)
+{
+    Reset();
+}
+
+void GameSession::Reset()
+{
+    characters.clear();
+    characters.reserve(32);
+    party = PartyController();
+    inventory = Inventory();
+    inventory.Add(ItemKind::Food, 6);
+    inventory.Add(ItemKind::Supplies, 20);
+    drops.clear();
+    corpses.clear();
+    interactions.clear();
+    nextDropId = 1;
+    resources.clear();
+    resourceChanges.clear();
+    harvestTargets.clear();
+    messages.clear();
+    time = 0;
+    nextWave = 8;
+    nextEnemyId = 100;
+    for (int i = 0; i < 3; ++i)
+    {
+        Character c;
+        c.id = i + 1;
+        c.appearance = i == 0 ? 0 : i * 17;
+        c.slot = i;
+        c.name = i == 0 ? L"개척자" : i == 1 ? L"경비 동료" : L"부상한 생존자";
+        c.position = i == 0   ? WorldPosition{0, 0}
+                     : i == 1 ? WorldPosition{-1.5, 1}
+                              : WorldPosition{4, 1};
+        c.affinity = i < 2 ? 100 : 0;
+        c.controlUnlocked = i < 2;
+        if (i == 2)
+        {
+            c.allegiance = Allegiance::Neutral;
+            c.life = LifeState::Downed;
+            c.hp = 0;
+            c.discovered = false;
+            c.bleedRemaining = 45;
+        }
+        characters.push_back(c);
+    }
+    world.Update({});
+    SyncResources();
+    if (enemyWaves)
+    {
+        SpawnEnemy({10, -1});
+        SpawnEnemy({9, 5}, CreatureKind::Humanoid);
+    }
+    Log(L"1/2: 조종 전환 · E: 구조/채집 · F: 따라오기 · H: 대기 · G: 채집 지시");
+    Log(L"3번 생존자를 치료하면 영입됩니다. 친밀도 100에서 조종이 해금됩니다.");
+}
+
+Character* GameSession::Find(int id)
+{
+    for (auto& c : characters)
+    {
+        if (c.id == id)
+        {
+            return &c;
+        }
+    }
+    return nullptr;
+}
+
+const Character* GameSession::Find(int id) const
+{
+    for (const auto& c : characters)
+    {
+        if (c.id == id)
+        {
+            return &c;
+        }
+    }
+    return nullptr;
+}
+
+const Character* GameSession::Controlled() const
+{
+    return Find(party.ControlledId());
+}
+
+void GameSession::Log(const std::wstring& message)
+{
+    messages.push_back(message);
+    if (messages.size() > 5)
+    {
+        messages.erase(messages.begin());
+    }
+}
+
+bool GameSession::SelectSlot(int slot)
+{
+    if (!party.Select(slot, characters))
+    {
+        Log(L"전환 불가: 영입·친밀도 100·의식이 있는 인물인지 확인하세요.");
+        return false;
+    }
+    Log(Controlled()->name + L" 조종 중. 비조종 동료는 마지막 지시를 유지합니다.");
+    return true;
+}
+
+void GameSession::OrderCompanions(CompanionOrder order)
+{
+    if (party.GameOver())
+    {
+        return;
+    }
+    for (auto& c : characters)
+    {
+        if (c.allegiance != Allegiance::Party || !c.Alive() || c.id == party.ControlledId())
+        {
+            continue;
+        }
+        c.order = order;
+        c.holdPosition = c.position;
+        harvestTargets.erase(c.id);
+    }
+    Log(order == CompanionOrder::Follow ? L"동료 지시: 따라오기 + 전투/채집 보조"
+        : order == CompanionOrder::Hold ? L"동료 지시: 현재 위치 대기 (응급 치료는 수행)"
+                                        : L"동료 지시: 주변 자원 자동 채집");
+}
+
+void GameSession::Interact()
+{
+    auto* actor = Find(party.ControlledId());
+    if (!actor || !actor->Conscious() || party.GameOver())
+    {
+        return;
+    }
+    interactions.erase(actor->id);
+    Character* patient = nullptr;
+    double best = 12;
+    for (auto& c : characters)
+    {
+        if (c.allegiance == Allegiance::Enemy || !c.Alive() || !c.discovered ||
+            (c.Conscious() && c.hp >= c.maximumHp * .7))
+        {
+            continue;
+        }
+        const double d = Distance(actor->position, c.position);
+        if (d < best)
+        {
+            best = d;
+            patient = &c;
+        }
+    }
+    if (patient)
+    {
+        actor->patient = patient->id;
+        actor->treatment = 0;
+        harvestTargets.erase(actor->id);
+        Log(patient->name + L"에게 접근해 치료합니다. 이동하면 취소됩니다.");
+        return;
+    }
+    const ResourceNode* nearest = nullptr;
+    best = 10;
+    for (const auto& node : resources)
+    {
+        const double d = Distance(actor->position, node.position);
+        if (node.hp > 0 && d < best)
+        {
+            best = d;
+            nearest = &node;
+        }
+    }
+    if (nearest)
+    {
+        actor->patient = -1;
+        harvestTargets[actor->id] = nearest->key;
+        Log(nearest->kind == PropKind::Tree ? L"나무 채집 시작. 목재는 기본 물자로 수집됩니다."
+                                            : L"광물 채굴 시작. 광물은 기본 물자로 수집됩니다.");
+    }
+    else
+    {
+        Log(L"가까운 구조 대상이나 채집 자원이 없습니다.");
+    }
+}
+
+void GameSession::Eat()
+{
+    auto* actor = Find(party.ControlledId());
+    if (actor && actor->Conscious() && actor->hp < actor->maximumHp &&
+        inventory.Consume(ItemKind::Food, 1))
+    {
+        actor->Recover(20);
+        Log(L"음식 1개를 사용해 체력 20 회복");
+    }
+}
+
+int GameSession::SpawnEnemy(WorldPosition position, CreatureKind kind)
+{
+    Character c;
+    c.id = nextEnemyId++;
+    c.kind = kind;
+    const int monsterPrefabs[] = {24, 25, 26, 29, 31, 32, 33, 34};
+    c.visualPrefab = kind == CreatureKind::Monster ? monsterPrefabs[c.id % 8] : 40 + c.id % 2;
+    c.name = kind == CreatureKind::Monster ? (c.visualPrefab <= 27 ? L"방위 기계" : L"감염 생물")
+                                           : L"약탈자";
+    c.appearance = 51;
+    c.belongings.Add(ItemKind::Food, 1);
+    c.belongings.Add(ItemKind::Supplies, kind == CreatureKind::Monster ? 2 : 4);
+    c.position = position;
+    c.allegiance = Allegiance::Enemy;
+    c.hp = c.maximumHp = 55;
+    characters.push_back(c);
+    return c.id;
+}
+
+void GameSession::SpawnWave(double dt)
+{
+    const auto* leader = Controlled();
+    const WorldPosition focus = leader ? leader->position : WorldPosition{};
+    // 사망자는 시체로 옮긴 뒤 AI 목록에서 제거한다. 기절자는 멀어져도 치명 시간을 유지한다.
+    characters.erase(
+        std::remove_if(characters.begin(),
+                       characters.end(),
+                       [&](const Character& c)
+                       {
+                           return c.allegiance == Allegiance::Enemy &&
+                                  ((!c.Alive() && c.corpseCreated) ||
+                                   (c.Conscious() && Distance(c.position, focus) > 80));
+                       }),
+        characters.end());
+    if (!enemyWaves)
+    {
+        return;
+    }
+    nextWave -= dt;
+    const auto count = std::count_if(characters.begin(),
+                                     characters.end(),
+                                     [](const Character& c)
+                                     {
+                                         return c.allegiance == Allegiance::Enemy && c.Conscious();
+                                     });
+    if (nextWave <= 0)
+    {
+        nextWave = 8;
+        for (int i = 0; i < 2 && count + i < 12; ++i)
+        {
+            const double angle = nextEnemyId * 2.39996;
+            SpawnEnemy({focus.x + std::cos(angle) * 14, focus.y + std::sin(angle) * 14},
+                       nextEnemyId % 3 == 0 ? CreatureKind::Humanoid : CreatureKind::Monster);
+        }
+    }
+}
+
+double GameSession::ResourceHealth(ResourceKey key) const
+{
+    const auto it = resourceChanges.find(key);
+    return it == resourceChanges.end() ? 3.0 : it->second;
+}
+
+void GameSession::SyncResources()
+{
+    resources.clear();
+    for (const auto& entry : world.Chunks())
+    {
+        const auto& chunk = entry.second;
+        for (std::size_t i = 0; i < chunk.props.size(); ++i)
+        {
+            const auto& prop = chunk.props[i];
+            if (prop.kind == PropKind::Grass)
+            {
+                continue;
+            }
+            const ResourceKey key{chunk.x, chunk.y, static_cast<int>(i)};
+            resources.push_back({key, prop.position, prop.kind, ResourceHealth(key)});
+        }
+    }
+}
+
+void GameSession::Move(Character& c, WorldPosition target, double dt, double stop)
+{
+    const double d = Distance(c.position, target);
+    if (d <= stop || d < .00001)
+    {
+        return;
+    }
+    const WorldPosition direction{target.x - c.position.x, target.y - c.position.y};
+    const double speed = c.allegiance == Allegiance::Enemy ? 2.4 : 5;
+    const double step = std::min(d - stop, speed * dt) / d;
+    c.position.x += direction.x * step;
+    c.position.y += direction.y * step;
+    c.heading = CharacterFacing::Yaw(direction);
+}
+
+bool GameSession::Treat(Character& medic, Character& patient, double dt)
+{
+    if (!patient.Alive() || (patient.Conscious() && patient.hp >= patient.maximumHp * .7) ||
+        medic.treatmentCooldown > 0)
+    {
+        return false;
+    }
+    medic.patient = patient.id;
+    if (Distance(medic.position, patient.position) > 1.5)
+    {
+        medic.activity = L"치료 접근";
+        medic.treatment = 0;
+        Move(medic, patient.position, dt, 1.3);
+        return true;
+    }
+    medic.activity = L"치료 중";
+    medic.treatment += dt;
+    if (medic.treatment < 2.3)
+    {
+        return true;
+    }
+    medic.treatment = 0;
+    medic.patient = -1;
+    medic.treatmentCooldown = 1;
+    if (inventory.Consume(ItemKind::Supplies, 2))
+    {
+        const bool sparedEnemy = patient.allegiance == Allegiance::Enemy;
+        const bool recruit = patient.allegiance == Allegiance::Neutral && patient.slot >= 0;
+        patient.Recover(40);
+        if (sparedEnemy)
+        {
+            patient.allegiance = Allegiance::Neutral;
+            patient.activity = L"구조됨 / 중립";
+            Log(patient.name + L"을 살렸습니다. 중립으로 전환되어 자동 공격 대상에서 제외됩니다.");
+        }
+        else if (recruit)
+        {
+            patient.allegiance = Allegiance::Party;
+            patient.name = L"구조한 동료";
+            patient.order = CompanionOrder::Follow;
+            patient.Bond(45);
+            Log(L"생존자 구조·영입 완료! 3번 슬롯, 친밀도 100에서 직접 조종 가능");
+        }
+        else
+        {
+            Log(patient.name + L" 치료 완료 (물자 -2)");
+        }
+        medic.Bond(8);
+    }
+    else if (patient.life == LifeState::Downed && !patient.emergencyAidUsed)
+    {
+        // 물자가 없어도 한 번의 무료 지혈로 구조 시간을 벌지만 의식을 되돌리지는 않는다.
+        patient.emergencyAidUsed = true;
+        patient.bleedRemaining += 8;
+        Log(L"물자 부족: 응급 지혈로 8초 확보. 회복에는 물자가 필요합니다.");
+    }
+    return true;
+}
+
+void GameSession::Gather(Character& c, double dt)
+{
+    auto target = harvestTargets.find(c.id);
+    if (target == harvestTargets.end())
+    {
+        return;
+    }
+    auto node = std::find_if(resources.begin(),
+                             resources.end(),
+                             [&](const ResourceNode& resource)
+                             {
+                                 return !(resource.key < target->second) &&
+                                        !(target->second < resource.key);
+                             });
+    if (node == resources.end() || ResourceHealth(node->key) <= 0)
+    {
+        harvestTargets.erase(c.id);
+        return;
+    }
+    c.activity = node->kind == PropKind::Tree ? L"나무 채집" : L"광물 채굴";
+    if (Distance(c.position, node->position) > 1.5)
+    {
+        Move(c, node->position, dt, 1.3);
+        return;
+    }
+    if (c.attackCooldown > 0)
+    {
+        return;
+    }
+    c.heading =
+        CharacterFacing::Yaw({node->position.x - c.position.x, node->position.y - c.position.y});
+    c.attackCooldown = .65;
+    c.attackFlash = .16;
+    const double hp = std::max(0.0, ResourceHealth(node->key) - 1);
+    resourceChanges[node->key] = hp;
+    node->hp = hp;
+    if (hp <= 0)
+    {
+        drops.push_back({node->position,
+                         ItemKind::Supplies,
+                         node->kind == PropKind::Tree ? 4 : 6,
+                         node->kind == PropKind::Tree ? L"목재" : L"광물",
+                         nextDropId++});
+        c.Bond(6);
+        harvestTargets.erase(c.id);
+    }
+}
+
+void GameSession::UpdateParty(Character& c,
+                              WorldPosition movement,
+                              double dt,
+                              std::vector<int>& claimedPatients)
+{
+    if (!c.Conscious())
+    {
+        return;
+    }
+    const auto* leader = Controlled();
+    const bool manual = c.id == party.ControlledId();
+    const double length = std::hypot(movement.x, movement.y);
+    if (manual && length > 0)
+    {
+        c.patient = -1;
+        c.treatment = 0;
+        interactions.erase(c.id);
+        harvestTargets.erase(c.id);
+        c.activity = L"직접 이동";
+        Move(c, {c.position.x + movement.x / length, c.position.y + movement.y / length}, dt);
+        return;
+    }
+    if (PerformInteraction(c, dt))
+    {
+        return;
+    }
+    // 환자별 치료 담당자를 한 명으로 제한한다. 미해금 동료도 같은 구조 규칙을 사용한다.
+    Character* patient = Find(c.patient);
+    if (patient && std::find(claimedPatients.begin(), claimedPatients.end(), patient->id) !=
+                       claimedPatients.end())
+    {
+        patient = nullptr;
+        c.patient = -1;
+        c.treatment = 0;
+    }
+    if (!manual && (!patient || !patient->Alive() ||
+                    (patient->Conscious() && patient->hp >= patient->maximumHp * .7)))
+    {
+        patient = nullptr;
+        double priority = std::numeric_limits<double>::max();
+        for (auto& other : characters)
+        {
+            if (other.id == c.id || other.allegiance == Allegiance::Enemy ||
+                (other.allegiance == Allegiance::Neutral && other.slot < 0) || !other.Alive() ||
+                !other.discovered || (other.Conscious() && other.hp >= other.maximumHp * .55) ||
+                std::find(claimedPatients.begin(), claimedPatients.end(), other.id) !=
+                    claimedPatients.end())
+            {
+                continue;
+            }
+            const double d = Distance(c.position, other.position);
+            if (d > 14)
+            {
+                continue;
+            }
+            const double score = d + (other.life == LifeState::Downed ? -100 : 0);
+            if (score < priority)
+            {
+                priority = score;
+                patient = &other;
+            }
+        }
+        if (c.patient != (patient ? patient->id : -1))
+        {
+            c.treatment = 0;
+        }
+    }
+    if (patient && Treat(c, *patient, dt))
+    {
+        claimedPatients.push_back(patient->id);
+        return;
+    }
+    c.patient = -1;
+    c.treatment = 0;
+    if (!manual)
+    {
+        if (c.order == CompanionOrder::Follow && leader)
+        {
+            // 따라오기 상태의 동료는 조종 인물의 채집 대상을 공유해 행동을 보조한다.
+            const auto leaderTarget = harvestTargets.find(leader->id);
+            if (leaderTarget != harvestTargets.end())
+            {
+                harvestTargets[c.id] = leaderTarget->second;
+            }
+            else
+            {
+                harvestTargets.erase(c.id);
+            }
+        }
+        if (c.order == CompanionOrder::Gather && harvestTargets.find(c.id) == harvestTargets.end())
+        {
+            double best = 10;
+            for (const auto& node : resources)
+            {
+                const double d = Distance(c.position, node.position);
+                if (ResourceHealth(node.key) > 0 && d < best)
+                {
+                    best = d;
+                    harvestTargets[c.id] = node.key;
+                }
+            }
+        }
+    }
+    const bool threat = std::any_of(characters.begin(),
+                                    characters.end(),
+                                    [&](const Character& other)
+                                    {
+                                        return other.allegiance == Allegiance::Enemy &&
+                                               other.Conscious() &&
+                                               Distance(c.position, other.position) < 5.5;
+                                    });
+    if (!threat && harvestTargets.find(c.id) != harvestTargets.end())
+    {
+        Gather(c, dt);
+        return;
+    }
+    if (manual)
+    {
+        c.activity = L"직접 조종 / 자동 전투";
+        return;
+    }
+    if (c.order == CompanionOrder::Hold)
+    {
+        c.activity = L"지정 위치 대기";
+        Move(c, c.holdPosition, dt, .2);
+    }
+    else if (leader)
+    {
+        c.activity = c.order == CompanionOrder::Gather ? L"주변 자원 탐색" : L"따라오기";
+        const WorldPosition offset = c.slot == 0   ? WorldPosition{-1.8, -1.2}
+                                     : c.slot == 1 ? WorldPosition{1.8, .7}
+                                                   : WorldPosition{-.7, 1.8};
+        Move(c, {leader->position.x + offset.x, leader->position.y + offset.y}, dt, .5);
+    }
+}
+
+void GameSession::UpdateEnemy(Character& c, double dt)
+{
+    if (!c.Conscious())
+    {
+        return;
+    }
+    const Character* target = nullptr;
+    double nearest = 60;
+    for (const auto& other : characters)
+    {
+        if (other.allegiance != Allegiance::Party || !other.Conscious())
+        {
+            continue;
+        }
+        const double d = Distance(c.position, other.position);
+        if (d < nearest)
+        {
+            nearest = d;
+            target = &other;
+        }
+    }
+    if (target)
+    {
+        c.activity = L"추적";
+        Move(c, target->position, dt, 1.1);
+    }
+}
+
+void GameSession::Combat()
+{
+    std::vector<std::pair<int, double>> damage;
+    for (auto& attacker : characters)
+    {
+        if (!attacker.Conscious() || attacker.allegiance == Allegiance::Neutral ||
+            attacker.attackCooldown > 0 || attacker.patient >= 0 ||
+            interactions.count(attacker.id) > 0)
+        {
+            continue;
+        }
+        Character* target = nullptr;
+        const bool enemy = attacker.allegiance == Allegiance::Enemy;
+        double nearest = enemy ? 1.5 : 5.5;
+        for (auto& other : characters)
+        {
+            if (!other.Conscious() || (enemy ? other.allegiance != Allegiance::Party
+                                             : other.allegiance != Allegiance::Enemy))
+            {
+                continue;
+            }
+            const double d = Distance(attacker.position, other.position);
+            if (d < nearest)
+            {
+                nearest = d;
+                target = &other;
+            }
+        }
+        if (!target)
+        {
+            continue;
+        }
+        attacker.heading = CharacterFacing::Yaw(
+            {target->position.x - attacker.position.x, target->position.y - attacker.position.y});
+        attacker.attackCooldown = enemy ? 1.1 : .75;
+        attacker.attackFlash = .18;
+        if (attacker.allegiance == Allegiance::Party)
+        {
+            attacker.activity = L"자동 공격";
+        }
+        damage.push_back({target->id, enemy ? 12.0 : 19.0});
+    }
+    // 이번 틱의 공격을 모두 정한 뒤 피해를 적용해 순회 순서에 따른 선공 이득을 줄인다.
+    for (const auto& hit : damage)
+    {
+        auto* target = Find(hit.first);
+        // 같은 틱에 여러 공격이 예약돼도 첫 공격으로 기절한 대상에게 추가 공격하지 않는다.
+        if (!target || !target->Conscious())
+        {
+            continue;
+        }
+        target->Damage(hit.second);
+    }
+}
+
+void GameSession::CollectDrops(double dt)
+{
+    for (auto& drop : drops)
+    {
+        const Character* nearest = nullptr;
+        double distance = 4.5;
+        for (const auto& c : characters)
+        {
+            if (c.allegiance != Allegiance::Party || !c.Conscious())
+            {
+                continue;
+            }
+            const double d = Distance(c.position, drop.position);
+            if (d < distance)
+            {
+                distance = d;
+                nearest = &c;
+            }
+        }
+        if (!nearest || inventory.Total() >= Inventory::Capacity)
+        {
+            continue;
+        }
+        if (distance < .7)
+        {
+            const int accepted = inventory.Add(drop.kind, drop.amount);
+            drop.amount -= accepted;
+            if (accepted > 0)
+            {
+                Log(drop.label + L" 자동 수집 +" + std::to_wstring(accepted));
+            }
+        }
+        else
+        {
+            const double step = std::min(distance, 8 * dt) / distance;
+            drop.position.x += (nearest->position.x - drop.position.x) * step;
+            drop.position.y += (nearest->position.y - drop.position.y) * step;
+        }
+    }
+    drops.erase(std::remove_if(drops.begin(),
+                               drops.end(),
+                               [](const ItemDrop& d)
+                               {
+                                   return d.amount <= 0;
+                               }),
+                drops.end());
+}
+
+void GameSession::Update(double dt, WorldPosition movement)
+{
+    if (party.GameOver())
+    {
+        return;
+    }
+    dt = std::max(0.0, std::min(dt, .1));
+    std::vector<int> previouslyUnlocked;
+    for (const auto& c : characters)
+    {
+        if (c.controlUnlocked)
+        {
+            previouslyUnlocked.push_back(c.id);
+        }
+    }
+    time += dt;
+    SpawnWave(dt);
+    const auto* leader = Controlled();
+    const WorldPosition focus = leader ? leader->position : WorldPosition{};
+    world.Update(focus);
+    SyncResources();
+    for (auto& c : characters)
+    {
+        if (!c.discovered && Distance(c.position, focus) < 12)
+        {
+            c.discovered = true;
+            Log(L"부상한 생존자 발견! E로 구조하거나 동료의 자동 치료를 기다리세요.");
+        }
+        c.Tick(dt);
+    }
+    std::vector<int> claimedPatients;
+    // 직접 선택한 치료를 먼저 배정한다. 이후 AI가 같은 환자에게 물자를 이중 지출하지 않는다.
+    if (auto* actor = Find(party.ControlledId()); actor && actor->Conscious())
+    {
+        UpdateParty(*actor, movement, dt, claimedPatients);
+    }
+    for (auto& c : characters)
+    {
+        if (c.allegiance == Allegiance::Party && c.id != party.ControlledId())
+        {
+            UpdateParty(c, {}, dt, claimedPatients);
+        }
+        else if (c.allegiance == Allegiance::Enemy)
+        {
+            UpdateEnemy(c, dt);
+        }
+    }
+    Combat();
+    ProcessDeaths();
+    CollectDrops(dt);
+    for (auto& c : characters)
+    {
+        if (c.allegiance == Allegiance::Party && c.Alive() && Distance(c.position, focus) < 8)
+        {
+            c.Bond(dt * .6);
+            if (c.controlUnlocked &&
+                std::find(previouslyUnlocked.begin(), previouslyUnlocked.end(), c.id) ==
+                    previouslyUnlocked.end())
+            {
+                Log(c.name + L" 친밀도 100! 3번 키로 조종 가능합니다.");
+            }
+        }
+    }
+    const int previous = party.ControlledId();
+    party.Resolve(characters); // 피해·치료 결과를 확정한 뒤 승계와 게임오버를 한 번만 판정한다.
+    if (previous != party.ControlledId())
+    {
+        Log(L"조종 인물의 기절/사망으로 살아 있는 결속 동료에게 승계했습니다.");
+    }
+    if (party.GameOver())
+    {
+        Log(L"게임오버: 살아 있는 조종 해금 인물이 없습니다. R로 새로 시작");
+    }
+}
+
+const Corpse* GameSession::FindCorpse(int id) const
+{
+    for (const auto& corpse : corpses)
+    {
+        if (corpse.id == id)
+        {
+            return &corpse;
+        }
+    }
+    return nullptr;
+}
+
+bool GameSession::RescueCharacter(int id)
+{
+    auto* actor = Find(party.ControlledId());
+    auto* target = Find(id);
+    if (party.GameOver() || !actor || !actor->Conscious() || !target ||
+        target->life != LifeState::Downed || target->kind != CreatureKind::Humanoid)
+    {
+        return false;
+    }
+    interactions.erase(actor->id);
+    harvestTargets.erase(actor->id);
+    actor->patient = id;
+    actor->treatment = 0;
+    Log(target->name + L" 치료를 선택했습니다. 접근 후 물자 2개로 치료합니다.");
+    return true;
+}
+
+bool GameSession::ExecuteCharacter(int id)
+{
+    auto* actor = Find(party.ControlledId());
+    const auto* target = Find(id);
+    if (party.GameOver() || !actor || !actor->Conscious() || !target ||
+        target->life != LifeState::Downed || target->kind != CreatureKind::Humanoid ||
+        target->allegiance == Allegiance::Party)
+    {
+        return false;
+    }
+    actor->patient = -1;
+    actor->treatment = 0;
+    harvestTargets.erase(actor->id);
+    interactions[actor->id] = {InteractionAction::Execute, id, 0};
+    Log(target->name + L" 처형을 선택했습니다. 접근 후 실행합니다. 이동하면 취소됩니다.");
+    return true;
+}
+
+bool GameSession::LootCorpse(int id)
+{
+    auto* actor = Find(party.ControlledId());
+    const auto* target = FindCorpse(id);
+    if (party.GameOver() || !actor || !actor->Conscious() || !target)
+    {
+        return false;
+    }
+    if (target->loot.Total() <= 0)
+    {
+        Log(L"이미 수색한 빈 시체입니다.");
+        return false;
+    }
+    if (inventory.Total() >= Inventory::Capacity)
+    {
+        Log(L"가방이 가득 찼습니다. 시체의 아이템은 유지됩니다.");
+        return false;
+    }
+    actor->patient = -1;
+    actor->treatment = 0;
+    harvestTargets.erase(actor->id);
+    interactions[actor->id] = {InteractionAction::Loot, id, 0};
+    Log(target->name + L" 시체 수색을 시작합니다. 이동하면 취소됩니다.");
+    return true;
+}
+
+bool GameSession::HarvestResource(ResourceKey key)
+{
+    auto* actor = Find(party.ControlledId());
+    if (party.GameOver() || !actor || !actor->Conscious())
+    {
+        return false;
+    }
+    const auto node = std::find_if(resources.begin(),
+                                   resources.end(),
+                                   [&](const ResourceNode& n)
+                                   {
+                                       return !(key < n.key) && !(n.key < key);
+                                   });
+    if (node == resources.end() || ResourceHealth(key) <= 0)
+    {
+        return false;
+    }
+    actor->patient = -1;
+    actor->treatment = 0;
+    interactions.erase(actor->id);
+    harvestTargets[actor->id] = key;
+    Log(L"선택한 자원을 채집합니다. 이동하면 취소됩니다.");
+    return true;
+}
+
+bool GameSession::PerformInteraction(Character& actor, double dt)
+{
+    auto task = interactions.find(actor.id);
+    if (task == interactions.end())
+    {
+        return false;
+    }
+    WorldPosition targetPosition;
+    if (task->second.action == InteractionAction::Execute)
+    {
+        const auto* target = Find(task->second.target);
+        if (!target || target->life != LifeState::Downed || target->allegiance == Allegiance::Party)
+        {
+            interactions.erase(task);
+            return false;
+        }
+        targetPosition = target->position;
+        actor.activity = L"처형 접근/실행";
+    }
+    else
+    {
+        const auto* target = FindCorpse(task->second.target);
+        if (!target || target->loot.Total() <= 0)
+        {
+            interactions.erase(task);
+            return false;
+        }
+        targetPosition = target->position;
+        actor.activity = L"시체 수색";
+    }
+    if (Distance(actor.position, targetPosition) > 1.7)
+    {
+        task->second.progress = 0;
+        Move(actor, targetPosition, dt, 1.4);
+        return true;
+    }
+    task->second.progress += dt;
+    if (task->second.progress < .7)
+    {
+        return true;
+    }
+    if (task->second.action == InteractionAction::Execute)
+    {
+        auto* target = Find(task->second.target);
+        target->hp = 0;
+        target->life = LifeState::Dead;
+        target->activity = L"사망";
+        Log(target->name + L" 처형 완료. 시체를 선택해 아이템을 수색할 수 있습니다.");
+    }
+    else
+    {
+        for (auto& corpse : corpses)
+        {
+            if (corpse.id != task->second.target)
+            {
+                continue;
+            }
+            int total = 0;
+            for (int i = 0; i < static_cast<int>(ItemKind::Count); ++i)
+            {
+                const auto kind = static_cast<ItemKind>(i);
+                const int accepted = inventory.Add(kind, corpse.loot.Count(kind));
+                corpse.loot.Consume(kind, accepted);
+                total += accepted;
+            }
+            Log(L"시체 수색: 아이템 " + std::to_wstring(total) + L"개 획득. 잔량 " +
+                std::to_wstring(corpse.loot.Total()) + L"개");
+            break;
+        }
+    }
+    actor.attackCooldown = .7;
+    interactions.erase(task);
+    return true;
+}
+
+void GameSession::ProcessDeaths()
+{
+    for (auto& c : characters)
+    {
+        if (c.Alive() || c.corpseCreated)
+        {
+            continue;
+        }
+        Corpse corpse;
+        corpse.appearance = c.appearance;
+        corpse.visualPrefab = c.visualPrefab;
+        corpse.heading = c.heading;
+        corpse.id = c.id;
+        corpse.name = c.name;
+        corpse.position = c.position;
+        corpse.kind = c.kind;
+        corpse.loot = c.belongings;
+        c.belongings = Inventory();
+        c.corpseCreated = true;
+        corpses.push_back(corpse); // 보상을 바닥에 생성하지 않고 시체 내부에 한 번만 보관한다.
+        interactions.erase(c.id);
+        harvestTargets.erase(c.id);
+        if (c.allegiance == Allegiance::Enemy)
+        {
+            for (auto& ally : characters)
+            {
+                if (ally.allegiance == Allegiance::Party && ally.Conscious())
+                {
+                    ally.Bond(3);
+                }
+            }
+        }
+    }
+}
