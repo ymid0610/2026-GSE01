@@ -3,7 +3,7 @@
 
 bool PartyController::Select(int slot, const std::vector<Character>& characters)
 {
-    if (gameOver)
+    if (gameOver || slot < 0 || slot >= MaximumSlots)
     {
         return false;
     }

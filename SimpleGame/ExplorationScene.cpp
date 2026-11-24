@@ -3,6 +3,8 @@
 #include "GameInput.h"
 #include "FaunaCatalog.h"
 #include <algorithm>
+#include <cmath>
+#include "CharacterFacing.h"
 
 namespace
 {
@@ -60,6 +62,7 @@ void ExplorationScene::Render(Renderer& renderer)
     renderer.BeginOverlay();
     RenderCharacterHud(renderer);
     RenderHud(renderer);
+    RenderPortraits(renderer);
     RenderInspector(renderer);
     renderer.End();
 }
@@ -67,7 +70,7 @@ void ExplorationScene::Render(Renderer& renderer)
 void ExplorationScene::RenderWorld(Renderer& renderer)
 {
     renderer.Begin({.025f, .04f, .055f});
-    models.Begin(camera, false);
+    models.Begin(camera, nightView ? .65f : 0.f);
     for (const auto& entry : game.World().Chunks())
     {
         RenderChunk(entry.second);
@@ -121,7 +124,27 @@ void ExplorationScene::RenderWorld(Renderer& renderer)
         const int item = drop.kind == ItemKind::Food ? 0 : drop.label == L"목재" ? 6 : 7;
         models.Add(BlenderAssets::ITEM + item, drop.position, .03f, 1, 1, 1);
     }
+    for (const auto& bullet : game.Projectiles())
+    {
+        models.Add(BlenderAssets::PROJECTILE + 1,
+                   bullet.position,
+                   .9f,
+                   1.5f,
+                   1.5f,
+                   2.5f,
+                   {},
+                   CharacterFacing::Yaw(bullet.direction));
+    }
     models.Draw();
+    for (const auto& bullet : game.Projectiles())
+    {
+        const auto p = camera.Project(bullet.position, .9);
+        const WorldPosition tail{bullet.position.x - bullet.direction.x * .65,
+                                 bullet.position.y - bullet.direction.y * .65};
+        const auto q = camera.Project(tail, .9);
+        renderer.Line(
+            {float(q.x), float(q.y)}, {float(p.x), float(p.y)}, 2.5f, {1.f, .75f, .3f, .95f, 5.f});
+    }
 }
 
 void ExplorationScene::RenderChunk(const WorldChunk& chunk)
@@ -166,6 +189,17 @@ void ExplorationScene::RenderChunk(const WorldChunk& chunk)
 
 void ExplorationScene::RenderCharacterHud(Renderer& r)
 {
+    if (const auto* actor = game.Controlled(); actor && actor->Conscious())
+    {
+        // 원형 사거리를 등각 투영하면 타원이 된다. 전투와 동일한 월드 단위를 사용한다.
+        const auto center = camera.Project(actor->position);
+        const float radius = static_cast<float>(actor->attackRange) * 1.41421356f;
+        r.Ellipse({float(center.x), float(center.y)},
+                  radius * IsometricCamera::HorizontalScale,
+                  radius * IsometricCamera::DepthScale,
+                  1.5f,
+                  {.3f, .95f, .76f, .5f});
+    }
     for (const auto& c : game.Characters())
     {
         if (!c.discovered || !c.Alive())
@@ -263,34 +297,47 @@ void ExplorationScene::RenderCharacterHud(Renderer& r)
 
 void ExplorationScene::RenderHud(Renderer& r)
 {
-    r.Rect(16, 16, 350, 274, Panel);
-    r.Text(30, 22, L"동료 생존 / PARTY", 20, Teal);
-    for (const auto& c : game.Characters())
+    for (int slot = 0; slot < PartyController::MaximumSlots; ++slot)
     {
-        if (c.slot < 0)
+        const float x = 16 + slot * 102.f;
+        const Character* member = nullptr;
+        for (const auto& c : game.Characters())
         {
+            if (c.slot == slot && c.discovered)
+            {
+                member = &c;
+                break;
+            }
+        }
+        const bool selected = member && member->id == game.Party().ControlledId();
+        const Color accent = !member                   ? Color(.3f, .37f, .42f)
+                             : !member->Alive()        ? Red
+                             : member->controlUnlocked ? Teal
+                                                       : Gold;
+        r.Rect(x, 16, 96, 138, selected ? Color(.06f, .19f, .19f, .96f) : Panel);
+        r.Rect(x, 16, 96, selected ? 3.f : 1.f, accent);
+        r.Rect(x + 8, 27, 80, 62, {.07f, .1f, .13f});
+        r.Text(x + 5, 20, std::to_wstring(slot + 1), 16, accent);
+        if (!member)
+        {
+            r.Text(x + 37, 47, L"?", 28, accent);
+            r.Text(x + 20, 99, L"미발견", 16, accent);
             continue;
         }
-        const float y = 55 + c.slot * 74.f;
-        const bool selected = c.id == game.Party().ControlledId();
-        const Color color = !c.Alive() ? Red : selected ? Teal : Color{};
-        r.Text(30,
-               y,
-               L"[" + std::to_wstring(c.slot + 1) + L"] " + c.name +
-                   (selected            ? L" <조종>"
-                    : c.controlUnlocked ? L" <해금>"
-                                        : L" <잠김>"),
-               16,
-               color);
-        r.Text(30,
-               y + 25,
-               L"HP " + std::to_wstring(static_cast<int>(c.hp)) + L" / " +
-                   std::to_wstring(static_cast<int>(c.maximumHp)) + L"   친밀도 " +
-                   std::to_wstring(static_cast<int>(c.affinity)),
-               16,
-               color);
-        r.Text(30, y + 45, LifeLabel(c), 15, color);
-        r.Rect(30, y + 66, 316 * static_cast<float>(c.hp / c.maximumHp), 3, color);
+        r.Text(x + 7, 91, member->name.substr(0, 5), 15, {});
+        r.Rect(x + 8, 115, 80, 4, {.16f, .18f, .2f});
+        r.Rect(x + 8,
+               115,
+               80 * float(member->hp / member->maximumHp),
+               4,
+               member->Conscious() ? Teal : Red);
+        const std::wstring state =
+            !member->Alive()          ? L"사망"
+            : !member->Conscious()    ? L"기절"
+            : selected                ? L"조종 중"
+            : member->controlUnlocked ? L"조종 가능"
+                                      : L"친밀 " + std::to_wstring(int(member->affinity)) + L"/100";
+        r.Text(x + 7, 126, state, 13, accent);
     }
     r.Rect(944, 16, 320, 92, Panel);
     r.Text(960, 24, L"공유 인벤토리 [I]", 19, Teal);
@@ -301,7 +348,11 @@ void ExplorationScene::RenderHud(Renderer& r)
                std::to_wstring(game.Bag().Total()) + L"/200",
            16,
            {});
-    r.Text(960, 80, L"자동 공격 / 가까운 드롭 자동 수집", 13, Gold);
+    r.Text(960,
+           80,
+           nightView ? L"N 주간 전환 / F5 블룸 비교" : L"N 야간 전환 / F5 블룸 비교",
+           13,
+           Gold);
     r.Rect(16, 651, 1248, 133, Panel);
     int row = 0;
     const auto& messages = game.Messages();
@@ -312,8 +363,8 @@ void ExplorationScene::RenderHud(Renderer& r)
     }
     r.Text(30,
            755,
-           L"WASD 이동 | 1/2/3 전환 | E 구조·채집 | F 따라오기 | H 대기 | G 동료 채집 | B 식사 | I "
-           L"가방 | V 모델 보기",
+           L"WASD 이동 | 1~9 전환 | E 구조·채집 | F 따라오기 | H 대기 | G 동료 채집 | B 식사 | I "
+           L"가방 | V 모델",
            15,
            Teal);
     if (!models.Ready())
@@ -389,7 +440,7 @@ void ExplorationScene::Key(unsigned char key, bool down)
     {
         return;
     }
-    if (key >= '1' && key <= '3')
+    if (key >= '1' && key <= '9')
     {
         game.SelectSlot(key - '1');
     }
@@ -432,6 +483,14 @@ void ExplorationScene::Key(unsigned char key, bool down)
     if (key == 'g')
     {
         game.OrderCompanions(CompanionOrder::Gather);
+    }
+    if (key == 'y' || key == 'u')
+    {
+        InspectAction(key);
+    }
+    if (key == 'n')
+    {
+        nightView = !nightView;
     }
     if (key == 'b')
     {
@@ -481,6 +540,14 @@ void ExplorationScene::InspectAction(char action)
 {
     if (inspected.kind == InspectedKind::Character)
     {
+        if (action == 'y')
+        {
+            game.TalkToCharacter(inspected.id);
+        }
+        if (action == 'u')
+        {
+            game.GiveFoodToCharacter(inspected.id);
+        }
         if (action == 't')
         {
             game.RescueCharacter(inspected.id);
@@ -527,23 +594,46 @@ void ExplorationScene::Click(double x, double y)
     {
         return;
     }
+    if (x >= 16 && x < 934 && y >= 16 && y < 154)
+    {
+        const int slot = static_cast<int>((x - 16) / 102);
+        for (const auto& c : game.Characters())
+        {
+            if (c.slot == slot && c.discovered)
+            {
+                inspected = {};
+                inspected.kind = InspectedKind::Character;
+                inspected.id = c.id;
+                if (c.controlUnlocked && c.Conscious())
+                {
+                    game.SelectSlot(slot);
+                }
+                break;
+            }
+        }
+        return;
+    }
     if (x >= 944 && y >= 16 && y < 108)
     {
         inventoryOpen = true;
         return;
     }
-    if (inspected.kind != InspectedKind::None && x >= 914 && x < 1264 && y >= 126 && y < 566)
+    if (inspected.kind != InspectedKind::None && x >= 914 && x < 1264 && y >= 166 && y < 606)
     {
-        if (x >= 1220 && y < 166)
+        if (x >= 1220 && y < 206)
         {
             inspected = {};
             return;
         }
-        if (y >= 398 && y < 444)
+        if (y >= 438 && y < 484)
         {
             if (inspected.kind == InspectedKind::Character)
             {
-                InspectAction(x < 1090 ? 't' : 'k');
+                const auto* c = game.Find(inspected.id);
+                if (c)
+                {
+                    InspectAction(c->Conscious() ? (x < 1090 ? 'y' : 'u') : (x < 1090 ? 't' : 'k'));
+                }
             }
             if (inspected.kind == InspectedKind::Corpse)
             {
@@ -556,7 +646,7 @@ void ExplorationScene::Click(double x, double y)
         }
         return;
     }
-    if ((x >= 16 && x <= 366 && y >= 16 && y <= 290) || y >= 651)
+    if ((x >= 16 && x < 934 && y >= 16 && y < 154) || y >= 651)
     {
         return;
     }
@@ -569,10 +659,10 @@ void ExplorationScene::RenderInspector(Renderer& r)
     {
         return;
     }
-    r.Rect(914, 126, 350, 440, Panel);
-    r.Text(932, 140, L"오브젝트 정보", 22, Teal);
-    r.Text(1228, 140, L"X", 20, {});
-    float row = 180;
+    r.Rect(914, 166, 350, 440, Panel);
+    r.Text(932, 180, L"오브젝트 정보", 22, Teal);
+    r.Text(1228, 180, L"X", 20, {});
+    float row = 220;
     const auto line = [&](const std::wstring& text)
     {
         r.Text(932, row, text, 16, {});
@@ -580,8 +670,8 @@ void ExplorationScene::RenderInspector(Renderer& r)
     };
     const auto button = [&](float x, float width, const std::wstring& title, Color color)
     {
-        r.Rect(x, 398, width, 44, {.09f, .15f, .19f, 1});
-        r.Text(x + 12, 409, title, 18, color);
+        r.Rect(x, 438, width, 44, {.09f, .15f, .19f, 1});
+        r.Text(x + 12, 449, title, 18, color);
     };
     if (inspected.kind == InspectedKind::Character)
     {
@@ -607,12 +697,24 @@ void ExplorationScene::RenderInspector(Renderer& r)
             {
                 button(1090, 156, L"처형 [K]", Red);
             }
-            r.Text(932, 467, L"치료: 물자 2 / 이동하면 작업 취소", 15, Gold);
-            r.Text(932, 497, L"처형한 뒤 시체에서 수색할 수 있습니다.", 15, {});
+            r.Text(932, 507, L"치료: 물자 2 / 이동하면 작업 취소", 15, Gold);
+            r.Text(932, 537, L"처형한 뒤 시체에서 수색할 수 있습니다.", 15, {});
         }
         else
         {
-            line(L"의식 있는 인물만 전투합니다.");
+            if (c->allegiance == Allegiance::Party && c->id != game.Party().ControlledId())
+            {
+                line(L"친밀도 " + std::to_wstring(int(c->affinity)) + L" / 100");
+                button(932, 148, L"대화 [Y]", Teal);
+                button(1090, 156, L"음식 [U]", Gold);
+                r.Text(932, 507, L"대화 +10 / 음식 1개 선물 +20", 16, Gold);
+                r.Text(932, 537, L"재사용: 대화 8초 / 선물 4초", 15, {});
+                r.Text(932, 567, L"친밀도 100 전에는 AI 동료로 동행합니다.", 15, {});
+            }
+            else
+            {
+                line(L"의식 있는 인물만 전투합니다.");
+            }
         }
         return;
     }
@@ -634,8 +736,8 @@ void ExplorationScene::RenderInspector(Renderer& r)
         {
             button(932, 314, L"시체 수색 [L / E]", Gold);
         }
-        r.Text(932, 467, L"접근해 수색해야 아이템을 얻습니다.", 15, {});
-        r.Text(932, 497, L"가방에 못 담은 아이템은 시체에 남습니다.", 15, {});
+        r.Text(932, 507, L"접근해 수색해야 아이템을 얻습니다.", 15, {});
+        r.Text(932, 537, L"가방에 못 담은 아이템은 시체에 남습니다.", 15, {});
         return;
     }
     if (inspected.kind == InspectedKind::Resource)
@@ -816,4 +918,19 @@ void ExplorationScene::RenderGallery(Renderer& r)
         r.Text(420, 350, L"Blender 런타임 데이터 로딩 실패", 24, Red);
     }
     r.End();
+}
+
+void ExplorationScene::RenderPortraits(Renderer& renderer)
+{
+    renderer.FlushBatch();
+    IsometricCamera portraitCamera;
+    models.Begin(portraitCamera, 0);
+    for (const auto& c : game.Characters())
+    {
+        if (c.slot >= 0 && c.slot < PartyController::MaximumSlots && c.discovered)
+        {
+            models.AddPortrait(c.appearance, {64.f + c.slot * 102.f, 58.f});
+        }
+    }
+    models.Draw(true);
 }

@@ -22,6 +22,7 @@ private:
     void RenderWorld(Renderer& renderer);
     void RenderChunk(const WorldChunk& chunk);
     void RenderHud(Renderer& renderer);
+    void RenderPortraits(Renderer& renderer);
     void RenderCharacterHud(Renderer& renderer);
     void RenderInspector(Renderer& renderer);
     void RenderGallery(Renderer& renderer);
@@ -34,6 +35,7 @@ private:
     std::array<bool, 256> keys = {};
     std::array<bool, 4> arrows = {};
     bool inventoryOpen = false, galleryOpen = false, galleryCutaway = true;
+    bool nightView = true;
     int galleryTab = 0, galleryPage = 0;
     float galleryAngle = -.4f;
 };

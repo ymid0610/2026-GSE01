@@ -6,6 +6,8 @@
 class PartyController
 {
 public:
+    static constexpr int MaximumSlots = 9;
+
     int ControlledId() const
     {
         return controlledId;

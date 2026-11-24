@@ -50,6 +50,14 @@ public:
     }
 
     void Rect(float x, float y, float width, float height, Color color);
+    void Line(Point from, Point to, float thickness, Color color);
+    void Ellipse(Point center, float rx, float ry, float thickness, Color color);
+
+    void FlushBatch()
+    {
+        Flush();
+    } // 3D 초상화와 HUD를 순서대로 합성할 때 사용한다.
+
     void Text(float x, float y, const std::wstring& text, float size, Color color);
 
 private:

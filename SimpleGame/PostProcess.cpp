@@ -303,8 +303,8 @@ void PostProcess::Composite(int x, int y, int width, int height)
     {
         RenderProfiler::SetPass(RenderProfiler::Pass::BloomWide);
         // 같은 발광 텍스처를 더 넓게 흐려 광원 바깥쪽의 부드러운 번짐을 만든다.
-        Blur(bloom[0].texture, wideBloom[0], 9.f / 1280.f, 0, quarterWidth, quarterHeight);
-        Blur(wideBloom[0].texture, wideBloom[1], 0, 9.f / 800.f, quarterWidth, quarterHeight);
+        Blur(bloom[0].texture, wideBloom[0], 18.f / 1280.f, 0, quarterWidth, quarterHeight);
+        Blur(wideBloom[0].texture, wideBloom[1], 0, 18.f / 800.f, quarterWidth, quarterHeight);
     }
     if (settings.enabled && settings.edgeBlurStrength > 0 && !settings.compact)
     {

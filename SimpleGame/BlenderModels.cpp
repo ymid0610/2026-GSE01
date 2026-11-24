@@ -34,6 +34,8 @@ layout(location=15) in vec3 sixthColor;
 uniform vec2 screenOrigin;
 uniform vec2 canvasSize;
 uniform vec3 projectionScale;
+uniform bool portrait;
+out vec3 vWorld;
 out vec3 vNormal;
 out vec3 vColor;
 out float vOpacity;
@@ -47,8 +49,10 @@ void main()
     vec3 rel=world; // 위치는 CPU에서 이미 카메라 상대 좌표로 변환했다.
     vec2 screen=screenOrigin+vec2((rel.x-rel.z)*projectionScale.x,
                                  (rel.x+rel.z)*projectionScale.y-rel.y*projectionScale.z);
+    if(portrait) screen=screenOrigin+vec2(rel.x*projectionScale.x,-rel.y*projectionScale.z);
+    vWorld=world;
     gl_Position=vec4(screen.x/(canvasSize.x*.5)-1,1-screen.y/(canvasSize.y*.5),
-                     -(rel.x+rel.z+rel.y)/128,1);
+                     (portrait ? -rel.z : -(rel.x+rel.z+rel.y))/128,1);
     vec3 n=normal/size;
     vNormal=normalize(n+2.*cross(q.xyz,cross(q.xyz,n)+q.w*n));
     vec3 base=color;
@@ -65,11 +69,17 @@ void main()
 )GLSL";
     const char* FragmentSource = R"GLSL(
 #version 330 core
+in vec3 vWorld;
 in vec3 vNormal;
 in vec3 vColor;
 in float vOpacity;
 in float vGlow;
 uniform float night;
+uniform bool portrait;
+uniform float glowGain;
+uniform int lightCount;
+uniform vec4 lightPositionRadius[16];
+uniform vec3 lightColor[16];
 layout(location=0) out vec4 scene;
 layout(location=1) out vec4 emission;
 void main()
@@ -86,9 +96,24 @@ void main()
     float rim=max(dot(n,normalize(vec3(1,.2,-1))),0);
     vec3 light=mix(vec3(.36,.43,.43)+sun*vec3(.8,.77,.62),
                    vec3(.19,.26,.34)+sun*vec3(.24,.3,.35),night);
+    if(portrait)
+    {
+        scene=vec4(vColor*(.68+.32*max(dot(n,normalize(vec3(-.3,.5,1))),0)),1);
+        emission=vec4(0);
+        return;
+    }
     vec3 rgb=vColor*light+rim*.05;
-    vec3 glow=pow(max(vColor,vec3(0)),vec3(2.2))*vGlow;
-    scene=vec4(pow(max(rgb,vec3(0)),vec3(2.2))+glow,1);
+    vec3 illumination=vec3(0);
+    for(int i=0;i<lightCount;++i)
+    {
+        vec3 delta=lightPositionRadius[i].xyz-vWorld;
+        float distance=length(delta);
+        float falloff=max(0.,1.-distance/lightPositionRadius[i].w);
+        float diffuse=max(dot(n,delta/max(distance,.001)),0.);
+        illumination+=lightColor[i]*falloff*falloff*(.12+diffuse);
+    }
+    vec3 glow=pow(max(vColor,vec3(0)),vec3(2.2))*vGlow*glowGain;
+    scene=vec4(pow(max(rgb,vec3(0)),vec3(2.2))+pow(max(vColor,vec3(0)),vec3(2.2))*illumination+glow,1);
     emission=vec4(glow,1);
 }
 )GLSL";
@@ -423,10 +448,11 @@ bool BlenderModels::Initialize()
     return true;
 }
 
-void BlenderModels::Begin(const IsometricCamera& focus, bool dark)
+void BlenderModels::Begin(const IsometricCamera& focus, float dark)
 {
     camera = focus;
     night = dark;
+    lights.clear();
     if (!attempted)
     {
         Initialize();
@@ -447,6 +473,22 @@ void BlenderModels::Submit(Model model,
     if (model < 0 || model >= Count)
     {
         return;
+    }
+    // 공용 캠프 조명과 경광등의 위치도 프리팹 변환 결과를 사용한다.
+    if (model == BlenderAssets::PROP + 25 || model == BlenderAssets::PROP + 26)
+    {
+        const bool beacon = model == BlenderAssets::PROP + 26;
+        const auto offset =
+            ModelTransform::Rotate(rotation, {0, (beacon ? .85f : 1.35f) * scale[1], 0});
+        const auto emitter = ModelTransform::Add(p, offset);
+        const auto screen =
+            camera.Project({camera.Position().x + p[0], camera.Position().y + p[2]});
+        if (screen.x > -160 && screen.x < 1440 && screen.y > -160 && screen.y < 960)
+        {
+            lights.push_back({{emitter[0], emitter[1], emitter[2], 5.5f},
+                              beacon ? std::array<float, 3>{5.f, .65f, .2f}
+                                     : std::array<float, 3>{1.5f, 4.5f, 3.f}});
+        }
     }
     instances[model].push_back({p[0],
                                 p[1],
@@ -716,7 +758,7 @@ void BlenderModels::AddPreview(
     }
 }
 
-void BlenderModels::Draw()
+void BlenderModels::Draw(bool portrait)
 {
     if (!program)
     {
@@ -756,7 +798,31 @@ void BlenderModels::Draw()
                 IsometricCamera::HorizontalScale,
                 IsometricCamera::DepthScale,
                 IsometricCamera::HeightScale);
-    glUniform1f(glGetUniformLocation(program, "night"), night ? 1.f : 0.f);
+    glUniform1f(glGetUniformLocation(program, "night"), night);
+    glUniform1i(glGetUniformLocation(program, "portrait"), portrait ? 1 : 0);
+    // 화면 중심에 가까운 광원부터 전달해 긴 무한 맵에서도 셰이더 비용을 제한한다.
+    std::stable_sort(lights.begin(),
+                     lights.end(),
+                     [](const PointLight& a, const PointLight& b)
+                     {
+                         return a.positionRadius[0] * a.positionRadius[0] +
+                                    a.positionRadius[2] * a.positionRadius[2] <
+                                b.positionRadius[0] * b.positionRadius[0] +
+                                    b.positionRadius[2] * b.positionRadius[2];
+                     });
+    const int count = portrait ? 0 : std::min(16, static_cast<int>(lights.size()));
+    glUniform1i(glGetUniformLocation(program, "lightCount"), count);
+    for (int i = 0; i < count; ++i)
+    {
+        glUniform4fv(glGetUniformLocation(
+                         program, ("lightPositionRadius[" + std::to_string(i) + "]").c_str()),
+                     1,
+                     lights[i].positionRadius.data());
+        glUniform3fv(
+            glGetUniformLocation(program, ("lightColor[" + std::to_string(i) + "]").c_str()),
+            1,
+            lights[i].color.data());
+    }
     glBindVertexArray(vao);
     for (int i = 0; i < Count; ++i)
     {
@@ -765,6 +831,9 @@ void BlenderModels::Draw()
         {
             continue;
         }
+        const bool lamp = i == BlenderAssets::PROP + 25 || i == BlenderAssets::PROP + 26;
+        const bool bullet = i >= BlenderAssets::PROJECTILE && i < BlenderAssets::PROJECTILE + 6;
+        glUniform1f(glGetUniformLocation(program, "glowGain"), lamp ? 14.f : bullet ? 8.f : 1.5f);
         glBindBuffer(GL_ARRAY_BUFFER, objects);
         glBufferData(GL_ARRAY_BUFFER, list.size() * sizeof(Instance), list.data(), GL_STREAM_DRAW);
         RenderProfiler::Upload(list.size() * sizeof(Instance), false);
@@ -799,4 +868,44 @@ void BlenderModels::Release()
         glDeleteProgram(program);
     }
     depth = objects = vertices = vao = program = 0;
+}
+
+void BlenderModels::AddPortrait(int profile, Point anchor)
+{
+    if (!Ready() || profile < 0 || profile >= int(appearances.size()))
+    {
+        return;
+    }
+    const auto& a = appearances[profile];
+    const bool sealed =
+        a.parts[9] >= BlenderAssets::CHR_HEADGEAR && a.parts[9] < BlenderAssets::CHR_HEADGEAR + 4;
+    std::vector<int> parts;
+    for (int slot : {1, 2, 3, 4, 9})
+    {
+        if (a.parts[slot] >= 0 && !(sealed && (slot == 3 || slot == 4)))
+        {
+            parts.push_back(a.parts[slot]);
+        }
+    }
+    float left = 1e9f, right = -1e9f, top = 1e9f, bottom = -1e9f;
+    for (int part : parts)
+    {
+        const auto& b = metadata[part].bounds;
+        left = std::min(left, b[0] * a.width);
+        right = std::max(right, b[3] * a.width);
+        top = std::min(top, b[1]);
+        bottom = std::max(bottom, b[4]);
+    }
+    const float scale = std::min(72.f / std::max(1.f, (right - left) * 32),
+                                 56.f / std::max(1.f, (bottom - top) * 36.95f));
+    const auto origin = camera.ScreenOrigin();
+    const std::array<float, 3> base{
+        (anchor.x - float(origin.x)) / 32 - (left + right) * .5f * scale,
+        (float(origin.y) - anchor.y) / 36.95f - (top + bottom) * .5f * scale,
+        0};
+    // 원본의 정면(+Z)을 그대로 사용해 머리와 얼굴을 정면 투영한다.
+    for (int part : parts)
+    {
+        Submit(part, base, {scale * a.width, scale, scale}, {0, 0, 0, 1}, a.palette);
+    }
 }

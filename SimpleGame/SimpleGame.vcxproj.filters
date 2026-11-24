@@ -69,5 +69,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="FaunaCatalog.h" />
+    <ClInclude Include="WorldCollision.h" />
+    <ClInclude Include="BlenderCollisionData.h" />
   </ItemGroup>
 </Project>

@@ -7,6 +7,7 @@
 #include <iterator>
 #include <iostream>
 #include <cstddef>
+#include <cmath>
 
 namespace
 {
@@ -477,5 +478,46 @@ void Renderer::Text(float x, float y, const std::wstring& text, float size, Colo
                 u,
                 v});
         x += g.advance * scale;
+    }
+}
+
+void Renderer::Line(Point from, Point to, float thickness, Color color)
+{
+    const float dx = to.x - from.x, dy = to.y - from.y;
+    const float length = std::sqrt(dx * dx + dy * dy);
+    if (length < .0001f)
+    {
+        return;
+    }
+    const float nx = -dy / length * thickness, ny = dx / length * thickness;
+    Submit(unitQuad,
+           {dx,
+            nx,
+            dy,
+            ny,
+            from.x - nx * .5f,
+            from.y - ny * .5f,
+            0,
+            color.emission,
+            color.r,
+            color.g,
+            color.b,
+            color.a,
+            -1,
+            -1,
+            -1,
+            -1});
+}
+
+void Renderer::Ellipse(Point center, float rx, float ry, float thickness, Color color)
+{
+    constexpr int Segments = 96;
+    Point previous{center.x + rx, center.y};
+    for (int i = 1; i <= Segments; ++i)
+    {
+        const float angle = i * 6.283185307f / Segments;
+        const Point next{center.x + std::cos(angle) * rx, center.y + std::sin(angle) * ry};
+        Line(previous, next, thickness, color);
+        previous = next;
     }
 }

@@ -47,8 +47,20 @@ struct Corpse
     Inventory loot;
 };
 
+// 탄환은 즉시 피해 대신 이동 경로와 남은 사거리를 가진다. 기절한 대상은 관통한다.
+struct Projectile
+{
+    WorldPosition position, previous, direction;
+    int owner = 0;
+    double remaining = 0;
+    static constexpr double Speed = 18;
+    static constexpr double Damage = 19;
+};
+
 enum class InteractionAction
 {
+    Talk,
+    GiveFood,
     Execute,
     Loot
 };
@@ -73,6 +85,15 @@ public:
     void Eat();
     int SpawnEnemy(WorldPosition position, CreatureKind kind = CreatureKind::Monster);
     bool RescueCharacter(int id);
+    bool TalkToCharacter(int id);
+    bool GiveFoodToCharacter(int id);
+    int SpawnSurvivor(WorldPosition position, int appearance);
+
+    const std::vector<Projectile>& Projectiles() const
+    {
+        return projectiles;
+    }
+
     bool ExecuteCharacter(int id);
     bool LootCorpse(int id);
     bool HarvestResource(ResourceKey key);
@@ -141,6 +162,7 @@ private:
     Inventory inventory;
     std::vector<ItemDrop> drops;
     std::vector<Corpse> corpses;
+    std::vector<Projectile> projectiles;
     std::map<int, PendingInteraction> interactions;
     int nextDropId = 1;
     std::vector<ResourceNode> resources;
@@ -161,6 +183,8 @@ private:
                      std::vector<int>& claimedPatients);
     void UpdateEnemy(Character& character, double dt);
     void Combat();
+    void UpdateProjectiles(double dt);
+    bool BeginSocialInteraction(int id, InteractionAction action);
     void ProcessDeaths();
     bool PerformInteraction(Character& character, double dt);
     void Gather(Character& character, double dt);

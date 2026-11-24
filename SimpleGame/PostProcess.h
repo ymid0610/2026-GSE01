@@ -6,7 +6,7 @@ struct PostProcessSettings
     bool enabled = true;
     bool compact = true; // F7로 간소화 경로와 비교용 경로를 전환한다.
     float exposure = 1.15f;
-    float bloomStrength = .45f;
+    float bloomStrength = .85f;
     float bloomThreshold = .15f;
     float vignetteStrength = .26f;
     float edgeBlurStrength = .65f;

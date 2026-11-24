@@ -50,7 +50,8 @@ public:
     }
 
     ~BlenderModels();
-    void Begin(const IsometricCamera& camera, bool night);
+    void Begin(const IsometricCamera& camera, float night);
+    void AddPortrait(int profile, Point anchor);
     void Add(Model model,
              WorldPosition position,
              float height,
@@ -83,7 +84,7 @@ public:
     const std::wstring& Label(CatalogKind kind, int index) const;
     const std::wstring& AssetName(CatalogKind kind, int index) const;
     int Race(int profile) const;
-    void Draw();
+    void Draw(bool portrait = false);
     void Release();
 
     bool Ready() const
@@ -152,7 +153,16 @@ private:
     std::array<std::wstring, BlenderAssets::AppearanceCount> appearanceLabels, appearanceNames;
     GLuint program = 0, vao = 0, vertices = 0, objects = 0, depth = 0;
     int depthWidth = 0, depthHeight = 0;
-    bool attempted = false, night = false;
+    bool attempted = false;
+    float night = 0;
+
+    struct PointLight
+    {
+        std::array<float, 4> positionRadius;
+        std::array<float, 3> color;
+    };
+
+    std::vector<PointLight> lights;
     IsometricCamera camera;
     bool Initialize();
     void Submit(Model model,

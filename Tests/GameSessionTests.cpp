@@ -1,5 +1,7 @@
 ﻿#include "../SimpleGame/GameSession.h"
 #include "../SimpleGame/ObjectInspector.h"
+#include "../SimpleGame/WorldCollision.h"
+#include "../SimpleGame/BlenderCollisionData.h"
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
@@ -81,8 +83,12 @@ void RescueAndUnlock()
           "recruitment alone does not unlock control");
     Check(game.Bag().Count(ItemKind::Supplies) >= 16,
           "one medic per patient avoids duplicate treatment spending");
-    game.Find(3)->affinity = 99.99;
-    Advance(game, .2);
+    const double affinity = game.Find(3)->affinity;
+    Advance(game, 10);
+    Check(game.Find(3)->affinity == affinity, "waiting does not raise affinity");
+    game.Find(3)->affinity = 90;
+    Check(game.TalkToCharacter(3), "recruited follower accepts conversation");
+    Advance(game, 3);
     Check(game.Find(3)->controlUnlocked && game.SelectSlot(2), "affinity max unlocks third slot");
     game.Find(3)->affinity = 20;
     Check(game.SelectSlot(2), "control unlock is permanent");
@@ -339,8 +345,235 @@ void ObjectPicking()
 
 }
 
+void NineSlotsAndSocialActions()
+{
+    GameSession game(false);
+    for (int slot = 3; slot < PartyController::MaximumSlots; ++slot)
+    {
+        const int id = game.SpawnSurvivor({100.0+slot, 100}, slot*13);
+        Check(id == slot+1, "survivor reserves next free portrait slot");
+        auto* c = game.Find(id);
+        c->allegiance = Allegiance::Party; c->Recover(100); c->Bond(100);
+        Check(game.SelectSlot(slot), "slots four through nine selectable after bonding");
+    }
+    Check(game.SpawnSurvivor({}, 0) == -1 && !game.SelectSlot(9) && !game.SelectSlot(-1),
+          "party capacity is exactly nine");
+    game.SelectSlot(0);
+    Advance(game, 8);
+    auto* c = game.Find(3);
+    c->hp = 100; c->affinity = 45; c->controlUnlocked = false;
+    c->position = {1, 0};
+    Check(!game.TalkToCharacter(1), "cannot farm affinity by talking to oneself");
+    const int food = game.Bag().Count(ItemKind::Food);
+    Check(game.GiveFoodToCharacter(3), "food gift accepted");
+    Advance(game, 2);
+    Check(c->affinity == 65 && game.Bag().Count(ItemKind::Food) == food-1,
+          "gift consumes one food and grants twenty affinity on completion");
+    Check(!game.GiveFoodToCharacter(3), "gift cooldown blocks rapid repetition");
+    Check(game.TalkToCharacter(3), "conversation has separate cooldown");
+    Advance(game, 2);
+    Check(c->affinity == 75 && !game.TalkToCharacter(3), "conversation grants ten and has cooldown");
+    Advance(game, 5);
+    Check(game.GiveFoodToCharacter(3), "gift available after cooldown");
+    game.Update(.05, {1, 0});
+    Advance(game, 1);
+    Check(c->affinity == 75 && game.Bag().Count(ItemKind::Food) == food-1,
+          "moving cancels gift without spending food");
+    game.Bag().Consume(ItemKind::Food, game.Bag().Count(ItemKind::Food));
+    Check(!game.GiveFoodToCharacter(3), "empty inventory cannot grant free gifts");
+}
+
+void InterruptedConversationAllowsRescue()
+{
+    GameSession game(false);
+    game.Find(2)->life = LifeState::Dead;
+    auto* follower = game.Find(3);
+    follower->allegiance = Allegiance::Party;
+    follower->discovered = true;
+    follower->Recover(100);
+    follower->position = {1, 0};
+    follower->affinity = 45;
+    Check(game.TalkToCharacter(3), "conversation starts with locked follower");
+    game.Find(1)->Damage(100);
+    Advance(game, 5);
+    Check(game.Find(1)->Conscious() && follower->affinity == 45,
+          "downed speaker cancels conversation so locked companion can rescue them");
+}
+
+void TravellingProjectiles()
+{
+    GameSession game(false); Solo(game);
+    const int id = game.SpawnEnemy({5, 0}, CreatureKind::Humanoid);
+    game.Update(.01);
+    Check(!game.Projectiles().empty() && game.Find(id)->hp == 55,
+          "ranged attack creates travelling bullet before damage");
+    Advance(game, .4);
+    Check(game.Find(id)->hp == 36, "projectile applies damage when path reaches target");
+    game.Find(id)->life = LifeState::Downed; game.Find(id)->hp = 0;
+    game.Find(id)->bleedRemaining = 100;
+    Advance(game, 2);
+    Check(game.Find(id)->life == LifeState::Downed && game.Find(id)->hp == 0,
+          "downed humanoid receives no automatic projectile hits");
+    Advance(game, 1);
+    Check(game.Projectiles().empty(), "bullets expire at maximum range");
+    game.Reset();
+    Check(game.Projectiles().empty(), "reset removes in-flight bullets");
+    Solo(game);
+    const int downed = game.SpawnEnemy({5, 0}, CreatureKind::Humanoid);
+    game.Update(.01);
+    Check(!game.Projectiles().empty(), "bullet launched before target goes down");
+    game.Find(downed)->Damage(100);
+    Advance(game, .4);
+    Check(game.Find(downed)->life == LifeState::Downed && game.Projectiles().empty(),
+          "in-flight bullet ignores newly unconscious target and expires");
+    GameSession miss(false); Solo(miss);
+    const int runner = miss.SpawnEnemy({5, 0});
+    miss.Update(.01);
+    miss.Find(runner)->position = {30, 30};
+    Advance(miss, .4);
+    Check(miss.Find(runner)->hp == 55 && miss.Projectiles().empty(),
+          "bullets do not home and miss when target leaves trajectory");
+}
+
+void MovementCollisions()
+{
+    using namespace WorldCollision;
+    const std::vector<Shape> wall = {{{0, 0}, .08, 5}};
+    const auto stopped = Move({-2, 0}, {4, 0}, wall);
+    Check(stopped.x <= -.3599, "long movement cannot tunnel through thin wall");
+    const auto sliding = Move({-.36, 0}, {1, 1}, wall);
+    Check(sliding.x <= -.3599 && sliding.y > .99, "collision preserves movement along wall");
+    const std::vector<Shape> rotated = {{{0, 0}, .08, 5, .7853981633974483}};
+    const auto diagonal = Move({-2, -2}, {4, 4}, rotated);
+    Check(diagonal.x + diagonal.y < -.5, "rotated wall blocks in local coordinates");
+
+    for (const auto kind : {PropKind::Tree, PropKind::Rock})
+    {
+        GameSession game(false);
+        Solo(game);
+        const ResourceNode* target = nullptr;
+        for (const auto& node : game.Resources())
+            if (node.kind == kind && node.key.x == 0 && node.key.y == 0)
+            {
+                target = &node;
+                break;
+            }
+        Check(target != nullptr, "collision fixture contains both tree and rock");
+        const auto key = target->key;
+        const auto center = target->position;
+        const WorldPosition start{center.x - 1.3, center.y};
+        game.Find(1)->position = start;
+        Advance(game, .4, {1, 0});
+        Check(game.Controlled()->position.x < center.x - CharacterRadius,
+              "standing resource blocks manual movement");
+        Check(game.HarvestResource(key), "blocked resource remains harvestable");
+        Advance(game, 4);
+        Check(game.ResourceHealth(key) == 0, "collision does not prevent harvesting");
+        game.Find(1)->position = {200, -200};
+        game.Update(.05);
+        game.Find(1)->position = start;
+        game.Update(.05);
+        Advance(game, .4, {1, 0});
+        Check(game.Controlled()->position.x > center.x + .3,
+              "depleted resource stays passable after chunk reload");
+    }
+
+    GameSession building(false);
+    Solo(building);
+    building.Find(1)->position = {-5, .5};
+    Advance(building, 1, {0, -1});
+    Check(building.Controlled()->position.y > -.61,
+          "starter building wall blocks despite cutaway rendering");
+    building.Find(1)->position = {-3, .5};
+    Advance(building, .8, {0, -1});
+    Check(building.Controlled()->position.y < -3,
+          "building doorway and interior remain accessible");
+    Advance(building, .8, {0, 1});
+    Check(building.Controlled()->position.y > .49, "doorway allows exiting as well");
+
+    GameSession ai(false);
+    ai.Find(3)->life = LifeState::Dead;
+    ai.Find(1)->position = {-5, -3};
+    ai.Find(1)->attackCooldown = 100;
+    ai.Find(2)->position = {-5, .5};
+    ai.Find(2)->attackCooldown = 100;
+    ai.OrderCompanions(CompanionOrder::Hold);
+    ai.Find(2)->holdPosition = {-5, -4};
+    const int enemy = ai.SpawnEnemy({-4.5, .5});
+    Advance(ai, 2);
+    Check(ai.Find(2)->position.y > -.61 && ai.Find(enemy)->position.y > -.61,
+          "companion and enemy AI use the same wall collision as manual movement");
+
+    GameSession grass(false);
+    Solo(grass);
+    bool crossedGrass = false;
+    for (const auto& entry : grass.World().Chunks())
+    {
+        if (entry.first != ChunkWorld::Coordinate{0, 0})
+            continue;
+        for (const auto& prop : entry.second.props)
+        {
+            if (prop.kind != PropKind::Grass)
+                continue;
+            grass.Find(1)->position = {prop.position.x - .5, prop.position.y};
+            Advance(grass, .2, {1, 0});
+            crossedGrass = grass.Controlled()->position.x > prop.position.x + .49;
+            break;
+        }
+    }
+    Check(crossedGrass, "grass stays passable");
+
+    // 프리팹 24종의 실제 벽 단면 데이터가 모두 생성되었는지 확인한다.
+    for (const auto& range : BlenderCollision::Buildings)
+        Check(range.count >= 4, "every building has structural colliders");
+
+    GameSession party(false);
+    party.Find(3)->life = LifeState::Dead;
+    party.Find(2)->position = {};
+    party.OrderCompanions(CompanionOrder::Hold);
+    party.Find(1)->position = {-1, 0};
+    Advance(party, .4, {1, 0});
+    Check(std::abs(party.Controlled()->position.x - 1) < .001 &&
+              std::hypot(party.Find(2)->position.x, party.Find(2)->position.y) < .001,
+          "player passes through waiting companion without pushing");
+}
+
+void TreatmentAfterRescueStopsMoving()
+{
+    GameSession game(false);
+    game.Find(2)->life = LifeState::Dead;
+    Check(game.RescueCharacter(3), "manual rescue starts");
+    Advance(game, 4);
+    Check(game.Find(3)->allegiance == Allegiance::Party && game.Find(3)->hp == 40,
+          "rescued companion follows with low health");
+    game.Find(1)->position = {};
+    game.Find(3)->position = {3, 0};
+    const int supplies = game.Bag().Count(ItemKind::Supplies);
+    game.Interact();
+    Advance(game, 4);
+    Check(game.Find(3)->hp >= 70 && game.Find(1)->patient == -1 &&
+              game.Bag().Count(ItemKind::Supplies) == supplies - 2,
+          "E after rescue completes treatment instead of endlessly chasing follower");
+    const auto position = game.Controlled()->position;
+    Advance(game, 2);
+    Check(std::hypot(position.x - game.Controlled()->position.x,
+                     position.y - game.Controlled()->position.y) < .00001,
+          "controlled character stops when treatment finishes");
+    game.Find(3)->hp = 40;
+    game.Find(3)->position = {3, 0};
+    game.Interact();
+    game.Update(.05, {0, 1});
+    Check(game.Find(1)->patient == -1 && game.Find(1)->treatment == 0,
+          "manual movement cancels repeat treatment");
+}
+
 int main()
 {
+    MovementCollisions();
+    TreatmentAfterRescueStopsMoving();
+    NineSlotsAndSocialActions();
+    InterruptedConversationAllowsRescue();
+    TravellingProjectiles();
     DownedChoiceAndCorpses();
     ObjectPicking();
     HealthAndInventory();
@@ -351,6 +584,8 @@ int main()
     CombatAndHealingCosts();
     AssistedWorkAndSimultaneousLoot();
     std::cout
-        << "PASS: character states, switching/orders, rescue/recruitment, affinity, succession, "
+        << "PASS: movement collisions, doors/sliding, resource removal, party pass-through, "
+           "post-rescue treatment, nine slots, social cooldowns/cancellation, travelling bullets, character states, "
+           "switching/orders, rescue/recruitment, affinity, succession, "
            "observation/game-over, combat, mining persistence, auto/partial loot, inventory\n";
 }

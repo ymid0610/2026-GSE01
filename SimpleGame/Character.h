@@ -46,6 +46,8 @@ public:
     double hp = 100, maximumHp = 100, bleedRemaining = 30;
     double affinity = 0, attackCooldown = 0, hurtFlash = 0, attackFlash = 0;
     double treatment = 0, treatmentCooldown = 0;
+    double nextConversation = 0, nextFoodGift = 0; // 세션 시간 기준 상호작용 재사용 시각
+    double attackRange = 5.5; // 전투 판정과 타원 표시가 함께 참조하는 월드 거리
     int patient = -1;
     float heading = 0;
     bool controlUnlocked = false, discovered = true, emergencyAidUsed = false;
