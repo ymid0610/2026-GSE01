@@ -83,6 +83,7 @@ public:
     void OrderCompanions(CompanionOrder order);
     void Interact();
     void Reset();
+    void StartExpedition(ExpeditionProfile::Record profile, int appearance, std::wstring name);
     void Eat();
     int SpawnEnemy(WorldPosition position, CreatureKind kind = CreatureKind::Monster);
     bool RescueCharacter(int id);

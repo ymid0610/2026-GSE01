@@ -139,11 +139,6 @@ namespace
 
     void KeyDown(unsigned char key)
     {
-        if (key == 27)
-        {
-            glfwSetWindowShouldClose(window, GLFW_TRUE);
-            return;
-        }
         if (renderer && (key == '[' || key == ']'))
         {
             auto& effects = renderer->Effects();
@@ -215,6 +210,20 @@ namespace
         }
     }
 
+    void MouseMoveCallback(GLFWwindow* target, double x, double y)
+    {
+        if (!scene)
+        {
+            return;
+        }
+        double canvasX = -1, canvasY = -1;
+        int width = 0, height = 0;
+        glfwGetWindowSize(target, &width, &height);
+        CanvasCoordinates::FromWindow(
+            x, y, width, height, framebufferWidth, framebufferHeight, canvasX, canvasY);
+        scene->MouseMove(canvasX, canvasY);
+    }
+
     void MouseButtonCallback(GLFWwindow* target, int button, int action, int)
     {
         if (!scene || button != GLFW_MOUSE_BUTTON_LEFT || action != GLFW_PRESS)
@@ -228,6 +237,7 @@ namespace
         if (CanvasCoordinates::FromWindow(
                 x, y, width, height, framebufferWidth, framebufferHeight, canvasX, canvasY))
         {
+            scene->MouseMove(canvasX, canvasY);
             scene->Click(canvasX, canvasY);
         }
     }
@@ -276,6 +286,7 @@ namespace
     {
         if (!entered)
         {
+            scene->MouseMove(-1, -1);
             ResetInput();
         }
     }
@@ -427,7 +438,7 @@ int main(int argc, char** argv)
     glfwWindowHint(GLFW_STENCIL_BITS, 0);
     glfwWindowHint(GLFW_SAMPLES, 0);
     glfwWindowHint(GLFW_SRGB_CAPABLE, GLFW_FALSE);
-    window = glfwCreateWindow(1280, 800, "OpenGL | 2.5D Sandbox", nullptr, nullptr);
+    window = glfwCreateWindow(1280, 800, "Lost Orbit", nullptr, nullptr);
     if (!window)
     {
         glfwTerminate();
@@ -461,7 +472,8 @@ int main(int argc, char** argv)
         return 1;
     }
     // 다른 게임씬을 시작하려면 이 생성 지점에서 Scene 구현체를 교체한다.
-    scene.reset(new ExplorationScene());
+    scene.reset(new ExplorationScene(renderer->Effects(),
+                                     smoke || benchmarkFrames > 0 || assetGallery > 0));
     scene->Update(0);
     if (assetGallery > 0)
     {
@@ -489,6 +501,7 @@ int main(int argc, char** argv)
               << " | fixed update=60 Hz\n";
     glfwSetKeyCallback(window, KeyCallback);
     glfwSetMouseButtonCallback(window, MouseButtonCallback);
+    glfwSetCursorPosCallback(window, MouseMoveCallback);
     glfwSetFramebufferSizeCallback(window, FramebufferCallback);
     glfwSetWindowIconifyCallback(window, IconifyCallback);
     glfwSetWindowFocusCallback(window, FocusCallback);
@@ -506,7 +519,7 @@ int main(int argc, char** argv)
         {
             glfwWaitEventsTimeout(1.0 / 60.0);
         }
-        if (glfwWindowShouldClose(window))
+        if (glfwWindowShouldClose(window) || scene->WantsExit())
         {
             break;
         }

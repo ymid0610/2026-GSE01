@@ -133,7 +133,8 @@ Renderer::Renderer(int width, int height)
     glBindTexture(GL_TEXTURE_2D, atlas);
     std::vector<unsigned char> empty(2048 * 2048, 0);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_R8, 2048, 2048, 0, GL_RED, GL_UNSIGNED_BYTE, empty.data());
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 3);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
@@ -293,6 +294,11 @@ void Renderer::Flush()
     glUniform1i(linearLocation, linearBatch ? 1 : 0);
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, atlas);
+    if (atlasDirty)
+    {
+        glGenerateMipmap(GL_TEXTURE_2D);
+        atlasDirty = false;
+    }
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_BUFFER, meshTexture);
     glBindBuffer(GL_TEXTURE_BUFFER, meshBuffer);
@@ -443,7 +449,18 @@ Renderer::Glyph Renderer::GetGlyph(wchar_t character)
     glTexSubImage2D(GL_TEXTURE_2D, 0, x, y, 64, 48, GL_RED, GL_UNSIGNED_BYTE, alpha);
     Glyph glyph = {x / 2048.f, y / 2048.f, static_cast<float>(extent.cx)};
     glyphs.emplace(character, glyph);
+    atlasDirty = true;
     return glyph;
+}
+
+float Renderer::TextWidth(const std::wstring& text, float size)
+{
+    float width = 0;
+    for (wchar_t character : text)
+    {
+        width += GetGlyph(character).advance;
+    }
+    return width * size / 32.f;
 }
 
 void Renderer::Text(float x, float y, const std::wstring& text, float size, Color color)

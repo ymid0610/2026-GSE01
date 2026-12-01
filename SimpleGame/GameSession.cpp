@@ -9,6 +9,12 @@
 
 namespace
 {
+    void AssignProfile(Character& character)
+    {
+        std::mt19937 random(static_cast<unsigned int>(character.id));
+        character.profile.emplace().Roll(random);
+    }
+
     double Distance(WorldPosition a, WorldPosition b)
     {
         return std::hypot(a.x - b.x, a.y - b.y);
@@ -59,6 +65,7 @@ void GameSession::Reset()
                               : WorldPosition{4, 1};
         c.affinity = i < 2 ? 100 : 0;
         c.controlUnlocked = i < 2;
+        AssignProfile(c);
         if (i == 2)
         {
             c.allegiance = Allegiance::Neutral;
@@ -86,6 +93,18 @@ void GameSession::Reset()
     }
     Log(L"1~9: 조종 전환 · E: 구조/채집 · F: 따라오기 · H: 대기 · G: 채집 지시");
     Log(L"3번 생존자를 치료하면 영입됩니다. 친밀도 100에서 조종이 해금됩니다.");
+}
+
+void GameSession::StartExpedition(ExpeditionProfile::Record profile, int appearance,
+                                  std::wstring name)
+{
+    Reset();
+    auto& pioneer = characters.front();
+    pioneer.profile = profile;
+    pioneer.appearance = std::clamp(appearance, 0, 127);
+    pioneer.name = std::move(name);
+    pioneer.maximumHp = profile.Origin().maximumHp;
+    pioneer.hp = pioneer.maximumHp;
 }
 
 Character* GameSession::Find(int id)
@@ -120,7 +139,7 @@ const Character* GameSession::Controlled() const
 void GameSession::Log(const std::wstring& message)
 {
     messages.push_back(message);
-    if (messages.size() > 5)
+    if (messages.size() > 48)
     {
         messages.erase(messages.begin());
     }
@@ -133,7 +152,11 @@ bool GameSession::SelectSlot(int slot)
         Log(L"전환 불가: 영입·친밀도 100·의식이 있는 인물인지 확인하세요.");
         return false;
     }
-    Log(Controlled()->name + L" 조종 중. 비조종 동료는 마지막 지시를 유지합니다.");
+    const auto* selected = Controlled();
+    world.Update(selected->position);
+    SyncResources();
+    SyncObstacles();
+    Log(selected->name + L" 조종 중. 비조종 동료는 마지막 지시를 유지합니다.");
     return true;
 }
 
@@ -1282,6 +1305,7 @@ int GameSession::SpawnSurvivor(WorldPosition position, int appearance)
         c.slot = slot;
         c.appearance = std::max(0, std::min(appearance, 127));
         c.name = L"부상한 생존자 " + std::to_wstring(slot + 1);
+        AssignProfile(c);
         c.position = position;
         c.allegiance = Allegiance::Neutral;
         c.life = LifeState::Downed;

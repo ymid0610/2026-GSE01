@@ -1,6 +1,8 @@
 ﻿#pragma once
 #include "WorldTypes.h"
 #include "Inventory.h"
+#include "ExpeditionProfile.h"
+#include <optional>
 #include <string>
 
 enum class LifeState
@@ -36,6 +38,7 @@ public:
     int id = 0, appearance = 0, slot = -1;
     int visualPrefab = -1; // 외형 참조일 뿐 전투/종족 규칙과는 분리한다.
     std::wstring name;
+    std::optional<ExpeditionProfile::Record> profile;
     WorldPosition position, holdPosition;
     CreatureKind kind = CreatureKind::Humanoid;
     Inventory belongings; // 사망하면 시체로 옮길 개인 소지품

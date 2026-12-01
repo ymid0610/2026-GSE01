@@ -1,41 +1,46 @@
 ﻿#pragma once
 #include "Scene.h"
-#include "GameSession.h"
-#include "ObjectInspector.h"
-#include "BlenderModels.h"
-#include <array>
+#include "ExpeditionUi.h"
 
-// 씬은 입력을 게임 세션에 전달하고 결과를 그린다. 게임 규칙은 GameSession에 모아 둔다.
+// 씬은 원정 단말기의 조작을 게임 세션에 전달하고 화면을 그린다.
 class ExplorationScene final : public Scene
 {
 public:
-    ExplorationScene();
+    explicit ExplorationScene(PostProcessSettings& effects, bool startInField);
     void Update(double dt) override;
     void Render(Renderer& renderer) override;
     void Key(unsigned char key, bool down) override;
     void Arrow(int key, bool down) override;
     void Click(double x, double y) override;
+    void MouseMove(double x, double y) override;
+    bool WantsExit() const override;
     void ResetInput() override;
     void ReleaseGraphics() override;
 
 private:
     void RenderWorld(Renderer& renderer);
     void RenderChunk(const WorldChunk& chunk);
-    void RenderHud(Renderer& renderer);
-    void RenderPortraits(Renderer& renderer);
     void RenderCharacterHud(Renderer& renderer);
-    void RenderInspector(Renderer& renderer);
-    void RenderGallery(Renderer& renderer);
     std::vector<std::pair<BlenderModels::CatalogKind, int>> GalleryEntries() const;
-    void InspectAction(char action);
+    void SetView(ExpeditionView next);
+    void Dispatch(ExpeditionCommand command);
+    void TogglePanel(ExpeditionView panel);
+    void InspectAction(ExpeditionAction action);
+    void InspectSlot(int slot);
+    void Interact();
+
+    ExpeditionUi ui;
     InspectedObject inspected;
     GameSession game;
     BlenderModels models;
     IsometricCamera camera;
+    PostProcessSettings& effects;
+    ExpeditionView view, galleryOrigin = ExpeditionView::Field, setupOrigin = ExpeditionView::Title;
+    ExpeditionProfile::Record draft;
+    std::mt19937 random{std::random_device{}()};
     std::array<bool, 256> keys = {};
     std::array<bool, 4> arrows = {};
-    bool inventoryOpen = false, galleryOpen = false, galleryCutaway = true;
-    bool nightView = true;
-    int galleryTab = 0, galleryPage = 0;
+    bool paused = false, nightView = true, exitRequested = false, galleryCutaway = true;
+    int callsign = 0, appearance = 0, crewSlot = 0, logPage = 0, galleryTab = 0, galleryPage = 0;
     float galleryAngle = -.4f;
 };

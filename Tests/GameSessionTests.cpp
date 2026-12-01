@@ -29,6 +29,39 @@ void Solo(GameSession& game)
     game.Find(3)->life = LifeState::Dead;
 }
 
+void ExpeditionProfilePersists()
+{
+    std::mt19937 random(2026);
+    ExpeditionProfile::Record draft;
+    draft.lineage = 2;
+    draft.Roll(random);
+    draft.Roll(random);
+    Check(draft.lineage == 2, "reroll keeps the selected lineage");
+    for (int skill = 0; skill < 8; ++skill)
+    {
+        const auto dice = draft.dice[skill];
+        Check(dice[0] >= 1 && dice[0] <= 6 && dice[1] >= 1 && dice[1] <= 6,
+              "every skill uses two six-sided dice");
+        const int sum = dice[0] + dice[1] + draft.Origin().modifiers[skill] + draft.TraitBonus(skill);
+        Check(draft.Score(skill) == std::clamp(sum, 1, 15), "record shows adjusted skill total");
+    }
+
+    GameSession game(false);
+    game.StartExpedition(draft, 19, L"등대");
+    Check(game.Controlled()->name == L"등대" && game.Controlled()->appearance == 19 &&
+              game.Controlled()->hp == draft.Origin().maximumHp,
+          "deployment applies callsign, appearance and lineage health");
+    game.Find(2)->position = {96, 0};
+    Check(game.SelectSlot(1), "remote companions can take over");
+    Check(game.World().Chunks().find({6, 0}) != game.World().Chunks().end() && game.Time() == 0,
+          "changing control refreshes the visible region without advancing paused simulation");
+    Check(game.SelectSlot(0), "players can return to their original character");
+    const auto& record = *game.Controlled()->profile;
+    Check(record.lineage == draft.lineage && record.dice == draft.dice &&
+              record.fieldTrait == draft.fieldTrait && record.supportTrait == draft.supportTrait,
+          "control changes preserve the confirmed rolls and traits");
+}
+
 void HealthAndInventory()
 {
     Character c;
@@ -869,6 +902,7 @@ int main()
     DownedChoiceAndCorpses();
     ObjectPicking();
     HealthAndInventory();
+    ExpeditionProfilePersists();
     SwitchingAndOrders();
     RescueAndUnlock();
     SuccessionAndObservation();
@@ -880,7 +914,7 @@ int main()
            "wall targeting/projectile blocking, movement collisions, doors/sliding, resource "
            "removal, party pass-through, "
            "post-rescue treatment, nine slots, social cooldowns/cancellation, travelling bullets, "
-           "character states, "
+           "character states, expedition profile, "
            "switching/orders, rescue/recruitment, affinity, succession, "
            "observation/game-over, combat, mining persistence, auto/partial loot, inventory\n";
 }
