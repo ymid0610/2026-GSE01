@@ -15,8 +15,9 @@ namespace
     }
 }
 
-GameSession::GameSession(bool enemyWaves)
-    : world(std::unique_ptr<ChunkGenerator>(new ProceduralChunkGenerator())),
+GameSession::GameSession(bool enemyWaves, std::unique_ptr<ChunkGenerator> generator)
+    : world(generator ? std::move(generator)
+                      : std::unique_ptr<ChunkGenerator>(new ProceduralChunkGenerator())),
       enemyWaves(enemyWaves)
 {
     Reset();
@@ -38,6 +39,10 @@ void GameSession::Reset()
     resources.clear();
     resourceChanges.clear();
     harvestTargets.clear();
+    obstacles.clear();
+    obstacleRevision = 0;
+    routes.clear();
+    unreachableTargets.clear();
     messages.clear();
     time = 0;
     nextWave = 8;
@@ -66,6 +71,7 @@ void GameSession::Reset()
     }
     world.Update({});
     SyncResources();
+    SyncObstacles();
     if (enemyWaves)
     {
         // 탐사 중 추가 동료를 만날 수 있다. 발견 전에는 출혈 시간이 흐르지 않는다.
@@ -301,24 +307,9 @@ void GameSession::SyncResources()
     }
 }
 
-void GameSession::Move(Character& c, WorldPosition target, double dt, double stop)
+void GameSession::SyncObstacles()
 {
-    const double d = Distance(c.position, target);
-    if (d <= stop || d < .00001)
-    {
-        return;
-    }
-    const WorldPosition direction{target.x - c.position.x, target.y - c.position.y};
-    const double speed = c.allegiance == Allegiance::Enemy ? 2.4 : 5;
-    const double step = std::min(d - stop, speed * dt) / d;
-    const WorldPosition displacement{direction.x * step, direction.y * step};
-    const double travel = std::hypot(displacement.x, displacement.y);
-    std::vector<WorldCollision::Shape> obstacles;
-    const auto add = [&](const WorldCollision::Shape& shape)
-    {
-        if (shape.Near(c.position, travel))
-            obstacles.push_back(shape);
-    };
+    std::vector<WorldCollision::Shape> next;
     for (const auto& entry : world.Chunks())
     {
         const auto& chunk = entry.second;
@@ -328,29 +319,170 @@ void GameSession::Move(Character& c, WorldPosition target, double dt, double sto
             if (prop.kind != PropKind::Grass &&
                 ResourceHealth({chunk.x, chunk.y, static_cast<int>(i)}) > 0)
             {
-                add({prop.position, 0, 0, 0,
+                next.push_back(
+                    {prop.position,
+                     0,
+                     0,
+                     0,
                      WorldCollision::PropRadius(prop.kind == PropKind::Tree, prop.scale)});
             }
         }
         for (const auto& prefab : chunk.prefabs)
         {
             if (prefab.index < 0 || prefab.index >= 24)
+            {
                 continue;
+            }
             const auto range = BlenderCollision::Buildings[prefab.index];
             const double cosine = std::cos(prefab.angle), sine = std::sin(prefab.angle);
             for (int i = range.first; i < range.first + range.count; ++i)
             {
                 const auto& box = BlenderCollision::Walls[i];
-                const double x = (box.minX + box.maxX) * .5,
-                             y = (box.minY + box.maxY) * .5;
-                add({{prefab.position.x + x * cosine - y * sine,
-                      prefab.position.y + x * sine + y * cosine},
-                     (box.maxX - box.minX) * .5, (box.maxY - box.minY) * .5, prefab.angle});
+                const double x = (box.minX + box.maxX) * .5, y = (box.minY + box.maxY) * .5;
+                next.push_back({{prefab.position.x + x * cosine - y * sine,
+                                 prefab.position.y + x * sine + y * cosine},
+                                (box.maxX - box.minX) * .5,
+                                (box.maxY - box.minY) * .5,
+                                prefab.angle,
+                                0,
+                                true});
             }
         }
     }
-    c.position = WorldCollision::Move(c.position, displacement, obstacles);
+    if (next != obstacles)
+    {
+        obstacles = std::move(next);
+        ++obstacleRevision;
+    }
+}
+
+bool GameSession::Visible(WorldPosition from, WorldPosition to) const
+{
+    return !std::isfinite(WorldCollision::FirstHit(obstacles, from, to, 0, true));
+}
+
+bool GameSession::RecentlyUnreachable(int id, WorldPosition target) const
+{
+    const auto found = unreachableTargets.find(id);
+    if (found == unreachableTargets.end())
+    {
+        return false;
+    }
+    return std::any_of(found->second.begin(),
+                       found->second.end(),
+                       [&](const UnreachableTarget& failed)
+                       {
+                           return failed.until > time && failed.revision == obstacleRevision &&
+                                  Distance(failed.position, target) < .4;
+                       });
+}
+
+bool GameSession::CannotReach(Character& c, WorldPosition target)
+{
+    if (!RecentlyUnreachable(c.id, target))
+    {
+        unreachableTargets[c.id].push_back({target, time + 3, obstacleRevision});
+        if (c.id == party.ControlledId())
+        {
+            Log(L"대상에게 접근할 수 없어 작업을 중단했습니다.");
+        }
+    }
+    routes.erase(c.id);
+    c.activity = L"접근 불가";
+    return false;
+}
+
+bool GameSession::Move(Character& c, WorldPosition target, double dt, double stop, bool navigate)
+{
+    if (dt <= 0)
+    {
+        return true;
+    }
+    std::vector<WorldCollision::Shape> nearby;
+    for (const auto& shape : obstacles)
+    {
+        if (shape.Near(c.position, 1))
+        {
+            nearby.push_back(shape);
+        }
+    }
+    c.position = WorldCollision::Move(c.position, {}, nearby);
+    const double distance = Distance(c.position, target);
+    if (distance <= stop + .00001)
+    {
+        return true;
+    }
+    WorldPosition destination{target.x + (c.position.x - target.x) * stop / distance,
+                              target.y + (c.position.y - target.y) * stop / distance};
+    if (!navigate)
+    {
+        routes.erase(c.id);
+    }
+    else
+    {
+        if (RecentlyUnreachable(c.id, target))
+        {
+            c.activity = L"접근 불가";
+            return false;
+        }
+        auto& route = routes[c.id];
+        if (WorldCollision::Clear(obstacles, c.position, destination))
+        {
+            route.points.clear();
+            route.stalled = 0;
+        }
+        else
+        {
+            const bool expired =
+                route.next >= route.points.size() || route.revision != obstacleRevision ||
+                route.stop != stop ||
+                (Distance(route.target, target) > .6 && time >= route.nextPlan) ||
+                !WorldCollision::Clear(obstacles, c.position, route.points[route.next]);
+            if (expired)
+            {
+                if (!WorldNavigation::FindPath(c.position, target, stop, obstacles, route.points))
+                {
+                    return CannotReach(c, target);
+                }
+                route.target = target;
+                route.stop = stop;
+                route.revision = obstacleRevision;
+                route.next = 0;
+                route.nextPlan = time + .35;
+            }
+            while (route.next < route.points.size() &&
+                   Distance(c.position, route.points[route.next]) < .00001)
+            {
+                ++route.next;
+            }
+            if (route.next == route.points.size())
+            {
+                return true;
+            }
+            destination = route.points[route.next];
+        }
+    }
+    const WorldPosition direction{destination.x - c.position.x, destination.y - c.position.y};
+    const double d = Distance(c.position, destination);
+    if (d < .00001)
+    {
+        return true;
+    }
+    const double speed = c.allegiance == Allegiance::Enemy ? 2.4 : 5;
+    const double step = std::min(d, speed * dt) / d;
+    const auto previous = c.position;
+    c.position = WorldCollision::Move(c.position, {direction.x * step, direction.y * step}, nearby);
     c.heading = CharacterFacing::Yaw(direction);
+    if (navigate)
+    {
+        auto& route = routes[c.id];
+        route.stalled = Distance(previous, c.position) < .0001 ? route.stalled + dt : 0;
+        if (route.stalled > 1)
+        {
+            return CannotReach(c, target);
+        }
+    }
+    return true;
 }
 
 bool GameSession::Treat(Character& medic, Character& patient, double dt)
@@ -362,11 +494,16 @@ bool GameSession::Treat(Character& medic, Character& patient, double dt)
         return false;
     }
     medic.patient = patient.id;
-    if (Distance(medic.position, patient.position) > 1.5)
+    const bool visible = Visible(medic.position, patient.position);
+    if (Distance(medic.position, patient.position) > 1.5 || !visible)
     {
         medic.activity = L"치료 접근";
         medic.treatment = 0;
-        Move(medic, patient.position, dt, 1.3);
+        if (!Move(medic, patient.position, dt, visible ? 1.3 : 0))
+        {
+            medic.patient = -1;
+            return false;
+        }
         return true;
     }
     medic.activity = L"치료 중";
@@ -433,9 +570,13 @@ void GameSession::Gather(Character& c, double dt)
         return;
     }
     c.activity = node->kind == PropKind::Tree ? L"나무 채집" : L"광물 채굴";
-    if (Distance(c.position, node->position) > 1.5)
+    const bool visible = Visible(c.position, node->position);
+    if (Distance(c.position, node->position) > 1.5 || !visible)
     {
-        Move(c, node->position, dt, 1.3);
+        if (!Move(c, node->position, dt, visible ? 1.3 : .9))
+        {
+            harvestTargets.erase(c.id);
+        }
         return;
     }
     if (c.attackCooldown > 0)
@@ -457,6 +598,7 @@ void GameSession::Gather(Character& c, double dt)
                          node->kind == PropKind::Tree ? L"목재" : L"광물",
                          nextDropId++});
         harvestTargets.erase(c.id);
+        SyncObstacles();
     }
 }
 
@@ -479,17 +621,23 @@ void GameSession::UpdateParty(Character& c,
         interactions.erase(c.id);
         harvestTargets.erase(c.id);
         c.activity = L"직접 이동";
-        Move(c, {c.position.x + movement.x / length, c.position.y + movement.y / length}, dt);
+        Move(c,
+             {c.position.x + movement.x / length, c.position.y + movement.y / length},
+             dt,
+             0,
+             false);
         return;
     }
     // 구조 직후 HP 40인 동료를 다시 치료할 때도 접근 대상이 따라오지 않게 한다.
     if (!manual && c.hp < c.maximumHp * .7 &&
-        std::any_of(characters.begin(), characters.end(), [&](const Character& medic)
-                    {
-                        return medic.id != c.id && medic.allegiance == Allegiance::Party &&
-                               medic.Conscious() && medic.patient == c.id &&
-                               medic.treatmentCooldown <= 0;
-                    }))
+        std::any_of(
+            characters.begin(),
+            characters.end(),
+            [&](const Character& medic)
+            {
+                return medic.id != c.id && medic.allegiance == Allegiance::Party &&
+                       medic.Conscious() && medic.patient == c.id && medic.treatmentCooldown <= 0;
+            }))
     {
         c.patient = -1;
         c.treatment = 0;
@@ -528,7 +676,8 @@ void GameSession::UpdateParty(Character& c,
         {
             if (other.id == c.id || other.allegiance == Allegiance::Enemy ||
                 (other.allegiance == Allegiance::Neutral && other.slot < 0) || !other.Alive() ||
-                !other.discovered || (other.Conscious() && other.hp >= other.maximumHp * .55) ||
+                !other.discovered || RecentlyUnreachable(c.id, other.position) ||
+                (other.Conscious() && other.hp >= other.maximumHp * .55) ||
                 std::find(claimedPatients.begin(), claimedPatients.end(), other.id) !=
                     claimedPatients.end())
             {
@@ -579,7 +728,8 @@ void GameSession::UpdateParty(Character& c,
             for (const auto& node : resources)
             {
                 const double d = Distance(c.position, node.position);
-                if (ResourceHealth(node.key) > 0 && d < best)
+                if (ResourceHealth(node.key) > 0 && d < best &&
+                    !RecentlyUnreachable(c.id, node.position))
                 {
                     best = d;
                     harvestTargets[c.id] = node.key;
@@ -587,14 +737,15 @@ void GameSession::UpdateParty(Character& c,
             }
         }
     }
-    const bool threat = std::any_of(characters.begin(),
-                                    characters.end(),
-                                    [&](const Character& other)
-                                    {
-                                        return other.allegiance == Allegiance::Enemy &&
-                                               other.Conscious() &&
-                                               Distance(c.position, other.position) < c.attackRange;
-                                    });
+    const bool threat =
+        std::any_of(characters.begin(),
+                    characters.end(),
+                    [&](const Character& other)
+                    {
+                        return other.allegiance == Allegiance::Enemy && other.Conscious() &&
+                               Distance(c.position, other.position) < c.attackRange &&
+                               Visible(c.position, other.position);
+                    });
     if (!threat && harvestTargets.find(c.id) != harvestTargets.end())
     {
         Gather(c, dt);
@@ -616,7 +767,11 @@ void GameSession::UpdateParty(Character& c,
         const double angle = c.slot * 2.39996323;
         const double radius = 1.8 + (c.slot / 3) * .65;
         const WorldPosition offset{std::cos(angle) * radius, std::sin(angle) * radius};
-        Move(c, {leader->position.x + offset.x, leader->position.y + offset.y}, dt, .5);
+        const WorldPosition formation{leader->position.x + offset.x, leader->position.y + offset.y};
+        if (!Visible(leader->position, formation) || !Move(c, formation, dt, .5))
+        {
+            Move(c, leader->position, dt, 1.3);
+        }
     }
 }
 
@@ -630,7 +785,8 @@ void GameSession::UpdateEnemy(Character& c, double dt)
     double nearest = 60;
     for (const auto& other : characters)
     {
-        if (other.allegiance != Allegiance::Party || !other.Conscious())
+        if (other.allegiance != Allegiance::Party || !other.Conscious() ||
+            RecentlyUnreachable(c.id, other.position))
         {
             continue;
         }
@@ -644,7 +800,7 @@ void GameSession::UpdateEnemy(Character& c, double dt)
     if (target)
     {
         c.activity = L"추적";
-        Move(c, target->position, dt, 1.1);
+        Move(c, target->position, dt, Visible(c.position, target->position) ? 1.1 : 0);
     }
 }
 
@@ -670,7 +826,7 @@ void GameSession::Combat()
                 continue;
             }
             const double d = Distance(attacker.position, other.position);
-            if (d < nearest)
+            if (d < nearest && Visible(attacker.position, other.position))
             {
                 nearest = d;
                 target = &other;
@@ -778,6 +934,40 @@ void GameSession::Update(double dt, WorldPosition movement)
     const WorldPosition focus = leader ? leader->position : WorldPosition{};
     world.Update(focus);
     SyncResources();
+    SyncObstacles();
+    // 실패한 작업은 잠시 제외하되, 지형 변화나 대상 이동 후에는 다시 시도할 수 있다.
+    for (auto it = unreachableTargets.begin(); it != unreachableTargets.end();)
+    {
+        auto& failed = it->second;
+        failed.erase(std::remove_if(failed.begin(),
+                                    failed.end(),
+                                    [&](const UnreachableTarget& target)
+                                    {
+                                        return target.until <= time ||
+                                               target.revision != obstacleRevision;
+                                    }),
+                     failed.end());
+        if (!Find(it->first) || failed.empty())
+        {
+            it = unreachableTargets.erase(it);
+        }
+        else
+        {
+            ++it;
+        }
+    }
+    for (auto it = routes.begin(); it != routes.end();)
+    {
+        const auto* actor = Find(it->first);
+        if (!actor || !actor->Conscious())
+        {
+            it = routes.erase(it);
+        }
+        else
+        {
+            ++it;
+        }
+    }
     for (auto& c : characters)
     {
         if (!c.discovered && Distance(c.position, focus) < 12)
@@ -968,10 +1158,15 @@ bool GameSession::PerformInteraction(Character& actor, double dt)
         targetPosition = target->position;
         actor.activity = L"시체 수색";
     }
-    if (Distance(actor.position, targetPosition) > 1.7)
+    const bool visible = Visible(actor.position, targetPosition);
+    if (Distance(actor.position, targetPosition) > 1.7 || !visible)
     {
         task->second.progress = 0;
-        Move(actor, targetPosition, dt, 1.4);
+        if (!Move(actor, targetPosition, dt, visible ? 1.4 : 0))
+        {
+            interactions.erase(task);
+            return false;
+        }
         return true;
     }
     task->second.progress += dt;
@@ -1147,7 +1342,10 @@ void GameSession::UpdateProjectiles(double dt)
             continue;
         }
         Character* hit = nullptr;
-        double first = step + 1;
+        const WorldPosition end{bullet.position.x + bullet.direction.x * step,
+                                bullet.position.y + bullet.direction.y * step};
+        const double wall = WorldCollision::FirstHit(obstacles, bullet.position, end, 0, true);
+        double first = std::isfinite(wall) ? wall * step : step + 1;
         // 선분-원 교차로 빠른 탄환도 뚫고 지나가지 않는다. 기절·시체·아군은 제외한다.
         for (auto& target : characters)
         {
@@ -1171,13 +1369,16 @@ void GameSession::UpdateProjectiles(double dt)
                 hit = &target;
             }
         }
-        const double travel = hit ? first : step;
+        const double travel = std::min(first, step);
         bullet.position.x += bullet.direction.x * travel;
         bullet.position.y += bullet.direction.y * travel;
         bullet.remaining -= travel;
         if (hit)
         {
             hit->Damage(Projectile::Damage);
+        }
+        if (hit || std::isfinite(wall))
+        {
             bullet.remaining = 0;
         }
     }

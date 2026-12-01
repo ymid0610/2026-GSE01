@@ -10,6 +10,7 @@ void Check(bool value, const char* message)
 {
     if (!value)
     {
+        std::cerr << "FAIL: " << message << std::endl;
         throw std::runtime_error(message);
     }
 }
@@ -231,16 +232,18 @@ void AssistedWorkAndSimultaneousLoot()
     simultaneous.Update(.05);
     Advance(simultaneous, 1);
     Check(simultaneous.Bag().Count(ItemKind::Food) == 6 &&
-              simultaneous.Bag().Count(ItemKind::Supplies) == 20 &&
-              simultaneous.FindCorpse(id) && simultaneous.FindCorpse(id)->loot.Total() == 3,
+              simultaneous.Bag().Count(ItemKind::Supplies) == 20 && simultaneous.FindCorpse(id) &&
+              simultaneous.FindCorpse(id)->loot.Total() == 3,
           "simultaneous lethal hits create one corpse without automatic loot");
 }
 
 void DownedChoiceAndCorpses()
 {
     Character beast;
-    beast.kind = CreatureKind::Monster; beast.Damage(100);
-    Check(beast.life == LifeState::Dead && !beast.Recover(40), "monster dies directly without downed state");
+    beast.kind = CreatureKind::Monster;
+    beast.Damage(100);
+    Check(beast.life == LifeState::Dead && !beast.Recover(40),
+          "monster dies directly without downed state");
 
     GameSession simultaneous(false);
     simultaneous.Find(3)->life = LifeState::Dead;
@@ -261,40 +264,51 @@ void DownedChoiceAndCorpses()
     mercy.Find(spared)->Damage(100);
     Check(mercy.RescueCharacter(spared), "explicit choice starts hostile rescue");
     Advance(mercy, 4);
-    Check(mercy.Find(spared)->Conscious() && mercy.Find(spared)->allegiance == Allegiance::Neutral &&
+    Check(mercy.Find(spared)->Conscious() &&
+              mercy.Find(spared)->allegiance == Allegiance::Neutral &&
               mercy.Find(spared)->slot == -1 && !mercy.FindCorpse(spared),
           "saved hostile becomes neutral instead of automatically joining or being shot again");
 
-    GameSession monster(false); Solo(monster);
+    GameSession monster(false);
+    Solo(monster);
     monster.Find(1)->Damage(100);
     monster.SpawnEnemy({.1, 0});
     monster.Update(.05);
     Check(monster.Find(1)->life == LifeState::Downed && monster.Find(1)->bleedRemaining > 29.9,
           "monsters neither chase nor automatically finish unconscious party members");
 
-    GameSession execute(false); Solo(execute);
+    GameSession execute(false);
+    Solo(execute);
     const int victim = execute.SpawnEnemy({.5, 0}, CreatureKind::Humanoid);
     execute.Find(victim)->Damage(100);
     Check(execute.ExecuteCharacter(victim), "explicit execution choice");
     Advance(execute, 1.2);
     Check(execute.FindCorpse(victim) && execute.FindCorpse(victim)->loot.Total() == 5 &&
-              execute.Bag().Count(ItemKind::Supplies) == 20, "execution leaves corpse with owned loot");
-    Check(execute.FindCorpse(victim)->appearance == 51 && execute.FindCorpse(victim)->visualPrefab == 40,
+              execute.Bag().Count(ItemKind::Supplies) == 20,
+          "execution leaves corpse with owned loot");
+    Check(execute.FindCorpse(victim)->appearance == 51 &&
+              execute.FindCorpse(victim)->visualPrefab == 40,
           "corpse keeps the same Blender appearance/prefab as its living actor");
     Check(execute.LootCorpse(victim), "request corpse search");
     Advance(execute, 1.2);
-    Check(execute.Bag().Count(ItemKind::Food) == 7 && execute.Bag().Count(ItemKind::Supplies) == 24 &&
-              execute.FindCorpse(victim)->loot.Total() == 0, "search transfers items exactly once");
+    Check(execute.Bag().Count(ItemKind::Food) == 7 &&
+              execute.Bag().Count(ItemKind::Supplies) == 24 &&
+              execute.FindCorpse(victim)->loot.Total() == 0,
+          "search transfers items exactly once");
     Check(!execute.LootCorpse(victim), "empty corpse cannot grant duplicate loot");
-    execute.Find(1)->position = {200, -200}; execute.Update(.05);
+    execute.Find(1)->position = {200, -200};
+    execute.Update(.05);
     Check(execute.FindCorpse(victim) && execute.FindCorpse(victim)->loot.Total() == 0,
           "looted corpse remains after leaving the chunk");
 
-    GameSession full(false); Solo(full);
+    GameSession full(false);
+    Solo(full);
     full.Bag().Add(ItemKind::Supplies, 1000);
     const int dead = full.SpawnEnemy({.5, 0});
-    full.Find(dead)->Damage(100); full.Update(.05);
-    Check(!full.LootCorpse(dead) && full.FindCorpse(dead)->loot.Total() == 3, "full bag leaves corpse inventory intact");
+    full.Find(dead)->Damage(100);
+    full.Update(.05);
+    Check(!full.LootCorpse(dead) && full.FindCorpse(dead)->loot.Total() == 3,
+          "full bag leaves corpse inventory intact");
     full.Bag().Consume(ItemKind::Supplies, 2);
     Check(full.LootCorpse(dead), "search after freeing space");
     Advance(full, 1.2);
@@ -304,37 +318,48 @@ void DownedChoiceAndCorpses()
 
 void ObjectPicking()
 {
-    GameSession game(false); Solo(game);
+    GameSession game(false);
+    Solo(game);
     game.Update(.05);
     IsometricCamera camera;
     const auto body = camera.Project(game.Find(1)->position, .9);
     const auto actor = ObjectInspector::Pick(game, camera, body.x, body.y);
-    Check(actor.kind == InspectedKind::Character && actor.id == 1, "clicking torso inspects character");
+    Check(actor.kind == InspectedKind::Character && actor.id == 1,
+          "clicking torso inspects character");
     const int id = game.SpawnEnemy({8, -8});
-    game.Find(id)->Damage(100); game.Update(.05);
+    game.Find(id)->Damage(100);
+    game.Update(.05);
     const auto point = camera.Project(game.FindCorpse(id)->position, .1);
     const auto corpse = ObjectInspector::Pick(game, camera, point.x, point.y);
-    Check(corpse.kind == InspectedKind::Corpse && corpse.id == id, "corpse marker has a stable identity");
+    Check(corpse.kind == InspectedKind::Corpse && corpse.id == id,
+          "corpse marker has a stable identity");
     bool pickedResource = false;
     for (const auto& resource : game.Resources())
     {
         const auto p = camera.Project(resource.position, .4);
         if (ObjectInspector::Pick(game, camera, p.x, p.y).kind == InspectedKind::Resource)
-        { pickedResource = true; break; }
+        {
+            pickedResource = true;
+            break;
+        }
     }
     Check(pickedResource, "resource mesh area can be inspected");
     Check(ObjectInspector::Pick(game, camera, -100000, -100000).kind == InspectedKind::None,
           "empty clicks clear selection");
     const int underfoot = game.SpawnEnemy(game.Find(1)->position);
-    game.Find(underfoot)->Damage(100); game.Update(.05);
+    game.Find(underfoot)->Damage(100);
+    game.Update(.05);
     const auto underfootPoint = camera.Project(game.FindCorpse(underfoot)->position, .1);
-    const auto underfootPick = ObjectInspector::Pick(game, camera, underfootPoint.x, underfootPoint.y);
+    const auto underfootPick =
+        ObjectInspector::Pick(game, camera, underfootPoint.x, underfootPoint.y);
     Check(underfootPick.kind == InspectedKind::Corpse && underfootPick.id == underfoot,
           "corpse can be selected even while standing above it");
 
-    GameSession drops(false); Solo(drops);
+    GameSession drops(false);
+    Solo(drops);
     drops.Bag().Add(ItemKind::Supplies, 1000);
-    drops.Interact(); Advance(drops, 9);
+    drops.Interact();
+    Advance(drops, 9);
     Check(!drops.Drops().empty(), "full bag creates a visible drop to inspect");
     const auto drop = drops.Drops().front();
     camera.Follow(drop.position);
@@ -342,7 +367,6 @@ void ObjectPicking()
     const auto pickedDrop = ObjectInspector::Pick(drops, camera, dropPoint.x, dropPoint.y);
     Check(pickedDrop.kind == InspectedKind::Drop && pickedDrop.id == drop.id && drop.id > 0,
           "drops have stable IDs and can be selected near characters");
-
 }
 
 void NineSlotsAndSocialActions()
@@ -350,10 +374,12 @@ void NineSlotsAndSocialActions()
     GameSession game(false);
     for (int slot = 3; slot < PartyController::MaximumSlots; ++slot)
     {
-        const int id = game.SpawnSurvivor({100.0+slot, 100}, slot*13);
-        Check(id == slot+1, "survivor reserves next free portrait slot");
+        const int id = game.SpawnSurvivor({100.0 + slot, 100}, slot * 13);
+        Check(id == slot + 1, "survivor reserves next free portrait slot");
         auto* c = game.Find(id);
-        c->allegiance = Allegiance::Party; c->Recover(100); c->Bond(100);
+        c->allegiance = Allegiance::Party;
+        c->Recover(100);
+        c->Bond(100);
         Check(game.SelectSlot(slot), "slots four through nine selectable after bonding");
     }
     Check(game.SpawnSurvivor({}, 0) == -1 && !game.SelectSlot(9) && !game.SelectSlot(-1),
@@ -361,23 +387,26 @@ void NineSlotsAndSocialActions()
     game.SelectSlot(0);
     Advance(game, 8);
     auto* c = game.Find(3);
-    c->hp = 100; c->affinity = 45; c->controlUnlocked = false;
+    c->hp = 100;
+    c->affinity = 45;
+    c->controlUnlocked = false;
     c->position = {1, 0};
     Check(!game.TalkToCharacter(1), "cannot farm affinity by talking to oneself");
     const int food = game.Bag().Count(ItemKind::Food);
     Check(game.GiveFoodToCharacter(3), "food gift accepted");
     Advance(game, 2);
-    Check(c->affinity == 65 && game.Bag().Count(ItemKind::Food) == food-1,
+    Check(c->affinity == 65 && game.Bag().Count(ItemKind::Food) == food - 1,
           "gift consumes one food and grants twenty affinity on completion");
     Check(!game.GiveFoodToCharacter(3), "gift cooldown blocks rapid repetition");
     Check(game.TalkToCharacter(3), "conversation has separate cooldown");
     Advance(game, 2);
-    Check(c->affinity == 75 && !game.TalkToCharacter(3), "conversation grants ten and has cooldown");
+    Check(c->affinity == 75 && !game.TalkToCharacter(3),
+          "conversation grants ten and has cooldown");
     Advance(game, 5);
     Check(game.GiveFoodToCharacter(3), "gift available after cooldown");
     game.Update(.05, {1, 0});
     Advance(game, 1);
-    Check(c->affinity == 75 && game.Bag().Count(ItemKind::Food) == food-1,
+    Check(c->affinity == 75 && game.Bag().Count(ItemKind::Food) == food - 1,
           "moving cancels gift without spending food");
     game.Bag().Consume(ItemKind::Food, game.Bag().Count(ItemKind::Food));
     Check(!game.GiveFoodToCharacter(3), "empty inventory cannot grant free gifts");
@@ -402,14 +431,16 @@ void InterruptedConversationAllowsRescue()
 
 void TravellingProjectiles()
 {
-    GameSession game(false); Solo(game);
+    GameSession game(false);
+    Solo(game);
     const int id = game.SpawnEnemy({5, 0}, CreatureKind::Humanoid);
     game.Update(.01);
     Check(!game.Projectiles().empty() && game.Find(id)->hp == 55,
           "ranged attack creates travelling bullet before damage");
     Advance(game, .4);
     Check(game.Find(id)->hp == 36, "projectile applies damage when path reaches target");
-    game.Find(id)->life = LifeState::Downed; game.Find(id)->hp = 0;
+    game.Find(id)->life = LifeState::Downed;
+    game.Find(id)->hp = 0;
     game.Find(id)->bleedRemaining = 100;
     Advance(game, 2);
     Check(game.Find(id)->life == LifeState::Downed && game.Find(id)->hp == 0,
@@ -426,7 +457,8 @@ void TravellingProjectiles()
     Advance(game, .4);
     Check(game.Find(downed)->life == LifeState::Downed && game.Projectiles().empty(),
           "in-flight bullet ignores newly unconscious target and expires");
-    GameSession miss(false); Solo(miss);
+    GameSession miss(false);
+    Solo(miss);
     const int runner = miss.SpawnEnemy({5, 0});
     miss.Update(.01);
     miss.Find(runner)->position = {30, 30};
@@ -453,11 +485,13 @@ void MovementCollisions()
         Solo(game);
         const ResourceNode* target = nullptr;
         for (const auto& node : game.Resources())
+        {
             if (node.kind == kind && node.key.x == 0 && node.key.y == 0)
             {
                 target = &node;
                 break;
             }
+        }
         Check(target != nullptr, "collision fixture contains both tree and rock");
         const auto key = target->key;
         const auto center = target->position;
@@ -500,7 +534,7 @@ void MovementCollisions()
     ai.OrderCompanions(CompanionOrder::Hold);
     ai.Find(2)->holdPosition = {-5, -4};
     const int enemy = ai.SpawnEnemy({-4.5, .5});
-    Advance(ai, 2);
+    Advance(ai, .1);
     Check(ai.Find(2)->position.y > -.61 && ai.Find(enemy)->position.y > -.61,
           "companion and enemy AI use the same wall collision as manual movement");
 
@@ -510,11 +544,15 @@ void MovementCollisions()
     for (const auto& entry : grass.World().Chunks())
     {
         if (entry.first != ChunkWorld::Coordinate{0, 0})
+        {
             continue;
+        }
         for (const auto& prop : entry.second.props)
         {
             if (prop.kind != PropKind::Grass)
+            {
                 continue;
+            }
             grass.Find(1)->position = {prop.position.x - .5, prop.position.y};
             Advance(grass, .2, {1, 0});
             crossedGrass = grass.Controlled()->position.x > prop.position.x + .49;
@@ -525,7 +563,9 @@ void MovementCollisions()
 
     // 프리팹 24종의 실제 벽 단면 데이터가 모두 생성되었는지 확인한다.
     for (const auto& range : BlenderCollision::Buildings)
+    {
         Check(range.count >= 4, "every building has structural colliders");
+    }
 
     GameSession party(false);
     party.Find(3)->life = LifeState::Dead;
@@ -567,8 +607,260 @@ void TreatmentAfterRescueStopsMoving()
           "manual movement cancels repeat treatment");
 }
 
+class NavigationTestGenerator final : public ChunkGenerator
+{
+public:
+    explicit NavigationTestGenerator(bool sealed = false)
+        : sealed(sealed)
+    {
+    }
+
+    WorldChunk Generate(std::int64_t x, std::int64_t y) const override
+    {
+        WorldChunk chunk;
+        chunk.x = x;
+        chunk.y = y;
+        if (x == 0 && y == 0)
+        {
+            chunk.prefabs.push_back({0, {0, 0}});
+            if (sealed)
+            {
+                chunk.props.push_back({{3, 0}, PropKind::Rock, 1});
+                chunk.props.push_back({{4, -3}, PropKind::Tree, .7f});
+            }
+        }
+        return chunk;
+    }
+
+private:
+    bool sealed;
+};
+
+GameSession NavigationGame(bool sealed = false)
+{
+    return GameSession(false, std::make_unique<NavigationTestGenerator>(sealed));
+}
+
+void PathsAndLineIntersections()
+{
+    using namespace WorldCollision;
+    const Shape wall{{0, 0}, .05, 2, 0, 0, true};
+    Check(std::abs(FirstHit(wall, {-3, 0}, {3, 0}) - 2.95 / 6) < .000001,
+          "swept ray finds thin wall before the end of a long step");
+    Check(FirstHit(wall, {0, 0}, {3, 0}) == 0, "ray born inside a wall stops immediately");
+    const Shape rotated{{0, 0}, .05, 2, .7853981633974483, 0, true};
+    Check(std::isfinite(FirstHit(rotated, {-2, -2}, {2, 2})),
+          "projectile trace supports rotated walls");
+
+    std::vector<Shape> building;
+    const auto range = BlenderCollision::Buildings[0];
+    for (int i = range.first; i < range.first + range.count; ++i)
+    {
+        const auto& b = BlenderCollision::Walls[i];
+        building.push_back({{(b.minX + b.maxX) / 2, (b.minY + b.maxY) / 2},
+                            (b.maxX - b.minX) / 2,
+                            (b.maxY - b.minY) / 2,
+                            0,
+                            0,
+                            true});
+    }
+    std::vector<WorldPosition> path;
+    Check(WorldNavigation::FindPath({1, 2}, {1, -3}, .2, building, path),
+          "path enters building through its narrow doorway");
+    WorldPosition previous{1, 2};
+    bool wentToDoor = false;
+    for (const auto point : path)
+    {
+        Check(Clear(building, previous, point),
+              "every smoothed path segment clears the body radius");
+        const auto reached = Move(previous, {point.x - previous.x, point.y - previous.y}, building);
+        Check(std::hypot(reached.x - point.x, reached.y - point.y) < .0001,
+              "planned path can actually be traversed by collision movement");
+        wentToDoor |= point.x > 2.4;
+        previous = point;
+    }
+    Check(wentToDoor && std::hypot(previous.x - 1, previous.y + 3) < .201,
+          "detour reaches target instead of cutting across wall");
+    building.push_back({{3, 0}, .6, .15, 0, 0, true});
+    Check(!WorldNavigation::FindPath({1, 2}, {1, -3}, .2, building, path) && path.empty(),
+          "sealed room returns unreachable with no partial path");
+
+    const std::vector<Shape> tree = {{{0, 0}, 0, 0, 0, .3}};
+    Check(WorldNavigation::FindPath({-2, 0}, {2, 0}, 0, tree, path) && path.size() > 1,
+          "path steers around a resource trunk");
+    const std::vector<Shape> stagedTree = {{{16, 0}, 0, 0, 0, .6}};
+    Check(WorldNavigation::FindPath({0, 0}, {40, 0}, 0, stagedTree, path) && path.back().x > 14 &&
+              path.back().x < 40,
+          "blocked temporary waypoint still permits progress toward a distant target");
+    const double distant = 100000000;
+    const std::vector<Shape> distantWall = {{{distant, -distant}, .1, 2}};
+    Check(WorldNavigation::FindPath(
+              {distant - 2, -distant}, {distant + 2, -distant}, 0, distantWall, path),
+          "navigation retains double precision far from world origin");
+}
+
+void CompanionsAndEnemiesUseDoors()
+{
+    auto follow = NavigationGame();
+    follow.Find(3)->life = LifeState::Dead;
+    follow.Find(1)->position = {1, -3};
+    follow.Find(2)->position = {1, 2};
+    Advance(follow, 4);
+    Check(follow.Find(2)->position.y < -1 &&
+              std::hypot(follow.Find(2)->position.x - 1, follow.Find(2)->position.y + 3) < 2,
+          "following companion enters through door instead of pushing wall");
+    follow.Find(1)->position = {5, -5};
+    Advance(follow, 2);
+    Check(std::hypot(follow.Find(2)->position.x - 5, follow.Find(2)->position.y + 5) < 2.5,
+          "cached follow path updates when leader moves");
+
+    auto pursuit = NavigationGame();
+    Solo(pursuit);
+    pursuit.Find(1)->position = {1, -3};
+    pursuit.Find(1)->attackCooldown = 100;
+    const int enemy = pursuit.SpawnEnemy({1, 2});
+    Advance(pursuit, 5);
+    Check(pursuit.Find(enemy)->position.y < -1 && pursuit.Find(1)->hp < 100,
+          "enemy goes through doorway before melee attack");
+
+    auto treatment = NavigationGame();
+    treatment.Find(2)->life = LifeState::Dead;
+    treatment.Find(1)->position = {1, 1};
+    treatment.Find(3)->position = {1, -1};
+    treatment.Find(3)->discovered = true;
+    Check(treatment.RescueCharacter(3), "rescue across wall is accepted");
+    Advance(treatment, .5);
+    Check(!treatment.Find(3)->Conscious() && treatment.Bag().Count(ItemKind::Supplies) == 20,
+          "treatment does not begin through a wall at close range");
+    Advance(treatment, 5);
+    Check(treatment.Find(3)->Conscious() && treatment.Find(3)->allegiance == Allegiance::Party,
+          "medic reaches patient through doorway and completes rescue");
+
+    auto cancelled = NavigationGame();
+    cancelled.Find(2)->life = LifeState::Dead;
+    cancelled.Find(1)->position = {1, 1};
+    cancelled.Find(3)->position = {1, -3};
+    Check(cancelled.RescueCharacter(3), "rescue path starts before manual cancellation");
+    Advance(cancelled, .1);
+    cancelled.Update(.05, {-1, 0});
+    const auto stopped = cancelled.Controlled()->position;
+    Advance(cancelled, 1);
+    Check(cancelled.Find(1)->patient == -1 &&
+              std::hypot(stopped.x - cancelled.Controlled()->position.x,
+                         stopped.y - cancelled.Controlled()->position.y) < .001,
+          "manual input cancels cached task route without resuming it later");
+}
+
+void UnreachableWorkAndReplanning()
+{
+    auto harvesting = NavigationGame(true);
+    Solo(harvesting);
+    harvesting.Find(1)->position = {3, 2};
+    const ResourceKey inside{0, 0, 1}, blocker{0, 0, 0};
+    Check(harvesting.HarvestResource(inside), "resource in sealed building can be selected");
+    Advance(harvesting, .5);
+    Check(harvesting.ResourceHealth(inside) == 3 &&
+              std::hypot(harvesting.Controlled()->position.x - 3,
+                         harvesting.Controlled()->position.y - 2) < .001,
+          "unreachable harvest cancels without walking forever or damaging resource");
+    Check(harvesting.Messages().back().find(L"접근할 수 없어") != std::wstring::npos,
+          "unreachable manual work reports why it stopped");
+    Check(harvesting.HarvestResource(blocker), "door-blocking rock can be harvested");
+    Advance(harvesting, 4);
+    Check(harvesting.ResourceHealth(blocker) == 0, "harvest opens the doorway");
+    Check(harvesting.HarvestResource(inside), "retry selects formerly unreachable resource");
+    Advance(harvesting, 6);
+    Check(harvesting.ResourceHealth(inside) == 0 && harvesting.Controlled()->position.y < -.5,
+          "obstacle removal invalidates failed route and permits resource access");
+
+    auto rescue = NavigationGame(true);
+    rescue.Find(2)->life = LifeState::Dead;
+    rescue.Find(1)->position = {3, 2};
+    rescue.Find(3)->position = {1, -3};
+    rescue.Find(3)->discovered = true;
+    Check(rescue.RescueCharacter(3), "sealed-room rescue can be requested");
+    Advance(rescue, .5);
+    Check(rescue.Find(1)->patient == -1 && rescue.Find(1)->treatment == 0 &&
+              rescue.Find(3)->hp == 0 && rescue.Bag().Count(ItemKind::Supplies) == 20,
+          "unreachable treatment cancels without consuming supplies");
+
+    auto otherPatient = NavigationGame(true);
+    otherPatient.Find(1)->position = {3, 2};
+    otherPatient.Find(2)->position = {1, 2};
+    otherPatient.Find(3)->position = {1, -3};
+    otherPatient.Find(3)->discovered = true;
+    const int reachable = otherPatient.SpawnSurvivor({9, 2}, 0);
+    Advance(otherPatient, 5.5);
+    Check(otherPatient.Find(reachable)->Conscious() && !otherPatient.Find(3)->Conscious(),
+          "medic skips inaccessible patient and rescues another reachable survivor");
+
+    auto social = NavigationGame(true);
+    social.Find(3)->life = LifeState::Dead;
+    social.Find(1)->position = {3, 2};
+    social.Find(2)->position = {1, -3};
+    social.OrderCompanions(CompanionOrder::Hold);
+    const int food = social.Bag().Count(ItemKind::Food);
+    Check(social.GiveFoodToCharacter(2), "gift to inaccessible companion starts");
+    Advance(social, .5);
+    Check(social.Bag().Count(ItemKind::Food) == food && social.Find(2)->activity != L"대화 기다림",
+          "unreachable social interaction releases waiting target without spending food");
+}
+
+void WallsBlockAttacksAndProjectiles()
+{
+    auto covered = NavigationGame();
+    Solo(covered);
+    covered.Find(1)->position = {1, .4};
+    const int hidden = covered.SpawnEnemy({1, -.6});
+    covered.Update(.01);
+    Check(covered.Projectiles().empty() && covered.Find(hidden)->hp == 55 &&
+              covered.Find(1)->hp == 100,
+          "wall blocks both automatic targeting and melee through cover");
+
+    const int alternate = covered.SpawnEnemy({4, 1});
+    covered.Update(.01);
+    Check(!covered.Projectiles().empty() && covered.Projectiles().back().direction.x > .9,
+          "automatic targeting chooses visible enemy instead of nearer enemy behind wall");
+    covered.Find(hidden)->attackCooldown = 100;
+    Advance(covered, .2);
+    Check(covered.Find(alternate)->hp == 36 && covered.Find(hidden)->hp == 55,
+          "visible alternative receives damage while covered enemy stays safe");
+
+    auto flying = NavigationGame();
+    Solo(flying);
+    flying.Find(1)->position = {1, -3};
+    const int runner = flying.SpawnEnemy({1, -1});
+    flying.Update(.01);
+    Check(!flying.Projectiles().empty(), "shot launches toward visible enemy inside building");
+    flying.Find(runner)->position = {1, .8};
+    flying.Find(1)->attackCooldown = 10;
+    Advance(flying, .2);
+    Check(flying.Projectiles().empty() && flying.Find(runner)->hp == 55,
+          "in-flight shot hits wall before reaching enemy beyond it");
+
+    auto doorway = NavigationGame();
+    Solo(doorway);
+    doorway.Find(1)->position = {3, 1};
+    const int visible = doorway.SpawnEnemy({3, -2});
+    doorway.Update(.01);
+    Check(!doorway.Projectiles().empty(), "doorway permits automatic firing");
+    Advance(doorway, .2);
+    Check(doorway.Find(visible)->hp == 36, "shot through open doorway damages enemy");
+
+    auto beforeWall = NavigationGame();
+    Solo(beforeWall);
+    beforeWall.Find(1)->position = {1, -3};
+    const int close = beforeWall.SpawnEnemy({1, -1});
+    Advance(beforeWall, .2);
+    Check(beforeWall.Find(close)->hp == 36, "enemy in front of wall receives projectile damage");
+}
+
 int main()
 {
+    PathsAndLineIntersections();
+    CompanionsAndEnemiesUseDoors();
+    UnreachableWorkAndReplanning();
+    WallsBlockAttacksAndProjectiles();
     MovementCollisions();
     TreatmentAfterRescueStopsMoving();
     NineSlotsAndSocialActions();
@@ -584,8 +876,11 @@ int main()
     CombatAndHealingCosts();
     AssistedWorkAndSimultaneousLoot();
     std::cout
-        << "PASS: movement collisions, doors/sliding, resource removal, party pass-through, "
-           "post-rescue treatment, nine slots, social cooldowns/cancellation, travelling bullets, character states, "
+        << "PASS: pathfinding, doorway pursuit, unreachable task cancellation/replanning, "
+           "wall targeting/projectile blocking, movement collisions, doors/sliding, resource "
+           "removal, party pass-through, "
+           "post-rescue treatment, nine slots, social cooldowns/cancellation, travelling bullets, "
+           "character states, "
            "switching/orders, rescue/recruitment, affinity, succession, "
            "observation/game-over, combat, mining persistence, auto/partial loot, inventory\n";
 }

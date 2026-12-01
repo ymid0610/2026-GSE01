@@ -3,6 +3,7 @@
 #include "PartyController.h"
 #include "Inventory.h"
 #include "ChunkWorld.h"
+#include "WorldNavigation.h"
 #include <map>
 #include <tuple>
 #include <vector>
@@ -76,7 +77,7 @@ struct PendingInteraction
 class GameSession
 {
 public:
-    explicit GameSession(bool enemyWaves = true);
+    explicit GameSession(bool enemyWaves = true, std::unique_ptr<ChunkGenerator> generator = {});
     void Update(double dt, WorldPosition movement = {});
     bool SelectSlot(int slot);
     void OrderCompanions(CompanionOrder order);
@@ -156,7 +157,26 @@ public:
     double ResourceHealth(ResourceKey key) const;
 
 private:
+    struct NavigationRoute
+    {
+        WorldPosition target;
+        std::vector<WorldPosition> points;
+        std::size_t next = 0, revision = 0;
+        double stop = -1, nextPlan = 0, stalled = 0;
+    };
+
+    struct UnreachableTarget
+    {
+        WorldPosition position;
+        double until = 0;
+        std::size_t revision = 0;
+    };
+
     ChunkWorld world;
+    std::vector<WorldCollision::Shape> obstacles;
+    std::size_t obstacleRevision = 0;
+    std::map<int, NavigationRoute> routes;
+    std::map<int, std::vector<UnreachableTarget>> unreachableTargets;
     std::vector<Character> characters;
     PartyController party;
     Inventory inventory;
@@ -175,7 +195,15 @@ private:
     double time = 0, nextWave = 8;
     void Log(const std::wstring& message);
     void SyncResources();
-    void Move(Character& character, WorldPosition target, double dt, double stop = 0);
+    void SyncObstacles();
+    bool Visible(WorldPosition from, WorldPosition to) const;
+    bool RecentlyUnreachable(int id, WorldPosition target) const;
+    bool CannotReach(Character& character, WorldPosition target);
+    bool Move(Character& character,
+              WorldPosition target,
+              double dt,
+              double stop = 0,
+              bool navigate = true);
     bool Treat(Character& medic, Character& patient, double dt);
     void UpdateParty(Character& character,
                      WorldPosition movement,
