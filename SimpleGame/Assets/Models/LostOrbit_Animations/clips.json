@@ -1,0 +1,124 @@
+{
+  "fps": 30,
+  "gltf_axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "units": "metres",
+  "events_are_zero_based": true,
+  "root_bone": "Root",
+  "prop_sockets": {
+    "Rifle": "Socket.Rifle",
+    "Muzzle": "Socket.Muzzle",
+    "Pickaxe": "Socket.Pickaxe",
+    "PickTip": "Socket.PickTip"
+  },
+  "clips": [
+    {
+      "action": "Dodge_Roll",
+      "label_ko": "구르기",
+      "file": "GLB/dodge_roll.glb",
+      "duration_seconds": 0.8,
+      "last_frame": 24,
+      "loop": false,
+      "root_displacement_gltf_m": [
+        0,
+        0,
+        2.22
+      ],
+      "event_frames": {
+        "crouch": 4,
+        "dive": 7,
+        "shoulder_contact": 13,
+        "feet_recover": 19
+      },
+      "prop": null
+    },
+    {
+      "action": "Death_Fall",
+      "label_ko": "사망 모션",
+      "file": "GLB/death_fall.glb",
+      "duration_seconds": 1.6,
+      "last_frame": 48,
+      "loop": false,
+      "root_displacement_gltf_m": [
+        0.27,
+        0,
+        -0.54
+      ],
+      "event_frames": {
+        "stagger": 5,
+        "knees_buckle": 13,
+        "body_impact": 25,
+        "settled": 40
+      },
+      "prop": null
+    },
+    {
+      "action": "Fire_Pulse_Rifle",
+      "label_ko": "펄스 소총 발사",
+      "file": "GLB/fire_pulse_rifle.glb",
+      "duration_seconds": 0.6333333333333333,
+      "last_frame": 19,
+      "loop": false,
+      "root_displacement_gltf_m": [
+        0,
+        0,
+        0
+      ],
+      "event_frames": {
+        "aim": 5,
+        "fire": 7,
+        "recoil_peak": 9,
+        "recovered": 19
+      },
+      "prop": "Rifle"
+    },
+    {
+      "action": "Vault_Low_Wall",
+      "label_ko": "낮은 벽 넘기",
+      "file": "GLB/vault_low_wall.glb",
+      "duration_seconds": 1.1333333333333333,
+      "last_frame": 34,
+      "loop": false,
+      "root_displacement_gltf_m": [
+        0,
+        0,
+        2.66
+      ],
+      "event_frames": {
+        "takeoff": 7,
+        "hand_plant": 12,
+        "hand_release": 17,
+        "clearance": 19,
+        "landing": 23,
+        "stabilized": 34
+      },
+      "prop": null,
+      "review_wall": {
+        "forward": 1.2,
+        "height": 0.93
+      }
+    },
+    {
+      "action": "Mine_Pickaxe",
+      "label_ko": "곡괭이 채굴",
+      "file": "GLB/mine_pickaxe.glb",
+      "duration_seconds": 1.2,
+      "last_frame": 36,
+      "loop": true,
+      "root_displacement_gltf_m": [
+        0,
+        0,
+        0
+      ],
+      "event_frames": {
+        "windup": 11,
+        "ore_impact": 19,
+        "rebound": 23,
+        "loop": 36
+      },
+      "prop": "Pickaxe"
+    }
+  ]
+}
