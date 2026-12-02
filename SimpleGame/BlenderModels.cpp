@@ -588,8 +588,14 @@ void BlenderModels::AddResident(
     }
 }
 
-void BlenderModels::AddPrefab(
-    int index, WorldPosition p, float height, float scale, float angle, bool cutaway, bool fallen)
+void BlenderModels::AddPrefab(int index,
+                              WorldPosition p,
+                              float height,
+                              float scale,
+                              float angle,
+                              bool cutaway,
+                              bool fallen,
+                              bool doorOpen)
 {
     if (!Ready() || index < 0 || index >= int(prefabs.size()))
     {
@@ -624,6 +630,10 @@ void BlenderModels::AddPrefab(
         {
             continue;
         }
+        if (!cutaway && (c.flags & 4))
+        {
+            continue; // 실외에서는 유리창 너머로도 내부 가구를 노출하지 않는다.
+        }
         auto offset = c.position;
         for (auto& v : offset)
         {
@@ -635,7 +645,11 @@ void BlenderModels::AddPrefab(
         {
             v *= scale;
         }
-        Submit(c.model, location, size, ModelTransform::Multiply(root, c.rotation), c.palette);
+        const auto rotation =
+            doorOpen && (c.flags & 2)
+                ? ModelTransform::Multiply(c.rotation, ModelTransform::Yaw(1.57079633f))
+                : c.rotation;
+        Submit(c.model, location, size, ModelTransform::Multiply(root, rotation), c.palette);
     }
 }
 

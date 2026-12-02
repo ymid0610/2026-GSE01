@@ -7,6 +7,7 @@
 #include <map>
 #include <tuple>
 #include <vector>
+#include <set>
 
 struct ResourceKey
 {
@@ -82,6 +83,12 @@ public:
     bool SelectSlot(int slot);
     void OrderCompanions(CompanionOrder order);
     void Interact();
+    bool NearbyDoor(ResourceKey& building) const;
+    bool ToggleNearbyDoor();
+    bool ToggleDoor(ResourceKey building);
+    bool DoorOpen(ResourceKey building) const;
+    bool BuildingInteriorVisible(ResourceKey building) const;
+    bool IsPositionVisible(WorldPosition position) const;
     void Reset();
     void Eat();
     int SpawnEnemy(WorldPosition position, CreatureKind kind = CreatureKind::Monster);
@@ -156,6 +163,12 @@ public:
 
     double ResourceHealth(ResourceKey key) const;
 
+    // 성능 진단용 누적 탐색 횟수다. 문이 닫힌 뒤 불필요한 재탐색 여부를 확인할 때 사용한다.
+    std::uint64_t NavigationSearchCount() const
+    {
+        return navigationSearches;
+    }
+
 private:
     struct NavigationRoute
     {
@@ -175,8 +188,11 @@ private:
     ChunkWorld world;
     std::vector<WorldCollision::Shape> obstacles;
     std::size_t obstacleRevision = 0;
+    std::uint64_t navigationSearches = 0;
+    int navigationSearchesThisUpdate = 0;
     std::map<int, NavigationRoute> routes;
     std::map<int, std::vector<UnreachableTarget>> unreachableTargets;
+    std::set<ResourceKey> openDoors;
     std::vector<Character> characters;
     PartyController party;
     Inventory inventory;
@@ -196,7 +212,9 @@ private:
     void Log(const std::wstring& message);
     void SyncResources();
     void SyncObstacles();
+    const WorldPrefab* FindBuilding(ResourceKey building) const;
     bool Visible(WorldPosition from, WorldPosition to) const;
+    bool ClosedDoorSeparates(WorldPosition from, WorldPosition to) const;
     bool RecentlyUnreachable(int id, WorldPosition target) const;
     bool CannotReach(Character& character, WorldPosition target);
     bool Move(Character& character,

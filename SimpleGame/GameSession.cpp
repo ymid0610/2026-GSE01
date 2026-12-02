@@ -3,6 +3,7 @@
 #include "CharacterFacing.h"
 #include "WorldCollision.h"
 #include "BlenderCollisionData.h"
+#include "BuildingGeometry.h"
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -41,8 +42,11 @@ void GameSession::Reset()
     harvestTargets.clear();
     obstacles.clear();
     obstacleRevision = 0;
+    navigationSearches = 0;
+    navigationSearchesThisUpdate = 0;
     routes.clear();
     unreachableTargets.clear();
+    openDoors.clear();
     messages.clear();
     time = 0;
     nextWave = 8;
@@ -84,7 +88,7 @@ void GameSession::Reset()
         SpawnEnemy({10, -1});
         SpawnEnemy({9, 5}, CreatureKind::Humanoid);
     }
-    Log(L"1~9: 조종 전환 · E: 구조/채집 · F: 따라오기 · H: 대기 · G: 채집 지시");
+    Log(L"1~9: 조종 전환 · E: 문/구조/채집 · F: 따라오기 · H: 대기 · G: 채집 지시");
     Log(L"3번 생존자를 치료하면 영입됩니다. 친밀도 100에서 조종이 해금됩니다.");
 }
 
@@ -327,8 +331,9 @@ void GameSession::SyncObstacles()
                      WorldCollision::PropRadius(prop.kind == PropKind::Tree, prop.scale)});
             }
         }
-        for (const auto& prefab : chunk.prefabs)
+        for (std::size_t prefabIndex = 0; prefabIndex < chunk.prefabs.size(); ++prefabIndex)
         {
+            const auto& prefab = chunk.prefabs[prefabIndex];
             if (prefab.index < 0 || prefab.index >= 24)
             {
                 continue;
@@ -347,6 +352,8 @@ void GameSession::SyncObstacles()
                                 0,
                                 true});
             }
+            next.push_back(BuildingGeometry::DoorShape(
+                prefab, DoorOpen({chunk.x, chunk.y, static_cast<int>(prefabIndex)})));
         }
     }
     if (next != obstacles)
@@ -356,9 +363,153 @@ void GameSession::SyncObstacles()
     }
 }
 
+const WorldPrefab* GameSession::FindBuilding(ResourceKey key) const
+{
+    const auto chunk = world.Chunks().find({key.x, key.y});
+    if (chunk == world.Chunks().end() || key.index < 0 ||
+        static_cast<std::size_t>(key.index) >= chunk->second.prefabs.size())
+    {
+        return nullptr;
+    }
+    const auto& prefab = chunk->second.prefabs[key.index];
+    return BuildingGeometry::IsBuilding(prefab) ? &prefab : nullptr;
+}
+
+bool GameSession::DoorOpen(ResourceKey building) const
+{
+    return openDoors.count(building) != 0;
+}
+
+bool GameSession::NearbyDoor(ResourceKey& building) const
+{
+    const auto* actor = Controlled();
+    if (!actor || !actor->Conscious() || party.GameOver())
+    {
+        return false;
+    }
+    double nearest = 1.8;
+    bool found = false;
+    for (const auto& entry : world.Chunks())
+    {
+        const auto& chunk = entry.second;
+        for (std::size_t i = 0; i < chunk.prefabs.size(); ++i)
+        {
+            const auto& prefab = chunk.prefabs[i];
+            if (!BuildingGeometry::IsBuilding(prefab))
+            {
+                continue;
+            }
+            const double d = Distance(actor->position, BuildingGeometry::DoorPosition(prefab));
+            if (d < nearest)
+            {
+                nearest = d;
+                building = {chunk.x, chunk.y, static_cast<int>(i)};
+                found = true;
+            }
+        }
+    }
+    return found;
+}
+
+bool GameSession::ToggleNearbyDoor()
+{
+    ResourceKey building;
+    if (!NearbyDoor(building))
+    {
+        return false;
+    }
+    ToggleDoor(building);
+    return true; // 닫기가 막혔을 때 E가 채집/치료로 이어지지 않게 한다.
+}
+
+bool GameSession::ToggleDoor(ResourceKey building)
+{
+    auto* actor = Find(party.ControlledId());
+    const auto* prefab = FindBuilding(building);
+    if (!actor || !actor->Conscious() || party.GameOver() || !prefab ||
+        Distance(actor->position, BuildingGeometry::DoorPosition(*prefab)) >= 1.8)
+    {
+        return false;
+    }
+    const bool opening = !DoorOpen(building);
+    const auto panel = BuildingGeometry::DoorShape(*prefab, opening);
+    for (const auto& c : characters)
+    {
+        const auto correction = panel.Correction(c.position);
+        if (c.Alive() && std::hypot(correction.x, correction.y) > .00001)
+        {
+            Log(opening ? L"문이 열릴 자리에 인물이 있습니다."
+                        : L"출입구에 인물이 있어 문을 닫을 수 없습니다.");
+            return false;
+        }
+    }
+    if (opening)
+    {
+        openDoors.insert(building);
+    }
+    else
+    {
+        openDoors.erase(building);
+    }
+    actor->patient = -1;
+    actor->treatment = 0;
+    harvestTargets.erase(actor->id);
+    interactions.erase(actor->id);
+    routes.erase(actor->id);
+    SyncObstacles();
+    Log(opening ? L"문을 열었습니다. E로 닫을 수 있습니다."
+                : L"문을 닫았습니다. E로 열 수 있습니다.");
+    return true;
+}
+
+bool GameSession::BuildingInteriorVisible(ResourceKey building) const
+{
+    const auto* prefab = FindBuilding(building);
+    const auto* actor = Controlled();
+    return prefab && actor && BuildingGeometry::Contains(*prefab, actor->position);
+}
+
+bool GameSession::IsPositionVisible(WorldPosition position) const
+{
+    const auto* actor = Controlled();
+    for (const auto& entry : world.Chunks())
+    {
+        for (const auto& prefab : entry.second.prefabs)
+        {
+            if (BuildingGeometry::Contains(prefab, position) &&
+                (!actor || !BuildingGeometry::Contains(prefab, actor->position)))
+            {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 bool GameSession::Visible(WorldPosition from, WorldPosition to) const
 {
     return !std::isfinite(WorldCollision::FirstHit(obstacles, from, to, 0, true));
+}
+
+bool GameSession::ClosedDoorSeparates(WorldPosition from, WorldPosition to) const
+{
+    // 현재 건물 24종은 출입구가 하나다. 닫힌 문을 사이에 둔 실내/실외는 연결되지 않는다.
+    // 목적지가 움직여도 이 사실은 그대로이므로 막힌 실내까지 A*를 반복하지 않는다.
+    for (const auto& entry : world.Chunks())
+    {
+        const auto& chunk = entry.second;
+        for (std::size_t i = 0; i < chunk.prefabs.size(); ++i)
+        {
+            const auto& prefab = chunk.prefabs[i];
+            if (BuildingGeometry::IsBuilding(prefab) &&
+                !DoorOpen({chunk.x, chunk.y, static_cast<int>(i)}) &&
+                BuildingGeometry::Contains(prefab, from) != BuildingGeometry::Contains(prefab, to))
+            {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 bool GameSession::RecentlyUnreachable(int id, WorldPosition target) const
@@ -425,6 +576,10 @@ bool GameSession::Move(Character& c, WorldPosition target, double dt, double sto
             c.activity = L"접근 불가";
             return false;
         }
+        if (ClosedDoorSeparates(c.position, target))
+        {
+            return CannotReach(c, target);
+        }
         auto& route = routes[c.id];
         if (WorldCollision::Clear(obstacles, c.position, destination))
         {
@@ -440,6 +595,15 @@ bool GameSession::Move(Character& c, WorldPosition target, double dt, double sto
                 !WorldCollision::Clear(obstacles, c.position, route.points[route.next]);
             if (expired)
             {
+                // 문/청크 변화로 여러 AI의 경로가 동시에 무효화돼도 한 틱에 몰아서 탐색하지 않는다.
+                // 예산 대기는 접근 실패와 다르다. 치료/채집 명령을 유지하고 다음 틱에 재개한다.
+                if (navigationSearchesThisUpdate >= 2)
+                {
+                    c.activity = L"경로 대기";
+                    return true;
+                }
+                ++navigationSearchesThisUpdate;
+                ++navigationSearches;
                 if (!WorldNavigation::FindPath(c.position, target, stop, obstacles, route.points))
                 {
                     return CannotReach(c, target);
@@ -928,6 +1092,7 @@ void GameSession::Update(double dt, WorldPosition movement)
         return;
     }
     dt = std::max(0.0, std::min(dt, .1));
+    navigationSearchesThisUpdate = 0;
     time += dt;
     SpawnWave(dt);
     const auto* leader = Controlled();
@@ -970,7 +1135,7 @@ void GameSession::Update(double dt, WorldPosition movement)
     }
     for (auto& c : characters)
     {
-        if (!c.discovered && Distance(c.position, focus) < 12)
+        if (!c.discovered && Distance(c.position, focus) < 12 && IsPositionVisible(c.position))
         {
             c.discovered = true;
             Log(L"부상한 생존자 발견! E로 구조하거나 동료의 자동 치료를 기다리세요.");

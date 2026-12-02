@@ -45,6 +45,10 @@ void ExplorationScene::Update(double dt)
     {
         inspected.kind = InspectedKind::Corpse;
     }
+    if (!ObjectInspector::IsVisible(game, inspected))
+    {
+        inspected = {};
+    }
     if (const auto* actor = game.Controlled())
     {
         camera.Follow(actor->position);
@@ -78,7 +82,7 @@ void ExplorationScene::RenderWorld(Renderer& renderer)
     for (const auto& c : game.Characters())
     {
         // 같은 외형에 정적 기절 자세를 적용한다. 사망 외형은 아래 시체 목록에서 표시한다.
-        if (!c.discovered || !c.Alive())
+        if (!c.discovered || !c.Alive() || !game.IsPositionVisible(c.position))
         {
             continue;
         }
@@ -104,6 +108,10 @@ void ExplorationScene::RenderWorld(Renderer& renderer)
     }
     for (const auto& corpse : game.Corpses())
     {
+        if (!game.IsPositionVisible(corpse.position))
+        {
+            continue;
+        }
         const auto p = camera.Project(corpse.position);
         if (p.x < -200 || p.x > 1480 || p.y < -200 || p.y > 1000)
         {
@@ -121,11 +129,19 @@ void ExplorationScene::RenderWorld(Renderer& renderer)
     }
     for (const auto& drop : game.Drops())
     {
+        if (!game.IsPositionVisible(drop.position))
+        {
+            continue;
+        }
         const int item = drop.kind == ItemKind::Food ? 0 : drop.label == L"목재" ? 6 : 7;
         models.Add(BlenderAssets::ITEM + item, drop.position, .03f, 1, 1, 1);
     }
     for (const auto& bullet : game.Projectiles())
     {
+        if (!game.IsPositionVisible(bullet.position))
+        {
+            continue;
+        }
         models.Add(BlenderAssets::PROJECTILE + 1,
                    bullet.position,
                    .9f,
@@ -138,6 +154,10 @@ void ExplorationScene::RenderWorld(Renderer& renderer)
     models.Draw();
     for (const auto& bullet : game.Projectiles())
     {
+        if (!game.IsPositionVisible(bullet.position))
+        {
+            continue;
+        }
         const auto p = camera.Project(bullet.position, .9);
         const WorldPosition tail{bullet.position.x - bullet.direction.x * .65,
                                  bullet.position.y - bullet.direction.y * .65};
@@ -151,17 +171,34 @@ void ExplorationScene::RenderChunk(const WorldChunk& chunk)
 {
     const auto region = static_cast<BlenderModels::Region>(chunk.theme);
     models.AddGround(region, {double(chunk.x) * 16, double(chunk.y) * 16}, WorldChunk::Size);
-    for (const auto& prefab : chunk.prefabs)
+    for (std::size_t i = 0; i < chunk.prefabs.size(); ++i)
     {
+        const auto& prefab = chunk.prefabs[i];
+        if (prefab.index >= 24 && !game.IsPositionVisible(prefab.position))
+        {
+            continue;
+        }
         const auto screen = camera.Project(prefab.position);
         if (screen.x > -400 && screen.x < 1680 && screen.y > -100 && screen.y < 1300)
         {
-            models.AddPrefab(prefab.index, prefab.position, .02f, 1, prefab.angle, true);
+            const ResourceKey key{chunk.x, chunk.y, static_cast<int>(i)};
+            models.AddPrefab(prefab.index,
+                             prefab.position,
+                             .02f,
+                             1,
+                             prefab.angle,
+                             prefab.index >= 24 || game.BuildingInteriorVisible(key),
+                             false,
+                             game.DoorOpen(key));
         }
     }
     for (std::size_t i = 0; i < chunk.props.size(); ++i)
     {
         const auto& prop = chunk.props[i];
+        if (!game.IsPositionVisible(prop.position))
+        {
+            continue;
+        }
         if (prop.kind != PropKind::Grass &&
             game.ResourceHealth({chunk.x, chunk.y, static_cast<int>(i)}) <= 0)
         {
@@ -202,7 +239,7 @@ void ExplorationScene::RenderCharacterHud(Renderer& r)
     }
     for (const auto& c : game.Characters())
     {
-        if (!c.discovered || !c.Alive())
+        if (!c.discovered || !c.Alive() || !game.IsPositionVisible(c.position))
         {
             continue;
         }
@@ -249,6 +286,10 @@ void ExplorationScene::RenderCharacterHud(Renderer& r)
     for (const auto& corpse : game.Corpses())
     {
         // 3D 시체 위에 수색 여부를 UI로 표시한다.
+        if (!game.IsPositionVisible(corpse.position))
+        {
+            continue;
+        }
         const auto point = camera.Project(corpse.position, .1);
         if (point.x < -80 || point.x > 1360 || point.y < -30 || point.y > 830)
         {
@@ -266,6 +307,10 @@ void ExplorationScene::RenderCharacterHud(Renderer& r)
     for (const auto& drop : game.Drops())
     {
         // 모델이 없는 아이템은 간단한 UI 표지만 표시한다. 수집·잔량은 게임 세션이 관리한다.
+        if (!game.IsPositionVisible(drop.position))
+        {
+            continue;
+        }
         const auto p = camera.Project(drop.position, .15);
         r.Rect(static_cast<float>(p.x) - 4,
                static_cast<float>(p.y) - 4,
@@ -281,7 +326,7 @@ void ExplorationScene::RenderCharacterHud(Renderer& r)
     for (const auto& resource : game.Resources())
     {
         const double hp = game.ResourceHealth(resource.key);
-        if (hp <= 0 || hp >= 3)
+        if (hp <= 0 || hp >= 3 || !game.IsPositionVisible(resource.position))
         {
             continue;
         }
@@ -361,12 +406,19 @@ void ExplorationScene::RenderHud(Renderer& r)
     {
         r.Text(30, 658 + row++ * 21.f, messages[i], 16, {.75f, .82f, .84f});
     }
-    r.Text(30,
-           755,
-           L"WASD 이동 | 1~9 전환 | E 구조·채집 | F 따라오기 | H 대기 | G 동료 채집 | B 식사 | I "
-           L"가방 | V 모델",
-           15,
-           Teal);
+    r.Text(
+        30,
+        755,
+        L"WASD 이동 | 1~9 전환 | E 문·구조·채집 | F 따라오기 | H 대기 | G 동료 채집 | B 식사 | I "
+        L"가방 | V 모델",
+        15,
+        Teal);
+    ResourceKey door;
+    if (!inventoryOpen && game.NearbyDoor(door))
+    {
+        r.Rect(20, 608, 290, 34, Panel);
+        r.Text(30, 614, game.DoorOpen(door) ? L"[E] 문 닫기" : L"[E] 문 열기", 18, Gold);
+    }
     if (!models.Ready())
     {
         r.Text(340, 20, L"Blender 모델 파일을 확인하세요.", 18, Red);
@@ -446,6 +498,10 @@ void ExplorationScene::Key(unsigned char key, bool down)
     }
     if (key == 'e')
     {
+        if (game.ToggleNearbyDoor())
+        {
+            return;
+        }
         if (inspected.kind == InspectedKind::Corpse)
         {
             InspectAction('l');
@@ -655,7 +711,8 @@ void ExplorationScene::Click(double x, double y)
 
 void ExplorationScene::RenderInspector(Renderer& r)
 {
-    if (inspected.kind == InspectedKind::None || inventoryOpen || game.Party().GameOver())
+    if (inspected.kind == InspectedKind::None || inventoryOpen || game.Party().GameOver() ||
+        !ObjectInspector::IsVisible(game, inspected))
     {
         return;
     }
@@ -782,12 +839,20 @@ void ExplorationScene::RenderInspector(Renderer& r)
         line(models.Label(BlenderModels::CatalogKind::Prefab, prefab->index));
         const int species = FaunaCatalog::Species(prefab->index);
         line(species >= 0          ? L"지역 동물 / 중립"
-             : prefab->index < 24  ? L"건축 프리팹 / 단면 표시"
+             : prefab->index < 24  ? L"건물 / 출입구에서 E로 문 조작"
              : prefab->index >= 35 ? L"탐사 차량"
                                    : L"환경 생물");
         if (species >= 0)
         {
             line(L"종 인덱스: " + std::to_wstring(species) + L" / 지역별 4종");
+        }
+        if (prefab->index < 24)
+        {
+            line(game.DoorOpen(inspected.resource) ? L"문: 열림" : L"문: 닫힘");
+            line(game.BuildingInteriorVisible(inspected.resource)
+                     ? L"실내: 내부와 벽면 가구를 확인할 수 있습니다."
+                     : L"건물 안으로 들어가면 내부가 보입니다.");
+            return;
         }
         line(L"지금은 배치된 외형을 확인할 수 있습니다.");
         line(L"V 모델 라이브러리에서 전체를 볼 수 있습니다.");

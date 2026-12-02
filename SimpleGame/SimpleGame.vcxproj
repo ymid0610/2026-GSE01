@@ -279,6 +279,7 @@
     <ClInclude Include="FaunaCatalog.h" />
     <ClInclude Include="WorldCollision.h" />
     <ClInclude Include="WorldNavigation.h" />
+    <ClInclude Include="BuildingGeometry.h" />
     <ClCompile Include="WorldNavigation.cpp" />
     <ClInclude Include="BlenderCollisionData.h" />
   </ItemGroup>

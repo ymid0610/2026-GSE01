@@ -3,6 +3,42 @@
 #include <cmath>
 #include <limits>
 
+bool ObjectInspector::IsVisible(const GameSession& game, const InspectedObject& object)
+{
+    if (object.kind == InspectedKind::Character)
+    {
+        const auto* c = game.Find(object.id);
+        return c && game.IsPositionVisible(c->position);
+    }
+    if (object.kind == InspectedKind::Corpse)
+    {
+        const auto* c = game.FindCorpse(object.id);
+        return c && game.IsPositionVisible(c->position);
+    }
+    if (object.kind == InspectedKind::Resource)
+    {
+        const auto* prop = FindProp(game, object.resource);
+        return prop && game.IsPositionVisible(prop->position);
+    }
+    if (object.kind == InspectedKind::Drop)
+    {
+        for (const auto& drop : game.Drops())
+        {
+            if (drop.id == object.id)
+            {
+                return game.IsPositionVisible(drop.position);
+            }
+        }
+        return false;
+    }
+    if (object.kind == InspectedKind::Prefab)
+    {
+        const auto* prefab = FindPrefab(game, object.resource);
+        return prefab && (prefab->index < 24 || game.IsPositionVisible(prefab->position));
+    }
+    return true;
+}
+
 const WorldProp* ObjectInspector::FindProp(const GameSession& game, ResourceKey key)
 {
     const auto chunk = game.World().Chunks().find({key.x, key.y});
@@ -24,6 +60,10 @@ InspectedObject ObjectInspector::Pick(const GameSession& game,
     // 작은 드롭·시체 표지를 먼저 검사해 인물이 위에 서 있어도 선택할 수 있게 한다.
     for (const auto& drop : game.Drops())
     {
+        if (!game.IsPositionVisible(drop.position))
+        {
+            continue;
+        }
         const auto point = camera.Project(drop.position, .15);
         const double score = std::hypot(x - point.x, y - point.y);
         if (score < 13 && score < nearest)
@@ -38,6 +78,10 @@ InspectedObject ObjectInspector::Pick(const GameSession& game,
     }
     for (const auto& corpse : game.Corpses())
     {
+        if (!game.IsPositionVisible(corpse.position))
+        {
+            continue;
+        }
         const auto point = camera.Project(corpse.position, .1);
         const double score = std::hypot((x - point.x) / 36, (y - point.y) / 16);
         if (score < 1 && score < nearest)
@@ -53,7 +97,7 @@ InspectedObject ObjectInspector::Pick(const GameSession& game,
     // 인물의 몸과 기절 표지 안에서 클릭 중심에 가까운 대상을 찾는다.
     for (const auto& c : game.Characters())
     {
-        if (!c.discovered || !c.Alive())
+        if (!c.discovered || !c.Alive() || !game.IsPositionVisible(c.position))
         {
             continue;
         }
@@ -78,6 +122,10 @@ InspectedObject ObjectInspector::Pick(const GameSession& game,
         {
             const auto& prefab = chunk.prefabs[i];
             const bool building = prefab.index < 24;
+            if (!building && !game.IsPositionVisible(prefab.position))
+            {
+                continue;
+            }
             const WorldPosition center{prefab.position.x + (building ? 3 : 0),
                                        prefab.position.y - (building ? 3 : 0)};
             const auto point = camera.Project(center, building ? 1.2 : 1);
@@ -101,6 +149,10 @@ InspectedObject ObjectInspector::Pick(const GameSession& game,
         for (std::size_t i = 0; i < chunk.props.size(); ++i)
         {
             const auto& prop = chunk.props[i];
+            if (!game.IsPositionVisible(prop.position))
+            {
+                continue;
+            }
             const ResourceKey key{chunk.x, chunk.y, static_cast<int>(i)};
             if (prop.kind != PropKind::Grass && game.ResourceHealth(key) <= 0)
             {

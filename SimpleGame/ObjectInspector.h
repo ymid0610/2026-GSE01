@@ -23,6 +23,7 @@ struct InspectedObject
 class ObjectInspector
 {
 public:
+    static bool IsVisible(const GameSession& game, const InspectedObject& object);
     static InspectedObject Pick(const GameSession& game,
                                 const IsometricCamera& camera,
                                 double x,

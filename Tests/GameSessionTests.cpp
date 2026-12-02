@@ -2,9 +2,13 @@
 #include "../SimpleGame/ObjectInspector.h"
 #include "../SimpleGame/WorldCollision.h"
 #include "../SimpleGame/BlenderCollisionData.h"
+#include "../SimpleGame/BuildingGeometry.h"
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
+#include <chrono>
+#include <algorithm>
+#include <cstring>
 
 void Check(bool value, const char* message)
 {
@@ -519,6 +523,7 @@ void MovementCollisions()
     Check(building.Controlled()->position.y > -.61,
           "starter building wall blocks despite cutaway rendering");
     building.Find(1)->position = {-3, .5};
+    Check(building.ToggleNearbyDoor(), "E opens starter building door before entry");
     Advance(building, .8, {0, -1});
     Check(building.Controlled()->position.y < -3,
           "building doorway and interior remain accessible");
@@ -638,7 +643,258 @@ private:
 
 GameSession NavigationGame(bool sealed = false)
 {
-    return GameSession(false, std::make_unique<NavigationTestGenerator>(sealed));
+    GameSession game(false, std::make_unique<NavigationTestGenerator>(sealed));
+    game.Find(1)->position = {3, 1};
+    Check(game.ToggleDoor({0, 0, 0}), "navigation fixture opens its door explicitly");
+    return game;
+}
+
+void ClosedDoorBenchmark()
+{
+    auto game = NavigationGame();
+    for (int slot = 3; slot < PartyController::MaximumSlots; ++slot)
+    {
+        game.SpawnSurvivor({1.0 + slot * .55, 2}, 0);
+    }
+    for (int id = 1; id <= PartyController::MaximumSlots; ++id)
+    {
+        auto* c = game.Find(id);
+        c->allegiance = Allegiance::Party;
+        c->life = LifeState::Conscious;
+        c->hp = c->maximumHp = 100;
+        c->discovered = true;
+        c->attackCooldown = 1000;
+        c->position = {1.0 + (id - 1) * .55, 2};
+    }
+    game.Find(1)->position = {3, -1.2};
+    for (int i = 0; i < 12; ++i)
+    {
+        const int id = game.SpawnEnemy({1.0 + (i % 6) * .7, -8.0 - (i / 6) * .6});
+        game.Find(id)->attackCooldown = 1000;
+    }
+    const auto before = std::chrono::steady_clock::now();
+    Check(game.ToggleDoor({0, 0, 0}), "benchmark closes door from inside");
+    const double closeMs =
+        std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - before)
+            .count();
+    std::vector<double> timings;
+    double total = 0;
+    std::uint64_t maximumSearches = 0;
+    for (int frame = 0; frame < 360; ++frame)
+    {
+        // 실내를 계속 움직여 AI 목적지도 바뀌는 상황을 재현한다.
+        game.Find(1)->position = {3 + .6 * std::sin(frame * .07), -3 + .6 * std::cos(frame * .07)};
+        const auto start = std::chrono::steady_clock::now();
+        const auto searches = game.NavigationSearchCount();
+        game.Update(1.0 / 60);
+        maximumSearches = std::max(maximumSearches, game.NavigationSearchCount() - searches);
+        const double ms =
+            std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start)
+                .count();
+        timings.push_back(ms);
+        total += ms;
+    }
+    std::sort(timings.begin(), timings.end());
+    std::cout << "DOOR BENCHMARK: 8 companions + 12 enemies, moving player in closed room; "
+              << "close_ms=" << closeMs << " avg_update_ms=" << total / timings.size()
+              << " p95_update_ms=" << timings[timings.size() * 95 / 100]
+              << " max_update_ms=" << timings.back()
+              << " path_searches=" << game.NavigationSearchCount()
+              << " max_searches_per_update=" << maximumSearches << '\n';
+    Check(maximumSearches <= 2, "door benchmark respects per-update path planning budget");
+}
+
+void NavigationWorkIsSpreadAcrossUpdates()
+{
+    auto game = NavigationGame();
+    game.Find(3)->life = LifeState::Dead;
+    game.Find(1)->position = {1, -3};
+    game.Find(1)->attackCooldown = 1000;
+    game.Find(2)->position = {1, 2};
+    game.Find(2)->attackCooldown = 1000;
+    std::vector<int> enemies;
+    for (int i = 0; i < 8; ++i)
+    {
+        const int id = game.SpawnEnemy({1.0 + i * .1, -8});
+        game.Find(id)->attackCooldown = 1000;
+        enemies.push_back(id);
+    }
+    for (int frame = 0; frame < 420; ++frame)
+    {
+        const auto before = game.NavigationSearchCount();
+        game.Update(1.0 / 60);
+        Check(game.NavigationSearchCount() - before <= 2,
+              "simultaneous route invalidations never run all AI searches in one update");
+    }
+    Check(game.Find(2)->position.y < 0,
+          "deferred companion path resumes and passes through the open doorway");
+    for (int id : enemies)
+    {
+        Check(game.Find(id)->position.y > -6,
+              "every deferred enemy path eventually resumes without starvation");
+    }
+}
+
+void ClosedDoorDoesNotRepeatUnreachableSearch()
+{
+    auto game = NavigationGame();
+    game.Find(3)->life = LifeState::Dead;
+    game.Find(1)->position = {3, -1.2};
+    game.Find(2)->position = {1, 2};
+    Check(game.ToggleDoor({0, 0, 0}), "close door before following performance regression");
+    const auto searches = game.NavigationSearchCount();
+    for (int frame = 0; frame < 240; ++frame)
+    {
+        game.Find(1)->position = {3 + .6 * std::sin(frame * .07), -3 + .6 * std::cos(frame * .07)};
+        game.Update(1.0 / 60);
+    }
+    Check(game.NavigationSearchCount() == searches && game.Find(2)->position.y > 0,
+          "moving indoor target behind closed door never triggers repeated full path searches");
+
+    game.Find(1)->position = {3, -1.2};
+    Check(game.ToggleDoor({0, 0, 0}), "reopen door after blocked follow");
+    game.Find(1)->position = {3, -3};
+    Advance(game, 3);
+    Check(game.NavigationSearchCount() > searches && game.Find(2)->position.y < -.5,
+          "opening door immediately restores reachable follow path");
+
+    game.Find(1)->position = {3, -1.2};
+    game.Find(2)->position = {3, -3};
+    Check(game.ToggleDoor({0, 0, 0}), "close door with both party members inside");
+    game.Find(2)->position = {1, -4};
+    const auto before = game.Find(2)->position;
+    Advance(game, 1);
+    Check(std::hypot(game.Find(2)->position.x - before.x, game.Find(2)->position.y - before.y) > .5,
+          "closed exterior door does not stop ordinary movement within same room");
+
+    Check(game.SelectSlot(1), "switch control for reverse closed-door regression");
+    game.Find(2)->position = {1, 2};
+    game.Find(1)->position = {3, -3};
+    const auto reverseSearches = game.NavigationSearchCount();
+    Advance(game, 1);
+    Check(game.NavigationSearchCount() == reverseSearches && game.Find(1)->position.y < 0,
+          "closed door also prevents repeated escape searches from inside to outside");
+}
+
+void ClosedDoorsAndInteriorVisibility()
+{
+    const ResourceKey key{0, 0, 0};
+    GameSession game(false, std::make_unique<NavigationTestGenerator>());
+    game.Find(2)->life = LifeState::Dead;
+    game.Find(1)->position = {3, 1};
+    game.Find(3)->position = {3, -3};
+    game.Find(3)->discovered = false;
+    Check(!game.DoorOpen(key) && !game.BuildingInteriorVisible(key) &&
+              !game.IsPositionVisible({3, -3}),
+          "building starts closed and conceals its interior from outside");
+    const double bleeding = game.Find(3)->bleedRemaining;
+    Advance(game, 1);
+    Check(!game.Find(3)->discovered && game.Find(3)->bleedRemaining == bleeding,
+          "undiscovered indoor survivor is not revealed or bled out from outside");
+    IsometricCamera camera;
+    camera.Follow(game.Controlled()->position);
+    const auto p = camera.Project(game.Find(3)->position, .1);
+    Check(ObjectInspector::Pick(game, camera, p.x, p.y).kind != InspectedKind::Character &&
+              !ObjectInspector::IsVisible(game, {InspectedKind::Character, 3, {}}),
+          "hidden interior occupants cannot be selected or inspected");
+    Advance(game, .5, {0, -1});
+    Check(game.Controlled()->position.y > .42 && !game.BuildingInteriorVisible(key),
+          "closed door prevents entry");
+    Check(game.ToggleNearbyDoor() && game.DoorOpen(key),
+          "nearby door opens on explicit interaction");
+    Check(!game.IsPositionVisible({3, -3}), "open door alone does not reveal whole interior");
+    Advance(game, .5, {0, -1});
+    Check(game.BuildingInteriorVisible(key) && game.IsPositionVisible({3, -3}) &&
+              game.Find(3)->discovered,
+          "entering reveals interior objects and discovers occupants");
+    Advance(game, .5, {0, 1});
+    Check(!game.BuildingInteriorVisible(key) && !game.IsPositionVisible({3, -3}),
+          "exiting restores roof and hides interior markers again");
+
+    game.Find(1)->position = {3, 0};
+    Check(!game.ToggleDoor(key) && game.DoorOpen(key), "door cannot close on controlled character");
+    game.Find(1)->position = {3, 1};
+    game.Find(3)->position = {3, 0};
+    Check(!game.ToggleDoor(key) && game.DoorOpen(key), "door cannot close on downed occupant");
+    game.Find(3)->position = {3, -3};
+    Check(game.ToggleDoor(key) && !game.DoorOpen(key), "door closes after passage is clear");
+    game.Find(1)->position = {3, -1};
+    Advance(game, .5, {0, 1});
+    Check(game.Controlled()->position.y < -.3, "closed door prevents exit from inside too");
+    game.Find(1)->position = {20, 20};
+    Check(!game.ToggleDoor(key), "door cannot be operated remotely");
+
+    game.Find(1)->position = {3, 1};
+    Check(game.ToggleDoor(key), "door opens before chunk unload");
+    game.Find(1)->position = {200, 200};
+    game.Update(.05);
+    game.Find(1)->position = {3, 1};
+    game.Update(.05);
+    Check(game.DoorOpen(key), "door state survives chunk unload and return");
+    game.Find(2)->life = LifeState::Conscious;
+    game.Find(2)->position = {3, -3};
+    Check(game.SelectSlot(1) && game.BuildingInteriorVisible(key),
+          "visibility follows controlled character when switching party member");
+    game.Reset();
+    Check(!game.DoorOpen(key), "new session resets doors");
+
+    const WorldPrefab rotated{0, {100000000, -100000000}, 1.57079632679f};
+    const auto interior = BuildingGeometry::ToWorld(rotated, {3, -3});
+    Check(BuildingGeometry::Contains(rotated, interior),
+          "rotated buildings retain interior bounds at large world coordinates");
+    const auto closed = BuildingGeometry::DoorShape(rotated, false);
+    const auto open = BuildingGeometry::DoorShape(rotated, true);
+    Check(std::abs(open.angle - closed.angle - 1.5707963267948966) < .000001,
+          "door collision rotates around same hinge as its rendered model");
+    for (int index = 0; index < 24; ++index)
+    {
+        const WorldPrefab building{index, {}, .7f};
+        const auto& b = BlenderCollision::Doors[index].closed;
+        const double x = (b.minX + b.maxX) * .5, y = (b.minY + b.maxY) * .5;
+        const auto outside = BuildingGeometry::ToWorld(building, {x, y + 1});
+        const auto inside = BuildingGeometry::ToWorld(building, {x, y - 1});
+        Check(
+            std::isfinite(WorldCollision::FirstHit(
+                BuildingGeometry::DoorShape(building, false), outside, inside)) &&
+                !std::isfinite(WorldCollision::FirstHit(BuildingGeometry::DoorShape(building, true),
+                                                        outside,
+                                                        inside,
+                                                        WorldCollision::CharacterRadius)),
+            "all 24 building doors block closed and clear passage when open");
+    }
+}
+
+void DoorsBlockProjectilesAndInvalidateRoutes()
+{
+    const ResourceKey key{0, 0, 0};
+    GameSession game(false, std::make_unique<NavigationTestGenerator>());
+    Solo(game);
+    game.Find(1)->position = {3, 1};
+    const int enemy = game.SpawnEnemy({3, -2});
+    game.Update(.01);
+    Check(game.Projectiles().empty() && game.Find(enemy)->hp == 55,
+          "closed doorway blocks automatic targeting");
+    Check(game.ToggleDoor(key), "player opens door for firing");
+    game.Update(.01);
+    Check(!game.Projectiles().empty(), "opening door immediately restores line of sight");
+    Check(game.ToggleDoor(key), "player closes door after launching bullet");
+    Advance(game, .2);
+    Check(game.Projectiles().empty() && game.Find(enemy)->hp == 55,
+          "door closed during flight stops bullet before target");
+
+    auto rescue = GameSession(false, std::make_unique<NavigationTestGenerator>());
+    rescue.Find(2)->life = LifeState::Dead;
+    rescue.Find(1)->position = {3, 1};
+    rescue.Find(3)->position = {3, -3};
+    rescue.Find(3)->discovered = true;
+    Check(rescue.RescueCharacter(3), "rescue can be requested behind a closed door");
+    Advance(rescue, .1);
+    Check(rescue.Find(1)->patient == -1 && rescue.Bag().Count(ItemKind::Supplies) == 20,
+          "closed door makes unreachable treatment stop without cost");
+    Check(rescue.ToggleDoor(key) && rescue.RescueCharacter(3),
+          "opening door permits immediate retry of failed task");
+    Advance(rescue, 4);
+    Check(rescue.Find(3)->Conscious(), "door state change invalidates failed path cache");
 }
 
 void PathsAndLineIntersections()
@@ -817,9 +1073,9 @@ void WallsBlockAttacksAndProjectiles()
               covered.Find(1)->hp == 100,
           "wall blocks both automatic targeting and melee through cover");
 
-    const int alternate = covered.SpawnEnemy({4, 1});
+    const int alternate = covered.SpawnEnemy({-2, 1});
     covered.Update(.01);
-    Check(!covered.Projectiles().empty() && covered.Projectiles().back().direction.x > .9,
+    Check(!covered.Projectiles().empty() && covered.Projectiles().back().direction.x < -.9,
           "automatic targeting chooses visible enemy instead of nearer enemy behind wall");
     covered.Find(hidden)->attackCooldown = 100;
     Advance(covered, .2);
@@ -855,8 +1111,17 @@ void WallsBlockAttacksAndProjectiles()
     Check(beforeWall.Find(close)->hp == 36, "enemy in front of wall receives projectile damage");
 }
 
-int main()
+int main(int argc, char** argv)
 {
+    if (argc == 2 && std::strcmp(argv[1], "--door-benchmark") == 0)
+    {
+        ClosedDoorBenchmark();
+        return 0;
+    }
+    ClosedDoorDoesNotRepeatUnreachableSearch();
+    NavigationWorkIsSpreadAcrossUpdates();
+    ClosedDoorsAndInteriorVisibility();
+    DoorsBlockProjectilesAndInvalidateRoutes();
     PathsAndLineIntersections();
     CompanionsAndEnemiesUseDoors();
     UnreachableWorkAndReplanning();
@@ -876,7 +1141,10 @@ int main()
     CombatAndHealingCosts();
     AssistedWorkAndSimultaneousLoot();
     std::cout
-        << "PASS: pathfinding, doorway pursuit, unreachable task cancellation/replanning, "
+        << "PASS: closed-door search rejection/budget, interior concealment, manual doors, "
+           "occupied doorway safety, door "
+           "persistence/projectiles, "
+           "pathfinding, doorway pursuit, unreachable task cancellation/replanning, "
            "wall targeting/projectile blocking, movement collisions, doors/sliding, resource "
            "removal, party pass-through, "
            "post-rescue treatment, nine slots, social cooldowns/cancellation, travelling bullets, "

@@ -73,7 +73,8 @@ public:
                    float scale = 1,
                    float angle = 0,
                    bool cutaway = true,
-                   bool fallen = false);
+                   bool fallen = false,
+                   bool doorOpen = false);
     void AddPreview(CatalogKind kind,
                     int index,
                     Point anchor,
