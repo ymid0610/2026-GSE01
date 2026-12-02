@@ -75,7 +75,7 @@ in vec3 vColor;
 in float vOpacity;
 in float vGlow;
 uniform float night;
-uniform bool portrait;
+uniform bool previewLighting;
 uniform float glowGain;
 uniform int lightCount;
 uniform vec4 lightPositionRadius[16];
@@ -96,7 +96,7 @@ void main()
     float rim=max(dot(n,normalize(vec3(1,.2,-1))),0);
     vec3 light=mix(vec3(.36,.43,.43)+sun*vec3(.8,.77,.62),
                    vec3(.19,.26,.34)+sun*vec3(.24,.3,.35),night);
-    if(portrait)
+    if(previewLighting)
     {
         scene=vec4(vColor*(.68+.32*max(dot(n,normalize(vec3(-.3,.5,1))),0)),1);
         emission=vec4(0);
@@ -772,7 +772,7 @@ void BlenderModels::AddPreview(
     }
 }
 
-void BlenderModels::Draw(bool portrait)
+void BlenderModels::Draw(DrawMode mode)
 {
     if (!program)
     {
@@ -813,7 +813,8 @@ void BlenderModels::Draw(bool portrait)
                 IsometricCamera::DepthScale,
                 IsometricCamera::HeightScale);
     glUniform1f(glGetUniformLocation(program, "night"), night);
-    glUniform1i(glGetUniformLocation(program, "portrait"), portrait ? 1 : 0);
+    glUniform1i(glGetUniformLocation(program, "portrait"), mode == DrawMode::Portrait ? 1 : 0);
+    glUniform1i(glGetUniformLocation(program, "previewLighting"), mode != DrawMode::World ? 1 : 0);
     // 화면 중심에 가까운 광원부터 전달해 긴 무한 맵에서도 셰이더 비용을 제한한다.
     std::stable_sort(lights.begin(),
                      lights.end(),
@@ -824,7 +825,7 @@ void BlenderModels::Draw(bool portrait)
                                 b.positionRadius[0] * b.positionRadius[0] +
                                     b.positionRadius[2] * b.positionRadius[2];
                      });
-    const int count = portrait ? 0 : std::min(16, static_cast<int>(lights.size()));
+    const int count = mode == DrawMode::World ? std::min(16, static_cast<int>(lights.size())) : 0;
     glUniform1i(glGetUniformLocation(program, "lightCount"), count);
     for (int i = 0; i < count; ++i)
     {

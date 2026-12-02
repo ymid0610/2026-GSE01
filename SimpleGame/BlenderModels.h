@@ -85,7 +85,13 @@ public:
     const std::wstring& Label(CatalogKind kind, int index) const;
     const std::wstring& AssetName(CatalogKind kind, int index) const;
     int Race(int profile) const;
-    void Draw(bool portrait = false);
+    enum class DrawMode
+    {
+        World,
+        Preview,
+        Portrait
+    };
+    void Draw(DrawMode mode = DrawMode::World);
     void Release();
 
     bool Ready() const

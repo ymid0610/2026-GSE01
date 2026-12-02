@@ -13,6 +13,8 @@
     <ClInclude Include="Scene.h" />
     <ClInclude Include="ChunkWorld.h" />
     <ClInclude Include="ExplorationScene.h" />
+    <ClInclude Include="ExpeditionProfile.h" />
+    <ClInclude Include="ExpeditionUi.h" />
     <ClInclude Include="BlenderModels.h" />
   </ItemGroup>
   <ItemGroup>
@@ -24,6 +26,7 @@
     <ClCompile Include="MeshCache.cpp" />
     <ClCompile Include="ChunkWorld.cpp" />
     <ClCompile Include="ExplorationScene.cpp" />
+    <ClCompile Include="ExpeditionUi.cpp" />
     <ClCompile Include="BlenderModels.cpp" />
   </ItemGroup>
   <ItemGroup>

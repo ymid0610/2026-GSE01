@@ -59,6 +59,7 @@ public:
     } // 3D 초상화와 HUD를 순서대로 합성할 때 사용한다.
 
     void Text(float x, float y, const std::wstring& text, float size, Color color);
+    float TextWidth(const std::wstring& text, float size);
 
 private:
     struct Instance
@@ -94,7 +95,7 @@ private:
     GLuint Compile(GLenum type, const std::string& source);
     void Flush();
     PostProcess post;
-    bool initialized = false, overlayPhase = false, linearBatch = false;
+    bool initialized = false, overlayPhase = false, linearBatch = false, atlasDirty = false;
     GLint linearLocation = -1;
     GLuint program = 0, buffer = 0, vao = 0, atlas = 0;
     int viewportX = 0, viewportY = 0, viewportWidth = 1280, viewportHeight = 800;
