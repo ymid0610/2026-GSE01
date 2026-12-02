@@ -46,7 +46,8 @@ void ExpeditionProfilePersists()
         const auto dice = draft.dice[skill];
         Check(dice[0] >= 1 && dice[0] <= 6 && dice[1] >= 1 && dice[1] <= 6,
               "every skill uses two six-sided dice");
-        const int sum = dice[0] + dice[1] + draft.Origin().modifiers[skill] + draft.TraitBonus(skill);
+        const int sum =
+            dice[0] + dice[1] + draft.Origin().modifiers[skill] + draft.TraitBonus(skill);
         Check(draft.Score(skill) == std::clamp(sum, 1, 15), "record shows adjusted skill total");
     }
 
@@ -930,6 +931,94 @@ void DoorsBlockProjectilesAndInvalidateRoutes()
     Check(rescue.Find(3)->Conscious(), "door state change invalidates failed path cache");
 }
 
+void AuthoredAnimationsAndTraversal()
+{
+    CharacterAnimation::Library library;
+    const auto asset = std::filesystem::path(__FILE__).parent_path().parent_path() /
+                       "SimpleGame/Assets/Models/BlenderRuntime/character-animations.bin";
+    Check(library.Load(asset), "all authored animation tracks and part weights load");
+    std::size_t weights = 0;
+    for (const auto& part : library.weights)
+    {
+        weights += part.size();
+    }
+    Check(weights > 10000, "animation data includes retargeted shared character meshes");
+    for (int i = 0; i < 5; ++i)
+    {
+        const auto action = static_cast<CharacterAction>(i);
+        const auto a = library.Sample(action, 0),
+                   b = library.Sample(action, CharacterAnimation::Duration(action) * .5);
+        double difference = 0;
+        for (int j = 0; j < 21; ++j)
+        {
+            for (int k = 0; k < 16; ++k)
+            {
+                difference += std::abs(a[j][k] - b[j][k]);
+            }
+        }
+        Check(difference > .01, "every authored action has changing skeletal poses");
+        Check(std::abs(b[0][12]) < .001 && std::abs(b[0][14]) < .001,
+              "skin root translation is removed to avoid double movement");
+    }
+    Check(std::abs(CharacterAnimation::RootMotion(CharacterAction::Roll, .8) - 2.22) < .001,
+          "roll physics follows authored root displacement");
+    GameSession roll(false);
+    Solo(roll);
+    Check(roll.Dodge({1, 0}) && !roll.Dodge({1, 0}),
+          "roll starts once and respects action cooldown");
+    Advance(roll, 1);
+    Check(std::abs(roll.Controlled()->position.x - 2.22) < .001 && !roll.Controlled()->Traversing(),
+          "roll moves once and returns to normal control");
+    auto wall = NavigationGame();
+    Solo(wall);
+    wall.Find(1)->position = {1, 1};
+    Check(wall.Dodge({0, -1}), "roll toward building wall starts");
+    Advance(wall, 1);
+    Check(wall.Controlled()->position.y > .39, "roll cannot tunnel through structural walls");
+    auto vault = NavigationGame(true);
+    Solo(vault);
+    vault.Find(1)->position = {3, -1.2};
+    vault.Find(1)->heading = 0;
+    Check(vault.Vault(), "open doorway permits vault over its low rock");
+    Advance(vault, 1.3);
+    Check(std::abs(vault.Controlled()->position.y - 1.46) < .02,
+          "vault lands at authored displacement");
+    auto closed = NavigationGame(true);
+    Solo(closed);
+    closed.Find(1)->position = {3, -1.2};
+    closed.Find(1)->heading = 0;
+    Check(closed.ToggleDoor({0, 0, 0}) && !closed.Vault(),
+          "vault cannot bypass a closed building door");
+    Character fallen;
+    fallen.Damage(100);
+    Check(fallen.animation == CharacterAction::Fall, "downing starts authored collapse");
+    fallen.Tick(.4);
+    Check(fallen.animationTime > .3, "collapse advances with simulation time");
+    fallen.Recover(40);
+    Check(fallen.animation == CharacterAction::None, "treatment restores standing animation state");
+    GameSession mining(false);
+    Solo(mining);
+    const auto node = *std::find_if(mining.Resources().begin(),
+                                    mining.Resources().end(),
+                                    [](const ResourceNode& n)
+                                    {
+                                        return n.key.x == 0 && n.key.y == 0;
+                                    });
+    mining.Find(1)->position = {node.position.x + 1.2, node.position.y};
+    Check(mining.HarvestResource(node.key), "animated mining starts");
+    Advance(mining, .5);
+    Check(mining.ResourceHealth(node.key) == 3 &&
+              mining.Find(1)->animation == CharacterAction::Mine,
+          "mining windup does not apply damage before the authored impact");
+    Advance(mining, .3);
+    Check(mining.ResourceHealth(node.key) == 2,
+          "mining applies one impact at the authored hit frame");
+    mining.Update(.05, {1, 0});
+    Advance(mining, 1);
+    Check(mining.ResourceHealth(node.key) == 2,
+          "movement cancels animation and future mining hits");
+}
+
 void PathsAndLineIntersections()
 {
     using namespace WorldCollision;
@@ -1152,6 +1241,7 @@ int main(int argc, char** argv)
         return 0;
     }
     ClosedDoorDoesNotRepeatUnreachableSearch();
+    AuthoredAnimationsAndTraversal();
     NavigationWorkIsSpreadAcrossUpdates();
     ClosedDoorsAndInteriorVisibility();
     DoorsBlockProjectilesAndInvalidateRoutes();
@@ -1175,7 +1265,8 @@ int main(int argc, char** argv)
     CombatAndHealingCosts();
     AssistedWorkAndSimultaneousLoot();
     std::cout
-        << "PASS: closed-door search rejection/budget, interior concealment, manual doors, "
+        << "PASS: authored skeletal tracks, collision-safe roll/vault, timed mining impacts, "
+           "closed-door search rejection/budget, interior concealment, manual doors, "
            "occupied doorway safety, door "
            "persistence/projectiles, "
            "pathfinding, doorway pursuit, unreachable task cancellation/replanning, "

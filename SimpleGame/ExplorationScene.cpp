@@ -37,6 +37,11 @@ ExplorationScene::ExplorationScene(PostProcessSettings& effects, bool startInFie
 
 void ExplorationScene::Update(double dt)
 {
+    animationPreviewTime += dt;
+    if (view == View::Lost)
+    {
+        game.AdvanceCorpseAnimations(dt);
+    }
     if (view != View::Field || paused)
     {
         return;
@@ -75,7 +80,8 @@ void ExplorationScene::Render(Renderer& renderer)
                    galleryTab,
                    galleryPage,
                    galleryAngle,
-                   galleryCutaway);
+                   galleryCutaway,
+                   animationPreviewTime);
         renderer.End();
         return;
     }
@@ -135,10 +141,14 @@ void ExplorationScene::RenderWorld(Renderer& renderer)
             const int equipment = c.patient >= 0                                   ? 22
                                   : c.activity.find(L"나무") != std::wstring::npos ? 3
                                   : c.activity.find(L"광물") != std::wstring::npos ? 16
-                                  : c.slot == 1                                    ? 11
-                                                                                   : 8;
-            models.AddResident(
-                c.appearance, c.position, .02f, c.heading, !c.Conscious(), equipment);
+                                                                                   : 11;
+            models.AddAnimatedResident(c.appearance,
+                                       c.position,
+                                       .02f,
+                                       c.heading,
+                                       !c.Conscious() ? CharacterAction::Fall : c.animation,
+                                       c.animationTime,
+                                       equipment);
         }
     }
     for (const auto& corpse : game.Corpses())
@@ -159,7 +169,13 @@ void ExplorationScene::RenderWorld(Renderer& renderer)
         }
         else
         {
-            models.AddResident(corpse.appearance, corpse.position, .02f, corpse.heading, true, -1);
+            models.AddAnimatedResident(corpse.appearance,
+                                       corpse.position,
+                                       .02f,
+                                       corpse.heading,
+                                       CharacterAction::Fall,
+                                       corpse.animationTime,
+                                       -1);
         }
     }
     for (const auto& drop : game.Drops())
@@ -601,7 +617,7 @@ void ExplorationScene::Key(unsigned char key, bool down)
 
     if (view == View::Gallery)
     {
-        if (key >= '1' && key <= '6')
+        if (key >= '1' && key <= '7')
         {
             Dispatch({Action::GalleryTab, key - '1'});
         }
@@ -680,6 +696,22 @@ void ExplorationScene::Key(unsigned char key, bool down)
     {
         case ' ':
             Dispatch({Action::Pause});
+            break;
+        case 'q':
+        {
+            const double x = double(keys['d'] || arrows[2]) - double(keys['a'] || arrows[0]);
+            const double y = double(keys['s'] || arrows[3]) - double(keys['w'] || arrows[1]);
+            if (!paused)
+            {
+                game.Dodge({x + y, y - x});
+            }
+            break;
+        }
+        case 'c':
+            if (!paused)
+            {
+                game.Vault();
+            }
             break;
         case 'v':
             Dispatch({Action::Gallery});
@@ -904,6 +936,10 @@ std::vector<std::pair<BlenderModels::CatalogKind, int>> ExplorationScene::Galler
     if (galleryTab == 5)
     {
         range(Kind::Prefab, BlenderAssets::FaunaBegin, BlenderAssets::PrefabCount);
+    }
+    if (galleryTab == 6)
+    {
+        range(Kind::Animation, 0, 5);
     }
     return result;
 }

@@ -106,7 +106,8 @@ public:
                  int tab,
                  int page,
                  float angle,
-                 bool cutaway);
+                 bool cutaway,
+                 double animationTime);
 
 private:
     struct Bounds

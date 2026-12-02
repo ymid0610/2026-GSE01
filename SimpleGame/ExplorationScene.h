@@ -43,4 +43,5 @@ private:
     bool paused = false, nightView = true, exitRequested = false, galleryCutaway = true;
     int callsign = 0, appearance = 0, crewSlot = 0, logPage = 0, galleryTab = 0, galleryPage = 0;
     float galleryAngle = -.4f;
+    double animationPreviewTime = 0;
 };

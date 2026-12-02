@@ -365,7 +365,7 @@ namespace
             else if (std::strcmp(argv[i], "--asset-gallery") == 0)
             {
                 long category = 0;
-                if (++i >= argc || !Integer(argv[i], 1, 6, category))
+                if (++i >= argc || !Integer(argv[i], 1, 7, category))
                 {
                     return false;
                 }
@@ -417,7 +417,7 @@ int main(int argc, char** argv)
     if (!Arguments(argc, argv))
     {
         std::cerr << "Options: --smoke --window-test "
-                     "--vsync <0|1> --benchmark <frames> --benchmark-moving --asset-gallery <1..6> "
+                     "--vsync <0|1> --benchmark <frames> --benchmark-moving --asset-gallery <1..7> "
                      "--asset-page <1..100>\n";
         return 1;
     }

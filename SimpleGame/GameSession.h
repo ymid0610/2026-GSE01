@@ -47,6 +47,7 @@ struct Corpse
     WorldPosition position;
     CreatureKind kind = CreatureKind::Humanoid;
     Inventory loot;
+    double animationTime = 0;
 };
 
 // 탄환은 즉시 피해 대신 이동 경로와 남은 사거리를 가진다. 기절한 대상은 관통한다.
@@ -92,6 +93,9 @@ public:
     void Reset();
     void StartExpedition(ExpeditionProfile::Record profile, int appearance, std::wstring name);
     void Eat();
+    bool Dodge(WorldPosition direction = {});
+    bool Vault();
+    void AdvanceCorpseAnimations(double dt);
     int SpawnEnemy(WorldPosition position, CreatureKind kind = CreatureKind::Monster);
     bool RescueCharacter(int id);
     bool TalkToCharacter(int id);

@@ -72,6 +72,7 @@ void GameSession::Reset()
         AssignProfile(c);
         if (i == 2)
         {
+            c.Play(CharacterAction::Fall, CharacterAnimation::Duration(CharacterAction::Fall));
             c.allegiance = Allegiance::Neutral;
             c.life = LifeState::Downed;
             c.hp = 0;
@@ -99,7 +100,8 @@ void GameSession::Reset()
     Log(L"3번 생존자를 치료하면 영입됩니다. 친밀도 100에서 조종이 해금됩니다.");
 }
 
-void GameSession::StartExpedition(ExpeditionProfile::Record profile, int appearance,
+void GameSession::StartExpedition(ExpeditionProfile::Record profile,
+                                  int appearance,
                                   std::wstring name)
 {
     Reset();
@@ -249,6 +251,104 @@ void GameSession::Eat()
     {
         actor->Recover(20);
         Log(L"음식 1개를 사용해 체력 20 회복");
+    }
+}
+
+bool GameSession::Dodge(WorldPosition direction)
+{
+    auto* actor = Find(party.ControlledId());
+    if (!actor || !actor->Conscious() || actor->Traversing() || actor->actionCooldown > 0 ||
+        party.GameOver())
+    {
+        return false;
+    }
+    const double length = std::hypot(direction.x, direction.y);
+    actor->actionDirection =
+        length > .001 ? WorldPosition{direction.x / length, direction.y / length}
+                      : WorldPosition{-std::sin(actor->heading), std::cos(actor->heading)};
+    actor->heading = CharacterFacing::Yaw(actor->actionDirection);
+    actor->Play(CharacterAction::Roll);
+    actor->actionCooldown = 1.2;
+    actor->patient = -1;
+    actor->treatment = 0;
+    interactions.erase(actor->id);
+    harvestTargets.erase(actor->id);
+    routes.erase(actor->id);
+    return true;
+}
+
+bool GameSession::Vault()
+{
+    auto* actor = Find(party.ControlledId());
+    if (!actor || !actor->Conscious() || actor->Traversing() || actor->actionCooldown > 0 ||
+        party.GameOver())
+    {
+        return false;
+    }
+    const WorldPosition direction{-std::sin(actor->heading), std::cos(actor->heading)};
+    const ResourceNode* rock = nullptr;
+    double closest = 1.7;
+    for (const auto& node : resources)
+    {
+        if (node.kind != PropKind::Rock || ResourceHealth(node.key) <= 0)
+        {
+            continue;
+        }
+        const double x = node.position.x - actor->position.x,
+                     y = node.position.y - actor->position.y;
+        const double ahead = x * direction.x + y * direction.y,
+                     side = std::abs(x * direction.y - y * direction.x);
+        if (ahead > .3 && ahead < closest && side < .5)
+        {
+            rock = &node;
+            closest = ahead;
+        }
+    }
+    if (!rock)
+    {
+        Log(L"바라보는 방향에 넘을 수 있는 낮은 바위가 없습니다.");
+        return false;
+    }
+    const WorldPosition landing{actor->position.x + direction.x * 2.66,
+                                actor->position.y + direction.y * 2.66};
+    std::vector<WorldCollision::Shape> blockers;
+    for (const auto& shape : obstacles)
+    {
+        if (shape.radius > 0 && Distance(shape.center, rock->position) < .001)
+        {
+            const auto correction = shape.Correction(landing);
+            if (shape.radius > .975 || std::hypot(correction.x, correction.y) > .00001)
+            {
+                Log(L"이 바위는 너무 크거나 착지 공간이 부족합니다.");
+                return false;
+            }
+            continue;
+        }
+        blockers.push_back(shape);
+    }
+    if (!WorldCollision::Clear(blockers, actor->position, landing))
+    {
+        Log(L"장애물 너머의 착지 공간이 막혀 있습니다.");
+        return false;
+    }
+    actor->actionDirection = direction;
+    actor->vaultedRock = rock->position;
+    actor->Play(CharacterAction::Vault);
+    actor->actionCooldown = 1.6;
+    actor->patient = -1;
+    actor->treatment = 0;
+    interactions.erase(actor->id);
+    harvestTargets.erase(actor->id);
+    routes.erase(actor->id);
+    return true;
+}
+
+void GameSession::AdvanceCorpseAnimations(double dt)
+{
+    for (auto& corpse : corpses)
+    {
+        corpse.animationTime = std::min(CharacterAnimation::Duration(CharacterAction::Fall),
+                                        corpse.animationTime + dt);
     }
 }
 
@@ -766,13 +866,23 @@ void GameSession::Gather(Character& c, double dt)
         }
         return;
     }
-    if (c.attackCooldown > 0)
+    if (c.attackCooldown > 0 && c.animation != CharacterAction::Mine)
     {
         return;
     }
     c.heading =
         CharacterFacing::Yaw({node->position.x - c.position.x, node->position.y - c.position.y});
-    c.attackCooldown = .65;
+    if (c.animation != CharacterAction::Mine)
+    {
+        c.Play(CharacterAction::Mine);
+        c.attackCooldown = CharacterAnimation::Duration(CharacterAction::Mine);
+        return;
+    }
+    if (c.animationTime < 19.0 / 30 || c.harvestImpact)
+    {
+        return;
+    }
+    c.harvestImpact = true;
     c.attackFlash = .16;
     const double hp = std::max(0.0, ResourceHealth(node->key) - 1);
     resourceChanges[node->key] = hp;
@@ -798,11 +908,42 @@ void GameSession::UpdateParty(Character& c,
     {
         return;
     }
+    if (c.Traversing())
+    {
+        const double progress = CharacterAnimation::RootMotion(c.animation, c.animationTime);
+        const double step = progress - c.traversalProgress;
+        std::vector<WorldCollision::Shape> blockers;
+        for (const auto& shape : obstacles)
+        {
+            if (c.animation == CharacterAction::Vault && shape.radius > 0 &&
+                Distance(shape.center, c.vaultedRock) < .001)
+            {
+                continue;
+            }
+            if (shape.Near(c.position, 1))
+            {
+                blockers.push_back(shape);
+            }
+        }
+        c.position = WorldCollision::Move(
+            c.position, {c.actionDirection.x * step, c.actionDirection.y * step}, blockers);
+        c.traversalProgress = progress;
+        c.activity = c.animation == CharacterAction::Roll ? L"구르기" : L"낮은 장애물 넘기";
+        if (c.animationTime >= CharacterAnimation::Duration(c.animation))
+        {
+            c.animation = CharacterAction::None;
+        }
+        return;
+    }
     const auto* leader = Controlled();
     const bool manual = c.id == party.ControlledId();
     const double length = std::hypot(movement.x, movement.y);
     if (manual && length > 0)
     {
+        if (c.animation == CharacterAction::Mine)
+        {
+            c.animation = CharacterAction::None;
+        }
         c.patient = -1;
         c.treatment = 0;
         interactions.erase(c.id);
@@ -998,7 +1139,7 @@ void GameSession::Combat()
     {
         if (!attacker.Conscious() || attacker.allegiance == Allegiance::Neutral ||
             attacker.attackCooldown > 0 || attacker.patient >= 0 ||
-            interactions.count(attacker.id) > 0)
+            interactions.count(attacker.id) > 0 || attacker.Traversing())
         {
             continue;
         }
@@ -1037,6 +1178,7 @@ void GameSession::Combat()
         }
         else
         {
+            attacker.Play(CharacterAction::Fire, 7.0 / 30);
             const double length = std::max(.0001, Distance(attacker.position, target->position));
             const WorldPosition direction{(target->position.x - attacker.position.x) / length,
                                           (target->position.y - attacker.position.y) / length};
@@ -1115,6 +1257,7 @@ void GameSession::Update(double dt, WorldPosition movement)
         return;
     }
     dt = std::max(0.0, std::min(dt, .1));
+    AdvanceCorpseAnimations(dt);
     navigationSearchesThisUpdate = 0;
     time += dt;
     SpawnWave(dt);
@@ -1443,6 +1586,7 @@ void GameSession::ProcessDeaths()
         corpse.position = c.position;
         corpse.kind = c.kind;
         corpse.loot = c.belongings;
+        corpse.animationTime = c.animation == CharacterAction::Fall ? c.animationTime : 0;
         c.belongings = Inventory();
         c.corpseCreated = true;
         corpses.push_back(corpse); // 보상을 바닥에 생성하지 않고 시체 내부에 한 번만 보관한다.
@@ -1474,6 +1618,7 @@ int GameSession::SpawnSurvivor(WorldPosition position, int appearance)
         c.position = position;
         c.allegiance = Allegiance::Neutral;
         c.life = LifeState::Downed;
+        c.Play(CharacterAction::Fall, CharacterAnimation::Duration(CharacterAction::Fall));
         c.hp = 0;
         c.discovered = false;
         c.bleedRemaining = 45;

@@ -500,7 +500,13 @@ void ExpeditionUi::Field(Renderer& r,
         canAct ? Mint : Amber);
     ResourceKey door;
     const bool nearDoor = game.NearbyDoor(door);
-    Button(r, {40, 721, 118, 42}, nearDoor ? (game.DoorOpen(door) ? L"문 닫기" : L"문 열기") : L"상호작용", L"E", Action::Interact, 0, canAct);
+    Button(r,
+           {40, 721, 118, 42},
+           nearDoor ? (game.DoorOpen(door) ? L"문 닫기" : L"문 열기") : L"상호작용",
+           L"E",
+           Action::Interact,
+           0,
+           canAct);
     Button(r, {166, 721, 111, 42}, L"따라오기", L"F", Action::Follow, 0, canAct);
     Button(r, {285, 721, 88, 42}, L"대기", L"H", Action::Hold, 0, canAct);
     Button(r, {381, 721, 88, 42}, L"채집", L"G", Action::Gather, 0, canAct);
@@ -760,7 +766,8 @@ void ExpeditionUi::Radar(Renderer& r, Bounds area, const GameSession& game)
     for (const auto& c : game.Characters())
     {
         const Point point = project(c.position);
-        if (!c.discovered || !c.Alive() || !game.IsPositionVisible(c.position) || !area.Contains(point.x, point.y))
+        if (!c.discovered || !c.Alive() || !game.IsPositionVisible(c.position) ||
+            !area.Contains(point.x, point.y))
         {
             continue;
         }
@@ -973,7 +980,8 @@ void ExpeditionUi::Help(Renderer& r)
         {L"WASD · 방향키", L"이동 · 직접 작업 취소"},
         {L"마우스 좌클릭", L"인물·자원·회수품 조사"},
         {L"1–9 · 상단 초상화", L"숫자 키로 조종 전환 · 초상화로 동료 조사"},
-        {L"E", L"선택한 대상과 상호작용"},
+        {L"E", L"문 열기·닫기 / 선택 대상 상호작용"},
+        {L"Q / C", L"구르기 / 바라보는 방향의 낮은 바위 넘기"},
         {L"T / K / L", L"치료 / 처형 / 시체 수색"},
         {L"Y / U", L"대화 / 음식 선물"},
         {L"F / H / G", L"동료 따라오기 / 대기 / 채집"},
@@ -1047,7 +1055,8 @@ void ExpeditionUi::Gallery(Renderer& r,
                            int tab,
                            int page,
                            float angle,
-                           bool cutaway)
+                           bool cutaway,
+                           double animationTime)
 {
     const int pages = std::max(1, static_cast<int>((entries.size() + 5) / 6));
     Surface(r, {24, 18, 1232, 111}, Amber);
@@ -1055,11 +1064,11 @@ void ExpeditionUi::Gallery(Renderer& r,
     r.Text(288, 39, L"블렌더 자산 열람", 15, Muted);
     Button(r, {1120, 32, 118, 34}, L"돌아가기", L"V", Action::Back);
     const wchar_t* tabs[] = {
-        L"인물", L"공용 파트", L"건축·가구", L"장비·물품", L"환경·차량", L"지역 동물"};
+        L"인물", L"공용 파트", L"건축·가구", L"장비·물품", L"환경·차량", L"지역 동물", L"동작"};
     for (int i = 0; i < int(std::size(tabs)); ++i)
     {
         Button(r,
-               {41 + i * 200.f, 82, 185, 32},
+               {41 + i * 171.f, 82, 160, 32},
                tabs[i],
                Count(i + 1).c_str(),
                Action::GalleryTab,
@@ -1085,7 +1094,8 @@ void ExpeditionUi::Gallery(Renderer& r,
                           342,
                           168,
                           angle,
-                          cutaway);
+                          cutaway,
+                          animationTime);
     }
     models.Draw(BlenderModels::DrawMode::Preview);
     for (int cell = 0; cell < 6 && page * 6 + cell < int(entries.size()); ++cell)

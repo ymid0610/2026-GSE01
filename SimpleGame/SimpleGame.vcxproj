@@ -208,7 +208,7 @@
   </ItemGroup>
   <Target Name="CopyBlenderModels" AfterTargets="Build">
     <ItemGroup>
-      <BlenderModel Include="$(ProjectDir)Assets\Models\BlenderRuntime\models.bin;$(ProjectDir)Assets\Models\BlenderRuntime\manifest.json" />
+      <BlenderModel Include="$(ProjectDir)Assets\Models\BlenderRuntime\models.bin;$(ProjectDir)Assets\Models\BlenderRuntime\manifest.json;$(ProjectDir)Assets\Models\BlenderRuntime\character-animations.bin" />
     </ItemGroup>
     <MakeDir Directories="$(TargetDir)Assets\Models\BlenderRuntime" />
     <Copy SourceFiles="@(BlenderModel)" DestinationFolder="$(TargetDir)Assets\Models\BlenderRuntime" SkipUnchangedFiles="true" />
@@ -283,6 +283,8 @@
     <ClInclude Include="WorldCollision.h" />
     <ClInclude Include="WorldNavigation.h" />
     <ClInclude Include="BuildingGeometry.h" />
+    <ClInclude Include="CharacterAnimation.h" />
+    <ClInclude Include="AnimationData.h" />
     <ClCompile Include="WorldNavigation.cpp" />
     <ClInclude Include="BlenderCollisionData.h" />
   </ItemGroup>

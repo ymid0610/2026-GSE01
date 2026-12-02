@@ -389,8 +389,22 @@ bool BlenderModels::Initialize()
     glBindVertexArray(vao);
     glGenBuffers(1, &vertices);
     glBindBuffer(GL_ARRAY_BUFFER, vertices);
-    glBufferData(
-        GL_ARRAY_BUFFER, geometry.size() * sizeof(Vertex), geometry.data(), GL_STATIC_DRAW);
+    animations.Load(std::filesystem::path(Directory()) /
+                    L"Assets/Models/BlenderRuntime/character-animations.bin");
+    for (int i = 0; animations.Ready() && i < 64; ++i)
+    {
+        if (animations.weights[i].size() != static_cast<std::size_t>(ranges[i].count))
+        {
+            return false;
+        }
+    }
+    sourceGeometry = geometry;
+    animatedFirst = geometry.size();
+    glBufferData(GL_ARRAY_BUFFER,
+                 (animatedFirst + AnimatedCapacity) * sizeof(Vertex),
+                 nullptr,
+                 GL_DYNAMIC_DRAW);
+    glBufferSubData(GL_ARRAY_BUFFER, 0, geometry.size() * sizeof(Vertex), geometry.data());
     for (int i = 0; i < 3; ++i)
     {
         glEnableVertexAttribArray(i);
@@ -453,6 +467,8 @@ void BlenderModels::Begin(const IsometricCamera& focus, float dark)
     camera = focus;
     night = dark;
     lights.clear();
+    animatedGeometry.clear();
+    animatedDraws.clear();
     if (!attempted)
     {
         Initialize();
@@ -588,6 +604,126 @@ void BlenderModels::AddResident(
     }
 }
 
+void BlenderModels::AddAnimatedResident(int profile,
+                                        WorldPosition p,
+                                        float height,
+                                        float angle,
+                                        CharacterAction action,
+                                        double time,
+                                        int equipment)
+{
+    if (!Ready())
+    {
+        return;
+    }
+    if (action == CharacterAction::None || !animations.Ready())
+    {
+        AddResident(profile, p, height, angle, action == CharacterAction::Fall, equipment);
+        return;
+    }
+    profile = std::clamp(profile, 0, int(appearances.size()) - 1);
+    const auto& a = appearances[profile];
+    const auto pose = animations.Sample(action, time);
+    const int animatedEquipment = action == CharacterAction::Mine ? (equipment == 3 ? 3 : 16) : 11;
+    std::size_t needed = 0;
+    for (int model : a.parts)
+    {
+        if (model >= 0)
+        {
+            needed += ranges[model].count;
+        }
+    }
+    if (action == CharacterAction::Fire || action == CharacterAction::Mine)
+    {
+        needed += ranges[BlenderAssets::EQUIPMENT + animatedEquipment].count;
+    }
+    if (animatedGeometry.size() + needed > AnimatedCapacity)
+    {
+        AddResident(profile, p, height, angle, action == CharacterAction::Fall, equipment);
+        return;
+    }
+    const auto first = animatedGeometry.size();
+    const bool sealed =
+        a.parts[9] >= BlenderAssets::CHR_HEADGEAR && a.parts[9] < BlenderAssets::CHR_HEADGEAR + 4;
+    const auto append = [&](int model, int slot, int socket, const std::array<float, 3>& rest)
+    {
+        const auto range = ranges[model];
+        if (animatedGeometry.size() + range.count > AnimatedCapacity)
+        {
+            return;
+        }
+        for (int i = 0; i < range.count; ++i)
+        {
+            Vertex v = sourceGeometry[range.first + i];
+            const auto w = slot >= 0
+                               ? animations.weights[model][i]
+                               : CharacterAnimation::Weight{static_cast<std::uint16_t>(socket),
+                                                            static_cast<std::uint16_t>(socket),
+                                                            1};
+            const float point[3] = {v.x + rest[0], v.y + rest[1], v.z + rest[2]},
+                        normal[3] = {v.nx, v.ny, v.nz};
+            float position[3]{}, direction[3]{};
+            for (int blend = 0; blend < 2; ++blend)
+            {
+                const float amount = blend == 0 ? w.amount : 1 - w.amount;
+                const auto& m = pose[blend == 0 ? w.a : w.b];
+                for (int r = 0; r < 3; ++r)
+                {
+                    position[r] += amount * (m[r] * point[0] + m[r + 4] * point[1] +
+                                             m[r + 8] * point[2] + m[r + 12]);
+                    direction[r] +=
+                        amount * (m[r] * normal[0] + m[r + 4] * normal[1] + m[r + 8] * normal[2]);
+                }
+            }
+            v.x = position[0];
+            v.y = position[1];
+            v.z = position[2];
+            v.nx = direction[0];
+            v.ny = direction[1];
+            v.nz = direction[2];
+            if (slot < 0 && v.material >= 1 && v.material <= 6)
+            {
+                const int role = static_cast<int>(v.material) - 1;
+                v.r = metadata[model].palette[role * 3];
+                v.g = metadata[model].palette[role * 3 + 1];
+                v.b = metadata[model].palette[role * 3 + 2];
+                v.material = 0;
+            }
+            animatedGeometry.push_back(v);
+        }
+    };
+    for (int slot = 0; slot < 12; ++slot)
+    {
+        const int model = a.parts[slot];
+        if (model < 0 || (sealed && (slot == 3 || slot == 4)))
+        {
+            continue;
+        }
+        append(model, slot, 0, {0, 0, 0});
+    }
+    if (action == CharacterAction::Fire || action == CharacterAction::Mine)
+    {
+        const bool mining = action == CharacterAction::Mine;
+        append(BlenderAssets::EQUIPMENT + animatedEquipment,
+               -1,
+               mining ? AnimationData::PickaxeSocket : AnimationData::RifleSocket,
+               animations.socketRest[mining ? 1 : 0]);
+    }
+    animatedDraws.push_back({{static_cast<GLint>(animatedFirst + first),
+                              static_cast<GLsizei>(animatedGeometry.size() - first)},
+                             {static_cast<float>(p.x - camera.Position().x),
+                              height,
+                              static_cast<float>(p.y - camera.Position().y),
+                              a.width,
+                              1,
+                              1,
+                              1,
+                              1,
+                              1,
+                              ModelTransform::Yaw(angle),
+                              a.palette}});
+}
+
 void BlenderModels::AddPrefab(int index,
                               WorldPosition p,
                               float height,
@@ -660,6 +796,12 @@ int BlenderModels::Race(int profile) const
 
 const std::wstring& BlenderModels::Label(CatalogKind kind, int index) const
 {
+    static const std::array<std::wstring, 5> actions = {
+        L"구르기", L"쓰러짐", L"펄스 소총 발사", L"낮은 장애물 넘기", L"곡괭이 채굴"};
+    if (kind == CatalogKind::Animation && index >= 0 && index < 5)
+    {
+        return actions[index];
+    }
     static const std::wstring empty;
     if (index < 0)
     {
@@ -682,6 +824,12 @@ const std::wstring& BlenderModels::Label(CatalogKind kind, int index) const
 
 const std::wstring& BlenderModels::AssetName(CatalogKind kind, int index) const
 {
+    static const std::array<std::wstring, 5> actions = {
+        L"Dodge_Roll", L"Death_Fall", L"Fire_Pulse_Rifle", L"Vault_Low_Wall", L"Mine_Pickaxe"};
+    if (kind == CatalogKind::Animation && index >= 0 && index < 5)
+    {
+        return actions[index];
+    }
     static const std::wstring empty;
     if (index < 0)
     {
@@ -702,8 +850,14 @@ const std::wstring& BlenderModels::AssetName(CatalogKind kind, int index) const
     return empty;
 }
 
-void BlenderModels::AddPreview(
-    CatalogKind kind, int index, Point anchor, float width, float height, float angle, bool cutaway)
+void BlenderModels::AddPreview(CatalogKind kind,
+                               int index,
+                               Point anchor,
+                               float width,
+                               float height,
+                               float angle,
+                               bool cutaway,
+                               double animationTime)
 {
     if (!Ready())
     {
@@ -742,6 +896,23 @@ void BlenderModels::AddPreview(
     else if (kind == CatalogKind::Prefab)
     {
         AddPrefab(index, position, base, scale, angle, cutaway);
+    }
+    else if (kind == CatalogKind::Animation)
+    {
+        const auto before = animatedDraws.size();
+        const auto action = static_cast<CharacterAction>(index);
+        AddAnimatedResident(0,
+                            position,
+                            base,
+                            angle,
+                            action,
+                            std::fmod(animationTime, CharacterAnimation::Duration(action) + .5));
+        for (std::size_t i = before; i < animatedDraws.size(); ++i)
+        {
+            animatedDraws[i].second.sx *= scale;
+            animatedDraws[i].second.sy *= scale;
+            animatedDraws[i].second.sz *= scale;
+        }
     }
     else
     {
@@ -839,6 +1010,15 @@ void BlenderModels::Draw(DrawMode mode)
             lights[i].color.data());
     }
     glBindVertexArray(vao);
+    if (!animatedGeometry.empty())
+    {
+        glBindBuffer(GL_ARRAY_BUFFER, vertices);
+        glBufferSubData(GL_ARRAY_BUFFER,
+                        animatedFirst * sizeof(Vertex),
+                        animatedGeometry.size() * sizeof(Vertex),
+                        animatedGeometry.data());
+        RenderProfiler::Upload(animatedGeometry.size() * sizeof(Vertex), false);
+    }
     for (int i = 0; i < Count; ++i)
     {
         const auto& list = instances[i];
@@ -854,6 +1034,13 @@ void BlenderModels::Draw(DrawMode mode)
         RenderProfiler::Upload(list.size() * sizeof(Instance), false);
         RenderProfiler::DrawArraysInstanced(
             GL_TRIANGLES, ranges[i].first, ranges[i].count, static_cast<GLsizei>(list.size()));
+    }
+    glUniform1f(glGetUniformLocation(program, "glowGain"), 1.5f);
+    for (const auto& draw : animatedDraws)
+    {
+        glBindBuffer(GL_ARRAY_BUFFER, objects);
+        glBufferData(GL_ARRAY_BUFFER, sizeof(Instance), &draw.second, GL_STREAM_DRAW);
+        RenderProfiler::DrawArraysInstanced(GL_TRIANGLES, draw.first.first, draw.first.count, 1);
     }
     glDisable(GL_DEPTH_TEST);
     glEnable(GL_BLEND);

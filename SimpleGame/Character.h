@@ -2,6 +2,7 @@
 #include "WorldTypes.h"
 #include "Inventory.h"
 #include "ExpeditionProfile.h"
+#include "CharacterAnimation.h"
 #include <optional>
 #include <string>
 
@@ -40,6 +41,10 @@ public:
     std::wstring name;
     std::optional<ExpeditionProfile::Record> profile;
     WorldPosition position, holdPosition;
+    WorldPosition actionDirection, vaultedRock;
+    CharacterAction animation = CharacterAction::None;
+    double animationTime = 0, traversalProgress = 0, actionCooldown = 0;
+    bool harvestImpact = false;
     CreatureKind kind = CreatureKind::Humanoid;
     Inventory belongings; // 사망하면 시체로 옮길 개인 소지품
     bool corpseCreated = false;
@@ -62,4 +67,6 @@ public:
     bool Recover(double amount);
     void Tick(double dt);
     void Bond(double amount);
+    void Play(CharacterAction action, double start = 0);
+    bool Traversing() const;
 };

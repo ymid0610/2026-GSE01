@@ -2,6 +2,19 @@
 #include "Character.h"
 #include <algorithm>
 
+void Character::Play(CharacterAction action, double start)
+{
+    animation = action;
+    animationTime = start;
+    traversalProgress = 0;
+    harvestImpact = false;
+}
+
+bool Character::Traversing() const
+{
+    return animation == CharacterAction::Roll || animation == CharacterAction::Vault;
+}
+
 bool Character::Conscious() const
 {
     return life == LifeState::Conscious;
@@ -32,6 +45,7 @@ void Character::Damage(double amount)
     hp = std::max(0.0, hp - amount);
     if (hp <= 0)
     {
+        Play(CharacterAction::Fall);
         life = kind == CreatureKind::Monster ? LifeState::Dead : LifeState::Downed;
         bleedRemaining = 30;
         emergencyAidUsed = false;
@@ -48,12 +62,23 @@ bool Character::Recover(double amount)
     } // 사망자를 치료로 되살리지 않는다.
     hp = std::min(maximumHp, hp + amount);
     life = LifeState::Conscious;
+    animation = CharacterAction::None;
     bleedRemaining = 30;
     return true;
 }
 
 void Character::Tick(double dt)
 {
+    actionCooldown = std::max(0.0, actionCooldown - dt);
+    if (animation != CharacterAction::None)
+    {
+        animationTime = std::min(animationTime + dt, CharacterAnimation::Duration(animation));
+        if ((animation == CharacterAction::Fire || animation == CharacterAction::Mine) &&
+            animationTime >= CharacterAnimation::Duration(animation))
+        {
+            animation = CharacterAction::None;
+        }
+    }
     attackCooldown = std::max(0.0, attackCooldown - dt);
     treatmentCooldown = std::max(0.0, treatmentCooldown - dt);
     hurtFlash = std::max(0.0, hurtFlash - dt);

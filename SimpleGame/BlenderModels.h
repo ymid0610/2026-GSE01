@@ -2,6 +2,7 @@
 #include "Renderer.h"
 #include "IsometricCamera.h"
 #include "BlenderAssetIds.h"
+#include "CharacterAnimation.h"
 #include <array>
 #include <string>
 #include <vector>
@@ -37,7 +38,8 @@ public:
     {
         Mesh,
         Appearance,
-        Prefab
+        Prefab,
+        Animation
     };
     static constexpr int Count = BlenderAssets::MeshCount;
     static constexpr int PartBegin = 0, PartEnd = BlenderAssets::PartCount;
@@ -61,6 +63,13 @@ public:
              Color tint = {},
              float angle = 0);
     void AddGround(Region region, WorldPosition corner, float span);
+    void AddAnimatedResident(int profile,
+                             WorldPosition position,
+                             float height,
+                             float angle,
+                             CharacterAction action,
+                             double time,
+                             int equipment = -2);
     void AddResident(int profile,
                      WorldPosition position,
                      float height,
@@ -81,7 +90,8 @@ public:
                     float width,
                     float height,
                     float angle,
-                    bool cutaway);
+                    bool cutaway,
+                    double animationTime = 0);
     const std::wstring& Label(CatalogKind kind, int index) const;
     const std::wstring& AssetName(CatalogKind kind, int index) const;
     int Race(int profile) const;
@@ -155,6 +165,11 @@ private:
     std::array<Appearance, BlenderAssets::AppearanceCount> appearances = {};
     std::array<Prefab, BlenderAssets::PrefabCount> prefabs = {};
     std::vector<Component> components;
+    CharacterAnimation::Library animations;
+    std::vector<Vertex> sourceGeometry, animatedGeometry;
+    std::vector<std::pair<Mesh, Instance>> animatedDraws;
+    static constexpr std::size_t AnimatedCapacity = 262144;
+    std::size_t animatedFirst = 0;
     std::array<std::wstring, Count> labels, names;
     std::array<std::wstring, BlenderAssets::PrefabCount> prefabLabels, prefabNames;
     std::array<std::wstring, BlenderAssets::AppearanceCount> appearanceLabels, appearanceNames;
