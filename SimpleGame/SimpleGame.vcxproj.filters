@@ -76,6 +76,7 @@
     <ClInclude Include="WorldNavigation.h" />
     <ClInclude Include="BuildingGeometry.h" />
     <ClInclude Include="CharacterAnimation.h" />
+    <ClInclude Include="Faction.h" />
     <ClInclude Include="AnimationData.h" />
     <ClCompile Include="WorldNavigation.cpp" />
     <ClInclude Include="BlenderCollisionData.h" />

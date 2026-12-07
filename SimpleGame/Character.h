@@ -3,6 +3,7 @@
 #include "Inventory.h"
 #include "ExpeditionProfile.h"
 #include "CharacterAnimation.h"
+#include "Faction.h"
 #include <optional>
 #include <string>
 
@@ -46,6 +47,10 @@ public:
     double animationTime = 0, traversalProgress = 0, actionCooldown = 0;
     bool harvestImpact = false;
     CreatureKind kind = CreatureKind::Humanoid;
+    Faction faction = Faction::None;
+    bool rangedWeapon = true;
+    bool healingReputationGranted = false, rescueReputationGranted = false;
+    bool downedByParty = false;
     Inventory belongings; // 사망하면 시체로 옮길 개인 소지품
     bool corpseCreated = false;
     Allegiance allegiance = Allegiance::Party;

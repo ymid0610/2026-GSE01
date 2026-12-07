@@ -62,6 +62,7 @@ bool Character::Recover(double amount)
     } // 사망자를 치료로 되살리지 않는다.
     hp = std::min(maximumHp, hp + amount);
     life = LifeState::Conscious;
+    downedByParty = false;
     animation = CharacterAction::None;
     bleedRemaining = 30;
     return true;

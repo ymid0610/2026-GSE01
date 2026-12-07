@@ -318,14 +318,15 @@ void DownedChoiceAndCorpses()
     GameSession execute(false);
     Solo(execute);
     const int victim = execute.SpawnEnemy({.5, 0}, CreatureKind::Humanoid);
+    const auto originalVictim = *execute.Find(victim);
     execute.Find(victim)->Damage(100);
     Check(execute.ExecuteCharacter(victim), "explicit execution choice");
     Advance(execute, 1.2);
     Check(execute.FindCorpse(victim) && execute.FindCorpse(victim)->loot.Total() == 5 &&
               execute.Bag().Count(ItemKind::Supplies) == 20,
           "execution leaves corpse with owned loot");
-    Check(execute.FindCorpse(victim)->appearance == 51 &&
-              execute.FindCorpse(victim)->visualPrefab == 40,
+    Check(execute.FindCorpse(victim)->appearance == originalVictim.appearance &&
+              execute.FindCorpse(victim)->visualPrefab == originalVictim.visualPrefab,
           "corpse keeps the same Blender appearance/prefab as its living actor");
     Check(execute.LootCorpse(victim), "request corpse search");
     Advance(execute, 1.2);
@@ -1233,6 +1234,201 @@ void WallsBlockAttacksAndProjectiles()
     Check(beforeWall.Find(close)->hp == 36, "enemy in front of wall receives projectile damage");
 }
 
+class EmptyCombatWorld final : public ChunkGenerator
+{
+public:
+    WorldChunk Generate(std::int64_t x, std::int64_t y) const override
+    {
+        WorldChunk chunk;
+        chunk.x = x;
+        chunk.y = y;
+        return chunk;
+    }
+};
+
+GameSession CombatFixture()
+{
+    GameSession game(false, std::make_unique<EmptyCombatWorld>());
+    Solo(game);
+    game.Find(1)->attackCooldown = 100;
+    return game;
+}
+
+void RaidersAndReputation()
+{
+    auto game = CombatFixture();
+    const int gunner = game.SpawnRaider({6, 0}, Faction::Salvagers);
+    game.Update(.01);
+    Check(game.Projectiles().size() == 1 && game.Projectiles()[0].owner == gunner &&
+              game.Projectiles()[0].allegiance == Allegiance::Enemy,
+          "armed raider fires an enemy projectile outside melee range");
+    Check(game.Find(1)->hp == 100 && game.Find(gunner)->animation == CharacterAction::Fire,
+          "enemy fire is animated and damage waits for bullet travel");
+    Check(game.Find(gunner)->position.x > 5.9,
+          "gunner stops at ranged firing distance rather than charging into melee");
+    Advance(game, .4);
+    Check(game.Find(1)->hp == 81, "enemy projectile damages a conscious player once");
+    Check(game.Find(gunner)->hp == 55, "gunner does not hit itself");
+    Advance(game, .8);
+    Check(game.Find(gunner)->position.x > 4.5 && game.Find(1)->hp >= 62,
+          "ranged stance and attack cooldown persist");
+
+    auto shield = CombatFixture();
+    shield.SpawnRaider({6, 0}, Faction::Frontier);
+    const int ally = shield.SpawnRaider({3, 0}, Faction::Frontier);
+    shield.Find(ally)->attackCooldown = 100;
+    Advance(shield, .4);
+    Check(shield.Find(ally)->hp == 55 && shield.Find(1)->hp == 81,
+          "enemy rounds pass allies without friendly fire");
+    auto evasion = CombatFixture();
+    evasion.SpawnRaider({6, 0}, Faction::Frontier);
+    evasion.Update(.01);
+    evasion.Find(1)->position = {0, 3};
+    Advance(evasion, .5);
+    Check(evasion.Find(1)->hp == 100 && evasion.Projectiles().empty(),
+          "enemy bullet is dodgeable and expires without homing");
+
+    auto wall = NavigationGame();
+    Solo(wall);
+    wall.Find(1)->position = {1, -1};
+    wall.Find(1)->attackCooldown = 100;
+    wall.SpawnRaider({1, 1}, Faction::DeepClan);
+    wall.Update(.01);
+    Check(wall.Projectiles().empty(), "wall blocks raider target acquisition");
+    auto door = NavigationGame();
+    Solo(door);
+    door.Find(1)->position = {3, -1.2};
+    door.Find(1)->attackCooldown = 100;
+    door.SpawnRaider({3, 3}, Faction::FrostNomads);
+    door.Update(.01);
+    Check(!door.Projectiles().empty(), "raider fires through an open doorway");
+    Check(door.ToggleDoor({0, 0, 0}), "door can close in front of a travelling hostile bullet");
+    Advance(door, .3);
+    Check(door.Find(1)->hp == 100 && door.Projectiles().empty(),
+          "closed door intercepts hostile rounds already in flight");
+
+    auto identities = CombatFixture();
+    std::array<bool, Factions::LineageCount> seen{};
+    for (int i = 0; i < 16; ++i)
+    {
+        const int id = identities.SpawnEnemy({20, 20}, CreatureKind::Humanoid);
+        const auto* raider = identities.Find(id);
+        Check(raider->faction == static_cast<Faction>(i % 4),
+              "raider faction rotation is balanced");
+        const int race = raider->profile->lineage;
+        const auto& pool = Factions::All[int(raider->faction)].lineages;
+        Check((race == pool[0] || race == pool[1]) && raider->appearance / 16 == race &&
+                  raider->visualPrefab == -1 && raider->rangedWeapon,
+              "faction spawn uses its lineage pool and matching animated appearance");
+        seen[race] = true;
+    }
+    Check(std::all_of(seen.begin(),
+                      seen.end(),
+                      [](bool value)
+                      {
+                          return value;
+                      }),
+          "raider waves can represent all eight lineages");
+    Check(identities.SpawnRaider({}, Faction::None) == -1, "invalid factions do not spawn");
+
+    auto aid = CombatFixture();
+    const int patient = aid.SpawnRaider({1, 0}, Faction::Salvagers);
+    aid.Find(patient)->Damage(100);
+    const int lineage = aid.Find(patient)->profile->lineage;
+    const auto originalFaction = aid.Find(patient)->faction;
+    Check(aid.RescueCharacter(patient) && aid.LineageReputation(lineage) == 0,
+          "request alone gives no reputation");
+    Advance(aid, 2.6);
+    Check(aid.LineageReputation(lineage) == 10 && aid.Find(patient)->Conscious() &&
+              aid.Find(patient)->allegiance == Allegiance::Neutral &&
+              aid.Find(patient)->faction == originalFaction && !aid.Find(patient)->downedByParty,
+          "completed rescue raises the victim lineage reputation and preserves origin");
+    aid.Find(patient)->Damage(20);
+    Check(aid.RescueCharacter(patient), "conscious injured humanoid accepts treatment");
+    Advance(aid, 3.6);
+    Check(aid.LineageReputation(lineage) == 13,
+          "completed conscious treatment gives separate reward");
+    aid.Find(patient)->Damage(100);
+    Check(aid.RescueCharacter(patient), "same patient can be rescued again");
+    Advance(aid, 3.6);
+    Check(aid.LineageReputation(lineage) == 13, "repeat rescue cannot farm reputation");
+    aid.Find(patient)->Damage(20);
+    aid.RescueCharacter(patient);
+    Advance(aid, 3.6);
+    Check(aid.LineageReputation(lineage) == 13, "repeat treatment cannot farm reputation");
+    for (int i = 0; i < Factions::LineageCount; ++i)
+    {
+        Check(aid.LineageReputation(i) == (i == lineage ? 13 : 0),
+              "medical aid affects only the patient's lineage");
+    }
+    aid.Find(patient)->Damage(100);
+    Check(aid.ExecuteCharacter(patient), "rescued neutral can be explicitly executed");
+    Advance(aid, 1.1);
+    Check(aid.LineageReputation(lineage) == -7 && aid.FindCorpse(patient),
+          "execution applies a single kill penalty");
+    Advance(aid, 2);
+    Check(aid.LineageReputation(lineage) == -7, "corpse updates do not repeat penalties");
+
+    auto bleed = CombatFixture();
+    const int victim = bleed.SpawnRaider({1, 0}, Faction::DeepClan);
+    bleed.Find(victim)->attackCooldown = 100;
+    bleed.Find(victim)->hp = 1;
+    bleed.Find(1)->attackCooldown = 0;
+    Advance(bleed, .1);
+    Check(bleed.Find(victim)->life == LifeState::Downed && bleed.Find(victim)->downedByParty,
+          "combat downing records responsibility for subsequent bleeding");
+    bleed.Find(victim)->bleedRemaining = .01;
+    const int victimRace = bleed.Find(victim)->profile->lineage;
+    bleed.Update(.05);
+    Check(bleed.LineageReputation(victimRace) == -20,
+          "party-caused bleeding death reduces lineage reputation");
+
+    auto noAid = CombatFixture();
+    noAid.Bag().Consume(ItemKind::Supplies, 20);
+    const int abandoned = noAid.SpawnRaider({1, 0}, Faction::Frontier);
+    noAid.Find(abandoned)->Damage(100);
+    noAid.RescueCharacter(abandoned);
+    Advance(noAid, 2.6);
+    Check(noAid.LineageReputation(noAid.Find(abandoned)->profile->lineage) == 0,
+          "free bandaging without recovery gives no reputation reward");
+    noAid.Find(abandoned)->bleedRemaining = .01;
+    noAid.Update(.05);
+    Check(noAid.LineageReputation(noAid.Find(abandoned)->profile->lineage) == 0,
+          "unattributed death does not blame the player");
+    auto limits = CombatFixture();
+    limits.Bag().Add(ItemKind::Supplies, 100);
+    for (int i = 0; i < 12; ++i)
+    {
+        const int id = limits.SpawnRaider({1, 0}, Faction::Frontier);
+        limits.Find(id)->profile->lineage = 0;
+        limits.Find(id)->Damage(100);
+        limits.RescueCharacter(id);
+        Advance(limits, 3.6);
+    }
+    Check(limits.LineageReputation(0) == 100, "aid reputation has an upper bound");
+    for (int i = 0; i < 12; ++i)
+    {
+        const int id = limits.SpawnRaider({1, 0}, Faction::Frontier);
+        limits.Find(id)->profile->lineage = 0;
+        limits.Find(id)->Damage(100);
+        limits.ExecuteCharacter(id);
+        Advance(limits, 1.1);
+    }
+    Check(limits.LineageReputation(0) == -100, "kill penalties have a lower bound");
+    Check(limits.LineageReputation(-1) == 0 && limits.LineageReputation(8) == 0,
+          "invalid lineage queries are safe");
+    Character recovered;
+    recovered.Damage(100);
+    recovered.downedByParty = true;
+    recovered.Recover(40);
+    Check(!recovered.downedByParty, "successful recovery clears prior downing responsibility");
+    aid.Reset();
+    for (int i = 0; i < Factions::LineageCount; ++i)
+    {
+        Check(aid.LineageReputation(i) == 0, "new expedition resets all lineage standings");
+    }
+}
+
 int main(int argc, char** argv)
 {
     if (argc == 2 && std::strcmp(argv[1], "--door-benchmark") == 0)
@@ -1240,6 +1436,7 @@ int main(int argc, char** argv)
         ClosedDoorBenchmark();
         return 0;
     }
+    RaidersAndReputation();
     ClosedDoorDoesNotRepeatUnreachableSearch();
     AuthoredAnimationsAndTraversal();
     NavigationWorkIsSpreadAcrossUpdates();
@@ -1265,7 +1462,9 @@ int main(int argc, char** argv)
     CombatAndHealingCosts();
     AssistedWorkAndSimultaneousLoot();
     std::cout
-        << "PASS: authored skeletal tracks, collision-safe roll/vault, timed mining impacts, "
+        << "PASS: ranged raiders, faction lineages, hostile projectile collisions, reputation "
+           "events/caps, "
+           "authored skeletal tracks, collision-safe roll/vault, timed mining impacts, "
            "closed-door search rejection/budget, interior concealment, manual doors, "
            "occupied doorway safety, door "
            "persistence/projectiles, "

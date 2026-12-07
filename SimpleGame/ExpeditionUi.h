@@ -10,6 +10,7 @@ enum class ExpeditionView
     Crew,
     Cargo,
     Map,
+    Relations,
     Log,
     Help,
     Pause,
@@ -31,6 +32,7 @@ enum class ExpeditionAction
     Crew,
     Cargo,
     Map,
+    Relations,
     Log,
     Help,
     Pause,
@@ -148,6 +150,7 @@ private:
     void Radar(Renderer& r, Bounds area, const GameSession& game);
     void Crew(Renderer& r, const GameSession& game, int selectedSlot);
     void Cargo(Renderer& r, const GameSession& game);
+    void Relations(Renderer& r, const GameSession& game);
     void Log(Renderer& r, const GameSession& game, int page);
     void Help(Renderer& r);
     void Pause(Renderer& r, const PostProcessSettings& effects, bool night);

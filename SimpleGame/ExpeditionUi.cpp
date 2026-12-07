@@ -519,6 +519,7 @@ void ExpeditionUi::Field(Renderer& r,
            canAct && food > 0 && actor->hp < actor->maximumHp);
     r.Rect(588, 686, 1, 78, Line);
     r.Text(610, 686, L"원정 단말기", 15, Muted);
+    Button(r, {1108, 681, 130, 30}, L"종족 관계", L"O", Action::Relations);
     Button(r, {610, 721, 117, 42}, L"대원", L"TAB", Action::Crew);
     Button(r, {735, 721, 117, 42}, L"화물", L"I", Action::Cargo);
     Button(r, {860, 721, 117, 42}, L"지도", L"M", Action::Map);
@@ -573,6 +574,18 @@ void ExpeditionUi::Inspect(Renderer& r,
                    Text);
             Meter(r, 973, 384, 263, 5, c->hp / c->maximumHp, c->Conscious() ? Mint : Danger);
             Fit(r, 972, 404, Condition(*c), 16, 266, c->Conscious() ? Mint : Amber);
+            if (c->kind == CreatureKind::Humanoid && c->profile)
+            {
+                const int lineage = c->profile->lineage;
+                Fit(r,
+                    972,
+                    424,
+                    std::wstring(Factions::Name(c->faction)) + L" / " + c->profile->Origin().name +
+                        L" / 호감 " + Count(game.LineageReputation(lineage)),
+                    12,
+                    264,
+                    Muted);
+            }
             if (c->life == LifeState::Downed)
             {
                 const int supplies = game.Bag().Count(ItemKind::Supplies);
@@ -588,10 +601,22 @@ void ExpeditionUi::Inspect(Renderer& r,
                                                     : L"물자 부족 · 치료에는 물자 2개 필요";
                 Fit(r, 972, 553, help, 14, 264, Amber);
             }
+            else if (c->Conscious() && c->kind == CreatureKind::Humanoid &&
+                     c->hp < c->maximumHp * .7)
+            {
+                Button(r,
+                       {972, 477, 264, 38},
+                       L"치료",
+                       L"T",
+                       Action::Rescue,
+                       0,
+                       canAct && c->id != actor->id && game.Bag().Count(ItemKind::Supplies) >= 2);
+                Fit(r, 972, 535, L"치료 +3 · 구조 +10 · 살해 -20", 14, 264, Amber);
+            }
             else if (c->Conscious() && c->allegiance == Allegiance::Party)
             {
                 r.Text(972,
-                       434,
+                       447,
                        L"친밀도 " + Count(int(c->affinity)) + L" / 100  ·  " +
                            (c->controlUnlocked ? L"조종 해금" : L"조종 잠김"),
                        14,
@@ -812,6 +837,9 @@ void ExpeditionUi::Panel(Renderer& r,
         case ExpeditionView::Pause:
             Pause(r, effects, night);
             return;
+        case ExpeditionView::Relations:
+            Relations(r, game);
+            return;
         case ExpeditionView::Map:
         {
             Dialog(r, {242, 69, 796, 662}, L"탐사 지도");
@@ -942,6 +970,41 @@ void ExpeditionUi::Cargo(Renderer& r, const GameSession& game)
     r.Text(310, 594, L"화물 확인 중에는 원정 시간이 흐르지 않습니다.", 15, Muted);
 }
 
+void ExpeditionUi::Relations(Renderer& r, const GameSession& game)
+{
+    Dialog(r, {166, 73, 948, 646}, L"종족 관계");
+    r.Text(192, 157, L"치료 +3 · 구조 +10 · 살해 -20 / 범위 -100 ~ +100", 17, Amber);
+    r.Text(
+        192, 186, L"치료·구조 보상은 인물별 각 1회 · 개인 친밀도와 별도로 유지됩니다.", 15, Muted);
+    for (int i = 0; i < Factions::LineageCount; ++i)
+    {
+        const float y = 224 + i * 49.f;
+        const int score = game.LineageReputation(i);
+        const Color color = score < 0 ? Danger : score > 0 ? Mint : Muted;
+        r.Rect(192, y, 896, 44, i % 2 ? Slot : Raised);
+        r.Text(207, y + 10, ExpeditionProfile::Lineages[i].name, 17, Text);
+        const wchar_t* faction = L"무소속";
+        for (const auto& definition : Factions::All)
+        {
+            if (definition.lineages[0] == i || definition.lineages[1] == i)
+            {
+                faction = definition.name;
+            }
+        }
+        r.Text(427, y + 11, faction, 15, Muted);
+        r.Text(651, y + 10, score >= 25 ? L"우호" : score <= -25 ? L"불신" : L"중립", 17, color);
+        Meter(r, 758, y + 19, 205, 6, (score + 100) / 200.0, color);
+        r.Rect(860, y + 14, 1, 16, Text);
+        r.Text(993, y + 10, (score > 0 ? L"+" : L"") + Count(score), 17, color);
+    }
+    r.Text(192,
+           635,
+           L"약탈자는 소속 진영과 종족을 유지합니다. 호감도가 높아도 현재 습격은 계속됩니다.",
+           15,
+           Muted);
+    r.Text(192, 666, L"적을 살리면 중립으로 전환됩니다. O 또는 ESC로 현장에 복귀합니다.", 15, Mint);
+}
+
 void ExpeditionUi::Log(Renderer& r, const GameSession& game, int page)
 {
     Dialog(r, {215, 111, 850, 578}, L"원정 기록");
@@ -983,7 +1046,7 @@ void ExpeditionUi::Help(Renderer& r)
         {L"E", L"문 열기·닫기 / 선택 대상 상호작용"},
         {L"Q / C", L"구르기 / 바라보는 방향의 낮은 바위 넘기"},
         {L"T / K / L", L"치료 / 처형 / 시체 수색"},
-        {L"Y / U", L"대화 / 음식 선물"},
+        {L"Y / U · O", L"대화 / 음식 선물 · 종족 관계"},
         {L"F / H / G", L"동료 따라오기 / 대기 / 채집"},
         {L"B", L"식사로 조종 인물 체력 회복"},
         {L"TAB / I / M / J", L"대원 / 화물 / 지도 / 기록"},
