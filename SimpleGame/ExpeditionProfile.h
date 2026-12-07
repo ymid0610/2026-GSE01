@@ -46,6 +46,7 @@ namespace ExpeditionProfile
         int lineage = 0;
         std::array<std::array<int, 2>, 8> dice = {};
         int fieldTrait = 0, supportTrait = 0;
+        std::array<int, 8> passions{};
 
         const Lineage& Origin() const
         {
@@ -78,6 +79,12 @@ namespace ExpeditionProfile
             std::uniform_int_distribution<int> pick(0, 3);
             fieldTrait = pick(random);
             supportTrait = pick(random);
+            std::uniform_int_distribution<int> interest(0, 9);
+            for (auto& passion : passions)
+            {
+                const int roll = interest(random);
+                passion = roll < 5 ? 0 : roll < 8 ? 1 : 2;
+            }
         }
     };
 }

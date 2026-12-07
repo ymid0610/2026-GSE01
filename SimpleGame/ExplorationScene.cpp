@@ -99,14 +99,26 @@ void ExplorationScene::Render(Renderer& renderer)
     else
     {
         RenderCharacterHud(renderer);
+        if (view == View::Field)
+        {
+            RenderFieldOrders(renderer);
+        }
         ui.Field(renderer, models, game, inspected, paused || view != View::Field, nightView);
         if (view == View::Lost)
         {
             ui.Lost(renderer);
         }
+        else if (view == View::Health)
+        {
+            ui.Medical(renderer, game, medicalPatient);
+        }
         else
         {
             ui.Panel(renderer, game, view, crewSlot, logPage, effects, nightView);
+        }
+        if (view == View::Field && buildingMode)
+        {
+            ui.BuildMenu(renderer, game, buildKind, buildRotated);
         }
     }
     renderer.End();
@@ -202,6 +214,7 @@ void ExplorationScene::RenderWorld(Renderer& renderer)
                    {},
                    CharacterFacing::Yaw(bullet.direction));
     }
+    RenderStructures();
     models.Draw();
     for (const auto& bullet : game.Projectiles())
     {
@@ -215,6 +228,94 @@ void ExplorationScene::RenderWorld(Renderer& renderer)
         const auto q = camera.Project(tail, .9);
         renderer.Line(
             {float(q.x), float(q.y)}, {float(p.x), float(p.y)}, 2.5f, {1.f, .75f, .3f, .95f, 5.f});
+    }
+}
+
+void ExplorationScene::RenderStructures()
+{
+    for (const auto& piece : game.Structures())
+    {
+        const auto pixel = camera.Project(piece.center);
+        if (pixel.x < -180 || pixel.x > 1460 || pixel.y < -180 || pixel.y > 1050)
+        {
+            continue;
+        }
+        const int model = piece.kind == BuildKind::Floor  ? 0
+                          : piece.kind == BuildKind::Wall ? 5
+                                                          : 7;
+        models.Add(BlenderAssets::BUILD_MODULE + model,
+                   piece.ModelOrigin(),
+                   .025f,
+                   1,
+                   1,
+                   1,
+                   {},
+                   static_cast<float>(piece.Angle()));
+        if (piece.kind == BuildKind::Door)
+        {
+            const auto leafAngle = piece.Angle() + (piece.open ? 1.5707963267948966 : 0);
+            models.Add(BlenderAssets::BUILD_MODULE + 18,
+                       piece.Along(-.55),
+                       .025f,
+                       1,
+                       1,
+                       1,
+                       {},
+                       static_cast<float>(leafAngle));
+        }
+    }
+}
+
+void ExplorationScene::RenderFieldOrders(Renderer& r)
+{
+    const auto point = [&](WorldPosition position, double height = .03)
+    {
+        const auto p = camera.Project(position, height);
+        return Point{static_cast<float>(p.x), static_cast<float>(p.y)};
+    };
+    const auto* actor = game.Controlled();
+    if (actor && actor->drafted)
+    {
+        if (actor->moveOrder)
+        {
+            const auto end = point(*actor->moveOrder);
+            r.Line(point(actor->position), end, 1.2f, {.56f, .88f, .78f, .57f});
+            r.Ellipse(end, 18, 10, 1.8f, Teal);
+        }
+        if (const auto* target = game.Find(actor->focusTarget);
+            target && target->Conscious() && game.IsPositionVisible(target->position))
+        {
+            const auto end = point(target->position);
+            r.Line(point(actor->position), end, 1.4f, {1, .48f, .4f, .57f});
+            r.Ellipse(end, 22, 12, 2, Red);
+        }
+    }
+    if (!buildingMode || pointer.x < 0 || pointer.y < 202 || pointer.y >= 672)
+    {
+        return;
+    }
+    const auto plan =
+        PlacedStructure::At(buildKind, camera.GroundAt(pointer.x, pointer.y), buildRotated);
+    const Color tint = game.CanPlace(plan) ? Teal : Red;
+    if (plan.kind == BuildKind::Floor)
+    {
+        const auto c = plan.center;
+        const Point corners[] = {point({c.x - 1, c.y - 1}),
+                                 point({c.x + 1, c.y - 1}),
+                                 point({c.x + 1, c.y + 1}),
+                                 point({c.x - 1, c.y + 1})};
+        for (int i = 0; i < 4; ++i)
+        {
+            r.Line(corners[i], corners[(i + 1) % 4], 2, tint);
+        }
+    }
+    else
+    {
+        const auto left = plan.Along(-1), right = plan.Along(1);
+        r.Line(point(left), point(right), 3, tint);
+        r.Line(point(left, 2.8), point(right, 2.8), 2, tint);
+        r.Line(point(left), point(left, 2.8), 2, tint);
+        r.Line(point(right), point(right, 2.8), 2, tint);
     }
 }
 
@@ -394,6 +495,7 @@ void ExplorationScene::RenderCharacterHud(Renderer& r)
 void ExplorationScene::SetView(ExpeditionView next)
 {
     view = next;
+    buildingMode = false;
     ui.BeginFrame();
     ResetInput();
 }
@@ -405,7 +507,7 @@ void ExplorationScene::TogglePanel(ExpeditionView panel)
         SetView(View::Field);
     }
     else if (view == View::Field || view == View::Crew || view == View::Cargo ||
-             view == View::Map || view == View::Log || view == View::Help)
+             view == View::Map || view == View::Log || view == View::Help || view == View::Health)
     {
         SetView(panel);
     }
@@ -474,6 +576,93 @@ void ExplorationScene::Dispatch(ExpeditionCommand command)
         }
         case Action::Roll:
             draft.Roll(random);
+            break;
+        case Action::Health:
+        {
+            if (view == View::Health)
+            {
+                SetView(View::Field);
+                break;
+            }
+            const auto* selected =
+                inspected.kind == InspectedKind::Character ? game.Find(inspected.id) : nullptr;
+            if ((!selected || !selected->Alive() || selected->allegiance != Allegiance::Party) &&
+                view == View::Crew)
+            {
+                for (const auto& member : game.Characters())
+                {
+                    if (member.slot == crewSlot && member.discovered && member.Alive() &&
+                        member.allegiance == Allegiance::Party)
+                    {
+                        selected = &member;
+                        break;
+                    }
+                }
+            }
+            if (!selected || !selected->Alive() || selected->allegiance != Allegiance::Party)
+            {
+                selected = game.Controlled();
+            }
+            medicalPatient = selected ? selected->id : -1;
+            SetView(View::Health);
+            break;
+        }
+        case Action::Bandage:
+            if (game.BandageCharacter(medicalPatient, static_cast<BodyPart>(argument)))
+            {
+                paused = false;
+                SetView(View::Field);
+            }
+            break;
+        case Action::Search:
+            if (inspected.kind == InspectedKind::Prefab)
+            {
+                game.SearchBuilding(inspected.resource);
+            }
+            break;
+        case Action::TakeFood:
+        case Action::TakeSupplies:
+            if (inspected.kind == InspectedKind::Prefab)
+            {
+                game.TakeBuildingLoot(inspected.resource,
+                                      command.action == Action::TakeFood ? ItemKind::Food
+                                                                         : ItemKind::Supplies);
+            }
+            break;
+        case Action::BuildingMode:
+            buildingMode = !buildingMode;
+            if (buildingMode)
+            {
+                inspected = {};
+            }
+            break;
+        case Action::BuildPiece:
+            buildKind = static_cast<BuildKind>(argument);
+            break;
+        case Action::BuildRotate:
+            buildRotated = !buildRotated;
+            break;
+        case Action::ToggleBuiltDoor:
+            game.ToggleBuiltDoor(argument);
+            break;
+        case Action::Draft:
+            if (const auto* actor = game.Controlled())
+            {
+                game.SetDrafted(!actor->drafted);
+            }
+            buildingMode = false;
+            break;
+        case Action::FocusFire:
+            if (inspected.kind == InspectedKind::Character)
+            {
+                game.OrderAttack(inspected.id);
+            }
+            break;
+        case Action::FireAtWill:
+            game.ToggleFireAtWill();
+            break;
+        case Action::StopOrder:
+            game.StopOrder();
             break;
         case Action::Crew:
             if (view != View::Crew)
@@ -565,6 +754,19 @@ void ExplorationScene::Dispatch(ExpeditionCommand command)
             game.Eat();
             break;
         case Action::Rescue:
+            if (view == View::Health)
+            {
+                if (game.RescueCharacter(medicalPatient))
+                {
+                    paused = false;
+                    SetView(View::Field);
+                }
+            }
+            else
+            {
+                InspectAction(command.action);
+            }
+            break;
         case Action::Execute:
         case Action::Loot:
         case Action::Talk:
@@ -611,6 +813,11 @@ void ExplorationScene::Key(unsigned char key, bool down)
     }
     if (key == 27)
     {
+        if (buildingMode)
+        {
+            Dispatch({Action::BuildingMode});
+            return;
+        }
         Dispatch({Action::Back});
         return;
     }
@@ -666,6 +873,9 @@ void ExplorationScene::Key(unsigned char key, bool down)
         case 9:
             Dispatch({Action::Crew});
             return;
+        case 'o':
+            Dispatch({Action::Health});
+            return;
         case 'i':
             Dispatch({Action::Cargo});
             return;
@@ -687,6 +897,11 @@ void ExplorationScene::Key(unsigned char key, bool down)
     {
         return;
     }
+    if (buildingMode && key >= '1' && key <= '3')
+    {
+        Dispatch({Action::BuildPiece, key - '1'});
+        return;
+    }
     if (key >= '1' && key <= '9')
     {
         Dispatch({Action::ControlSlot, key - '1'});
@@ -696,6 +911,18 @@ void ExplorationScene::Key(unsigned char key, bool down)
     {
         case ' ':
             Dispatch({Action::Pause});
+            break;
+        case 'p':
+            Dispatch({Action::BuildingMode});
+            break;
+        case 'z':
+            Dispatch({Action::Draft});
+            break;
+        case 'r':
+            if (buildingMode)
+            {
+                Dispatch({Action::BuildRotate});
+            }
             break;
         case 'q':
         {
@@ -798,13 +1025,60 @@ void ExplorationScene::Click(double x, double y)
     }
     else if (view == View::Field && !ui.Blocks(x, y))
     {
-        inspected = ObjectInspector::Pick(game, camera, x, y);
+        if (buildingMode)
+        {
+            game.PlaceStructure(
+                PlacedStructure::At(buildKind, camera.GroundAt(x, y), buildRotated));
+        }
+        else
+        {
+            inspected = ObjectInspector::Pick(game, camera, x, y);
+            const auto* active = game.Controlled();
+            const auto* member =
+                inspected.kind == InspectedKind::Character ? game.Find(inspected.id) : nullptr;
+            if (active && active->drafted && member && member->id != active->id &&
+                member->controlUnlocked && member->Conscious() &&
+                member->allegiance == Allegiance::Party)
+            {
+                Dispatch({Action::ControlSlot, member->slot});
+            }
+        }
     }
+}
+
+void ExplorationScene::ContextClick(double x, double y)
+{
+    if (view != View::Field || ui.Blocks(x, y))
+    {
+        return;
+    }
+    if (buildingMode)
+    {
+        buildingMode = false;
+        return;
+    }
+    const auto* actor = game.Controlled();
+    if (!actor || !actor->drafted)
+    {
+        return;
+    }
+    const auto target = ObjectInspector::Pick(game, camera, x, y);
+    const auto* enemy = target.kind == InspectedKind::Character ? game.Find(target.id) : nullptr;
+    if (enemy && enemy->allegiance == Allegiance::Enemy && enemy->Conscious())
+    {
+        if (game.OrderAttack(enemy->id))
+        {
+            inspected = target;
+        }
+        return;
+    }
+    game.OrderMove(camera.GroundAt(x, y));
 }
 
 void ExplorationScene::MouseMove(double x, double y)
 {
-    ui.PointAt({static_cast<float>(x), static_cast<float>(y)});
+    pointer = {static_cast<float>(x), static_cast<float>(y)};
+    ui.PointAt(pointer);
 }
 
 bool ExplorationScene::WantsExit() const
@@ -844,9 +1118,24 @@ void ExplorationScene::InspectSlot(int slot)
 
 void ExplorationScene::Interact()
 {
+    const int door = game.NearbyBuiltDoor();
+    if (door >= 0)
+    {
+        game.ToggleBuiltDoor(door);
+        return;
+    }
     if (game.ToggleNearbyDoor())
     {
         return;
+    }
+    if (inspected.kind == InspectedKind::Prefab)
+    {
+        const auto* prefab = ObjectInspector::FindPrefab(game, inspected.resource);
+        if (prefab && prefab->index < 24)
+        {
+            Dispatch({Action::Search});
+            return;
+        }
     }
     if (inspected.kind == InspectedKind::Corpse)
     {

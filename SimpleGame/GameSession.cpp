@@ -20,6 +20,19 @@ namespace
     {
         return std::hypot(a.x - b.x, a.y - b.y);
     }
+
+    WorldPosition CachePosition(const WorldPrefab& prefab)
+    {
+        const auto& floor = BlenderCollision::Interiors[prefab.index];
+        return BuildingGeometry::ToWorld(
+            prefab, {(floor.minX + floor.maxX) * .5, (floor.minY + floor.maxY) * .5});
+    }
+
+    bool Occupies(const WorldCollision::Shape& shape, WorldPosition position)
+    {
+        const auto correction = shape.Correction(position);
+        return std::hypot(correction.x, correction.y) > .00001;
+    }
 }
 
 GameSession::GameSession(bool enemyWaves, std::unique_ptr<ChunkGenerator> generator)
@@ -53,6 +66,8 @@ void GameSession::Reset()
     routes.clear();
     unreachableTargets.clear();
     openDoors.clear();
+    buildingLoot.clear();
+    structures.clear();
     messages.clear();
     time = 0;
     nextWave = 8;
@@ -187,6 +202,416 @@ void GameSession::OrderCompanions(CompanionOrder order)
                                         : L"동료 지시: 주변 자원 자동 채집");
 }
 
+void GameSession::CancelWork(Character& actor)
+{
+    actor.patient = -1;
+    actor.treatment = 0;
+    actor.moveOrder.reset();
+    actor.focusTarget = -1;
+    interactions.erase(actor.id);
+    harvestTargets.erase(actor.id);
+    routes.erase(actor.id);
+    if (actor.animation == CharacterAction::Mine)
+    {
+        actor.animation = CharacterAction::None;
+    }
+}
+
+bool GameSession::SetDrafted(bool drafted)
+{
+    auto* actor = Find(party.ControlledId());
+    if (!actor || !actor->Conscious() || party.GameOver())
+    {
+        return false;
+    }
+    CancelWork(*actor);
+    actor->drafted = drafted;
+    actor->activity = drafted ? L"전술 대기" : L"직접 조종";
+    return true;
+}
+
+void GameSession::ToggleFireAtWill()
+{
+    auto* actor = Find(party.ControlledId());
+    if (actor && actor->Conscious() && actor->drafted)
+    {
+        actor->fireAtWill = !actor->fireAtWill;
+    }
+}
+
+bool GameSession::OrderMove(WorldPosition destination)
+{
+    auto* actor = Find(party.ControlledId());
+    if (!actor || !actor->Conscious() || !actor->drafted || party.GameOver() ||
+        !(Distance(actor->position, destination) <= 45))
+    {
+        return false;
+    }
+    CancelWork(*actor);
+    actor->moveOrder = destination;
+    actor->activity = L"지정 위치 이동";
+    return true;
+}
+
+bool GameSession::OrderAttack(int targetId)
+{
+    auto* actor = Find(party.ControlledId());
+    const auto* target = Find(targetId);
+    if (!actor || !actor->Conscious() || !actor->drafted || party.GameOver() || !target ||
+        !target->Conscious() || target->allegiance != Allegiance::Enemy || !target->discovered ||
+        !IsPositionVisible(target->position))
+    {
+        return false;
+    }
+    CancelWork(*actor);
+    actor->focusTarget = targetId;
+    actor->activity = L"지정 목표 조준";
+    return true;
+}
+
+void GameSession::StopOrder()
+{
+    if (auto* actor = Find(party.ControlledId()); actor && actor->Conscious())
+    {
+        CancelWork(*actor);
+        actor->activity = actor->drafted ? L"전술 대기" : L"직접 조종";
+    }
+}
+
+void GameSession::UpdateDrafted(Character& actor, double dt)
+{
+    if (actor.moveOrder)
+    {
+        const auto destination = *actor.moveOrder;
+        if (Distance(actor.position, destination) <= .25 || !Move(actor, destination, dt, .2))
+        {
+            actor.moveOrder.reset();
+        }
+        actor.activity = actor.moveOrder ? L"지정 위치 이동" : L"전술 대기";
+        return;
+    }
+    const auto* target = Find(actor.focusTarget);
+    if (!target || target->allegiance != Allegiance::Enemy || !target->Conscious())
+    {
+        actor.focusTarget = -1;
+        actor.activity = L"전술 대기";
+        return;
+    }
+    const bool clear = Visible(actor.position, target->position);
+    if (!clear || Distance(actor.position, target->position) >= actor.attackRange)
+    {
+        actor.activity = L"사격 위치 이동";
+        if (!Move(actor, target->position, dt, clear ? actor.attackRange * .86 : 0))
+        {
+            actor.focusTarget = -1;
+        }
+    }
+    else
+    {
+        actor.activity = L"지정 목표 조준";
+    }
+}
+
+bool GameSession::SearchBuilding(ResourceKey building)
+{
+    auto* actor = Find(party.ControlledId());
+    const auto* prefab = FindBuilding(building);
+    if (!actor || !actor->Conscious() || !prefab || party.GameOver())
+    {
+        return false;
+    }
+    const auto target = CachePosition(*prefab);
+    if (ClosedDoorSeparates(actor->position, target))
+    {
+        Log(L"수색하려면 먼저 건물 문을 여세요.");
+        return false;
+    }
+    const auto old = interactions.find(actor->id);
+    if (old != interactions.end() && old->second.action == InteractionAction::Search &&
+        !(building < old->second.building) && !(old->second.building < building))
+    {
+        return true;
+    }
+    CancelWork(*actor);
+    interactions[actor->id] = {InteractionAction::Search, 0, 0, building};
+    Log(L"시설 보급함 수색을 시작합니다.");
+    return true;
+}
+
+const Inventory* GameSession::BuildingLoot(ResourceKey building) const
+{
+    const auto loot = buildingLoot.find(building);
+    return loot == buildingLoot.end() ? nullptr : &loot->second;
+}
+
+bool GameSession::AtBuildingCache(ResourceKey building) const
+{
+    const auto* actor = Controlled();
+    const auto* prefab = FindBuilding(building);
+    return actor && actor->Conscious() && !party.GameOver() && prefab &&
+           BuildingGeometry::Contains(*prefab, actor->position) &&
+           Distance(actor->position, CachePosition(*prefab)) <= 1.7;
+}
+
+int GameSession::TakeBuildingLoot(ResourceKey building, ItemKind kind)
+{
+    const auto loot = buildingLoot.find(building);
+    if (!AtBuildingCache(building) || loot == buildingLoot.end() ||
+        (kind != ItemKind::Food && kind != ItemKind::Supplies))
+    {
+        return 0;
+    }
+    const int transferred = inventory.Add(kind, loot->second.Count(kind));
+    loot->second.Consume(kind, transferred);
+    if (transferred > 0)
+    {
+        Log(std::wstring(kind == ItemKind::Food ? L"식량 " : L"물자 ") +
+            std::to_wstring(transferred) + L"개를 공용 화물로 옮겼습니다.");
+    }
+    return transferred;
+}
+
+double GameSession::SearchProgress(ResourceKey building) const
+{
+    const auto it = interactions.find(party.ControlledId());
+    if (it == interactions.end() || it->second.action != InteractionAction::Search ||
+        building < it->second.building || it->second.building < building)
+    {
+        return -1;
+    }
+    return it->second.progress / 1.5;
+}
+
+bool GameSession::PerformSearch(Character& actor, PendingInteraction& task, double dt)
+{
+    const auto* prefab = FindBuilding(task.building);
+    if (!prefab)
+    {
+        return false;
+    }
+    const auto position = CachePosition(*prefab);
+    if (!BuildingGeometry::Contains(*prefab, actor.position) ||
+        Distance(actor.position, position) > 1.5 || !Visible(actor.position, position))
+    {
+        actor.activity = L"보급함 접근";
+        task.progress = 0;
+        return Move(actor, position, dt, Visible(actor.position, position) ? .8 : 0);
+    }
+    actor.activity = L"시설 수색 중";
+    if (actor.hurtFlash > 0)
+    {
+        task.progress = 0;
+        return true;
+    }
+    task.progress += dt;
+    if (task.progress < 1.5)
+    {
+        return true;
+    }
+    const auto [it, inserted] = buildingLoot.try_emplace(task.building);
+    if (inserted)
+    {
+        const auto seed = (static_cast<std::uint64_t>(task.building.x) * 0x9E3779B9u) ^
+                          (static_cast<std::uint64_t>(task.building.y) * 0x85EBCA77u) ^
+                          static_cast<std::uint64_t>(prefab->index + task.building.index);
+        it->second.Add(ItemKind::Food, 2 + static_cast<int>(seed % 4));
+        it->second.Add(ItemKind::Supplies, 4 + static_cast<int>((seed >> 2) % 7));
+    }
+    Log(L"시설 수색 완료. 조사 창에서 회수할 물품을 선택하세요.");
+    return false;
+}
+
+bool GameSession::BandageCharacter(int id, BodyPart part)
+{
+    const int index = static_cast<int>(part);
+    auto* actor = Find(party.ControlledId());
+    const auto* target = Find(id);
+    if (!actor || !actor->Conscious() || !target || !target->Alive() ||
+        target->allegiance != Allegiance::Party || party.GameOver() || index < 0 ||
+        index >= static_cast<int>(BodyPart::Count) || target->wounds[index].damage <= 0 ||
+        target->wounds[index].bandaged || inventory.Count(ItemKind::Supplies) < 1)
+    {
+        return false;
+    }
+    const auto current = interactions.find(actor->id);
+    if (current != interactions.end() && current->second.action == InteractionAction::Bandage &&
+        current->second.target == id && current->second.part == part)
+    {
+        return true;
+    }
+    CancelWork(*actor);
+    interactions[actor->id] = {InteractionAction::Bandage, id, 0, {}, part};
+    Log(target->name + L"의 " + BodyPartLabels[index] + L" 상처를 처치합니다.");
+    return true;
+}
+
+bool GameSession::PerformBandage(Character& actor, PendingInteraction& task, double dt)
+{
+    auto* target = Find(task.target);
+    if (!target || !target->Alive())
+    {
+        return false;
+    }
+    auto& wound = target->wounds[static_cast<int>(task.part)];
+    if (wound.damage <= 0 || wound.bandaged)
+    {
+        return false;
+    }
+    actor.activity = L"붕대 감는 중";
+    if (Distance(actor.position, target->position) > 1.5 ||
+        !Visible(actor.position, target->position))
+    {
+        task.progress = 0;
+        return Move(
+            actor, target->position, dt, Visible(actor.position, target->position) ? 1.1 : 0);
+    }
+    if (actor.hurtFlash > 0)
+    {
+        task.progress = 0;
+        return true;
+    }
+    task.progress += dt;
+    if (task.progress < 1.15)
+    {
+        return true;
+    }
+    if (inventory.Consume(ItemKind::Supplies, 1))
+    {
+        wound.bandaged = true;
+        if (target->life == LifeState::Downed && !target->emergencyAidUsed)
+        {
+            target->bleedRemaining += 8;
+            target->emergencyAidUsed = true;
+        }
+        Log(target->name + L" 붕대 처치 완료 (물자 -1)");
+    }
+    return false;
+}
+
+bool GameSession::CanPlace(const PlacedStructure& structure) const
+{
+    const auto* actor = Controlled();
+    if (!actor || !actor->Conscious() || party.GameOver() ||
+        !(Distance(actor->position, structure.center) <= 8) ||
+        inventory.Count(ItemKind::Supplies) < structure.Cost() ||
+        !Visible(actor->position, structure.center))
+    {
+        return false;
+    }
+    const bool floor = structure.kind == BuildKind::Floor;
+    for (const auto& placed : structures)
+    {
+        if ((placed.kind == BuildKind::Floor) == floor &&
+            Distance(placed.center, structure.center) < .1)
+        {
+            return false;
+        }
+    }
+    const WorldPosition samples[] = {structure.center,
+                                     structure.Along(-.82),
+                                     structure.Along(.82),
+                                     {structure.center.x, structure.center.y - .82},
+                                     {structure.center.x, structure.center.y + .82}};
+    for (int i = 0; i < (floor ? 5 : 3); ++i)
+    {
+        if (std::any_of(obstacles.begin(),
+                        obstacles.end(),
+                        [&](const auto& shape)
+                        {
+                            return std::isfinite(
+                                WorldCollision::FirstHit(shape, samples[i], samples[i], .04));
+                        }))
+        {
+            return false;
+        }
+        for (const auto& entry : world.Chunks())
+        {
+            const auto& chunk = entry.second;
+            if (std::any_of(chunk.prefabs.begin(),
+                            chunk.prefabs.end(),
+                            [&](const auto& prefab)
+                            {
+                                return BuildingGeometry::Contains(prefab, samples[i]);
+                            }))
+            {
+                return false;
+            }
+        }
+    }
+    return floor ||
+           std::none_of(characters.begin(),
+                        characters.end(),
+                        [&](const Character& c)
+                        {
+                            return c.Alive() && Occupies(structure.Shape(0, 2), c.position);
+                        });
+}
+
+bool GameSession::PlaceStructure(const PlacedStructure& structure)
+{
+    if (!CanPlace(structure) || !inventory.Consume(ItemKind::Supplies, structure.Cost()))
+    {
+        Log(L"배치 불가. 거리, 겹침, 물자를 확인하세요.");
+        return false;
+    }
+    structures.push_back(structure);
+    SyncObstacles();
+    Log(L"건축 완료 (물자 -" + std::to_wstring(structure.Cost()) + L")");
+    return true;
+}
+
+int GameSession::NearbyBuiltDoor() const
+{
+    const auto* actor = Controlled();
+    if (!actor || !actor->Conscious() || party.GameOver())
+    {
+        return -1;
+    }
+    int chosen = -1;
+    double best = 1.8;
+    for (std::size_t i = 0; i < structures.size(); ++i)
+    {
+        const auto& structure = structures[i];
+        const double distance = Distance(actor->position, structure.center);
+        if (structure.kind == BuildKind::Door && distance < best)
+        {
+            best = distance;
+            chosen = static_cast<int>(i);
+        }
+    }
+    return chosen;
+}
+
+bool GameSession::ToggleBuiltDoor(int index)
+{
+    const auto* actor = Controlled();
+    if (!actor || !actor->Conscious() || party.GameOver() || index < 0 ||
+        static_cast<std::size_t>(index) >= structures.size())
+    {
+        return false;
+    }
+    auto& door = structures[index];
+    if (door.kind != BuildKind::Door || Distance(actor->position, door.center) >= 1.8)
+    {
+        return false;
+    }
+    const auto leaf = door.DoorLeaf(!door.open);
+    if (std::any_of(characters.begin(),
+                    characters.end(),
+                    [&](const auto& c)
+                    {
+                        return c.Alive() && Occupies(leaf, c.position);
+                    }))
+    {
+        Log(L"문이 움직일 자리에 인물이 있습니다.");
+        return false;
+    }
+    door.open = !door.open;
+    SyncObstacles();
+    Log(door.open ? L"설치한 문을 열었습니다." : L"설치한 문을 닫았습니다.");
+    return true;
+}
+
 void GameSession::Interact()
 {
     auto* actor = Find(party.ControlledId());
@@ -194,7 +619,7 @@ void GameSession::Interact()
     {
         return;
     }
-    interactions.erase(actor->id);
+    CancelWork(*actor);
     Character* patient = nullptr;
     double best = 12;
     for (auto& c : characters)
@@ -269,11 +694,7 @@ bool GameSession::Dodge(WorldPosition direction)
     actor->heading = CharacterFacing::Yaw(actor->actionDirection);
     actor->Play(CharacterAction::Roll);
     actor->actionCooldown = 1.2;
-    actor->patient = -1;
-    actor->treatment = 0;
-    interactions.erase(actor->id);
-    harvestTargets.erase(actor->id);
-    routes.erase(actor->id);
+    CancelWork(*actor);
     return true;
 }
 
@@ -335,11 +756,7 @@ bool GameSession::Vault()
     actor->vaultedRock = rock->position;
     actor->Play(CharacterAction::Vault);
     actor->actionCooldown = 1.6;
-    actor->patient = -1;
-    actor->treatment = 0;
-    interactions.erase(actor->id);
-    harvestTargets.erase(actor->id);
-    routes.erase(actor->id);
+    CancelWork(*actor);
     return true;
 }
 
@@ -477,6 +894,19 @@ void GameSession::SyncObstacles()
             }
             next.push_back(BuildingGeometry::DoorShape(
                 prefab, DoorOpen({chunk.x, chunk.y, static_cast<int>(prefabIndex)})));
+        }
+    }
+    for (const auto& structure : structures)
+    {
+        if (structure.kind == BuildKind::Wall)
+        {
+            next.push_back(structure.Shape(0, 2));
+        }
+        else if (structure.kind == BuildKind::Door)
+        {
+            next.push_back(structure.Shape(-.775, .45));
+            next.push_back(structure.Shape(.775, .45));
+            next.push_back(structure.DoorLeaf(structure.open));
         }
     }
     if (next != obstacles)
@@ -807,6 +1237,7 @@ bool GameSession::Treat(Character& medic, Character& patient, double dt)
         const bool sparedEnemy = patient.allegiance == Allegiance::Enemy;
         const bool recruit = patient.allegiance == Allegiance::Neutral && patient.slot >= 0;
         patient.Recover(40);
+        patient.HealWounds(40);
         if (sparedEnemy)
         {
             patient.allegiance = Allegiance::Neutral;
@@ -944,10 +1375,7 @@ void GameSession::UpdateParty(Character& c,
         {
             c.animation = CharacterAction::None;
         }
-        c.patient = -1;
-        c.treatment = 0;
-        interactions.erase(c.id);
-        harvestTargets.erase(c.id);
+        CancelWork(c);
         c.activity = L"직접 이동";
         Move(c,
              {c.position.x + movement.x / length, c.position.y + movement.y / length},
@@ -975,8 +1403,10 @@ void GameSession::UpdateParty(Character& c,
     // 대화 상대가 계속 따라 움직여 접근을 끝내지 못하는 것을 방지한다.
     for (const auto& task : interactions)
     {
-        if (task.second.target == c.id && (task.second.action == InteractionAction::Talk ||
-                                           task.second.action == InteractionAction::GiveFood))
+        if (task.second.target == c.id &&
+            (task.second.action == InteractionAction::Talk ||
+             task.second.action == InteractionAction::GiveFood ||
+             (task.second.action == InteractionAction::Bandage && task.first != c.id)))
         {
             c.activity = L"대화 기다림";
             return;
@@ -995,8 +1425,9 @@ void GameSession::UpdateParty(Character& c,
         c.patient = -1;
         c.treatment = 0;
     }
-    if (!manual && (!patient || !patient->Alive() ||
-                    (patient->Conscious() && patient->hp >= patient->maximumHp * .7)))
+    if (!manual && !c.drafted &&
+        (!patient || !patient->Alive() ||
+         (patient->Conscious() && patient->hp >= patient->maximumHp * .7)))
     {
         patient = nullptr;
         double priority = std::numeric_limits<double>::max();
@@ -1035,7 +1466,12 @@ void GameSession::UpdateParty(Character& c,
     }
     c.patient = -1;
     c.treatment = 0;
-    if (!manual)
+    if (c.drafted && harvestTargets.count(c.id) == 0)
+    {
+        UpdateDrafted(c, dt);
+        return;
+    }
+    if (!manual && !c.drafted)
     {
         if (c.order == CompanionOrder::Follow && leader)
         {
@@ -1145,11 +1581,17 @@ void GameSession::Combat()
         }
         Character* target = nullptr;
         const bool enemy = attacker.allegiance == Allegiance::Enemy;
+        const bool focused = attacker.drafted && attacker.focusTarget >= 0;
+        if (attacker.drafted && !focused && !attacker.fireAtWill)
+        {
+            continue;
+        }
         double nearest = enemy ? 1.5 : attacker.attackRange;
         for (auto& other : characters)
         {
-            if (!other.Conscious() || (enemy ? other.allegiance != Allegiance::Party
-                                             : other.allegiance != Allegiance::Enemy))
+            if ((focused && other.id != attacker.focusTarget) || !other.Conscious() ||
+                (enemy ? other.allegiance != Allegiance::Party
+                       : other.allegiance != Allegiance::Enemy))
             {
                 continue;
             }
@@ -1170,7 +1612,7 @@ void GameSession::Combat()
         attacker.attackFlash = .18;
         if (attacker.allegiance == Allegiance::Party)
         {
-            attacker.activity = L"자동 공격";
+            attacker.activity = focused ? L"지정 목표 사격" : L"자동 공격";
         }
         if (enemy)
         {
@@ -1198,7 +1640,7 @@ void GameSession::Combat()
         {
             continue;
         }
-        target->Damage(hit.second);
+        target->Damage(hit.second, BodyPart::Arm);
     }
 }
 
@@ -1362,13 +1804,14 @@ bool GameSession::RescueCharacter(int id)
 {
     auto* actor = Find(party.ControlledId());
     auto* target = Find(id);
-    if (party.GameOver() || !actor || !actor->Conscious() || !target ||
-        target->life != LifeState::Downed || target->kind != CreatureKind::Humanoid)
+    if (party.GameOver() || !actor || !actor->Conscious() || !target || actor->id == id ||
+        !target->Alive() || target->kind != CreatureKind::Humanoid ||
+        (target->Conscious() &&
+         (target->allegiance != Allegiance::Party || target->hp >= target->maximumHp * .7)))
     {
         return false;
     }
-    interactions.erase(actor->id);
-    harvestTargets.erase(actor->id);
+    CancelWork(*actor);
     actor->patient = id;
     actor->treatment = 0;
     Log(target->name + L" 치료를 선택했습니다. 접근 후 물자 2개로 치료합니다.");
@@ -1436,9 +1879,7 @@ bool GameSession::HarvestResource(ResourceKey key)
     {
         return false;
     }
-    actor->patient = -1;
-    actor->treatment = 0;
-    interactions.erase(actor->id);
+    CancelWork(*actor);
     harvestTargets[actor->id] = key;
     Log(L"선택한 자원을 채집합니다. 이동하면 취소됩니다.");
     return true;
@@ -1450,6 +1891,18 @@ bool GameSession::PerformInteraction(Character& actor, double dt)
     if (task == interactions.end())
     {
         return false;
+    }
+    if (task->second.action == InteractionAction::Search ||
+        task->second.action == InteractionAction::Bandage)
+    {
+        const bool active = task->second.action == InteractionAction::Search
+                                ? PerformSearch(actor, task->second, dt)
+                                : PerformBandage(actor, task->second, dt);
+        if (!active)
+        {
+            interactions.erase(task);
+        }
+        return true;
     }
     WorldPosition targetPosition;
     const bool social = task->second.action == InteractionAction::Talk ||
@@ -1709,7 +2162,11 @@ void GameSession::UpdateProjectiles(double dt)
         bullet.remaining -= travel;
         if (hit)
         {
-            hit->Damage(Projectile::Damage);
+            const auto part = static_cast<BodyPart>((static_cast<unsigned>(bullet.owner) +
+                                                     static_cast<unsigned>(hit->id) +
+                                                     static_cast<unsigned>(time * 4)) %
+                                                    4);
+            hit->Damage(Projectile::Damage, part);
         }
         if (hit || std::isfinite(wall))
         {

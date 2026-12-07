@@ -9,7 +9,8 @@ enum class InspectedKind
     Resource,
     Drop,
     Corpse,
-    Prefab
+    Prefab,
+    Construction
 };
 
 struct InspectedObject

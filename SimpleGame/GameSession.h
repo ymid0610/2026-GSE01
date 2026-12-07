@@ -4,6 +4,7 @@
 #include "Inventory.h"
 #include "ChunkWorld.h"
 #include "WorldNavigation.h"
+#include "FieldConstruction.h"
 #include <map>
 #include <tuple>
 #include <vector>
@@ -65,7 +66,9 @@ enum class InteractionAction
     Talk,
     GiveFood,
     Execute,
-    Loot
+    Loot,
+    Search,
+    Bandage
 };
 
 struct PendingInteraction
@@ -73,6 +76,8 @@ struct PendingInteraction
     InteractionAction action;
     int target;
     double progress = 0;
+    ResourceKey building{};
+    BodyPart part = BodyPart::Torso;
 };
 
 // OpenGL과 무관한 게임 상태다. 씬 교체·카메라·청크 언로드가 인물과 보상을 초기화하지 않는다.
@@ -83,6 +88,27 @@ public:
     void Update(double dt, WorldPosition movement = {});
     bool SelectSlot(int slot);
     void OrderCompanions(CompanionOrder order);
+    bool SetDrafted(bool drafted);
+    void ToggleFireAtWill();
+    bool OrderMove(WorldPosition destination);
+    bool OrderAttack(int target);
+    void StopOrder();
+    bool SearchBuilding(ResourceKey building);
+    const Inventory* BuildingLoot(ResourceKey building) const;
+    bool AtBuildingCache(ResourceKey building) const;
+    int TakeBuildingLoot(ResourceKey building, ItemKind kind);
+    double SearchProgress(ResourceKey building) const;
+    bool BandageCharacter(int id, BodyPart part);
+    bool CanPlace(const PlacedStructure& structure) const;
+    bool PlaceStructure(const PlacedStructure& structure);
+    bool ToggleBuiltDoor(int index);
+    int NearbyBuiltDoor() const;
+
+    const std::vector<PlacedStructure>& Structures() const
+    {
+        return structures;
+    }
+
     void Interact();
     bool NearbyDoor(ResourceKey& building) const;
     bool ToggleNearbyDoor();
@@ -198,6 +224,8 @@ private:
     std::map<int, NavigationRoute> routes;
     std::map<int, std::vector<UnreachableTarget>> unreachableTargets;
     std::set<ResourceKey> openDoors;
+    std::map<ResourceKey, Inventory> buildingLoot;
+    std::vector<PlacedStructure> structures;
     std::vector<Character> characters;
     PartyController party;
     Inventory inventory;
@@ -216,6 +244,10 @@ private:
     double time = 0, nextWave = 8;
     void Log(const std::wstring& message);
     void SyncResources();
+    void CancelWork(Character& actor);
+    bool PerformSearch(Character& actor, PendingInteraction& task, double dt);
+    bool PerformBandage(Character& actor, PendingInteraction& task, double dt);
+    void UpdateDrafted(Character& actor, double dt);
     void SyncObstacles();
     const WorldPrefab* FindBuilding(ResourceKey building) const;
     bool Visible(WorldPosition from, WorldPosition to) const;
