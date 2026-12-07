@@ -14,6 +14,7 @@ namespace
     {
         std::mt19937 random(static_cast<unsigned int>(character.id));
         character.profile.emplace().Roll(random);
+        character.profile->lineage = std::clamp(character.appearance, 0, 127) / 16;
     }
 
     double Distance(WorldPosition a, WorldPosition b)
@@ -57,6 +58,8 @@ void GameSession::Reset()
     time = 0;
     nextWave = 8;
     nextEnemyId = 100;
+    nextRaiderFaction = 0;
+    lineageReputation.fill(0);
     for (int i = 0; i < 3; ++i)
     {
         Character c;
@@ -354,21 +357,86 @@ void GameSession::AdvanceCorpseAnimations(double dt)
 
 int GameSession::SpawnEnemy(WorldPosition position, CreatureKind kind)
 {
+    if (kind == CreatureKind::Humanoid)
+    {
+        const auto faction = static_cast<Faction>(nextRaiderFaction++ % int(Faction::Count));
+        return SpawnRaider(position, faction);
+    }
     Character c;
     c.id = nextEnemyId++;
+    c.rangedWeapon = false;
+    c.attackRange = 1.5;
     c.kind = kind;
     const int monsterPrefabs[] = {24, 25, 26, 29, 31, 32, 33, 34};
-    c.visualPrefab = kind == CreatureKind::Monster ? monsterPrefabs[c.id % 8] : 40 + c.id % 2;
-    c.name = kind == CreatureKind::Monster ? (c.visualPrefab <= 27 ? L"방위 기계" : L"감염 생물")
-                                           : L"약탈자";
+    c.visualPrefab = monsterPrefabs[c.id % 8];
+    c.name = c.visualPrefab <= 27 ? L"방위 기계" : L"감염 생물";
     c.appearance = 51;
     c.belongings.Add(ItemKind::Food, 1);
-    c.belongings.Add(ItemKind::Supplies, kind == CreatureKind::Monster ? 2 : 4);
+    c.belongings.Add(ItemKind::Supplies, 2);
     c.position = position;
     c.allegiance = Allegiance::Enemy;
     c.hp = c.maximumHp = 55;
     characters.push_back(c);
     return c.id;
+}
+
+int GameSession::SpawnRaider(WorldPosition position, Faction faction)
+{
+    if (!Factions::Valid(faction))
+    {
+        return -1;
+    }
+    Character c;
+    c.id = nextEnemyId++;
+    c.faction = faction;
+    c.allegiance = Allegiance::Enemy;
+    c.position = position;
+    const auto& definition = Factions::All[int(faction)];
+    const int lineage = definition.lineages[(c.id / int(Faction::Count)) % 2];
+    c.appearance = lineage * 16 + c.id % 16;
+    AssignProfile(c);
+    c.name = std::wstring(definition.name) + L" 사수";
+    c.hp = c.maximumHp = 55;
+    c.attackRange = 6.5;
+    c.belongings.Add(ItemKind::Food, 1);
+    c.belongings.Add(ItemKind::Supplies, 4);
+    characters.push_back(c);
+    return c.id;
+}
+
+int GameSession::LineageReputation(int lineage) const
+{
+    return lineage >= 0 && lineage < Factions::LineageCount ? lineageReputation[lineage] : 0;
+}
+
+void GameSession::ChangeReputation(const Character& target, int amount, const wchar_t* reason)
+{
+    if (target.kind != CreatureKind::Humanoid || !target.profile)
+    {
+        return;
+    }
+    const int lineage = target.profile->lineage;
+    if (lineage < 0 || lineage >= Factions::LineageCount)
+    {
+        return;
+    }
+    auto& score = lineageReputation[lineage];
+    const int previous = score;
+    score = std::clamp(score + amount, -100, 100);
+    const int delta = score - previous;
+    Log(std::wstring(ExpeditionProfile::Lineages[lineage].name) + L" 호감도 " +
+        (delta >= 0 ? L"+" : L"") + std::to_wstring(delta) + L" (" + reason + L") / " +
+        std::to_wstring(score));
+}
+
+void GameSession::ApplyDamage(Character& target, double amount, Allegiance source)
+{
+    const bool conscious = target.Conscious();
+    target.Damage(amount);
+    if (conscious && !target.Conscious())
+    {
+        target.downedByParty = source == Allegiance::Party;
+    }
 }
 
 void GameSession::SpawnWave(double dt)
@@ -775,12 +843,17 @@ bool GameSession::Move(Character& c, WorldPosition target, double dt, double sto
 bool GameSession::Treat(Character& medic, Character& patient, double dt)
 {
     if (medic.id == patient.id || !patient.Alive() ||
-        (patient.Conscious() && patient.hp >= patient.maximumHp * .7) ||
-        medic.treatmentCooldown > 0)
+        (patient.Conscious() && patient.hp >= patient.maximumHp * .7))
     {
         return false;
     }
     medic.patient = patient.id;
+    if (medic.treatmentCooldown > 0)
+    {
+        medic.treatment = 0;
+        medic.activity = L"치료 준비";
+        return true;
+    }
     const bool visible = Visible(medic.position, patient.position);
     if (Distance(medic.position, patient.position) > 1.5 || !visible)
     {
@@ -806,7 +879,18 @@ bool GameSession::Treat(Character& medic, Character& patient, double dt)
     {
         const bool sparedEnemy = patient.allegiance == Allegiance::Enemy;
         const bool recruit = patient.allegiance == Allegiance::Neutral && patient.slot >= 0;
+        const bool rescued = patient.life == LifeState::Downed;
         patient.Recover(40);
+        if (rescued && !patient.rescueReputationGranted)
+        {
+            patient.rescueReputationGranted = true;
+            ChangeReputation(patient, Factions::RescueReward, L"구조");
+        }
+        else if (!rescued && !patient.healingReputationGranted)
+        {
+            patient.healingReputationGranted = true;
+            ChangeReputation(patient, Factions::HealReward, L"치료");
+        }
         if (sparedEnemy)
         {
             patient.allegiance = Allegiance::Neutral;
@@ -1127,14 +1211,22 @@ void GameSession::UpdateEnemy(Character& c, double dt)
     }
     if (target)
     {
-        c.activity = L"추적";
-        Move(c, target->position, dt, Visible(c.position, target->position) ? 1.1 : 0);
+        const bool visible = Visible(c.position, target->position);
+        c.activity = c.rangedWeapon ? L"사격 위치 확보" : L"추적";
+        Move(c, target->position, dt, visible ? (c.rangedWeapon ? c.attackRange * .8 : 1.1) : 0);
     }
 }
 
 void GameSession::Combat()
 {
-    std::vector<std::pair<int, double>> damage;
+    struct Hit
+    {
+        int target;
+        double amount;
+        Allegiance source;
+    };
+
+    std::vector<Hit> damage;
     for (auto& attacker : characters)
     {
         if (!attacker.Conscious() || attacker.allegiance == Allegiance::Neutral ||
@@ -1145,7 +1237,7 @@ void GameSession::Combat()
         }
         Character* target = nullptr;
         const bool enemy = attacker.allegiance == Allegiance::Enemy;
-        double nearest = enemy ? 1.5 : attacker.attackRange;
+        double nearest = attacker.rangedWeapon ? attacker.attackRange : 1.5;
         for (auto& other : characters)
         {
             if (!other.Conscious() || (enemy ? other.allegiance != Allegiance::Party
@@ -1172,9 +1264,9 @@ void GameSession::Combat()
         {
             attacker.activity = L"자동 공격";
         }
-        if (enemy)
+        if (!attacker.rangedWeapon)
         {
-            damage.push_back({target->id, 12.0});
+            damage.push_back({target->id, 12.0, attacker.allegiance});
         }
         else
         {
@@ -1186,19 +1278,21 @@ void GameSession::Combat()
                                    attacker.position,
                                    direction,
                                    attacker.id,
+                                   attacker.allegiance,
                                    attacker.attackRange});
+            attacker.activity = enemy ? L"원거리 사격" : L"자동 사격";
         }
     }
     // 이번 틱의 공격을 모두 정한 뒤 피해를 적용해 순회 순서에 따른 선공 이득을 줄인다.
     for (const auto& hit : damage)
     {
-        auto* target = Find(hit.first);
+        auto* target = Find(hit.target);
         // 같은 틱에 여러 공격이 예약돼도 첫 공격으로 기절한 대상에게 추가 공격하지 않는다.
         if (!target || !target->Conscious())
         {
             continue;
         }
-        target->Damage(hit.second);
+        ApplyDamage(*target, hit.amount, hit.source);
     }
 }
 
@@ -1362,8 +1456,9 @@ bool GameSession::RescueCharacter(int id)
 {
     auto* actor = Find(party.ControlledId());
     auto* target = Find(id);
-    if (party.GameOver() || !actor || !actor->Conscious() || !target ||
-        target->life != LifeState::Downed || target->kind != CreatureKind::Humanoid)
+    if (party.GameOver() || !actor || !actor->Conscious() || !target || !target->Alive() ||
+        target->id == actor->id || (target->Conscious() && target->hp >= target->maximumHp * .7) ||
+        target->kind != CreatureKind::Humanoid)
     {
         return false;
     }
@@ -1540,6 +1635,7 @@ bool GameSession::PerformInteraction(Character& actor, double dt)
         auto* target = Find(task->second.target);
         target->hp = 0;
         target->life = LifeState::Dead;
+        target->downedByParty = true;
         target->activity = L"사망";
         Log(target->name + L" 처형 완료. 시체를 선택해 아이템을 수색할 수 있습니다.");
     }
@@ -1576,6 +1672,10 @@ void GameSession::ProcessDeaths()
         if (c.Alive() || c.corpseCreated)
         {
             continue;
+        }
+        if (c.downedByParty)
+        {
+            ChangeReputation(c, Factions::KillPenalty, L"살해");
         }
         Corpse corpse;
         corpse.appearance = c.appearance;
@@ -1683,7 +1783,11 @@ void GameSession::UpdateProjectiles(double dt)
         // 선분-원 교차로 빠른 탄환도 뚫고 지나가지 않는다. 기절·시체·아군은 제외한다.
         for (auto& target : characters)
         {
-            if (!target.Conscious() || target.allegiance != Allegiance::Enemy)
+            const bool hostile = bullet.allegiance == Allegiance::Enemy
+                                     ? target.allegiance == Allegiance::Party
+                                     : bullet.allegiance == Allegiance::Party &&
+                                           target.allegiance == Allegiance::Enemy;
+            if (!target.Conscious() || !hostile || target.id == bullet.owner)
             {
                 continue;
             }
@@ -1709,7 +1813,7 @@ void GameSession::UpdateProjectiles(double dt)
         bullet.remaining -= travel;
         if (hit)
         {
-            hit->Damage(Projectile::Damage);
+            ApplyDamage(*hit, Projectile::Damage, bullet.allegiance);
         }
         if (hit || std::isfinite(wall))
         {

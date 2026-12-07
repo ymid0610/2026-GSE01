@@ -140,8 +140,9 @@ void ExplorationScene::RenderWorld(Renderer& renderer)
         {
             const int equipment = c.patient >= 0                                   ? 22
                                   : c.activity.find(L"나무") != std::wstring::npos ? 3
-                                  : c.activity.find(L"광물") != std::wstring::npos ? 16
-                                                                                   : 11;
+                                  : c.activity.find(L"광물") != std::wstring::npos
+                                      ? 16
+                                      : (c.rangedWeapon ? 11 : -1);
             models.AddAnimatedResident(c.appearance,
                                        c.position,
                                        .02f,
@@ -493,6 +494,9 @@ void ExplorationScene::Dispatch(ExpeditionCommand command)
         case Action::Map:
             TogglePanel(View::Map);
             break;
+        case Action::Relations:
+            TogglePanel(View::Relations);
+            break;
         case Action::Log:
             logPage = 0;
             TogglePanel(View::Log);
@@ -671,6 +675,9 @@ void ExplorationScene::Key(unsigned char key, bool down)
             return;
         case 'm':
             Dispatch({Action::Map});
+            return;
+        case 'o':
+            Dispatch({Action::Relations});
             return;
         case 'j':
             Dispatch({Action::Log});

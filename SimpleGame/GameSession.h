@@ -55,6 +55,7 @@ struct Projectile
 {
     WorldPosition position, previous, direction;
     int owner = 0;
+    Allegiance allegiance = Allegiance::Party; // 발사 시점의 진영을 보존한다.
     double remaining = 0;
     static constexpr double Speed = 18;
     static constexpr double Damage = 19;
@@ -97,6 +98,8 @@ public:
     bool Vault();
     void AdvanceCorpseAnimations(double dt);
     int SpawnEnemy(WorldPosition position, CreatureKind kind = CreatureKind::Monster);
+    int SpawnRaider(WorldPosition position, Faction faction);
+    int LineageReputation(int lineage) const;
     bool RescueCharacter(int id);
     bool TalkToCharacter(int id);
     bool GiveFoodToCharacter(int id);
@@ -214,6 +217,10 @@ private:
     bool enemyWaves;
     int nextEnemyId = 100;
     double time = 0, nextWave = 8;
+    int nextRaiderFaction = 0;
+    std::array<int, Factions::LineageCount> lineageReputation{};
+    void ChangeReputation(const Character& target, int amount, const wchar_t* reason);
+    void ApplyDamage(Character& target, double amount, Allegiance source);
     void Log(const std::wstring& message);
     void SyncResources();
     void SyncObstacles();
