@@ -40,6 +40,14 @@ public:
                 origin.y + (x + y) * DepthScale - height * HeightScale};
     }
 
+    WorldPosition GroundAt(double x, double y) const
+    {
+        const auto origin = ScreenOrigin();
+        const double difference = (x - origin.x) / HorizontalScale;
+        const double sum = (y - origin.y) / DepthScale;
+        return {target.x + (sum + difference) * .5, target.y + (sum - difference) * .5};
+    }
+
     static constexpr double FocusHeight = .9;
 
 private:

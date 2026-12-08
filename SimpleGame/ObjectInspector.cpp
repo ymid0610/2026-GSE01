@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "ObjectInspector.h"
+#include "BuildingGeometry.h"
 #include <cmath>
 #include <limits>
 
@@ -35,6 +36,11 @@ bool ObjectInspector::IsVisible(const GameSession& game, const InspectedObject& 
     {
         const auto* station = game.FindStation({object.resource, object.id});
         return station && game.BuildingInteriorVisible(object.resource);
+    }
+    if (object.kind == InspectedKind::Construction)
+    {
+        return object.id >= 0 && static_cast<std::size_t>(object.id) < game.Structures().size() &&
+               game.IsPositionVisible(game.Structures()[object.id].center);
     }
     if (object.kind == InspectedKind::Prefab)
     {
@@ -134,6 +140,17 @@ InspectedObject ObjectInspector::Pick(const GameSession& game,
             result = {InspectedKind::Station, station.key.index, station.key.building};
         }
     }
+    for (std::size_t i = 0; i < game.Structures().size(); ++i)
+    {
+        const auto& piece = game.Structures()[i];
+        const auto p = camera.Project(piece.center, piece.kind == BuildKind::Floor ? .03 : 1.3);
+        const auto score = std::hypot((x - p.x) / 43, (y - p.y) / 52);
+        if (score < 1 && score < nearest && game.IsPositionVisible(piece.center))
+        {
+            nearest = score;
+            result = {InspectedKind::Construction, static_cast<int>(i), {}};
+        }
+    }
     if (result.kind != InspectedKind::None)
     {
         return result;
@@ -149,8 +166,13 @@ InspectedObject ObjectInspector::Pick(const GameSession& game,
             {
                 continue;
             }
-            const WorldPosition center{prefab.position.x + (building ? 3 : 0),
-                                       prefab.position.y - (building ? 3 : 0)};
+            WorldPosition center = prefab.position;
+            if (building)
+            {
+                const auto& limits = BlenderCollision::Interiors[prefab.index];
+                center = BuildingGeometry::ToWorld(
+                    prefab, {(limits.minX + limits.maxX) * .5, (limits.minY + limits.maxY) * .5});
+            }
             const auto point = camera.Project(center, building ? 1.2 : 1);
             const double score = std::hypot((x - point.x) / (building ? 100 : 60),
                                             (y - point.y) / (building ? 95 : 50));

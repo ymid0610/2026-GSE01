@@ -2,6 +2,10 @@
 #include "RenderProfiler.h"
 #include "Renderer.h"
 #include <windows.h>
+#include <wincodec.h>
+#include <wrl/client.h>
+#pragma comment(lib, "ole32.lib")
+#pragma comment(lib, "windowscodecs.lib")
 #include <algorithm>
 #include <fstream>
 #include <iterator>
@@ -11,6 +15,87 @@
 
 namespace
 {
+    std::array<GLuint, 3> LoadUiImages()
+    {
+        using Microsoft::WRL::ComPtr;
+        std::array<GLuint, 3> textures{};
+        const HRESULT com = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+        if (FAILED(com) && com != RPC_E_CHANGED_MODE)
+        {
+            return textures;
+        }
+
+        wchar_t executable[32768] = {};
+        GetModuleFileNameW(nullptr, executable, 32768);
+        const std::wstring path(executable);
+        const auto directory = path.substr(0, path.find_last_of(L"\\/") + 1);
+        const wchar_t* files[] = {
+            L"terminal-panel-v1.png", L"interface-icons-v1.png", L"passion-badges-v1.png"};
+        {
+            ComPtr<IWICImagingFactory> factory;
+            if (SUCCEEDED(CoCreateInstance(CLSID_WICImagingFactory,
+                                           nullptr,
+                                           CLSCTX_INPROC_SERVER,
+                                           IID_PPV_ARGS(factory.GetAddressOf()))))
+            {
+                for (std::size_t i = 0; i < textures.size(); ++i)
+                {
+                    const auto file = directory + L"Assets/UI/LostOrbit/Sprites/" + files[i];
+                    ComPtr<IWICBitmapDecoder> decoder;
+                    ComPtr<IWICBitmapFrameDecode> frame;
+                    ComPtr<IWICFormatConverter> converter;
+                    UINT width = 0, height = 0;
+                    if (FAILED(factory->CreateDecoderFromFilename(file.c_str(),
+                                                                  nullptr,
+                                                                  GENERIC_READ,
+                                                                  WICDecodeMetadataCacheOnLoad,
+                                                                  &decoder)) ||
+                        FAILED(decoder->GetFrame(0, &frame)) ||
+                        FAILED(frame->GetSize(&width, &height)) || !width || !height ||
+                        width > 8192 || height > 8192 ||
+                        FAILED(factory->CreateFormatConverter(&converter)) ||
+                        FAILED(converter->Initialize(frame.Get(),
+                                                     GUID_WICPixelFormat32bppRGBA,
+                                                     WICBitmapDitherTypeNone,
+                                                     nullptr,
+                                                     0,
+                                                     WICBitmapPaletteTypeCustom)))
+                    {
+                        std::wcerr << L"[UI] Texture unavailable: " << file << L'\n';
+                        continue;
+                    }
+                    std::vector<unsigned char> pixels(width * height * 4);
+                    if (FAILED(converter->CopyPixels(
+                            nullptr, width * 4, static_cast<UINT>(pixels.size()), pixels.data())))
+                    {
+                        continue;
+                    }
+                    glGenTextures(1, &textures[i]);
+                    glBindTexture(GL_TEXTURE_2D, textures[i]);
+                    glTexImage2D(GL_TEXTURE_2D,
+                                 0,
+                                 GL_RGBA8,
+                                 width,
+                                 height,
+                                 0,
+                                 GL_RGBA,
+                                 GL_UNSIGNED_BYTE,
+                                 pixels.data());
+                    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+                    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+                    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+                    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+                    glGenerateMipmap(GL_TEXTURE_2D);
+                }
+            }
+        }
+        if (SUCCEEDED(com))
+        {
+            CoUninitialize();
+        }
+        return textures;
+    }
+
     std::string ReadShader(const wchar_t* name)
     {
         wchar_t executable[32768] = {};
@@ -105,6 +190,10 @@ Renderer::Renderer(int width, int height)
     linearLocation = glGetUniformLocation(program, "u_Linearize");
     glUseProgram(program);
     glUniform1i(glGetUniformLocation(program, "u_Font"), 0);
+    glUniform1i(glGetUniformLocation(program, "u_Panel"), 3);
+    glUniform1i(glGetUniformLocation(program, "u_Icons"), 4);
+    glUniform1i(glGetUniformLocation(program, "u_Passion"), 5);
+    uiImages = LoadUiImages();
     glGenVertexArrays(1, &vao);
     glBindVertexArray(vao);
     glGenBuffers(1, &buffer);
@@ -201,6 +290,7 @@ Renderer::~Renderer()
     {
         DeleteDC(dc);
     }
+    glDeleteTextures(static_cast<GLsizei>(uiImages.size()), uiImages.data());
     if (atlas)
     {
         glDeleteTextures(1, &atlas);
@@ -298,6 +388,11 @@ void Renderer::Flush()
     {
         glGenerateMipmap(GL_TEXTURE_2D);
         atlasDirty = false;
+    }
+    for (std::size_t i = 0; i < uiImages.size(); ++i)
+    {
+        glActiveTexture(GL_TEXTURE3 + static_cast<GLenum>(i));
+        glBindTexture(GL_TEXTURE_2D, uiImages[i]);
     }
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_BUFFER, meshTexture);
@@ -451,6 +546,39 @@ Renderer::Glyph Renderer::GetGlyph(wchar_t character)
     glyphs.emplace(character, glyph);
     atlasDirty = true;
     return glyph;
+}
+
+bool Renderer::Image(UiImage image,
+                     float x,
+                     float y,
+                     float width,
+                     float height,
+                     std::array<float, 4> uv,
+                     Color color)
+{
+    const auto texture = static_cast<int>(image);
+    if (!uiImages[texture - 1])
+    {
+        return false;
+    }
+    Submit(unitQuad,
+           {width,
+            0,
+            0,
+            height,
+            x,
+            y,
+            static_cast<float>(texture),
+            0,
+            color.r,
+            color.g,
+            color.b,
+            color.a,
+            uv[0],
+            uv[1],
+            uv[2],
+            uv[3]});
+    return true;
 }
 
 float Renderer::TextWidth(const std::wstring& text, float size)

@@ -4,6 +4,7 @@
 #include "Inventory.h"
 #include "ChunkWorld.h"
 #include "WorldNavigation.h"
+#include "FieldConstruction.h"
 #include <map>
 #include <tuple>
 #include <vector>
@@ -91,6 +92,8 @@ enum class NearbyInteractionKind
 {
     None,
     Door,
+    BuiltDoor,
+    BuildingCache,
     Patient,
     Companion,
     Station,
@@ -124,7 +127,9 @@ enum class InteractionAction
     Rest,
     Maintain,
     Cook,
-    ClaimBase
+    ClaimBase,
+    Search,
+    Bandage
 };
 
 struct PendingInteraction
@@ -133,6 +138,8 @@ struct PendingInteraction
     int target;
     double progress = 0;
     StationKey station;
+    ResourceKey building{};
+    BodyPart part = BodyPart::Torso;
 };
 
 // OpenGL과 무관한 게임 상태다. 씬 교체·카메라·청크 언로드가 인물과 보상을 초기화하지 않는다.
@@ -143,6 +150,27 @@ public:
     void Update(double dt, WorldPosition movement = {});
     bool SelectSlot(int slot);
     void OrderCompanions(CompanionOrder order);
+    bool SetDrafted(bool drafted);
+    void ToggleFireAtWill();
+    bool OrderMove(WorldPosition destination);
+    bool OrderAttack(int target);
+    void StopOrder();
+    bool SearchBuilding(ResourceKey building);
+    const Inventory* BuildingLoot(ResourceKey building) const;
+    bool AtBuildingCache(ResourceKey building) const;
+    int TakeBuildingLoot(ResourceKey building, ItemKind kind);
+    double SearchProgress(ResourceKey building) const;
+    bool BandageCharacter(int id, BodyPart part);
+    bool CanPlace(const PlacedStructure& structure) const;
+    bool PlaceStructure(const PlacedStructure& structure);
+    bool ToggleBuiltDoor(int index);
+    int NearbyBuiltDoor() const;
+
+    const std::vector<PlacedStructure>& Structures() const
+    {
+        return structures;
+    }
+
     void Interact();
     NearbyInteraction FindNearbyInteraction() const;
     bool InteractNearby();
@@ -292,6 +320,8 @@ private:
     bool PerformBuildingInteraction(Character& actor, double dt);
     bool BuildingSafe(ResourceKey building) const;
     void SyncStations();
+    std::map<ResourceKey, Inventory> buildingLoot;
+    std::vector<PlacedStructure> structures;
     std::vector<Character> characters;
     PartyController party;
     Inventory inventory;
@@ -311,9 +341,16 @@ private:
     int nextRaiderFaction = 0;
     std::array<int, Factions::LineageCount> lineageReputation{};
     void ChangeReputation(const Character& target, int amount, const wchar_t* reason);
-    void ApplyDamage(Character& target, double amount, Allegiance source);
+    void ApplyDamage(Character& target,
+                     double amount,
+                     Allegiance source,
+                     BodyPart part = BodyPart::Torso);
     void Log(const std::wstring& message);
     void SyncResources();
+    void CancelWork(Character& actor);
+    bool PerformSearch(Character& actor, PendingInteraction& task, double dt);
+    bool PerformBandage(Character& actor, PendingInteraction& task, double dt);
+    void UpdateDrafted(Character& actor, double dt);
     void SyncObstacles();
     const WorldPrefab* FindBuilding(ResourceKey building) const;
     bool Visible(WorldPosition from, WorldPosition to) const;

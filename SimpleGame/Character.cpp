@@ -30,11 +30,17 @@ bool Character::InCombat() const
     return Conscious() && combatRemaining > 0;
 }
 
-void Character::Damage(double amount)
+void Character::Damage(double amount, BodyPart part)
 {
     if (!Alive() || amount <= 0)
     {
         return;
+    }
+    if (kind == CreatureKind::Humanoid)
+    {
+        auto& wound = wounds[static_cast<int>(part)];
+        wound.damage = std::min(100.0, wound.damage + amount);
+        wound.bandaged = false;
     }
     hurtFlash = .2;
     combatRemaining = 3;
@@ -72,6 +78,18 @@ bool Character::Recover(double amount)
     animation = CharacterAction::None;
     bleedRemaining = 30;
     return true;
+}
+
+void Character::HealWounds(double amount)
+{
+    for (auto& wound : wounds)
+    {
+        wound.damage = std::max(0.0, wound.damage - amount);
+        if (wound.damage == 0)
+        {
+            wound.bandaged = false;
+        }
+    }
 }
 
 void Character::Tick(double dt)

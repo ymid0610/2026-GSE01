@@ -9,6 +9,7 @@ enum class ExpeditionView
     Field,
     Crew,
     Cargo,
+    Health,
     Map,
     Relations,
     Base,
@@ -74,7 +75,20 @@ enum class ExpeditionAction
     DepositSupplies,
     WithdrawSupplies,
     StationCompanion,
-    RecallCompanion
+    RecallCompanion,
+    Health,
+    Bandage,
+    Search,
+    TakeFood,
+    TakeSupplies,
+    BuildingMode,
+    BuildPiece,
+    BuildRotate,
+    ToggleBuiltDoor,
+    Draft,
+    FocusFire,
+    FireAtWill,
+    StopOrder
 };
 
 struct ExpeditionCommand
@@ -111,6 +125,8 @@ public:
                const PostProcessSettings& effects,
                bool night);
     void Lost(Renderer& renderer);
+    void Medical(Renderer& renderer, const GameSession& game, int patient);
+    void BuildMenu(Renderer& renderer, const GameSession& game, BuildKind kind, bool rotated);
     void Gallery(Renderer& renderer,
                  BlenderModels& models,
                  const std::vector<std::pair<BlenderModels::CatalogKind, int>>& entries,

@@ -34,6 +34,22 @@ enum class CompanionOrder
     AtBase
 };
 
+enum class BodyPart
+{
+    Torso,
+    Head,
+    Arm,
+    Leg,
+    Count
+};
+inline constexpr const wchar_t* BodyPartLabels[] = {L"몸통", L"머리", L"팔", L"다리"};
+
+struct Wound
+{
+    double damage = 0;
+    bool bandaged = false;
+};
+
 // 인물의 상태만 소유한다. 키 입력·AI 판단·Blender 표시는 다른 객체가 담당한다.
 class Character
 {
@@ -65,6 +81,10 @@ public:
     double nextConversation = 0, nextFoodGift = 0; // 세션 시간 기준 상호작용 재사용 시각
     double attackRange = 5.5; // 전투 판정과 타원 표시가 함께 참조하는 월드 거리
     int patient = -1;
+    int focusTarget = -1;
+    bool drafted = false, fireAtWill = true;
+    std::optional<WorldPosition> moveOrder;
+    std::array<Wound, static_cast<int>(BodyPart::Count)> wounds{};
     float heading = 0;
     bool controlUnlocked = false, discovered = true, emergencyAidUsed = false;
     std::wstring activity = L"대기";
@@ -72,7 +92,8 @@ public:
     bool Conscious() const;
     bool InCombat() const;
     bool Alive() const;
-    void Damage(double amount);
+    void Damage(double amount, BodyPart part = BodyPart::Torso);
+    void HealWounds(double amount);
     bool Recover(double amount);
     void Tick(double dt);
     void Bond(double amount);

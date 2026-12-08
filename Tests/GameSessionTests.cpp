@@ -1741,6 +1741,131 @@ void NearbyInteractionTargets()
           "closed building wall hides nearby patient interaction");
 }
 
+class EmptyFieldGenerator final : public ChunkGenerator
+{
+public:
+    WorldChunk Generate(std::int64_t x, std::int64_t y) const override
+    {
+        WorldChunk chunk;
+        chunk.x = x;
+        chunk.y = y;
+        return chunk;
+    }
+};
+
+void FieldCommandWorkflows()
+{
+    const ResourceKey building{0, 0, 0};
+    GameSession search(false, std::make_unique<NavigationTestGenerator>());
+    Solo(search);
+    search.Find(1)->position = {3, 1};
+    Check(!search.SearchBuilding(building), "a closed building keeps its cache inaccessible");
+    Check(search.ToggleDoor(building) && search.SearchBuilding(building),
+          "opening the door permits a facility search");
+    Advance(search, 3);
+    Check(search.AtBuildingCache(building) && search.BuildingLoot(building) &&
+              search.BuildingLoot(building)->Total() > 0,
+          "the search walks to the cache and reveals inventory");
+    const auto supply = search.BuildingLoot(building)->Count(ItemKind::Supplies);
+    search.Bag().Add(ItemKind::Food, Inventory::Capacity - search.Bag().Total() - 1);
+    Check(search.TakeBuildingLoot(building, ItemKind::Supplies) == 1 &&
+              search.BuildingLoot(building)->Count(ItemKind::Supplies) == supply - 1,
+          "partial recovery leaves overflow in the cache");
+    search.Find(1)->position = {96, 96};
+    search.Update(.05);
+    Check(search.TakeBuildingLoot(building, ItemKind::Supplies) == 0,
+          "cache cannot be looted remotely");
+    search.Find(1)->position = {3, -3};
+    search.Update(.05);
+    Check(search.SearchBuilding(building), "a searched cache can be reopened");
+    Advance(search, 2);
+    Check(search.BuildingLoot(building)->Count(ItemKind::Supplies) == supply - 1,
+          "searching again after chunk unload does not refill the cache");
+
+    GameSession site(false, std::make_unique<EmptyFieldGenerator>());
+    Solo(site);
+    site.Find(1)->position = {1, 1.1};
+    const auto floor = PlacedStructure::At(BuildKind::Floor, {1.2, 1.3}, false);
+    const auto door = PlacedStructure::At(BuildKind::Door, {1.2, 0}, false);
+    const auto wall = PlacedStructure::At(BuildKind::Wall, {3.4, 0}, false);
+    Check(site.PlaceStructure(floor) && site.PlaceStructure(door) && site.PlaceStructure(wall),
+          "floor, door and adjacent wall can form part of a room");
+    const auto afterBuild = site.Bag().Count(ItemKind::Supplies);
+    Check(afterBuild == 8 && !site.PlaceStructure(wall) &&
+              site.Bag().Count(ItemKind::Supplies) == afterBuild,
+          "completed structures cost materials and overlapping placement does not");
+    Advance(site, .45, {0, -1});
+    Check(site.Controlled()->position.y > .1, "a built closed door stops movement");
+    Check(site.NearbyBuiltDoor() == 1 && site.ToggleBuiltDoor(1),
+          "the installed door can be opened");
+    Advance(site, .45, {0, -1});
+    Check(site.Controlled()->position.y < -.3, "open installed door allows passage");
+
+    GameSession aid(false, std::make_unique<EmptyFieldGenerator>());
+    Solo(aid);
+    auto* medic = aid.Find(1);
+    medic->Damage(25, BodyPart::Leg);
+    const auto index = static_cast<int>(BodyPart::Leg);
+    Check(aid.BandageCharacter(1, BodyPart::Leg), "the player can bandage their own injured limb");
+    Advance(aid, .4);
+    aid.Update(.05, {1, 0});
+    Advance(aid, 1.3);
+    Check(!medic->wounds[index].bandaged && aid.Bag().Count(ItemKind::Supplies) == 20,
+          "movement interrupts bandaging before material is consumed");
+    Check(aid.BandageCharacter(1, BodyPart::Leg), "the injured limb can be treated again");
+    Advance(aid, 1.3);
+    Check(medic->wounds[index].bandaged && aid.Bag().Count(ItemKind::Supplies) == 19 &&
+              !aid.BandageCharacter(1, BodyPart::Leg),
+          "the bandage is applied once and updates the wound state");
+
+    GameSession patrol(false, std::make_unique<EmptyFieldGenerator>());
+    Solo(patrol);
+    Check(!patrol.OrderMove({2, 0}), "a tactical order requires drafting");
+    Check(patrol.SetDrafted(true) && patrol.OrderMove({2, 0}), "drafting enables point orders");
+    Advance(patrol, .75);
+    Check(patrol.Controlled()->position.x > 1.6 && !patrol.Controlled()->moveOrder,
+          "the drafted actor reaches the commanded point");
+    patrol.ToggleFireAtWill();
+    const int near = patrol.SpawnEnemy({3.7, 1.8});
+    const int far = patrol.SpawnEnemy({5.8, -.6});
+    patrol.Update(.01);
+    Check(patrol.Projectiles().empty(), "hold fire suppresses automatic acquisition");
+    Check(patrol.OrderAttack(far), "a visible hostile can be marked for focused fire");
+    patrol.Update(.01);
+    Check(!patrol.Projectiles().empty() && patrol.Controlled()->focusTarget == far &&
+              patrol.Projectiles().back().direction.y < 0 && patrol.Find(near)->hp == 55,
+          "the explicit target overrides the closer hostile and hold fire");
+    patrol.StopOrder();
+    Check(patrol.Controlled()->focusTarget == -1, "stop clears the active tactical target");
+}
+
+void IntegratedNearbyDoorsAndCaches()
+{
+    GameSession built(false, std::make_unique<EmptyFieldGenerator>());
+    Solo(built);
+    built.Find(1)->position = {1, 1.5};
+    Check(built.PlaceStructure({BuildKind::Door, {1, 0}}), "integrated constructed door fixture");
+    const auto target = built.FindNearbyInteraction();
+    Check(target.kind == NearbyInteractionKind::BuiltDoor && target.id == 0,
+          "constructed door participates in contextual key hints");
+    Check(built.InteractNearby() && built.Structures()[0].open,
+          "contextual E toggles constructed door rather than unrelated work");
+
+    auto cache = FacilityGame();
+    const ResourceKey key{0, 0, 0};
+    const auto& bounds = BlenderCollision::Interiors[0];
+    cache.Find(1)->position = {(bounds.minX + bounds.maxX) * .5, (bounds.minY + bounds.maxY) * .5};
+    Check(cache.FindNearbyInteraction().kind == NearbyInteractionKind::BuildingCache,
+          "building supply cache participates in contextual key hints");
+    Check(cache.InteractNearby(), "contextual E starts supply cache search");
+    Advance(cache, 1.7);
+    Check(cache.BuildingLoot(key) && cache.BuildingLoot(key)->Total() > 0,
+          "contextual search discovers finite supply cache");
+    const int before = cache.Bag().Total();
+    Check(cache.InteractNearby() && cache.Bag().Total() > before,
+          "contextual E retrieves discovered cache contents");
+}
+
 int main(int argc, char** argv)
 {
     if (argc == 2 && std::strcmp(argv[1], "--door-benchmark") == 0)
@@ -1748,7 +1873,10 @@ int main(int argc, char** argv)
         ClosedDoorBenchmark();
         return 0;
     }
+    IntegratedNearbyDoorsAndCaches();
     BuildingSearchAndBases();
+    FieldCommandWorkflows();
+
     if (argc == 2 && std::strcmp(argv[1], "--ui-state") == 0)
     {
         NearbyInteractionTargets();
@@ -1785,7 +1913,8 @@ int main(int argc, char** argv)
     CombatAndHealingCosts();
     AssistedWorkAndSimultaneousLoot();
     std::cout
-        << "PASS: building search, finite containers, bases/storage, rest/maintenance/cooking, "
+        << "PASS: integrated contextual doors/caches, construction, wounds/bandages, tactical "
+           "orders, building search, finite containers, bases/storage, rest/maintenance/cooking, "
            "off-screen base collision and crew orders, ranged raiders, faction lineages, hostile "
            "projectile collisions, reputation "
            "events/caps, "

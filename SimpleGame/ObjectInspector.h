@@ -10,7 +10,8 @@ enum class InspectedKind
     Drop,
     Corpse,
     Prefab,
-    Station
+    Station,
+    Construction
 };
 
 struct InspectedObject

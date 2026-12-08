@@ -23,6 +23,8 @@ private:
     void RenderChunk(const WorldChunk& chunk);
     void RenderCharacterHud(Renderer& renderer);
     void RenderInteractionPrompt(Renderer& renderer);
+    void RenderFieldOrders(Renderer& renderer);
+    void RenderStructures();
     std::vector<std::pair<BlenderModels::CatalogKind, int>> GalleryEntries() const;
     void SetView(ExpeditionView next);
     void Dispatch(ExpeditionCommand command);
@@ -47,4 +49,8 @@ private:
     int callsign = 0, appearance = 0, crewSlot = 0, logPage = 0, galleryTab = 0, galleryPage = 0;
     float galleryAngle = -.4f;
     double animationPreviewTime = 0;
+    int medicalPatient = -1;
+    bool buildingMode = false, buildRotated = false;
+    BuildKind buildKind = BuildKind::Floor;
+    Point pointer{-1, -1};
 };

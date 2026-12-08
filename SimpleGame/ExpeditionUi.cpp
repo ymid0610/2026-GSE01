@@ -114,18 +114,73 @@ namespace
         r.Text(x, y, value, size, tint);
     }
 
-    void Icon(Renderer& r, float x, float y, bool food, Color tint)
+    void Sprite(Renderer& r,
+                UiImage image,
+                int left,
+                int top,
+                int right,
+                int bottom,
+                float x,
+                float y,
+                float width,
+                float height)
+    {
+        const float sourceWidth = image == UiImage::Passion ? 2172.f : 1448.f;
+        const float sourceHeight = image == UiImage::Passion ? 724.f : 1086.f;
+        const float scale = std::min(width / (right - left), height / (bottom - top));
+        const float w = (right - left) * scale, h = (bottom - top) * scale;
+        r.Image(
+            image,
+            x + (width - w) / 2,
+            y + (height - h) / 2,
+            w,
+            h,
+            {left / sourceWidth, top / sourceHeight, right / sourceWidth, bottom / sourceHeight});
+    }
+
+    void Icon(Renderer& r, float x, float y, bool food, Color)
     {
         if (food)
         {
-            r.Rect(x + 4, y, 8, 16, tint);
-            r.Rect(x, y + 4, 16, 8, tint);
+            Sprite(r, UiImage::Icons, 150, 431, 337, 661, x, y, 20, 20);
         }
         else
         {
-            r.Rect(x, y + 2, 16, 12, tint);
-            r.Rect(x + 3, y + 5, 10, 2, Ink);
-            r.Rect(x + 7, y + 2, 2, 12, Ink);
+            Sprite(r, UiImage::Icons, 433, 450, 693, 644, x, y, 20, 20);
+        }
+    }
+
+    void Interest(Renderer& r, int level, float x, float y, float width, float height)
+    {
+        constexpr int bounds[][4] = {
+            {281, 325, 534, 408}, {956, 199, 1196, 525}, {1538, 216, 2000, 514}};
+        const auto& box = bounds[std::clamp(level, 0, 2)];
+        Sprite(r, UiImage::Passion, box[0], box[1], box[2], box[3], x, y, width, height);
+    }
+
+    void PanelArt(Renderer& r, float x, float y, float width, float height, Color tint)
+    {
+        const float cap = std::min(13.f, std::min(width, height) / 3);
+        const float u[] = {0, .035f, .965f, 1};
+        const float xs[] = {x, x + cap, x + width - cap, x + width};
+        const float ys[] = {y, y + cap, y + height - cap, y + height};
+        for (int row = 0; row < 3; ++row)
+        {
+            for (int col = 0; col < 3; ++col)
+            {
+                if (!r.Image(UiImage::Panel,
+                             xs[col],
+                             ys[row],
+                             xs[col + 1] - xs[col],
+                             ys[row + 1] - ys[row],
+                             {u[col], u[row], u[col + 1], u[row + 1]},
+                             tint))
+                {
+                    r.Rect(x, y, width, height, Line);
+                    r.Rect(x + 1, y + 1, width - 2, height - 2, Ink);
+                    return;
+                }
+            }
         }
     }
 
@@ -151,6 +206,7 @@ namespace
         Renderer& r, float x, float y, float width, const ExpeditionProfile::Record& profile)
     {
         r.Text(x + 12, y, L"능력치", 14, Muted);
+        r.Text(x + width - 360, y, L"관심도", 14, Muted);
         r.Text(x + width - 230, y, L"2D6", 14, Muted);
         r.Text(x + width - 150, y, L"종족", 14, Muted);
         r.Text(x + width - 91, y, L"특성", 14, Muted);
@@ -160,6 +216,7 @@ namespace
             const float top = y + 25 + skill * 32.f;
             r.Rect(x, top, width, 29, skill % 2 == 0 ? Raised : Slot);
             r.Text(x + 12, top + 3, ExpeditionProfile::Skills[skill], 16, Text);
+            Interest(r, profile.passions[skill], x + width - 364, top + 4, 49, 21);
             const auto dice = profile.dice[skill];
             r.Text(x + width - 230, top + 4, Count(dice[0]) + L" + " + Count(dice[1]), 14, Muted);
             r.Text(x + width - 146, top + 4, Signed(profile.Origin().modifiers[skill]), 14, Text);
@@ -211,8 +268,7 @@ void ExpeditionUi::Surface(Renderer& r, Bounds area, Color accent)
 {
     panels.push_back(area);
     r.Rect(area.x + 3, area.y + 4, area.width, area.height, {0, 0, 0, .32f});
-    r.Rect(area.x, area.y, area.width, area.height, Line);
-    r.Rect(area.x + 1, area.y + 1, area.width - 2, area.height - 2, Ink);
+    PanelArt(r, area.x, area.y, area.width, area.height, {});
     r.Rect(area.x, area.y, std::min(32.f, area.width), 2, accent);
 }
 
@@ -227,14 +283,10 @@ void ExpeditionUi::Button(Renderer& r,
 {
     const bool hovered = enabled && area.Contains(pointer.x, pointer.y);
     const Color tint = !enabled ? Dim : active || hovered ? Mint : Text;
-    r.Rect(area.x, area.y, area.width, area.height, hovered || active ? Mint : Line);
-    r.Rect(area.x + 1,
-           area.y + 1,
-           area.width - 2,
-           area.height - 2,
-           hovered || active ? Color(.11f, .23f, .22f)
-           : enabled         ? Raised
-                             : Slot);
+    const Color art = !enabled            ? Color(.59f, .63f, .66f)
+                      : hovered || active ? Color(.78f, 1.58f, 1.52f)
+                                          : Color(1.08f, 1.13f, 1.13f);
+    PanelArt(r, area.x, area.y, area.width, area.height, art);
     const float size = area.height <= 32 ? 14.f : 16.f;
     const float top = area.y + (area.height - size * 1.24f) * .5f;
     const float keyWidth = r.TextWidth(key, 12);
@@ -450,7 +502,26 @@ void ExpeditionUi::CharacterInfo(Renderer& r, const GameSession& game, const Cha
     {
         injury = L"부상 없음";
     }
-    // 부위별 상처를 새로 가정하지 않고, 실제 체력·기절·출혈 상태만 표시한다.
+    int wounded = 0, untreated = 0;
+    for (const auto& wound : c.wounds)
+    {
+        if (wound.damage > 0)
+        {
+            ++wounded;
+            if (!wound.bandaged)
+            {
+                ++untreated;
+            }
+        }
+    }
+    if (wounded > 0)
+    {
+        if (c.hp >= c.maximumHp && c.Alive())
+        {
+            injury = L"체력 정상";
+        }
+        injury += L" / 부위 상처 " + Count(wounded) + L" (미처치 " + Count(untreated) + L")";
+    }
     r.Text(885, 363, L"부상 정보", 14, Muted);
     Fit(r, 885, 385, injury, 15, 350, c.hp < c.maximumHp ? Amber : Mint);
     r.Rect(885, 413, 350, 1, Line);
@@ -461,6 +532,7 @@ void ExpeditionUi::CharacterInfo(Renderer& r, const GameSession& game, const Cha
         {
             const float x = 885 + (skill % 2) * 180.f, y = 451 + (skill / 2) * 25.f;
             r.Text(x, y, ExpeditionProfile::Skills[skill], 14, Muted);
+            Interest(r, c.profile->passions[skill], x + 84, y, 24, 18);
             r.Text(x + 123, y, Count(c.profile->Score(skill)), 16, Text);
         }
         r.Text(885, 558, L"특성", 14, Mint);
@@ -517,6 +589,20 @@ void ExpeditionUi::CharacterInfo(Renderer& r, const GameSession& game, const Cha
         {
             Button(r, {1127, 680, 108, 32}, L"처형", L"K", Action::Execute, 0, canAct);
         }
+    }
+    if (c.Alive() && c.allegiance == Allegiance::Party)
+    {
+        Button(r, {1127, 680, 108, 32}, L"부위 정보", L"", Action::Health);
+    }
+    else if (c.Conscious() && c.allegiance == Allegiance::Enemy)
+    {
+        Button(r,
+               {885, 680, 350, 32},
+               L"집중 사격",
+               L"전술",
+               Action::FocusFire,
+               0,
+               canAct && actor->drafted);
     }
 }
 
@@ -643,6 +729,36 @@ void ExpeditionUi::Inspect(Renderer& r,
             {
                 Button(r, {972, 477, 264, 38}, L"모델 기록 보관소", L"V", Action::Gallery);
             }
+            if (prefab->index < 24)
+            {
+                const auto* loot = game.BuildingLoot(selected.resource);
+                const bool nearby = game.AtBuildingCache(selected.resource);
+                const bool room = game.Bag().Total() < Inventory::Capacity;
+                Button(r,
+                       {972, 489, 264, 32},
+                       loot ? L"보급함 접근" : L"보급함 수색",
+                       L"",
+                       Action::Search,
+                       0,
+                       canAct && (!loot || loot->Total() > 0));
+                if (loot && nearby)
+                {
+                    Button(r,
+                           {972, 529, 125, 32},
+                           L"음식 " + Count(loot->Count(ItemKind::Food)),
+                           L"",
+                           Action::TakeFood,
+                           0,
+                           canAct && room && loot->Count(ItemKind::Food) > 0);
+                    Button(r,
+                           {1107, 529, 129, 32},
+                           L"물자 " + Count(loot->Count(ItemKind::Supplies)),
+                           L"",
+                           Action::TakeSupplies,
+                           0,
+                           canAct && room && loot->Count(ItemKind::Supplies) > 0);
+                }
+            }
             return;
         }
         case InspectedKind::Station:
@@ -703,6 +819,31 @@ void ExpeditionUi::Inspect(Renderer& r,
                    game.IsBase(selected.resource) ? Action::Base : Action::ClaimBase,
                    0,
                    canAct);
+            return;
+        }
+        case InspectedKind::Construction:
+        {
+            if (selected.id < 0 ||
+                static_cast<std::size_t>(selected.id) >= game.Structures().size())
+            {
+                return;
+            }
+            const auto& piece = game.Structures()[selected.id];
+            title(piece.kind == BuildKind::Floor  ? L"조립식 바닥"
+                  : piece.kind == BuildKind::Wall ? L"조립식 벽"
+                                                  : L"조립식 문",
+                  L"원정대 건축");
+            if (piece.kind == BuildKind::Door)
+            {
+                Button(r,
+                       {972, 477, 264, 38},
+                       piece.open ? L"문 닫기" : L"문 열기",
+                       L"E",
+                       Action::ToggleBuiltDoor,
+                       selected.id,
+                       canAct && std::hypot(actor->position.x - piece.center.x,
+                                            actor->position.y - piece.center.y) < 1.8);
+            }
             return;
         }
         case InspectedKind::Drop:
@@ -933,7 +1074,98 @@ void ExpeditionUi::Crew(Renderer& r, const GameSession& game, int selectedSlot)
                Muted);
         Skills(r, 465, 327, 683, profile);
         Traits(r, 466, 622, profile);
+        Interest(r, 0, 783, 628, 30, 17);
+        r.Text(817, 625, L"관심 없음", 13, Muted);
+        Interest(r, 1, 901, 627, 30, 18);
+        r.Text(934, 625, L"관심", 13, Muted);
+        Interest(r, 2, 986, 627, 41, 18);
+        r.Text(1030, 625, L"열정", 13, Muted);
     }
+}
+
+void ExpeditionUi::Medical(Renderer& r, const GameSession& game, int patient)
+{
+    Dialog(r, {276, 128, 728, 514}, L"부상과 치료");
+    const auto* c = game.Find(patient);
+    const auto* medic = game.Controlled();
+    if (!c || !c->Alive())
+    {
+        r.Text(301, 228, L"치료할 수 있는 대원을 선택하세요.", 17, Muted);
+        return;
+    }
+    Sprite(r, UiImage::Icons, 770, 435, 997, 655, 302, 226, 46, 46);
+    Fit(r, 362, 221, c->name, 22, 297, Text);
+    Fit(r, 362, 255, Condition(*c), 15, 338, Amber);
+    r.Text(725, 221, L"체력 " + Count(int(c->hp)) + L" / " + Count(int(c->maximumHp)), 16, Mint);
+    Meter(r, 726, 257, 230, 5, c->hp / c->maximumHp, Mint);
+    const int supply = game.Bag().Count(ItemKind::Supplies);
+    const bool canTreat = medic && medic->Conscious() && !game.Party().GameOver();
+    for (int index = 0; index < static_cast<int>(BodyPart::Count); ++index)
+    {
+        const float y = 294.f + index * 53;
+        const auto& wound = c->wounds[index];
+        r.Rect(302, y, 676, 46, index % 2 == 0 ? Slot : Raised);
+        r.Text(316, y + 11, BodyPartLabels[index], 16, Text);
+        r.Text(465,
+               y + 12,
+               wound.damage <= 0 ? L"이상 없음"
+               : wound.bandaged  ? L"붕대 감음"
+                                 : L"열린 상처",
+               15,
+               wound.damage <= 0 || wound.bandaged ? Mint : Danger);
+        Button(r,
+               {804, y + 5, 157, 36},
+               L"붕대 감기",
+               L"물자 1",
+               Action::Bandage,
+               index,
+               canTreat && supply > 0 && wound.damage > 0 && !wound.bandaged);
+    }
+    r.Text(304, 534, L"공용 물자 " + Count(supply) + L"개", 16, Amber);
+    const bool needsAid = !c->Conscious() || c->hp < c->maximumHp * .7;
+    Button(r,
+           {704, 520, 274, 42},
+           L"치료 요청",
+           L"물자 2",
+           Action::Rescue,
+           0,
+           canTreat && medic != c && needsAid && (supply >= 2 || !c->emergencyAidUsed));
+    Fit(r,
+        304,
+        582,
+        L"대원을 지정해 처치를 요청합니다. 붕대는 상처를 감싸고 기절 대원의 시간을 벌어 줍니다.",
+        15,
+        670,
+        Muted);
+}
+
+void ExpeditionUi::BuildMenu(Renderer& r, const GameSession& game, BuildKind kind, bool rotated)
+{
+    Surface(r, {24, 292, 238, 245}, Amber);
+    r.Text(40, 305, L"현장 건축", 20, Text);
+    static constexpr const wchar_t* labels[] = {L"바닥", L"벽", L"문"};
+    for (int i = 0; i < 3; ++i)
+    {
+        const auto piece = static_cast<BuildKind>(i);
+        const int cost = PlacedStructure{piece, {}}.Cost();
+        Button(r,
+               {40, 348.f + i * 38, 206, 34},
+               labels[i] + std::wstring(L" · 물자 ") + Count(cost),
+               Count(i + 1).c_str(),
+               Action::BuildPiece,
+               i,
+               true,
+               piece == kind);
+    }
+    Button(r,
+           {40, 466, 206, 32},
+           rotated ? L"세로 배치" : L"가로 배치",
+           L"R",
+           Action::BuildRotate,
+           0,
+           kind != BuildKind::Floor);
+    r.Text(40, 505, L"좌클릭 배치 · 우클릭 종료", 14, Muted);
+    r.Text(150, 309, L"물자 " + Count(game.Bag().Count(ItemKind::Supplies)), 14, Amber);
 }
 
 void ExpeditionUi::Cargo(Renderer& r, const GameSession& game)
@@ -1149,10 +1381,10 @@ void ExpeditionUi::Help(Renderer& r)
         {L"T / K / L", L"치료 / 처형 / 시체 수색"},
         {L"Y / U · O / P", L"대화 / 음식 선물 · 종족 관계 / 거점"},
         {L"F / H / G", L"동료 따라오기 / 대기 / 채집"},
-        {L"B", L"식사로 조종 인물 체력 회복"},
+        {L"ESC 메뉴", L"부상·치료 / 바닥·벽·문 건축"},
         {L"TAB / I / M / J", L"대원 / 화물 / 지도 / 기록"},
         {L"SPACE / ESC", L"원정 일시정지 / 메뉴"},
-        {L"N / V", L"조명 변경 / 모델 기록 보관소"}};
+        {L"Z / 빈 지면 우클릭", L"전술 소집 / 전술 이동 · 인물은 정보 확인"}};
     for (int i = 0; i < int(std::size(instructions)); ++i)
     {
         const float y = 199 + i * 40.f;
@@ -1182,13 +1414,15 @@ void ExpeditionUi::Pause(Renderer& r,
                           {L"탐사 지도", L"M", Action::Map},
                           {L"종족 관계", L"O", Action::Relations},
                           {L"거점 관리", L"P", Action::Base},
+                          {L"부상·치료", L"", Action::Health},
+                          {L"현장 건축", L"", Action::BuildingMode},
                           {L"원정 기록", L"J", Action::Log},
                           {L"조작 안내", L"F1", Action::Help},
                           {L"모델 기록", L"V", Action::Gallery},
                           {L"게임 종료", L"", Action::Exit}};
     for (int i = 0; i < int(std::size(links)); ++i)
     {
-        Button(r, {174, 198 + i * 46.f, 238, 36}, links[i].label, links[i].key, links[i].action);
+        Button(r, {174, 198 + i * 38.f, 238, 32}, links[i].label, links[i].key, links[i].action);
     }
     r.Rect(430, 166, 1, 459, Line);
     r.Text(450, 166, L"화면 설정", 17, Mint);
@@ -1242,20 +1476,27 @@ void ExpeditionUi::Pause(Renderer& r,
            Action::Eat,
            0,
            canAct && game.Bag().Count(ItemKind::Food) > 0 && actor->hp < actor->maximumHp);
-    const auto position = actor ? actor->position : WorldPosition{};
+    const bool drafted = actor && actor->drafted;
+    Button(r,
+           {450, 560, 208, 32},
+           drafted ? L"전술 해제" : L"전술 소집",
+           L"Z",
+           Action::Draft,
+           0,
+           canAct);
+    Button(r,
+           {672, 560, 208, 32},
+           drafted && !actor->fireAtWill ? L"사격 금지" : L"자유 사격",
+           L"",
+           Action::FireAtWill,
+           0,
+           canAct && drafted);
+    Button(r, {894, 560, 212, 32}, L"전술 정지", L"", Action::StopOrder, 0, canAct && drafted);
     Fit(r,
         450,
-        577,
-        RegionAt(game, position) + L" / 원정 " + Timecode(game.Time()),
-        14,
-        656,
-        Muted);
-    Fit(r,
-        450,
-        603,
-        L"음식 " + Count(game.Bag().Count(ItemKind::Food)) + L" · 물자 " +
-            Count(game.Bag().Count(ItemKind::Supplies)) + L" / 전체 " + Count(game.Bag().Total()) +
-            L" / " + Count(Inventory::Capacity),
+        609,
+        L"원정 " + Timecode(game.Time()) + L" / 음식 " + Count(game.Bag().Count(ItemKind::Food)) +
+            L" · 물자 " + Count(game.Bag().Count(ItemKind::Supplies)),
         14,
         656,
         Muted);

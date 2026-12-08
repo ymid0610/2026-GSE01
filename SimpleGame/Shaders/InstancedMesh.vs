@@ -6,6 +6,7 @@ uniform samplerBuffer u_Instances;
 out vec4 v_Color;
 out vec2 v_UV;
 out float v_Emission;
+flat out int v_Image;
 
 void main()
 {
@@ -24,5 +25,6 @@ void main()
     gl_Position = vec4(p.x / 640.0 - 1.0, 1.0 - p.y / 400.0, 0.0, 1.0);
     v_Color = color * tint;
     v_UV = uv.x >= 0.0 ? mix(uv.xy, uv.zw, geometry.xy) : geometry.zw;
+    v_Image = int(offset.z);
     v_Emission = emission + offset.w;
 }

@@ -75,6 +75,7 @@
     <ClInclude Include="FaunaCatalog.h" />
     <ClInclude Include="WorldCollision.h" />
     <ClInclude Include="WorldNavigation.h" />
+    <ClInclude Include="FieldConstruction.h" />
     <ClInclude Include="BuildingGeometry.h" />
     <ClInclude Include="CharacterAnimation.h" />
     <ClInclude Include="Faction.h" />

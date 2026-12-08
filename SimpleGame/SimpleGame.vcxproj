@@ -185,6 +185,12 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+  <Target Name="CopyUiSprites" AfterTargets="Build">
+    <ItemGroup>
+      <UiSprite Include="$(ProjectDir)Assets\UI\LostOrbit\Sprites\*.png" />
+    </ItemGroup>
+    <Copy SourceFiles="@(UiSprite)" DestinationFolder="$(TargetDir)Assets\UI\LostOrbit\Sprites" SkipUnchangedFiles="true" />
+  </Target>
   <Target Name="CopyShaders" AfterTargets="Build">
     <ItemGroup>
       <GameShader Include="$(ProjectDir)Shaders\*.vs;$(ProjectDir)Shaders\*.fs" />
@@ -283,6 +289,7 @@
     <ClInclude Include="FaunaCatalog.h" />
     <ClInclude Include="WorldCollision.h" />
     <ClInclude Include="WorldNavigation.h" />
+    <ClInclude Include="FieldConstruction.h" />
     <ClInclude Include="BuildingGeometry.h" />
     <ClInclude Include="CharacterAnimation.h" />
     <ClInclude Include="Faction.h" />
