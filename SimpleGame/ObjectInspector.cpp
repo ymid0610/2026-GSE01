@@ -31,6 +31,11 @@ bool ObjectInspector::IsVisible(const GameSession& game, const InspectedObject& 
         }
         return false;
     }
+    if (object.kind == InspectedKind::Station)
+    {
+        const auto* station = game.FindStation({object.resource, object.id});
+        return station && game.BuildingInteriorVisible(object.resource);
+    }
     if (object.kind == InspectedKind::Prefab)
     {
         const auto* prefab = FindPrefab(game, object.resource);
@@ -109,6 +114,24 @@ InspectedObject ObjectInspector::Pick(const GameSession& game,
         {
             nearest = score;
             result = {InspectedKind::Character, c.id, {}};
+        }
+    }
+    if (result.kind != InspectedKind::None)
+    {
+        return result;
+    }
+    for (const auto& station : game.Stations())
+    {
+        if (!game.BuildingInteriorVisible(station.key.building))
+        {
+            continue;
+        }
+        const auto point = camera.Project(station.position, .65);
+        const double score = std::hypot((x - point.x) / 22, (y - point.y) / 18);
+        if (score < 1 && score < nearest)
+        {
+            nearest = score;
+            result = {InspectedKind::Station, station.key.index, station.key.building};
         }
     }
     if (result.kind != InspectedKind::None)

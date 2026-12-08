@@ -25,6 +25,11 @@ bool Character::Alive() const
     return life != LifeState::Dead;
 }
 
+bool Character::InCombat() const
+{
+    return Conscious() && combatRemaining > 0;
+}
+
 void Character::Damage(double amount)
 {
     if (!Alive() || amount <= 0)
@@ -32,6 +37,7 @@ void Character::Damage(double amount)
         return;
     }
     hurtFlash = .2;
+    combatRemaining = 3;
     treatment = 0; // 피격 중에는 자신이 진행하던 치료가 중단된다.
     if (life == LifeState::Downed)
     {
@@ -80,6 +86,7 @@ void Character::Tick(double dt)
             animation = CharacterAction::None;
         }
     }
+    combatRemaining = std::max(0.0, combatRemaining - dt);
     attackCooldown = std::max(0.0, attackCooldown - dt);
     treatmentCooldown = std::max(0.0, treatmentCooldown - dt);
     hurtFlash = std::max(0.0, hurtFlash - dt);

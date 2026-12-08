@@ -30,7 +30,8 @@ enum class CompanionOrder
 {
     Follow,
     Hold,
-    Gather
+    Gather,
+    AtBase
 };
 
 // 인물의 상태만 소유한다. 키 입력·AI 판단·Blender 표시는 다른 객체가 담당한다.
@@ -58,6 +59,8 @@ public:
     CompanionOrder order = CompanionOrder::Follow;
     double hp = 100, maximumHp = 100, bleedRemaining = 30;
     double affinity = 0, attackCooldown = 0, hurtFlash = 0, attackFlash = 0;
+    double combatRemaining =
+        0; // 사격·피격 이후 3초 동안 유지해 공격 사이에 표시가 깜빡이지 않는다.
     double treatment = 0, treatmentCooldown = 0;
     double nextConversation = 0, nextFoodGift = 0; // 세션 시간 기준 상호작용 재사용 시각
     double attackRange = 5.5; // 전투 판정과 타원 표시가 함께 참조하는 월드 거리
@@ -67,6 +70,7 @@ public:
     std::wstring activity = L"대기";
 
     bool Conscious() const;
+    bool InCombat() const;
     bool Alive() const;
     void Damage(double amount);
     bool Recover(double amount);

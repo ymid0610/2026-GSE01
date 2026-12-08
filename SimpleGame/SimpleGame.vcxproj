@@ -260,6 +260,7 @@
     <ClCompile Include="PartyController.cpp" />
     <ClInclude Include="GameSession.h" />
     <ClCompile Include="GameSession.cpp" />
+    <ClCompile Include="BuildingSession.cpp" />
   </ItemGroup>
   <ItemDefinitionGroup>
     <ClCompile>

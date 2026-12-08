@@ -61,12 +61,70 @@ struct Projectile
     static constexpr double Damage = 19;
 };
 
+enum class StationKind
+{
+    Container,
+    Bed,
+    Workbench,
+    Kitchen
+};
+
+struct StationKey
+{
+    ResourceKey building;
+    int index = 0;
+
+    bool operator<(const StationKey& other) const
+    {
+        return std::tie(building, index) < std::tie(other.building, other.index);
+    }
+};
+
+struct BuildingStation
+{
+    StationKey key;
+    WorldPosition position;
+    StationKind kind;
+};
+
+enum class NearbyInteractionKind
+{
+    None,
+    Door,
+    Patient,
+    Companion,
+    Station,
+    Corpse,
+    Resource
+};
+
+// UI와 입력이 같은 근접 대상을 사용한다. 렌더링 좌표나 키 표시는 씬에서 정한다.
+struct NearbyInteraction
+{
+    NearbyInteractionKind kind = NearbyInteractionKind::None;
+    WorldPosition position;
+    int id = -1;
+    ResourceKey resource;
+    StationKey station;
+};
+
+struct BaseState
+{
+    WorldPrefab building;
+    Inventory storage;
+};
+
 enum class InteractionAction
 {
     Talk,
     GiveFood,
     Execute,
-    Loot
+    Loot,
+    SearchBuilding,
+    Rest,
+    Maintain,
+    Cook,
+    ClaimBase
 };
 
 struct PendingInteraction
@@ -74,6 +132,7 @@ struct PendingInteraction
     InteractionAction action;
     int target;
     double progress = 0;
+    StationKey station;
 };
 
 // OpenGL과 무관한 게임 상태다. 씬 교체·카메라·청크 언로드가 인물과 보상을 초기화하지 않는다.
@@ -85,6 +144,8 @@ public:
     bool SelectSlot(int slot);
     void OrderCompanions(CompanionOrder order);
     void Interact();
+    NearbyInteraction FindNearbyInteraction() const;
+    bool InteractNearby();
     bool NearbyDoor(ResourceKey& building) const;
     bool ToggleNearbyDoor();
     bool ToggleDoor(ResourceKey building);
@@ -94,6 +155,29 @@ public:
     void Reset();
     void StartExpedition(ExpeditionProfile::Record profile, int appearance, std::wstring name);
     void Eat();
+
+    const std::vector<BuildingStation>& Stations() const
+    {
+        return stations;
+    }
+
+    const BuildingStation* FindStation(StationKey key) const;
+    Inventory ContainerContents(StationKey key) const;
+    bool UseStation(StationKey key);
+    bool ClaimBase(ResourceKey building);
+    bool IsBase(ResourceKey building) const;
+    bool FocusBase(ResourceKey building);
+
+    const std::optional<ResourceKey>& ActiveBase() const
+    {
+        return activeBase;
+    }
+
+    const BaseState* Base(ResourceKey building) const;
+    bool CanUseBaseStorage() const;
+    int TransferBaseItem(ItemKind kind, int amount); // 양수 입고, 음수 출고
+    bool StationCompanion(int slot);
+    bool RecallCompanion(int slot);
     bool Dodge(WorldPosition direction = {});
     bool Vault();
     void AdvanceCorpseAnimations(double dt);
@@ -201,6 +285,13 @@ private:
     std::map<int, NavigationRoute> routes;
     std::map<int, std::vector<UnreachableTarget>> unreachableTargets;
     std::set<ResourceKey> openDoors;
+    std::vector<BuildingStation> stations;
+    std::map<StationKey, Inventory> containers;
+    std::map<ResourceKey, BaseState> bases;
+    std::optional<ResourceKey> activeBase;
+    bool PerformBuildingInteraction(Character& actor, double dt);
+    bool BuildingSafe(ResourceKey building) const;
+    void SyncStations();
     std::vector<Character> characters;
     PartyController party;
     Inventory inventory;

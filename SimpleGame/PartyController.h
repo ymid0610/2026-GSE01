@@ -6,7 +6,7 @@
 class PartyController
 {
 public:
-    static constexpr int MaximumSlots = 9;
+    static constexpr int MaximumSlots = 10;
 
     int ControlledId() const
     {

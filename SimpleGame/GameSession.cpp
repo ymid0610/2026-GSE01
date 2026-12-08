@@ -54,6 +54,10 @@ void GameSession::Reset()
     routes.clear();
     unreachableTargets.clear();
     openDoors.clear();
+    stations.clear();
+    containers.clear();
+    bases.clear();
+    activeBase.reset();
     messages.clear();
     time = 0;
     nextWave = 8;
@@ -90,16 +94,17 @@ void GameSession::Reset()
     if (enemyWaves)
     {
         // 탐사 중 추가 동료를 만날 수 있다. 발견 전에는 출혈 시간이 흐르지 않는다.
-        for (int i = 0; i < 6; ++i)
+        constexpr int additionalSurvivors = PartyController::MaximumSlots - 3;
+        for (int i = 0; i < additionalSurvivors; ++i)
         {
-            const double angle = i * 1.04719755;
+            const double angle = i * 6.283185307 / additionalSurvivors;
             SpawnSurvivor({std::cos(angle) * (26 + i * 5), std::sin(angle) * (26 + i * 5)},
                           (i + 3) * 13);
         }
         SpawnEnemy({10, -1});
         SpawnEnemy({9, 5}, CreatureKind::Humanoid);
     }
-    Log(L"1~9: 조종 전환 · E: 문/구조/채집 · F: 따라오기 · H: 대기 · G: 채집 지시");
+    Log(L"1~9/0: 조종 전환 · E: 문/구조/채집 · F: 따라오기 · H: 대기 · G: 채집 지시");
     Log(L"3번 생존자를 치료하면 영입됩니다. 친밀도 100에서 조종이 해금됩니다.");
 }
 
@@ -177,7 +182,8 @@ void GameSession::OrderCompanions(CompanionOrder order)
     }
     for (auto& c : characters)
     {
-        if (c.allegiance != Allegiance::Party || !c.Alive() || c.id == party.ControlledId())
+        if (c.allegiance != Allegiance::Party || !c.Alive() || c.id == party.ControlledId() ||
+            c.order == CompanionOrder::AtBase)
         {
             continue;
         }
@@ -244,6 +250,135 @@ void GameSession::Interact()
     {
         Log(L"가까운 구조 대상이나 채집 자원이 없습니다.");
     }
+}
+
+NearbyInteraction GameSession::FindNearbyInteraction() const
+{
+    NearbyInteraction result;
+    const auto* actor = Controlled();
+    if (!actor || !actor->Conscious() || actor->Traversing() || party.GameOver())
+    {
+        return result;
+    }
+    ResourceKey door;
+    if (NearbyDoor(door))
+    {
+        result.kind = NearbyInteractionKind::Door;
+        result.resource = door;
+        result.position = BuildingGeometry::DoorPosition(*FindBuilding(door));
+        return result;
+    }
+    constexpr double Reach = 2.2;
+    double nearest = Reach;
+    int priority = 4;
+    const auto consider = [&](NearbyInteraction candidate, int rank)
+    {
+        const double distance = Distance(actor->position, candidate.position);
+        // 벽 뒤나 닫힌 건물 안의 대상은 가까워도 안내하지 않는다.
+        if (distance > Reach || !IsPositionVisible(candidate.position) ||
+            !Visible(actor->position, candidate.position))
+        {
+            return;
+        }
+        if (rank < priority || (rank == priority && distance < nearest))
+        {
+            result = candidate;
+            priority = rank;
+            nearest = distance;
+        }
+    };
+    for (const auto& c : characters)
+    {
+        if (c.id == actor->id || !c.Alive() || !c.discovered || c.kind != CreatureKind::Humanoid)
+        {
+            continue;
+        }
+        NearbyInteraction candidate;
+        candidate.id = c.id;
+        candidate.position = c.position;
+        if (!c.Conscious() || (c.hp < c.maximumHp * .7 && c.allegiance != Allegiance::Enemy))
+        {
+            candidate.kind = NearbyInteractionKind::Patient;
+            consider(candidate, 0);
+        }
+        else if (c.Conscious() && c.allegiance == Allegiance::Party)
+        {
+            candidate.kind = NearbyInteractionKind::Companion;
+            consider(candidate, 2);
+        }
+    }
+    for (const auto& station : stations)
+    {
+        const auto* building = FindBuilding(station.key.building);
+        if (!building || !BuildingGeometry::Contains(*building, actor->position))
+        {
+            continue;
+        }
+        if (station.kind == StationKind::Container && ContainerContents(station.key).Total() == 0)
+        {
+            continue;
+        }
+        NearbyInteraction candidate;
+        candidate.kind = NearbyInteractionKind::Station;
+        candidate.position = station.position;
+        candidate.station = station.key;
+        consider(candidate, 1);
+    }
+    for (const auto& corpse : corpses)
+    {
+        if (corpse.loot.Total() == 0)
+        {
+            continue;
+        }
+        NearbyInteraction candidate;
+        candidate.kind = NearbyInteractionKind::Corpse;
+        candidate.position = corpse.position;
+        candidate.id = corpse.id;
+        consider(candidate, 1);
+    }
+    for (const auto& node : resources)
+    {
+        if (node.hp <= 0)
+        {
+            continue;
+        }
+        NearbyInteraction candidate;
+        candidate.kind = NearbyInteractionKind::Resource;
+        candidate.position = node.position;
+        candidate.resource = node.key;
+        consider(candidate, 1);
+    }
+    return result;
+}
+
+bool GameSession::InteractNearby()
+{
+    const auto target = FindNearbyInteraction();
+    switch (target.kind)
+    {
+        case NearbyInteractionKind::Door:
+            ToggleDoor(target.resource);
+            break;
+        case NearbyInteractionKind::Patient:
+            RescueCharacter(target.id);
+            break;
+        case NearbyInteractionKind::Companion:
+            TalkToCharacter(target.id);
+            break;
+        case NearbyInteractionKind::Station:
+            UseStation(target.station);
+            break;
+        case NearbyInteractionKind::Corpse:
+            LootCorpse(target.id);
+            break;
+        case NearbyInteractionKind::Resource:
+            HarvestResource(target.resource);
+            break;
+        case NearbyInteractionKind::None:
+            return false;
+    }
+    // 실패 사유가 있더라도 표시한 키가 다른 대상의 채집/치료로 넘어가지 않게 한다.
+    return true;
 }
 
 void GameSession::Eat()
@@ -485,6 +620,7 @@ double GameSession::ResourceHealth(ResourceKey key) const
 
 void GameSession::SyncResources()
 {
+    SyncStations();
     resources.clear();
     for (const auto& entry : world.Chunks())
     {
@@ -505,6 +641,24 @@ void GameSession::SyncResources()
 void GameSession::SyncObstacles()
 {
     std::vector<WorldCollision::Shape> next;
+    const auto appendBuilding = [&](const WorldPrefab& prefab, ResourceKey key)
+    {
+        const auto range = BlenderCollision::Buildings[prefab.index];
+        const double cosine = std::cos(prefab.angle), sine = std::sin(prefab.angle);
+        for (int i = range.first; i < range.first + range.count; ++i)
+        {
+            const auto& box = BlenderCollision::Walls[i];
+            const double x = (box.minX + box.maxX) * .5, y = (box.minY + box.maxY) * .5;
+            next.push_back({{prefab.position.x + x * cosine - y * sine,
+                             prefab.position.y + x * sine + y * cosine},
+                            (box.maxX - box.minX) * .5,
+                            (box.maxY - box.minY) * .5,
+                            prefab.angle,
+                            0,
+                            true});
+        }
+        next.push_back(BuildingGeometry::DoorShape(prefab, DoorOpen(key)));
+    };
     for (const auto& entry : world.Chunks())
     {
         const auto& chunk = entry.second;
@@ -529,22 +683,15 @@ void GameSession::SyncObstacles()
             {
                 continue;
             }
-            const auto range = BlenderCollision::Buildings[prefab.index];
-            const double cosine = std::cos(prefab.angle), sine = std::sin(prefab.angle);
-            for (int i = range.first; i < range.first + range.count; ++i)
-            {
-                const auto& box = BlenderCollision::Walls[i];
-                const double x = (box.minX + box.maxX) * .5, y = (box.minY + box.maxY) * .5;
-                next.push_back({{prefab.position.x + x * cosine - y * sine,
-                                 prefab.position.y + x * sine + y * cosine},
-                                (box.maxX - box.minX) * .5,
-                                (box.maxY - box.minY) * .5,
-                                prefab.angle,
-                                0,
-                                true});
-            }
-            next.push_back(BuildingGeometry::DoorShape(
-                prefab, DoorOpen({chunk.x, chunk.y, static_cast<int>(prefabIndex)})));
+            appendBuilding(prefab, {chunk.x, chunk.y, static_cast<int>(prefabIndex)});
+        }
+    }
+    // 거점 동료가 화면 밖에서 닫힌 문과 벽을 통과하지 않도록 확보한 건물의 충돌은 유지한다.
+    for (const auto& entry : bases)
+    {
+        if (world.Chunks().count({entry.first.x, entry.first.y}) == 0)
+        {
+            appendBuilding(entry.second.building, entry.first);
         }
     }
     if (next != obstacles)
@@ -557,8 +704,12 @@ void GameSession::SyncObstacles()
 const WorldPrefab* GameSession::FindBuilding(ResourceKey key) const
 {
     const auto chunk = world.Chunks().find({key.x, key.y});
-    if (chunk == world.Chunks().end() || key.index < 0 ||
-        static_cast<std::size_t>(key.index) >= chunk->second.prefabs.size())
+    if (chunk == world.Chunks().end())
+    {
+        const auto found = bases.find(key);
+        return found == bases.end() ? nullptr : &found->second.building;
+    }
+    if (key.index < 0 || static_cast<std::size_t>(key.index) >= chunk->second.prefabs.size())
     {
         return nullptr;
     }
@@ -1168,9 +1319,9 @@ void GameSession::UpdateParty(Character& c,
         c.activity = L"직접 조종 / 자동 전투";
         return;
     }
-    if (c.order == CompanionOrder::Hold)
+    if (c.order == CompanionOrder::Hold || c.order == CompanionOrder::AtBase)
     {
-        c.activity = L"지정 위치 대기";
+        c.activity = c.order == CompanionOrder::AtBase ? L"거점 대기" : L"지정 위치 대기";
         Move(c, c.holdPosition, dt, .2);
     }
     else if (leader)
@@ -1260,6 +1411,7 @@ void GameSession::Combat()
             {target->position.x - attacker.position.x, target->position.y - attacker.position.y});
         attacker.attackCooldown = enemy ? 1.1 : .75;
         attacker.attackFlash = .18;
+        attacker.combatRemaining = 3;
         if (attacker.allegiance == Allegiance::Party)
         {
             attacker.activity = L"자동 공격";
@@ -1545,6 +1697,10 @@ bool GameSession::PerformInteraction(Character& actor, double dt)
     if (task == interactions.end())
     {
         return false;
+    }
+    if (task->second.action >= InteractionAction::SearchBuilding)
+    {
+        return PerformBuildingInteraction(actor, dt);
     }
     WorldPosition targetPosition;
     const bool social = task->second.action == InteractionAction::Talk ||
