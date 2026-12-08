@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "BlenderModels.h"
+#include "ChunkWorld.h"
 #include "RenderProfiler.h"
 #include "ModelTransform.h"
 #include <fstream>
@@ -553,6 +554,25 @@ void BlenderModels::AddGround(Region region, WorldPosition corner, float span)
     // 원본의 베벨이 2m 경계 밖으로 조금 돌출된다. 실제 경계를 맞춰 청크 간 겹침을 없앤다.
     const float sx = span / (bounds[3] - bounds[0]), sz = span / (bounds[5] - bounds[2]);
     Add(model, {corner.x - bounds[0] * sx, corner.y - bounds[2] * sz}, -bounds[4], sx, 1, sz);
+}
+
+void BlenderModels::AddRoad(const WorldRoad& road)
+{
+    if (!Ready())
+    {
+        return;
+    }
+    const int model = Environment(Region::Solka, Scenery::GroundTile);
+    const auto& bounds = metadata[model].bounds;
+    const float sx = float(road.width) / (bounds[3] - bounds[0]);
+    const float sz = float(road.depth) / (bounds[5] - bounds[2]);
+    Add(model,
+        {road.corner.x - bounds[0] * sx, road.corner.y - bounds[2] * sz},
+        .012f - bounds[4],
+        sx,
+        1,
+        sz,
+        {1.1f, 1.0f, .85f});
 }
 
 void BlenderModels::AddResident(

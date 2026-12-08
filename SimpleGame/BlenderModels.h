@@ -7,6 +7,8 @@
 #include <string>
 #include <vector>
 
+struct WorldRoad;
+
 // Blender v2의 공유 메시·12슬롯 외형·프리팹을 인스턴스로 표시한다.
 class BlenderModels
 {
@@ -63,6 +65,7 @@ public:
              Color tint = {},
              float angle = 0);
     void AddGround(Region region, WorldPosition corner, float span);
+    void AddRoad(const WorldRoad& road);
     void AddAnimatedResident(int profile,
                              WorldPosition position,
                              float height,

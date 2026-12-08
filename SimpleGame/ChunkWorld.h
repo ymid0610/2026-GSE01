@@ -29,11 +29,18 @@ struct WorldPrefab
     float angle = 0;
 };
 
+struct WorldRoad
+{
+    WorldPosition corner;
+    double width = 0, depth = 0;
+};
+
 struct WorldChunk
 {
     static constexpr int Size = 16;
     std::int64_t x = 0, y = 0;
     int theme = 0;
+    std::vector<WorldRoad> roads;
     std::vector<WorldProp> props;
     std::vector<WorldPrefab> prefabs;
 };
@@ -52,8 +59,16 @@ class ProceduralChunkGenerator final : public ChunkGenerator
 public:
     explicit ProceduralChunkGenerator(std::uint64_t seed = 2026);
     WorldChunk Generate(std::int64_t x, std::int64_t y) const override;
+    double ForestDensity(WorldPosition position) const;
+    bool RoadAt(WorldPosition position, double margin = 0) const;
+    bool SettlementAt(WorldPosition position, double margin = 0) const;
 
 private:
+    double Street(std::int64_t index, bool horizontal) const;
+    std::vector<WorldPrefab> Village(std::int64_t x, std::int64_t y) const;
+    std::vector<WorldRoad> RoadsNear(WorldPosition position) const;
+    std::uint64_t Hash(std::int64_t x, std::int64_t y, int salt) const;
+
     std::uint64_t seed;
 };
 
