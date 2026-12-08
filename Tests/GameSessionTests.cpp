@@ -33,6 +33,14 @@ void Solo(GameSession& game)
     game.Find(3)->life = LifeState::Dead;
 }
 
+void MoveToForestResource(GameSession& game)
+{
+    Check(!game.Resources().empty(), "loaded forest has harvestable resources");
+    const auto node = game.Resources().front();
+    game.Find(1)->position = {node.position.x + 1.2, node.position.y};
+    game.Update(.01);
+}
+
 void ExpeditionProfilePersists()
 {
     std::mt19937 random(2026);
@@ -182,6 +190,7 @@ void ResourcePersistenceAndLoot()
 {
     GameSession game(false);
     Solo(game);
+    MoveToForestResource(game);
     game.Interact();
     Advance(game, 9);
     Check(game.Bag().Count(ItemKind::Supplies) > 20, "mining drops are automatically collected");
@@ -208,6 +217,7 @@ void ResourcePersistenceAndLoot()
     GameSession full(false);
     Solo(full);
     full.Bag().Add(ItemKind::Supplies, 1000);
+    MoveToForestResource(full);
     full.Interact();
     Advance(full, 9);
     Check(full.Bag().Total() == Inventory::Capacity && !full.Drops().empty(),
@@ -255,6 +265,8 @@ void AssistedWorkAndSimultaneousLoot()
 {
     GameSession gather(false);
     gather.Find(3)->life = LifeState::Dead;
+    MoveToForestResource(gather);
+    gather.Find(2)->position = gather.Find(1)->position;
     gather.OrderCompanions(CompanionOrder::Gather);
     Advance(gather, 12);
     Check(gather.Bag().Count(ItemKind::Supplies) > 20,
@@ -397,6 +409,7 @@ void ObjectPicking()
     GameSession drops(false);
     Solo(drops);
     drops.Bag().Add(ItemKind::Supplies, 1000);
+    MoveToForestResource(drops);
     drops.Interact();
     Advance(drops, 9);
     Check(!drops.Drops().empty(), "full bag creates a visible drop to inspect");
@@ -408,7 +421,7 @@ void ObjectPicking()
           "drops have stable IDs and can be selected near characters");
 }
 
-void NineSlotsAndSocialActions()
+void TenSlotsAndSocialActions()
 {
     GameSession game(false);
     for (int slot = 3; slot < PartyController::MaximumSlots; ++slot)
@@ -419,10 +432,11 @@ void NineSlotsAndSocialActions()
         c->allegiance = Allegiance::Party;
         c->Recover(100);
         c->Bond(100);
-        Check(game.SelectSlot(slot), "slots four through nine selectable after bonding");
+        Check(game.SelectSlot(slot), "slots four through ten selectable after bonding");
     }
-    Check(game.SpawnSurvivor({}, 0) == -1 && !game.SelectSlot(9) && !game.SelectSlot(-1),
-          "party capacity is exactly nine");
+    Check(game.SpawnSurvivor({}, 0) == -1 && !game.SelectSlot(PartyController::MaximumSlots) &&
+              !game.SelectSlot(-1),
+          "party capacity is exactly ten");
     game.SelectSlot(0);
     Advance(game, 8);
     auto* c = game.Find(3);
@@ -525,7 +539,7 @@ void MovementCollisions()
         const ResourceNode* target = nullptr;
         for (const auto& node : game.Resources())
         {
-            if (node.kind == kind && node.key.x == 0 && node.key.y == 0)
+            if (node.kind == kind)
             {
                 target = &node;
                 break;
@@ -578,27 +592,29 @@ void MovementCollisions()
     Check(ai.Find(2)->position.y > -.61 && ai.Find(enemy)->position.y > -.61,
           "companion and enemy AI use the same wall collision as manual movement");
 
-    GameSession grass(false);
-    Solo(grass);
-    bool crossedGrass = false;
-    for (const auto& entry : grass.World().Chunks())
+    // 풀 통과만 검사한다. 절차 생성 맵의 이웃 나무·건물에 결과가 좌우되지 않게 한다.
+    class GrassOnlyWorld final : public ChunkGenerator
     {
-        if (entry.first != ChunkWorld::Coordinate{0, 0})
+    public:
+        WorldChunk Generate(std::int64_t x, std::int64_t y) const override
         {
-            continue;
-        }
-        for (const auto& prop : entry.second.props)
-        {
-            if (prop.kind != PropKind::Grass)
+            WorldChunk chunk;
+            chunk.x = x;
+            chunk.y = y;
+            if (x == 0 && y == 0)
             {
-                continue;
+                chunk.props.push_back({{}, PropKind::Grass});
             }
-            grass.Find(1)->position = {prop.position.x - .5, prop.position.y};
-            Advance(grass, .2, {1, 0});
-            crossedGrass = grass.Controlled()->position.x > prop.position.x + .49;
-            break;
+            return chunk;
         }
-    }
+    };
+
+    GameSession grass(false, std::make_unique<GrassOnlyWorld>());
+    Solo(grass);
+    const WorldPosition grassSpot{};
+    grass.Find(1)->position = {grassSpot.x - .5, grassSpot.y};
+    Advance(grass, .2, {1, 0});
+    const bool crossedGrass = grass.Controlled()->position.x > grassSpot.x + .49;
     Check(crossedGrass, "grass stays passable");
 
     // 프리팹 24종의 실제 벽 단면 데이터가 모두 생성되었는지 확인한다.
@@ -1003,7 +1019,7 @@ void AuthoredAnimationsAndTraversal()
                                     mining.Resources().end(),
                                     [](const ResourceNode& n)
                                     {
-                                        return n.key.x == 0 && n.key.y == 0;
+                                        return n.kind == PropKind::Tree;
                                     });
     mining.Find(1)->position = {node.position.x + 1.2, node.position.y};
     Check(mining.HarvestResource(node.key), "animated mining starts");
@@ -1234,6 +1250,171 @@ void WallsBlockAttacksAndProjectiles()
     Check(beforeWall.Find(close)->hp == 36, "enemy in front of wall receives projectile damage");
 }
 
+class FacilityTestGenerator final : public ChunkGenerator
+{
+public:
+    explicit FacilityTestGenerator(int type)
+        : type(type)
+    {
+    }
+
+    WorldChunk Generate(std::int64_t x, std::int64_t y) const override
+    {
+        WorldChunk chunk;
+        chunk.x = x;
+        chunk.y = y;
+        if (x == 0 && y == 0)
+        {
+            chunk.prefabs.push_back({type, {0, 0}});
+        }
+        return chunk;
+    }
+
+private:
+    int type;
+};
+
+GameSession FacilityGame(int type = 0)
+{
+    GameSession game(false, std::make_unique<FacilityTestGenerator>(type));
+    Solo(game);
+    game.Find(1)->position = {3, -2};
+    game.Update(.01);
+    return game;
+}
+
+BuildingStation Facility(const GameSession& game, StationKind kind)
+{
+    for (const auto& station : game.Stations())
+    {
+        if (station.kind == kind)
+        {
+            return station;
+        }
+    }
+    throw std::runtime_error("fixture facility missing");
+}
+
+void BuildingSearchAndBases()
+{
+    const ResourceKey building{0, 0, 0};
+    auto game = FacilityGame();
+    const auto container = Facility(game, StationKind::Container);
+    const auto original = game.ContainerContents(container.key);
+    Check(original.Total() > 0 && !game.ActiveBase(), "unsearched building contains finite loot");
+    game.Find(1)->position = {3, 2};
+    Check(!game.UseStation(container.key) && !game.ClaimBase(building),
+          "exterior player cannot search or claim a hidden interior");
+    const InspectedObject selected{InspectedKind::Station, container.key.index, building};
+    Check(!ObjectInspector::IsVisible(game, selected), "interior station is hidden from outside");
+    game.Find(1)->position = container.position;
+    Check(game.UseStation(container.key), "visible container starts a timed search");
+    Advance(game, .5);
+    game.Update(.05, {1, 0});
+    Advance(game, 2);
+    Check(game.Bag().Total() == 26 &&
+              game.ContainerContents(container.key).Total() == original.Total(),
+          "moving cancels search without granting loot");
+    game.Find(1)->position = container.position;
+    game.Bag().Add(ItemKind::Supplies, Inventory::Capacity - game.Bag().Total() - 1);
+    Check(game.UseStation(container.key), "search accepts partially full inventory");
+    Advance(game, 1.6);
+    Check(game.Bag().Total() == Inventory::Capacity &&
+              game.ContainerContents(container.key).Total() == original.Total() - 1,
+          "partial search preserves every uncollected item");
+    Check(!game.UseStation(container.key), "full inventory cannot start another search");
+    const auto remaining = game.ContainerContents(container.key).Total();
+    game.Find(1)->position = {400, 400};
+    game.Update(.05);
+    game.Find(1)->position = container.position;
+    game.Update(.05);
+    Check(game.ContainerContents(container.key).Total() == remaining,
+          "container remainder survives chunk eviction");
+    game.Bag().Consume(ItemKind::Supplies, 30);
+    Check(game.UseStation(container.key), "container can be revisited after freeing capacity");
+    Advance(game, 1.6);
+    Check(game.ContainerContents(container.key).Total() == 0 && !game.UseStation(container.key),
+          "fully searched container cannot duplicate rewards");
+
+    auto base = FacilityGame();
+    const auto bed = Facility(base, StationKind::Bed);
+    base.Find(1)->hp = 50;
+    Check(!base.UseStation(bed.key), "unclaimed bed cannot be used as a base facility");
+    Check(base.ClaimBase(building), "safe room begins base claim");
+    Advance(base, 1);
+    base.Update(.05, {1, 0});
+    Advance(base, 3);
+    Check(!base.IsBase(building) && base.Bag().Count(ItemKind::Supplies) == 20,
+          "interrupted claim does not charge supplies");
+    Check(base.ClaimBase(building), "claim can restart after interruption");
+    Advance(base, 3.2);
+    Check(base.IsBase(building) && base.ActiveBase() && base.Bag().Count(ItemKind::Supplies) == 10,
+          "completed claim opens a base and consumes ten supplies exactly once");
+    Check(base.ClaimBase(building) && base.Bag().Count(ItemKind::Supplies) == 10,
+          "already claimed base only changes focus");
+    Check(base.TransferBaseItem(ItemKind::Food, 10) == 6 && base.Bag().Count(ItemKind::Food) == 0 &&
+              base.Base(building)->storage.Count(ItemKind::Food) == 6,
+          "base deposit clamps to carried quantity");
+    Check(base.TransferBaseItem(ItemKind::Food, -10) == 6 && base.Bag().Count(ItemKind::Food) == 6,
+          "base withdrawal conserves resource totals");
+    base.TransferBaseItem(ItemKind::Supplies, 10);
+    base.Find(1)->position = {400, 400};
+    base.Update(.05);
+    Check(base.TransferBaseItem(ItemKind::Supplies, -10) == 0,
+          "base storage cannot be accessed remotely");
+    base.Find(1)->position = bed.position;
+    base.Update(.05);
+    Check(base.IsBase(building) && base.Base(building)->storage.Count(ItemKind::Supplies) == 10,
+          "claimed base and stored supplies survive eviction");
+    base.TransferBaseItem(ItemKind::Supplies, -10);
+    Check(base.UseStation(bed.key), "base bed allows rest");
+    Advance(base, 5.2);
+    Check(base.Find(1)->hp == 75 && base.Bag().Count(ItemKind::Food) == 5,
+          "five second rest consumes food and recovers bounded health");
+    const auto kitchen = Facility(base, StationKind::Kitchen);
+    base.Find(1)->position = kitchen.position;
+    Check(base.UseStation(kitchen.key), "claimed kitchen prepares food");
+    Advance(base, 3.2);
+    Check(base.Bag().Count(ItemKind::Supplies) == 8 && base.Bag().Count(ItemKind::Food) == 6,
+          "kitchen exchanges two supplies for one food only after work completes");
+    auto* companion = base.Find(2);
+    companion->life = LifeState::Conscious;
+    companion->hp = 100;
+    companion->position = {2, -2};
+    Check(base.StationCompanion(1), "companion may stay in the current base");
+    base.OrderCompanions(CompanionOrder::Follow);
+    Check(base.Find(2)->order == CompanionOrder::AtBase,
+          "follow order does not pull base crew away");
+    base.Find(1)->position = {80, 80};
+    Advance(base, 2);
+    Check(base.Find(2)->position.x < 7 && base.Find(2)->position.y < 0,
+          "stationed companion stays at base while leader leaves");
+    Check(base.RecallCompanion(1) && base.Find(2)->order == CompanionOrder::Follow,
+          "explicit recall restores following");
+    Advance(base, 3);
+    Check(base.Find(2)->position.x > .25 && base.Find(2)->position.x < 5.75 &&
+              base.Find(2)->position.y > -5.75 && base.Find(2)->position.y < -.25,
+          "closed base walls and doors still block off-screen recalled companions");
+    base.Reset();
+    Check(!base.ActiveBase() && !base.IsBase(building) &&
+              base.ContainerContents(container.key).Total() == original.Total(),
+          "new expedition resets base and building search state");
+
+    auto workshop = FacilityGame(4);
+    Check(workshop.ClaimBase(building), "workshop can be claimed");
+    Advance(workshop, 3.2);
+    const auto bench = Facility(workshop, StationKind::Workbench);
+    workshop.Find(1)->position = bench.position;
+    workshop.Find(1)->hp = 40;
+    Check(workshop.UseStation(bench.key), "workbench supports self maintenance");
+    Advance(workshop, 3.2);
+    Check(workshop.Find(1)->hp == 80 && workshop.Bag().Count(ItemKind::Supplies) == 8,
+          "self maintenance consumes supplies and heals after three seconds");
+    auto unsafe = FacilityGame();
+    unsafe.SpawnRaider({4, -3}, Faction::Frontier);
+    Check(!unsafe.ClaimBase(building), "hostile occupant blocks base claim");
+}
+
 class EmptyCombatWorld final : public ChunkGenerator
 {
 public:
@@ -1429,6 +1610,137 @@ void RaidersAndReputation()
     }
 }
 
+void CombatIndicatorLifecycle()
+{
+    auto game = CombatFixture();
+    auto* actor = game.Find(1);
+    Check(!actor->InCombat(), "idle character does not display an attack range");
+    actor->attackCooldown = 0;
+    const int enemy = game.SpawnEnemy({4, 0});
+    game.Update(.01);
+    Check(actor->InCombat(), "automatic fire enters combat");
+    game.Find(enemy)->Damage(100);
+    Advance(game, 3.1);
+    Check(!actor->InCombat(), "combat display ends after the last exchange");
+    actor->Damage(1);
+    Check(actor->InCombat(), "incoming damage enters combat");
+    actor->Damage(1000);
+    Check(!actor->InCombat(), "downed characters never display an attack range");
+    actor->Tick(3.1);
+    actor->Recover(100);
+    Check(!actor->InCombat(), "recovery does not resurrect an expired combat display");
+    game.Reset();
+    Check(!game.Find(1)->InCombat(), "reset clears combat state");
+}
+
+void NearbyInteractionTargets()
+{
+    using Kind = NearbyInteractionKind;
+    auto empty = CombatFixture();
+    Check(empty.FindNearbyInteraction().kind == Kind::None && !empty.InteractNearby(),
+          "empty surroundings have no interaction hint");
+
+    GameSession social(false, std::make_unique<EmptyCombatWorld>());
+    social.Find(3)->life = LifeState::Dead;
+    social.Find(2)->position = {1.5, 0};
+    social.Find(2)->affinity = 20;
+    social.Find(2)->controlUnlocked = false;
+    auto target = social.FindNearbyInteraction();
+    Check(target.kind == Kind::Companion && target.id == 2,
+          "nearby companion offers conversation without inspecting first");
+    Check(social.InteractNearby(), "proximity E dispatches to displayed companion");
+    Advance(social, 1);
+    Check(social.Find(2)->affinity == 30, "displayed conversation target receives affinity");
+    social.Find(2)->position = {20, 20};
+    Check(social.FindNearbyInteraction().kind == Kind::None, "hint disappears outside proximity");
+
+    class ResourceWorld final : public ChunkGenerator
+    {
+    public:
+        WorldChunk Generate(std::int64_t x, std::int64_t y) const override
+        {
+            WorldChunk chunk;
+            chunk.x = x;
+            chunk.y = y;
+            if (x == 0 && y == 0)
+            {
+                chunk.props.push_back({{1.8, 0}, PropKind::Tree});
+            }
+            return chunk;
+        }
+    };
+
+    GameSession resource(false, std::make_unique<ResourceWorld>());
+    resource.Find(2)->position = {.5, 0};
+    resource.Find(3)->life = LifeState::Dead;
+    target = resource.FindNearbyInteraction();
+    Check(target.kind == Kind::Resource,
+          "nearby harvestable target takes priority over idle follower");
+    const auto key = target.resource;
+    Check(resource.InteractNearby(), "E starts displayed resource harvest");
+    Advance(resource, 5);
+    Check(resource.ResourceHealth(key) == 0 &&
+              resource.FindNearbyInteraction().kind != Kind::Resource,
+          "depleted resource stops offering interaction");
+
+    GameSession rescue(false, std::make_unique<ResourceWorld>());
+    rescue.Find(2)->life = LifeState::Dead;
+    rescue.Find(3)->position = {1.5, 0};
+    rescue.Find(3)->discovered = true;
+    target = rescue.FindNearbyInteraction();
+    Check(target.kind == Kind::Patient && target.id == 3,
+          "nearby casualty has priority over resource");
+    Check(rescue.InteractNearby() && rescue.Find(1)->patient == 3,
+          "displayed rescue starts without an inspector selection");
+    rescue.Find(1)->Damage(1000);
+    Check(rescue.FindNearbyInteraction().kind == Kind::None,
+          "unconscious controlled character has no prompt");
+
+    auto corpse = CombatFixture();
+    const int dead = corpse.SpawnEnemy({1.5, 0});
+    corpse.Find(dead)->Damage(100);
+    corpse.Update(0);
+    target = corpse.FindNearbyInteraction();
+    Check(target.kind == Kind::Corpse && target.id == dead,
+          "corpse with remaining loot offers search");
+    const int supplies = corpse.Bag().Count(ItemKind::Supplies);
+    Check(corpse.InteractNearby(), "E starts displayed corpse search");
+    Advance(corpse, 1);
+    Check(corpse.Bag().Count(ItemKind::Supplies) > supplies &&
+              corpse.FindNearbyInteraction().kind == Kind::None,
+          "search completes and empty corpse no longer offers interaction");
+
+    auto facility = FacilityGame();
+    const auto container = Facility(facility, StationKind::Container);
+    facility.Find(1)->position = container.position;
+    target = facility.FindNearbyInteraction();
+    Check(target.kind == Kind::Station && target.station.index == container.key.index,
+          "visible nearby container offers a station hint without inspection");
+    const int contents = facility.ContainerContents(container.key).Total();
+    Check(facility.InteractNearby(), "E starts the displayed station operation");
+    Advance(facility, 1.6);
+    Check(facility.ContainerContents(container.key).Total() < contents,
+          "nearby container search transfers its finite contents");
+
+    GameSession door(false);
+    Solo(door);
+    door.Find(1)->position = {-3, .5};
+    target = door.FindNearbyInteraction();
+    Check(target.kind == Kind::Door, "nearby door keeps priority over other targets");
+    const bool wasOpen = door.DoorOpen(target.resource);
+    Check(door.InteractNearby() && door.DoorOpen(target.resource) != wasOpen,
+          "E toggles the same door that is displayed");
+
+    GameSession hidden(false);
+    Solo(hidden);
+    hidden.Find(1)->position = {-5, -.3};
+    const int patient = hidden.SpawnEnemy({-5, -1.5}, CreatureKind::Humanoid);
+    hidden.Find(patient)->Damage(100);
+    const auto hint = hidden.FindNearbyInteraction();
+    Check(hint.kind != Kind::Patient || hint.id != patient,
+          "closed building wall hides nearby patient interaction");
+}
+
 int main(int argc, char** argv)
 {
     if (argc == 2 && std::strcmp(argv[1], "--door-benchmark") == 0)
@@ -1436,6 +1748,17 @@ int main(int argc, char** argv)
         ClosedDoorBenchmark();
         return 0;
     }
+    BuildingSearchAndBases();
+    if (argc == 2 && std::strcmp(argv[1], "--ui-state") == 0)
+    {
+        NearbyInteractionTargets();
+        CombatIndicatorLifecycle();
+        TenSlotsAndSocialActions();
+        std::cout << "PASS: ten slots, social interactions, combat indicator lifecycle\n";
+        return 0;
+    }
+    NearbyInteractionTargets();
+    CombatIndicatorLifecycle();
     RaidersAndReputation();
     ClosedDoorDoesNotRepeatUnreachableSearch();
     AuthoredAnimationsAndTraversal();
@@ -1448,7 +1771,7 @@ int main(int argc, char** argv)
     WallsBlockAttacksAndProjectiles();
     MovementCollisions();
     TreatmentAfterRescueStopsMoving();
-    NineSlotsAndSocialActions();
+    TenSlotsAndSocialActions();
     InterruptedConversationAllowsRescue();
     TravellingProjectiles();
     DownedChoiceAndCorpses();
@@ -1462,7 +1785,9 @@ int main(int argc, char** argv)
     CombatAndHealingCosts();
     AssistedWorkAndSimultaneousLoot();
     std::cout
-        << "PASS: ranged raiders, faction lineages, hostile projectile collisions, reputation "
+        << "PASS: building search, finite containers, bases/storage, rest/maintenance/cooking, "
+           "off-screen base collision and crew orders, ranged raiders, faction lineages, hostile "
+           "projectile collisions, reputation "
            "events/caps, "
            "authored skeletal tracks, collision-safe roll/vault, timed mining impacts, "
            "closed-door search rejection/budget, interior concealment, manual doors, "
@@ -1471,7 +1796,8 @@ int main(int argc, char** argv)
            "pathfinding, doorway pursuit, unreachable task cancellation/replanning, "
            "wall targeting/projectile blocking, movement collisions, doors/sliding, resource "
            "removal, party pass-through, "
-           "post-rescue treatment, nine slots, social cooldowns/cancellation, travelling bullets, "
+           "post-rescue treatment, ten slots, combat display lifecycle, social "
+           "cooldowns/cancellation, travelling bullets, "
            "character states, expedition profile, "
            "switching/orders, rescue/recruitment, affinity, succession, "
            "observation/game-over, combat, mining persistence, auto/partial loot, inventory\n";
