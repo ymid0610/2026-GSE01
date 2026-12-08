@@ -226,7 +226,8 @@ namespace
 
     void MouseButtonCallback(GLFWwindow* target, int button, int action, int)
     {
-        if (!scene || button != GLFW_MOUSE_BUTTON_LEFT || action != GLFW_PRESS)
+        if (!scene || action != GLFW_PRESS ||
+            (button != GLFW_MOUSE_BUTTON_LEFT && button != GLFW_MOUSE_BUTTON_RIGHT))
         {
             return;
         }
@@ -238,7 +239,14 @@ namespace
                 x, y, width, height, framebufferWidth, framebufferHeight, canvasX, canvasY))
         {
             scene->MouseMove(canvasX, canvasY);
-            scene->Click(canvasX, canvasY);
+            if (button == GLFW_MOUSE_BUTTON_RIGHT)
+            {
+                scene->RightClick(canvasX, canvasY);
+            }
+            else
+            {
+                scene->Click(canvasX, canvasY);
+            }
         }
     }
 

@@ -11,6 +11,7 @@ enum class ExpeditionView
     Cargo,
     Map,
     Relations,
+    Base,
     Log,
     Help,
     Pause,
@@ -33,6 +34,7 @@ enum class ExpeditionAction
     Cargo,
     Map,
     Relations,
+    Base,
     Log,
     Help,
     Pause,
@@ -64,7 +66,15 @@ enum class ExpeditionAction
     GalleryTab,
     GalleryPage,
     Rotate,
-    Cutaway
+    Cutaway,
+    ClaimBase,
+    UseStation,
+    DepositFood,
+    WithdrawFood,
+    DepositSupplies,
+    WithdrawSupplies,
+    StationCompanion,
+    RecallCompanion
 };
 
 struct ExpeditionCommand
@@ -92,8 +102,7 @@ public:
                BlenderModels& models,
                const GameSession& game,
                const InspectedObject& selected,
-               bool paused,
-               bool night);
+               bool paused);
     void Panel(Renderer& renderer,
                const GameSession& game,
                ExpeditionView view,
@@ -147,11 +156,16 @@ private:
                  BlenderModels& models,
                  const GameSession& game,
                  const InspectedObject& selected);
+    void CharacterInfo(Renderer& r, const GameSession& game, const Character& character);
     void Radar(Renderer& r, Bounds area, const GameSession& game);
     void Crew(Renderer& r, const GameSession& game, int selectedSlot);
     void Cargo(Renderer& r, const GameSession& game);
     void Relations(Renderer& r, const GameSession& game);
+    void Base(Renderer& r, const GameSession& game);
     void Log(Renderer& r, const GameSession& game, int page);
     void Help(Renderer& r);
-    void Pause(Renderer& r, const PostProcessSettings& effects, bool night);
+    void Pause(Renderer& r,
+               const GameSession& game,
+               const PostProcessSettings& effects,
+               bool night);
 };

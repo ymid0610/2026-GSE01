@@ -99,7 +99,12 @@ void ExplorationScene::Render(Renderer& renderer)
     else
     {
         RenderCharacterHud(renderer);
-        ui.Field(renderer, models, game, inspected, paused || view != View::Field, nightView);
+        RenderInteractionPrompt(renderer);
+        ui.Field(renderer,
+                 models,
+                 game,
+                 view == View::Field ? inspected : InspectedObject{},
+                 paused || view != View::Field);
         if (view == View::Lost)
         {
             ui.Lost(renderer);
@@ -223,6 +228,10 @@ void ExplorationScene::RenderChunk(const WorldChunk& chunk)
 {
     const auto region = static_cast<BlenderModels::Region>(chunk.theme);
     models.AddGround(region, {double(chunk.x) * 16, double(chunk.y) * 16}, WorldChunk::Size);
+    for (const auto& road : chunk.roads)
+    {
+        models.AddRoad(road);
+    }
     for (std::size_t i = 0; i < chunk.prefabs.size(); ++i)
     {
         const auto& prefab = chunk.prefabs[i];
@@ -278,7 +287,28 @@ void ExplorationScene::RenderChunk(const WorldChunk& chunk)
 
 void ExplorationScene::RenderCharacterHud(Renderer& r)
 {
-    if (const auto* actor = game.Controlled(); actor && actor->Conscious())
+    const wchar_t* labels[] = {L"보관함", L"침상", L"작업대", L"조리대"};
+    for (const auto& station : game.Stations())
+    {
+        if (!game.BuildingInteriorVisible(station.key.building))
+        {
+            continue;
+        }
+        const auto p = camera.Project(station.position, .65);
+        if (p.x < 0 || p.x > 1280 || p.y < 0 || p.y > 650)
+        {
+            continue;
+        }
+        const bool empty = station.kind == StationKind::Container &&
+                           game.ContainerContents(station.key).Total() == 0;
+        r.Rect(float(p.x) - 5, float(p.y) - 5, 10, 10, empty ? Panel : Gold);
+        r.Text(float(p.x) + 8,
+               float(p.y) - 8,
+               empty ? L"수색 완료" : labels[int(station.kind)],
+               12,
+               empty ? Teal : Gold);
+    }
+    if (const auto* actor = game.Controlled(); actor && actor->InCombat() && view == View::Field)
     {
         // 원형 사거리를 등각 투영하면 타원이 된다. 전투와 동일한 월드 단위를 사용한다.
         const auto center = camera.Project(actor->position);
@@ -406,7 +436,8 @@ void ExplorationScene::TogglePanel(ExpeditionView panel)
         SetView(View::Field);
     }
     else if (view == View::Field || view == View::Crew || view == View::Cargo ||
-             view == View::Map || view == View::Log || view == View::Help)
+             view == View::Map || view == View::Relations || view == View::Base ||
+             view == View::Log || view == View::Help || view == View::Pause)
     {
         SetView(panel);
     }
@@ -491,6 +522,39 @@ void ExplorationScene::Dispatch(ExpeditionCommand command)
         case Action::Cargo:
             TogglePanel(View::Cargo);
             break;
+        case Action::Base:
+            if (inspected.kind == InspectedKind::Prefab || inspected.kind == InspectedKind::Station)
+            {
+                game.FocusBase(inspected.resource);
+            }
+            TogglePanel(View::Base);
+            break;
+        case Action::ClaimBase:
+            game.ClaimBase(inspected.resource);
+            SetView(View::Field);
+            break;
+        case Action::UseStation:
+            game.UseStation({inspected.resource, inspected.id});
+            SetView(View::Field);
+            break;
+        case Action::DepositFood:
+            game.TransferBaseItem(ItemKind::Food, 10);
+            break;
+        case Action::WithdrawFood:
+            game.TransferBaseItem(ItemKind::Food, -10);
+            break;
+        case Action::DepositSupplies:
+            game.TransferBaseItem(ItemKind::Supplies, 10);
+            break;
+        case Action::WithdrawSupplies:
+            game.TransferBaseItem(ItemKind::Supplies, -10);
+            break;
+        case Action::StationCompanion:
+            game.StationCompanion(argument);
+            break;
+        case Action::RecallCompanion:
+            game.RecallCompanion(argument);
+            break;
         case Action::Map:
             TogglePanel(View::Map);
             break;
@@ -555,15 +619,35 @@ void ExplorationScene::Dispatch(ExpeditionCommand command)
             break;
         case Action::Interact:
             Interact();
+            if (view == View::Pause)
+            {
+                paused = false;
+                SetView(View::Field);
+            }
             break;
         case Action::Follow:
             game.OrderCompanions(CompanionOrder::Follow);
+            if (view == View::Pause)
+            {
+                paused = false;
+                SetView(View::Field);
+            }
             break;
         case Action::Hold:
             game.OrderCompanions(CompanionOrder::Hold);
+            if (view == View::Pause)
+            {
+                paused = false;
+                SetView(View::Field);
+            }
             break;
         case Action::Gather:
             game.OrderCompanions(CompanionOrder::Gather);
+            if (view == View::Pause)
+            {
+                paused = false;
+                SetView(View::Field);
+            }
             break;
         case Action::Eat:
             game.Eat();
@@ -662,6 +746,47 @@ void ExplorationScene::Key(unsigned char key, bool down)
         {
             Dispatch({Action::Light});
         }
+        else if (view == View::Pause)
+        {
+            switch (key)
+            {
+                case 9:
+                    Dispatch({Action::Crew});
+                    break;
+                case 'i':
+                    Dispatch({Action::Cargo});
+                    break;
+                case 'm':
+                    Dispatch({Action::Map});
+                    break;
+                case 'o':
+                    Dispatch({Action::Relations});
+                    break;
+                case 'p':
+                    Dispatch({Action::Base});
+                    break;
+                case 'j':
+                    Dispatch({Action::Log});
+                    break;
+                case 'e':
+                    Dispatch({Action::Interact});
+                    break;
+                case 'f':
+                    Dispatch({Action::Follow});
+                    break;
+                case 'h':
+                    Dispatch({Action::Hold});
+                    break;
+                case 'g':
+                    Dispatch({Action::Gather});
+                    break;
+                case 'b':
+                    Dispatch({Action::Eat});
+                    break;
+                default:
+                    break;
+            }
+        }
         return;
     }
 
@@ -675,6 +800,9 @@ void ExplorationScene::Key(unsigned char key, bool down)
             return;
         case 'm':
             Dispatch({Action::Map});
+            return;
+        case 'p':
+            Dispatch({Action::Base});
             return;
         case 'o':
             Dispatch({Action::Relations});
@@ -697,6 +825,11 @@ void ExplorationScene::Key(unsigned char key, bool down)
     if (key >= '1' && key <= '9')
     {
         Dispatch({Action::ControlSlot, key - '1'});
+        return;
+    }
+    if (key == '0')
+    {
+        Dispatch({Action::ControlSlot, 9});
         return;
     }
     switch (key)
@@ -727,19 +860,19 @@ void ExplorationScene::Key(unsigned char key, bool down)
             Dispatch({Action::Interact});
             break;
         case 't':
-            Dispatch({Action::Rescue});
+            NearbyAction(Action::Rescue);
             break;
         case 'k':
-            Dispatch({Action::Execute});
+            NearbyAction(Action::Execute);
             break;
         case 'l':
-            Dispatch({Action::Loot});
+            NearbyAction(Action::Loot);
             break;
         case 'y':
-            Dispatch({Action::Talk});
+            NearbyAction(Action::Talk);
             break;
         case 'u':
-            Dispatch({Action::Gift});
+            NearbyAction(Action::Gift);
             break;
         case 'x':
             Dispatch({Action::CloseInspector});
@@ -805,7 +938,9 @@ void ExplorationScene::Click(double x, double y)
     }
     else if (view == View::Field && !ui.Blocks(x, y))
     {
-        inspected = ObjectInspector::Pick(game, camera, x, y);
+        const auto picked = ObjectInspector::Pick(game, camera, x, y);
+        // 인물 조사는 우클릭으로 분리한다. 자원과 시체의 기존 좌클릭 조작은 유지한다.
+        inspected = picked.kind == InspectedKind::Character ? InspectedObject{} : picked;
     }
 }
 
@@ -830,20 +965,44 @@ void ExplorationScene::ReleaseGraphics()
     models.Release();
 }
 
-void ExplorationScene::InspectSlot(int slot)
+void ExplorationScene::RightClick(double x, double y)
+{
+    if (view != View::Field)
+    {
+        return;
+    }
+    const auto command = ui.Hit(x, y);
+    if (command.action == Action::InspectSlot)
+    {
+        InspectSlot(command.argument, false);
+    }
+    else if (!ui.Blocks(x, y))
+    {
+        inspected = ObjectInspector::Pick(game, camera, x, y);
+    }
+}
+
+void ExplorationScene::InspectSlot(int slot, bool control)
 {
     for (const auto& c : game.Characters())
     {
-        if (c.slot != slot || !c.discovered)
+        if (c.slot != slot || !c.discovered || c.allegiance != Allegiance::Party)
         {
             continue;
         }
-        inspected = {};
-        inspected.id = c.id;
-        inspected.kind = game.FindCorpse(c.id) ? InspectedKind::Corpse : InspectedKind::Character;
-        if (c.controlUnlocked && c.Conscious() && c.id != game.Party().ControlledId())
+        if (control)
         {
-            Dispatch({Action::ControlSlot, slot});
+            if (c.controlUnlocked && c.Conscious())
+            {
+                Dispatch({Action::ControlSlot, slot});
+            }
+        }
+        else
+        {
+            inspected = {};
+            inspected.id = c.id;
+            inspected.kind =
+                game.FindCorpse(c.id) ? InspectedKind::Corpse : InspectedKind::Character;
         }
         break;
     }
@@ -851,13 +1010,17 @@ void ExplorationScene::InspectSlot(int slot)
 
 void ExplorationScene::Interact()
 {
-    if (game.ToggleNearbyDoor())
+    if (game.InteractNearby())
     {
         return;
     }
     if (inspected.kind == InspectedKind::Corpse)
     {
         InspectAction(Action::Loot);
+    }
+    else if (inspected.kind == InspectedKind::Station)
+    {
+        Dispatch({Action::UseStation});
     }
     else if (inspected.kind == InspectedKind::Resource)
     {
@@ -949,4 +1112,173 @@ std::vector<std::pair<BlenderModels::CatalogKind, int>> ExplorationScene::Galler
         range(Kind::Animation, 0, 5);
     }
     return result;
+}
+
+void ExplorationScene::NearbyAction(ExpeditionAction action)
+{
+    const auto target = game.FindNearbyInteraction();
+    if (action == Action::Loot && target.kind == NearbyInteractionKind::Corpse)
+    {
+        game.LootCorpse(target.id);
+        return;
+    }
+    const bool character = target.kind == NearbyInteractionKind::Patient ||
+                           target.kind == NearbyInteractionKind::Companion;
+    if (character)
+    {
+        switch (action)
+        {
+            case Action::Rescue:
+                game.RescueCharacter(target.id);
+                return;
+            case Action::Execute:
+                game.ExecuteCharacter(target.id);
+                return;
+            case Action::Talk:
+                game.TalkToCharacter(target.id);
+                return;
+            case Action::Gift:
+                game.GiveFoodToCharacter(target.id);
+                return;
+            default:
+                break;
+        }
+    }
+    InspectAction(action);
+}
+
+void ExplorationScene::RenderInteractionPrompt(Renderer& r)
+{
+    if (view != View::Field || paused)
+    {
+        return;
+    }
+    const auto target = game.FindNearbyInteraction();
+    if (target.kind == NearbyInteractionKind::None)
+    {
+        return;
+    }
+    using Kind = NearbyInteractionKind;
+    std::wstring title, hint;
+    float height = .9f;
+    bool available = true;
+    const auto* actor = game.Controlled();
+    switch (target.kind)
+    {
+        case Kind::Door:
+            title = L"출입문";
+            hint = game.DoorOpen(target.resource) ? L"[E] 문 닫기" : L"[E] 문 열기";
+            height = 1.5f;
+            break;
+        case Kind::Patient:
+        {
+            const auto* c = game.Find(target.id);
+            title = c->name;
+            hint = c->Conscious() ? L"[E / T] 치료" : L"[E / T] 구조";
+            if (!c->Conscious() && c->allegiance != Allegiance::Party)
+            {
+                hint += L"   [K] 처형";
+            }
+            if (game.Bag().Count(ItemKind::Supplies) < 2)
+            {
+                available = !c->Conscious() && !c->emergencyAidUsed;
+                hint += available ? L" · 응급 지혈" : L" · 물자 2 필요";
+            }
+            height = c->Conscious() ? 2.5f : .8f;
+            break;
+        }
+        case Kind::Companion:
+        {
+            const auto* c = game.Find(target.id);
+            title = c->name;
+            const int delay = std::max(0, int(std::ceil(c->nextConversation - game.Time())));
+            hint = delay ? L"[E / Y] 대화 · " + std::to_wstring(delay) + L"초 뒤" : L"[E / Y] 대화";
+            available = delay == 0;
+            if (game.Bag().Count(ItemKind::Food) > 0 && game.Time() >= c->nextFoodGift)
+            {
+                hint += L"   [U] 음식 선물";
+                available = true;
+            }
+            height = 2.5f;
+            break;
+        }
+        case Kind::Station:
+        {
+            const auto* station = game.FindStation(target.station);
+            const wchar_t* names[] = {L"보관함", L"침상", L"작업대", L"조리대"};
+            const wchar_t* actions[] = {L"[E] 수색", L"[E] 휴식", L"[E] 정비", L"[E] 조리"};
+            title = names[int(station->kind)];
+            hint = actions[int(station->kind)];
+            if (station->kind != StationKind::Container && !game.IsBase(target.station.building))
+            {
+                hint += L" · 거점 확보 필요";
+                available = false;
+            }
+            else if ((station->kind == StationKind::Container ||
+                      station->kind == StationKind::Kitchen) &&
+                     game.Bag().Total() == Inventory::Capacity)
+            {
+                hint += L" · 가방이 가득 참";
+                available = false;
+            }
+            else if (station->kind == StationKind::Bed || station->kind == StationKind::Workbench)
+            {
+                if (actor->hp >= actor->maximumHp)
+                {
+                    hint += L" · 체력 충분";
+                    available = false;
+                }
+                else
+                {
+                    const bool bed = station->kind == StationKind::Bed;
+                    if (game.Bag().Count(bed ? ItemKind::Food : ItemKind::Supplies) < (bed ? 1 : 2))
+                    {
+                        hint += bed ? L" · 음식 1 필요" : L" · 물자 2 필요";
+                        available = false;
+                    }
+                }
+            }
+            else if (station->kind == StationKind::Kitchen &&
+                     game.Bag().Count(ItemKind::Supplies) < 2)
+            {
+                hint += L" · 물자 2 필요";
+                available = false;
+            }
+            height = 1.3f;
+            break;
+        }
+        case Kind::Corpse:
+            title = game.FindCorpse(target.id)->name + L"의 시체";
+            hint = L"[E / L] 소지품 수색";
+            if (game.Bag().Total() == Inventory::Capacity)
+            {
+                hint += L" · 가방이 가득 참";
+                available = false;
+            }
+            break;
+        case Kind::Resource:
+        {
+            const auto* prop = ObjectInspector::FindProp(game, target.resource);
+            title = prop->kind == PropKind::Tree ? L"나무" : L"광석";
+            hint = prop->kind == PropKind::Tree ? L"[E] 목재 채집" : L"[E] 광물 채굴";
+            height = 1.5f;
+            break;
+        }
+        default:
+            return;
+    }
+    const auto point = camera.Project(target.position, height);
+    if (point.x < 0 || point.x > 1280 || point.y < 0 || point.y > 800)
+    {
+        return;
+    }
+    const float width = std::max(r.TextWidth(hint, 15), r.TextWidth(title, 12)) + 28;
+    const float x = std::clamp(float(point.x) - width * .5f, 12.f, 1268.f - width);
+    const float y = std::clamp(float(point.y) - 68, 140.f, 720.f);
+    // 한 대상만 안내해 키가 겹치지 않게 하고, 하단 고정 HUD 없이 대상 위치를 따라간다.
+    r.Line({float(point.x), float(point.y)}, {x + width * .5f, y + 55}, 1, Teal);
+    r.Rect(x, y, width, 55, Panel);
+    r.Rect(x, y, width, 2, available ? Teal : Gold);
+    r.Text(x + 14, y + 7, title, 12, {.7f, .79f, .78f});
+    r.Text(x + 14, y + 28, hint, 15, available ? Teal : Gold);
 }

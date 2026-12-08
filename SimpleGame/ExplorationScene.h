@@ -12,6 +12,7 @@ public:
     void Key(unsigned char key, bool down) override;
     void Arrow(int key, bool down) override;
     void Click(double x, double y) override;
+    void RightClick(double x, double y) override;
     void MouseMove(double x, double y) override;
     bool WantsExit() const override;
     void ResetInput() override;
@@ -21,12 +22,14 @@ private:
     void RenderWorld(Renderer& renderer);
     void RenderChunk(const WorldChunk& chunk);
     void RenderCharacterHud(Renderer& renderer);
+    void RenderInteractionPrompt(Renderer& renderer);
     std::vector<std::pair<BlenderModels::CatalogKind, int>> GalleryEntries() const;
     void SetView(ExpeditionView next);
     void Dispatch(ExpeditionCommand command);
     void TogglePanel(ExpeditionView panel);
     void InspectAction(ExpeditionAction action);
-    void InspectSlot(int slot);
+    void NearbyAction(ExpeditionAction action);
+    void InspectSlot(int slot, bool control = true);
     void Interact();
 
     ExpeditionUi ui;

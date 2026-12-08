@@ -59,6 +59,8 @@ namespace
                 return L"대기";
             case CompanionOrder::Gather:
                 return L"채집";
+            case CompanionOrder::AtBase:
+                return L"거점 대기";
             default:
                 return L"따라오기";
         }
@@ -320,63 +322,67 @@ void ExpeditionUi::PortraitStrip(Renderer& r,
                                  const GameSession& game,
                                  const InspectedObject& selected)
 {
-    std::array<const Character*, PartyController::MaximumSlots> members{};
+    std::vector<const Character*> members;
     for (int slot = 0; slot < PartyController::MaximumSlots; ++slot)
     {
-        const float x = 24 + slot * 102.f;
-        const Bounds area{x, 86, 94, 113};
-        const auto* c = members[slot] = Member(game, slot);
-        const bool controlled = c && c->id == game.Party().ControlledId();
-        const bool inspected =
-            c && selected.kind == InspectedKind::Character && selected.id == c->id;
-        const bool hovered = c && area.Contains(pointer.x, pointer.y);
-        const Color tint = !c                   ? Dim
-                           : !c->Alive()        ? Danger
+        const auto* c = Member(game, slot);
+        if (c && c->allegiance == Allegiance::Party)
+        {
+            members.push_back(c);
+        }
+    }
+    if (members.empty())
+    {
+        return;
+    }
+    constexpr float Width = 84, Gap = 10, Top = 18, Height = 104;
+    // 파티원이 추가되어도 전체 묶음의 중심이 화면 가운데에 유지된다.
+    const float left = (CanvasWidth - (members.size() * (Width + Gap) - Gap)) * .5f;
+    for (std::size_t index = 0; index < members.size(); ++index)
+    {
+        const auto* c = members[index];
+        const float x = left + index * (Width + Gap);
+        const Bounds area{x, Top, Width, Height};
+        const bool controlled = c->id == game.Party().ControlledId();
+        const bool inspected = selected.kind == InspectedKind::Character && selected.id == c->id;
+        const bool hovered = area.Contains(pointer.x, pointer.y);
+        const Color tint = !c->Alive()          ? Danger
                            : !c->Conscious()    ? Amber
                            : c->controlUnlocked ? Mint
                                                 : Muted;
         Surface(r, area, controlled || inspected || hovered ? tint : Line);
-        r.Rect(x + 5, 92, 84, 52, controlled || hovered ? Color(.11f, .22f, .22f) : Slot);
-        if (c)
+        if (controlled)
         {
-            buttons.push_back({area, {Action::InspectSlot, slot}});
+            r.Rect(x, Top, Width, 3, Mint);
         }
-        else
-        {
-            r.Text(x + 42, 104, L"·", 26, Dim);
-        }
+        r.Rect(x + 4, Top + 5, Width - 8, 57, controlled || hovered ? Raised : Slot);
+        buttons.push_back({area, {Action::InspectSlot, c->slot}});
     }
     r.FlushBatch();
     models.Begin(IsometricCamera{}, 0);
-    for (int slot = 0; slot < PartyController::MaximumSlots; ++slot)
+    for (std::size_t index = 0; index < members.size(); ++index)
     {
-        if (const auto* c = members[slot])
-        {
-            models.AddPortrait(c->appearance, {71.f + slot * 102.f, 117.f});
-        }
+        models.AddPortrait(members[index]->appearance,
+                           {left + index * (Width + Gap) + Width * .5f, Top + 34});
     }
     models.Draw(BlenderModels::DrawMode::Portrait);
-    for (int slot = 0; slot < PartyController::MaximumSlots; ++slot)
+    for (std::size_t index = 0; index < members.size(); ++index)
     {
-        const float x = 24 + slot * 102.f;
-        const auto* c = members[slot];
-        r.Rect(x + 5, 92, 21, 20, Ink);
-        r.Text(x + 11, 93, Count(slot + 1), 13, Muted);
-        r.Rect(x + 1, 143, 92, 55, Ink);
-        if (!c)
+        const float x = left + index * (Width + Gap);
+        const auto& c = *members[index];
+        r.Rect(x + 4, Top + 5, 23, 18, Ink);
+        r.Text(x + 9, Top + 5, Count(c.slot + 1), 13, Text);
+        r.Rect(x + 1, Top + 62, Width - 2, Height - 63, Ink);
+        Fit(r, x + 7, Top + 64, c.name, 13, Width - 14, Text);
+        Meter(r, x + 7, Top + 86, Width - 14, 4, c.hp / c.maximumHp, c.Conscious() ? Mint : Danger);
+        if (!c.Conscious())
         {
-            r.Text(x + 10, 160, L"미발견", 14, Dim);
-            continue;
+            Fit(r, x + 7, Top + 91, Condition(c), 10, Width - 14, Amber);
         }
-        const bool controlled = c->id == game.Party().ControlledId();
-        Fit(r, x + 8, 145, c->name, 14, 78, Text);
-        const Color tint = !c->Alive() ? Danger : !c->Conscious() ? Amber : Mint;
-        Meter(r, x + 8, 167, 78, 3, c->hp / c->maximumHp, tint);
-        const std::wstring state = !c->Conscious()      ? Condition(*c)
-                                   : controlled         ? L"직접 조종"
-                                   : c->controlUnlocked ? L"조종 가능"
-                                                        : L"친밀 " + Count(int(c->affinity));
-        Fit(r, x + 8, 175, state, 12, 78, c->controlUnlocked || !c->Conscious() ? tint : Muted);
+        else if (!c.controlUnlocked)
+        {
+            Fit(r, x + 7, Top + 91, L"친밀 " + Count(int(c.affinity)), 10, Width - 14, Muted);
+        }
     }
 }
 
@@ -384,153 +390,133 @@ void ExpeditionUi::Field(Renderer& r,
                          BlenderModels& models,
                          const GameSession& game,
                          const InspectedObject& selected,
-                         bool paused,
-                         bool night)
+                         bool paused)
 {
-    const auto* actor = game.Controlled();
-    const bool canAct = actor && actor->Conscious() && !game.Party().GameOver();
-    const int food = game.Bag().Count(ItemKind::Food);
-    const int supplies = game.Bag().Count(ItemKind::Supplies);
-    const auto position = actor ? actor->position : WorldPosition{};
-
-    Surface(r, {24, 18, 1232, 54}, Amber);
-    r.Text(41, 28, L"LOST ORBIT", 25, Text);
-    r.Rect(217, 30, 1, 28, Line);
-    r.Text(237, 33, RegionAt(game, position), 18, Mint);
-    r.Text(429,
-           36,
-           L"X " + std::to_wstring(std::llround(position.x)) + L"   Y " +
-               std::to_wstring(std::llround(position.y)),
-           14,
-           Muted);
-    r.Text(725, 36, L"원정 " + Timecode(game.Time()), 14, Muted);
-    Button(r, {879, 29, 107, 32}, night ? L"야간" : L"주간", L"N", Action::Light);
-    Button(r,
-           {994, 29, 121, 32},
-           paused ? L"정지 중" : L"실시간",
-           L"SPACE",
-           Action::Pause,
-           0,
-           true,
-           paused);
-    Button(r, {1123, 29, 116, 32}, L"메뉴", L"ESC", Action::Settings);
-
     PortraitStrip(r, models, game, selected);
-    Surface(r, {951, 86, 305, 113}, Mint);
-    r.Text(969, 99, L"공용 화물", 16, Muted);
-    Button(r, {1140, 96, 100, 29}, L"열기", L"I", Action::Cargo);
-    Icon(r, 971, 140, true, Mint);
-    r.Text(996, 134, L"음식  " + Count(food), 18, food == 0 ? Danger : Text);
-    Icon(r, 1108, 140, false, Amber);
-    r.Text(1132, 134, L"물자  " + Count(supplies), 18, supplies < 2 ? Amber : Text);
-    Meter(r, 970, 172, 189, 5, double(game.Bag().Total()) / Inventory::Capacity, Mint);
-    r.Text(1167, 165, Count(game.Bag().Total()) + L"/" + Count(Inventory::Capacity), 12, Muted);
-
+    Button(r, {1150, 18, 106, 36}, paused ? L"정지 중" : L"메뉴", L"ESC", Action::Settings);
     if (selected.kind != InspectedKind::None && ObjectInspector::IsVisible(game, selected))
     {
         Inspect(r, models, game, selected);
     }
+}
+
+void ExpeditionUi::CharacterInfo(Renderer& r, const GameSession& game, const Character& c)
+{
+    Surface(r, {864, 142, 392, 610}, Mint);
+    Fit(r, 884, 156, c.name, 24, 244, Text);
+    Button(r, {1160, 153, 76, 29}, L"닫기", L"X", Action::CloseInspector);
+    const wchar_t* relation = c.allegiance == Allegiance::Party   ? L"동료"
+                              : c.allegiance == Allegiance::Enemy ? L"적대"
+                                                                  : L"중립";
+    Fit(r, 885, 190, std::wstring(relation) + L" / " + Factions::Name(c.faction), 13, 350, Muted);
+    if (c.profile)
+    {
+        r.Text(885, 215, c.profile->Origin().name, 18, Mint);
+        Fit(r, 885, 242, c.profile->Origin().history, 14, 350, Muted);
+    }
     else
     {
-        Surface(r, {1023, 216, 233, 244}, Mint);
-        r.Text(1039, 227, L"근거리 탐사 지도", 16, Text);
-        Radar(r, {1065, 266, 150, 150}, game);
-        Button(r, {1039, 425, 201, 27}, L"지도 확대", L"M", Action::Map);
+        r.Text(885, 215, c.kind == CreatureKind::Monster ? L"비인간형 개체" : L"인격체", 18, Mint);
+        r.Text(885, 242, L"종족 설명이 등록되지 않았습니다.", 14, Muted);
     }
-
-    const Character* casualty = nullptr;
-    int enemies = 0;
-    for (const auto& c : game.Characters())
+    r.Text(885,
+           274,
+           L"체력  " + Count(int(std::ceil(c.hp))) + L" / " + Count(int(c.maximumHp)),
+           16,
+           Text);
+    Meter(r, 885, 299, 350, 5, c.hp / c.maximumHp, c.Conscious() ? Mint : Danger);
+    r.Text(885, 318, L"친밀도  " + Count(int(c.affinity)) + L" / 100", 15, Amber);
+    Fit(r, 1076, 319, c.controlUnlocked ? L"조종 해금" : L"조종 잠김", 13, 159, Muted);
+    Meter(r, 885, 343, 350, 3, c.affinity / 100, Amber);
+    std::wstring injury;
+    if (!c.Alive())
     {
-        if (!c.discovered)
-        {
-            continue;
-        }
-        if (c.life == LifeState::Downed && c.allegiance != Allegiance::Enemy && c.slot >= 0 &&
-            (!casualty || c.bleedRemaining < casualty->bleedRemaining))
-        {
-            casualty = &c;
-        }
-        if (c.Conscious() && c.allegiance == Allegiance::Enemy &&
-            std::hypot(c.position.x - position.x, c.position.y - position.y) <= 11)
-        {
-            ++enemies;
-        }
+        injury = L"사망 · 치료 불가";
     }
-
-    if (casualty || enemies || !models.Ready())
+    else if (!c.Conscious())
     {
-        Surface(r, {24, 216, 236, 62}, casualty ? Amber : Danger);
-        if (!models.Ready())
+        injury = L"기절 · 출혈 " + Count(int(std::ceil(c.bleedRemaining))) + L"초 남음";
+        if (c.emergencyAidUsed)
         {
-            r.Text(37, 232, L"모델 데이터 로딩 실패", 16, Danger);
-        }
-        else if (casualty)
-        {
-            Fit(r, 38, 222, L"구조 신호 · " + casualty->name, 14, 207, Amber);
-            Button(r,
-                   {37, 247, 207, 24},
-                   Condition(*casualty),
-                   L"조사",
-                   Action::InspectSlot,
-                   casualty->slot);
-        }
-        else
-        {
-            r.Text(38, 226, L"위험 신호", 14, Danger);
-            r.Text(38, 248, L"근접 적대 개체  " + Count(enemies), 16, Text);
+            injury += L" / 응급 지혈 완료";
         }
     }
-
-    Surface(r, {24, 625, 585, 37}, Line);
-    const auto& messages = game.Messages();
-    if (!messages.empty())
+    else if (c.hp < c.maximumHp)
     {
-        Fit(r, 38, 633, messages.back(), 15, 557, Text);
+        injury = L"체력 손실 " + Count(int(std::ceil(c.maximumHp - c.hp))) +
+                 (c.hp < c.maximumHp * .7 ? L" · 치료 필요" : L" · 경미한 부상");
     }
-
-    Surface(r, {24, 672, 1232, 108}, Amber);
-    r.Text(40, 686, L"현장 지시", 15, Muted);
-    Fit(r,
-        138,
-        685,
-        actor ? actor->name + L"  /  " + Condition(*actor) : L"조종 인원 없음",
-        16,
-        388,
-        canAct ? Mint : Amber);
-    ResourceKey door;
-    const bool nearDoor = game.NearbyDoor(door);
-    Button(r,
-           {40, 721, 118, 42},
-           nearDoor ? (game.DoorOpen(door) ? L"문 닫기" : L"문 열기") : L"상호작용",
-           L"E",
-           Action::Interact,
-           0,
-           canAct);
-    Button(r, {166, 721, 111, 42}, L"따라오기", L"F", Action::Follow, 0, canAct);
-    Button(r, {285, 721, 88, 42}, L"대기", L"H", Action::Hold, 0, canAct);
-    Button(r, {381, 721, 88, 42}, L"채집", L"G", Action::Gather, 0, canAct);
-    Button(r,
-           {477, 721, 87, 42},
-           L"식사",
-           L"B",
-           Action::Eat,
-           0,
-           canAct && food > 0 && actor->hp < actor->maximumHp);
-    r.Rect(588, 686, 1, 78, Line);
-    r.Text(610, 686, L"원정 단말기", 15, Muted);
-    Button(r, {1108, 681, 130, 30}, L"종족 관계", L"O", Action::Relations);
-    Button(r, {610, 721, 117, 42}, L"대원", L"TAB", Action::Crew);
-    Button(r, {735, 721, 117, 42}, L"화물", L"I", Action::Cargo);
-    Button(r, {860, 721, 117, 42}, L"지도", L"M", Action::Map);
-    Button(r, {985, 721, 117, 42}, L"기록", L"J", Action::Log);
-    Button(r, {1110, 721, 128, 42}, L"조작 안내", L"F1", Action::Help);
-
-    if (actor && !actor->Conscious() && !game.Party().GameOver())
+    else
     {
-        Surface(r, {416, 480, 424, 66}, Amber);
-        r.Text(434, 492, L"구조 신호 송신 중", 20, Amber);
-        r.Text(434, 520, L"의식 있는 동료의 처치를 기다리는 중입니다.", 15, Text);
+        injury = L"부상 없음";
+    }
+    // 부위별 상처를 새로 가정하지 않고, 실제 체력·기절·출혈 상태만 표시한다.
+    r.Text(885, 363, L"부상 정보", 14, Muted);
+    Fit(r, 885, 385, injury, 15, 350, c.hp < c.maximumHp ? Amber : Mint);
+    r.Rect(885, 413, 350, 1, Line);
+    r.Text(885, 426, L"능력치", 15, Mint);
+    if (c.profile)
+    {
+        for (int skill = 0; skill < 8; ++skill)
+        {
+            const float x = 885 + (skill % 2) * 180.f, y = 451 + (skill / 2) * 25.f;
+            r.Text(x, y, ExpeditionProfile::Skills[skill], 14, Muted);
+            r.Text(x + 123, y, Count(c.profile->Score(skill)), 16, Text);
+        }
+        r.Text(885, 558, L"특성", 14, Mint);
+        Traits(r, 885, 580, *c.profile);
+    }
+    else
+    {
+        r.Text(885, 459, L"능력치·특성 기록 없음", 15, Muted);
+        r.Text(
+            885, 489, L"공격 거리  " + Count(int(c.rangedWeapon ? c.attackRange : 1.5)), 15, Text);
+    }
+    const auto* actor = game.Controlled();
+    const bool canAct =
+        actor && actor->Conscious() && !game.Party().GameOver() && actor->id != c.id;
+    if (c.Conscious() && c.allegiance == Allegiance::Party)
+    {
+        const int talkDelay = std::max(0, int(std::ceil(c.nextConversation - game.Time())));
+        const int giftDelay = std::max(0, int(std::ceil(c.nextFoodGift - game.Time())));
+        Button(r,
+               {885, 636, 108, 34},
+               talkDelay ? Count(talkDelay) + L"초" : L"대화",
+               L"Y",
+               Action::Talk,
+               0,
+               canAct && talkDelay == 0);
+        Button(r,
+               {1005, 636, 110, 34},
+               giftDelay ? Count(giftDelay) + L"초" : L"음식",
+               L"U",
+               Action::Gift,
+               0,
+               canAct && giftDelay == 0 && game.Bag().Count(ItemKind::Food) > 0);
+        Button(r,
+               {1127, 636, 108, 34},
+               L"조종",
+               c.slot == 9 ? L"0" : Count(c.slot + 1).c_str(),
+               Action::ControlSlot,
+               c.slot,
+               canAct && c.controlUnlocked);
+        Fit(r, 885, 719, L"대화 +10 / 음식 1개 +20 · 친밀도 100에서 조종", 13, 350, Muted);
+    }
+    if (c.Alive() && c.kind == CreatureKind::Humanoid &&
+        (!c.Conscious() || c.hp < c.maximumHp * .7))
+    {
+        const bool supplies = game.Bag().Count(ItemKind::Supplies) >= 2;
+        Button(r,
+               {885, 680, 228, 32},
+               c.Conscious() ? L"치료" : L"구조",
+               L"T",
+               Action::Rescue,
+               0,
+               canAct && (supplies || (!c.Conscious() && !c.emergencyAidUsed)));
+        if (!c.Conscious() && c.allegiance != Allegiance::Party)
+        {
+            Button(r, {1127, 680, 108, 32}, L"처형", L"K", Action::Execute, 0, canAct);
+        }
     }
 }
 
@@ -539,6 +525,14 @@ void ExpeditionUi::Inspect(Renderer& r,
                            const GameSession& game,
                            const InspectedObject& selected)
 {
+    if (selected.kind == InspectedKind::Character)
+    {
+        if (const auto* c = game.Find(selected.id))
+        {
+            CharacterInfo(r, game, *c);
+        }
+        return;
+    }
     const auto* actor = game.Controlled();
     const bool canAct = actor && actor->Conscious();
     Surface(r, {951, 216, 305, 364}, Amber);
@@ -553,102 +547,6 @@ void ExpeditionUi::Inspect(Renderer& r,
 
     switch (selected.kind)
     {
-        case InspectedKind::Character:
-        {
-            const auto* c = game.Find(selected.id);
-            if (!c)
-            {
-                title(L"신호 소실", L"이 인물의 위치를 확인할 수 없습니다.");
-                return;
-            }
-            const auto relation = c->allegiance == Allegiance::Party   ? L"원정대"
-                                  : c->allegiance == Allegiance::Enemy ? L"적대"
-                                                                       : L"중립";
-            title(c->name,
-                  std::wstring(relation) +
-                      (c->kind == CreatureKind::Monster ? L"  /  야수" : L"  /  인격체"));
-            r.Text(972,
-                   355,
-                   L"체력  " + Count(int(c->hp)) + L" / " + Count(int(c->maximumHp)),
-                   15,
-                   Text);
-            Meter(r, 973, 384, 263, 5, c->hp / c->maximumHp, c->Conscious() ? Mint : Danger);
-            Fit(r, 972, 404, Condition(*c), 16, 266, c->Conscious() ? Mint : Amber);
-            if (c->kind == CreatureKind::Humanoid && c->profile)
-            {
-                const int lineage = c->profile->lineage;
-                Fit(r,
-                    972,
-                    424,
-                    std::wstring(Factions::Name(c->faction)) + L" / " + c->profile->Origin().name +
-                        L" / 호감 " + Count(game.LineageReputation(lineage)),
-                    12,
-                    264,
-                    Muted);
-            }
-            if (c->life == LifeState::Downed)
-            {
-                const int supplies = game.Bag().Count(ItemKind::Supplies);
-                const bool treatable = supplies >= 2 || !c->emergencyAidUsed;
-                Button(
-                    r, {972, 444, 264, 32}, L"구조", L"T", Action::Rescue, 0, canAct && treatable);
-                if (c->allegiance != Allegiance::Party)
-                {
-                    Button(r, {972, 520, 264, 31}, L"처형", L"K", Action::Execute, 0, canAct);
-                }
-                const wchar_t* help = supplies >= 2 ? L"치료에 물자 2개를 사용합니다."
-                                      : treatable   ? L"물자 부족 · 응급 지혈 가능"
-                                                    : L"물자 부족 · 치료에는 물자 2개 필요";
-                Fit(r, 972, 553, help, 14, 264, Amber);
-            }
-            else if (c->Conscious() && c->kind == CreatureKind::Humanoid &&
-                     c->hp < c->maximumHp * .7)
-            {
-                Button(r,
-                       {972, 477, 264, 38},
-                       L"치료",
-                       L"T",
-                       Action::Rescue,
-                       0,
-                       canAct && c->id != actor->id && game.Bag().Count(ItemKind::Supplies) >= 2);
-                Fit(r, 972, 535, L"치료 +3 · 구조 +10 · 살해 -20", 14, 264, Amber);
-            }
-            else if (c->Conscious() && c->allegiance == Allegiance::Party)
-            {
-                r.Text(972,
-                       447,
-                       L"친밀도 " + Count(int(c->affinity)) + L" / 100  ·  " +
-                           (c->controlUnlocked ? L"조종 해금" : L"조종 잠김"),
-                       14,
-                       Amber);
-                if (c->id != game.Party().ControlledId())
-                {
-                    const int food = game.Bag().Count(ItemKind::Food);
-                    const int talkDelay = int(std::ceil(c->nextConversation - game.Time()));
-                    const int giftDelay = int(std::ceil(c->nextFoodGift - game.Time()));
-                    Button(r,
-                           {972, 477, 125, 38},
-                           talkDelay > 0 ? Count(talkDelay) + L"초" : L"대화",
-                           L"Y",
-                           Action::Talk,
-                           0,
-                           canAct && talkDelay <= 0);
-                    Button(r,
-                           {1106, 477, 130, 38},
-                           giftDelay > 0 ? Count(giftDelay) + L"초" : L"음식 선물",
-                           L"U",
-                           Action::Gift,
-                           0,
-                           canAct && food > 0 && giftDelay <= 0);
-                    r.Text(972,
-                           533,
-                           food ? L"대화 +10   /   음식 1개 +20" : L"선물할 음식이 없습니다.",
-                           14,
-                           food ? Muted : Amber);
-                }
-            }
-            return;
-        }
         case InspectedKind::Corpse:
         {
             const auto* corpse = game.FindCorpse(selected.id);
@@ -721,7 +619,90 @@ void ExpeditionUi::Inspect(Renderer& r,
                                                     : L"환경 생물";
             title(models.Label(BlenderModels::CatalogKind::Prefab, prefab->index), type);
             Fit(r, 972, 366, RegionAt(game, prefab->position), 16, 265, Mint);
-            Button(r, {972, 477, 264, 38}, L"모델 기록 보관소", L"V", Action::Gallery);
+            if (prefab->index < 24)
+            {
+                const bool claimed = game.IsBase(selected.resource);
+                const bool inside = game.BuildingInteriorVisible(selected.resource);
+                Fit(r,
+                    972,
+                    398,
+                    claimed ? L"확보한 거점 · 창고 / 휴식 / 동료 대기"
+                            : L"실내에서 가구 표지를 눌러 수색하세요.",
+                    14,
+                    264,
+                    Amber);
+                Button(r,
+                       {972, 444, 264, 36},
+                       claimed ? L"거점 관리" : L"거점 확보 · 물자 10",
+                       L"",
+                       claimed ? Action::Base : Action::ClaimBase,
+                       0,
+                       canAct && (claimed || inside));
+            }
+            else
+            {
+                Button(r, {972, 477, 264, 38}, L"모델 기록 보관소", L"V", Action::Gallery);
+            }
+            return;
+        }
+        case InspectedKind::Station:
+        {
+            const auto* station = game.FindStation({selected.resource, selected.id});
+            if (!station)
+            {
+                return;
+            }
+            const wchar_t* names[] = {L"실내 보관함", L"침상", L"작업대", L"조리대"};
+            title(names[int(station->kind)],
+                  game.IsBase(selected.resource) ? L"확보한 거점 시설" : L"미확보 건물 시설");
+            if (station->kind == StationKind::Container)
+            {
+                const auto loot = game.ContainerContents(station->key);
+                r.Text(972,
+                       366,
+                       L"음식 " + Count(loot.Count(ItemKind::Food)) + L" / 물자 " +
+                           Count(loot.Count(ItemKind::Supplies)),
+                       17,
+                       Text);
+                Fit(r, 972, 403, L"1.4초 수색 · 가득 차면 잔량은 남습니다.", 14, 264, Muted);
+                Button(r,
+                       {972, 477, 264, 38},
+                       loot.Total() ? L"보관함 수색" : L"수색 완료",
+                       L"E",
+                       Action::UseStation,
+                       0,
+                       canAct && loot.Total() > 0 && game.Bag().Total() < Inventory::Capacity);
+            }
+            else
+            {
+                const bool rest = station->kind == StationKind::Bed;
+                const bool cook = station->kind == StationKind::Kitchen;
+                Fit(r,
+                    972,
+                    366,
+                    rest   ? L"음식 1 · 5초 휴식 · 체력 +25"
+                    : cook ? L"물자 2 · 3초 준비 · 음식 +1"
+                           : L"물자 2 · 3초 정비 · 체력 +40",
+                    15,
+                    264,
+                    Text);
+                Button(r,
+                       {972, 477, 264, 38},
+                       rest   ? L"휴식"
+                       : cook ? L"식량 준비"
+                              : L"자가 정비",
+                       L"E",
+                       Action::UseStation,
+                       0,
+                       canAct && game.IsBase(selected.resource));
+            }
+            Button(r,
+                   {972, 529, 264, 32},
+                   game.IsBase(selected.resource) ? L"거점 관리" : L"거점 확보 · 물자 10",
+                   L"",
+                   game.IsBase(selected.resource) ? Action::Base : Action::ClaimBase,
+                   0,
+                   canAct);
             return;
         }
         case InspectedKind::Drop:
@@ -775,6 +756,27 @@ void ExpeditionUi::Radar(Renderer& r, Bounds area, const GameSession& game)
         if (area.Contains(point.x, point.y))
         {
             r.Rect(point.x + 1, point.y + 1, cell - 2, cell - 2, terrain[chunk.theme]);
+            for (const auto& road : chunk.roads)
+            {
+                const auto a = project(road.corner);
+                r.Rect(a.x,
+                       a.y,
+                       float(road.width / span * area.width),
+                       float(road.depth / span * area.height),
+                       {.43f, .37f, .25f});
+            }
+            for (const auto& prop : chunk.props)
+            {
+                if (prop.kind != PropKind::Tree)
+                {
+                    continue;
+                }
+                const auto tree = project(prop.position);
+                if (area.Contains(tree.x, tree.y))
+                {
+                    r.Rect(tree.x, tree.y, 2, 2, {.16f, .40f, .24f});
+                }
+            }
             for (const auto& prefab : chunk.prefabs)
             {
                 if (prefab.index < 24)
@@ -835,7 +837,10 @@ void ExpeditionUi::Panel(Renderer& r,
             Log(r, game, logPage);
             return;
         case ExpeditionView::Pause:
-            Pause(r, effects, night);
+            Pause(r, game, effects, night);
+            return;
+        case ExpeditionView::Base:
+            Base(r, game);
             return;
         case ExpeditionView::Relations:
             Relations(r, game);
@@ -872,7 +877,7 @@ void ExpeditionUi::Crew(Renderer& r, const GameSession& game, int selectedSlot)
     Dialog(r, {108, 83, 1064, 634}, L"원정대 명부");
     for (int slot = 0; slot < PartyController::MaximumSlots; ++slot)
     {
-        const float y = 172 + slot * 52.f;
+        const float y = 170 + slot * 49.f;
         const auto* member = Member(game, slot);
         const std::wstring status = !member                   ? L""
                                     : !member->Alive()        ? L"사망"
@@ -880,7 +885,7 @@ void ExpeditionUi::Crew(Renderer& r, const GameSession& game, int selectedSlot)
                                     : member->controlUnlocked ? L"해금"
                                                               : L"잠김";
         Button(r,
-               {132, y, 298, 43},
+               {132, y, 298, 41},
                Count(slot + 1) + L"   " + (member ? member->name : L"미발견"),
                status.c_str(),
                Action::DossierSlot,
@@ -970,6 +975,102 @@ void ExpeditionUi::Cargo(Renderer& r, const GameSession& game)
     r.Text(310, 594, L"화물 확인 중에는 원정 시간이 흐르지 않습니다.", 15, Muted);
 }
 
+void ExpeditionUi::Base(Renderer& r, const GameSession& game)
+{
+    Dialog(r, {134, 74, 1012, 650}, L"거점 관리");
+    const auto active = game.ActiveBase();
+    const auto* base = active ? game.Base(*active) : nullptr;
+    if (!base)
+    {
+        r.Text(164, 203, L"아직 확보한 거점이 없습니다.", 23, Amber);
+        r.Text(
+            164, 255, L"건물 안으로 들어가 가구나 건물을 선택하고 거점 확보를 누르세요.", 17, Text);
+        r.Text(164, 296, L"안전한 실내에서 물자 10개와 3초가 필요합니다.", 17, Muted);
+        return;
+    }
+    const bool usable = game.CanUseBaseStorage();
+    r.Text(
+        164, 163, L"거점 좌표  " + Count(int(active->x)) + L", " + Count(int(active->y)), 16, Mint);
+    r.Text(164, 201, L"공용 창고  " + Count(base->storage.Total()) + L" / 200", 21, Text);
+    r.Text(164, 243, L"음식  " + Count(base->storage.Count(ItemKind::Food)), 18, Mint);
+    Button(r,
+           {164, 279, 146, 36},
+           L"10개 맡기기",
+           L"",
+           Action::DepositFood,
+           0,
+           usable && game.Bag().Count(ItemKind::Food) > 0);
+    Button(r,
+           {318, 279, 146, 36},
+           L"10개 꺼내기",
+           L"",
+           Action::WithdrawFood,
+           0,
+           usable && base->storage.Count(ItemKind::Food) > 0);
+    r.Text(164, 337, L"물자  " + Count(base->storage.Count(ItemKind::Supplies)), 18, Amber);
+    Button(r,
+           {164, 373, 146, 36},
+           L"10개 맡기기",
+           L"",
+           Action::DepositSupplies,
+           0,
+           usable && game.Bag().Count(ItemKind::Supplies) > 0);
+    Button(r,
+           {318, 373, 146, 36},
+           L"10개 꺼내기",
+           L"",
+           Action::WithdrawSupplies,
+           0,
+           usable && base->storage.Count(ItemKind::Supplies) > 0);
+    r.Text(164,
+           453,
+           usable ? L"현재 거점에서 물자를 옮길 수 있습니다."
+                  : L"물자 이동·배치는 안전한 거점 내부에서 가능합니다.",
+           14,
+           usable ? Mint : Amber);
+    r.Text(164, 492, L"침상: 음식 1 / 5초 / 체력 +25", 15, Muted);
+    r.Text(164, 525, L"작업대: 물자 2 / 3초 / 체력 +40", 15, Muted);
+    r.Text(164, 558, L"조리대: 물자 2 / 3초 / 음식 +1", 15, Muted);
+    r.Text(164, 601, L"현장에서 가구 표지를 눌러 시설을 사용합니다.", 14, Text);
+    r.Text(575, 163, L"거점 동료 배치", 19, Mint);
+    for (int slot = 0; slot < PartyController::MaximumSlots; ++slot)
+    {
+        const auto* member = Member(game, slot);
+        const float y = 211 + slot * 42.f;
+        r.Rect(575, y, 541, 41, slot % 2 ? Slot : Raised);
+        Fit(r,
+            586,
+            y + 10,
+            Count(slot + 1) + L"  " + (member ? member->name : L"미발견"),
+            15,
+            225,
+            Text);
+        const bool stationed = member && member->order == CompanionOrder::AtBase;
+        Button(r,
+               {821, y + 4, 139, 32},
+               stationed ? L"거점 대기 중" : L"거점에 배치",
+               L"",
+               Action::StationCompanion,
+               slot,
+               usable && member && member->Conscious() && member->allegiance == Allegiance::Party &&
+                   member->id != game.Party().ControlledId() && !stationed);
+        Button(r,
+               {968, y + 4, 137, 32},
+               L"동행 복귀",
+               L"",
+               Action::RecallCompanion,
+               slot,
+               stationed && member->Alive() && member->allegiance == Allegiance::Party);
+    }
+    r.Text(
+        575, 650, L"거점 대기자는 F/H/G로 불려오지 않습니다. 복귀 버튼으로 동행합니다.", 14, Muted);
+    r.Text(164,
+           682,
+           L"거점·창고·수색 상태는 현재 실행 세션 동안 유지됩니다. P 또는 ESC: 복귀",
+           14,
+           Muted);
+}
+
 void ExpeditionUi::Relations(Renderer& r, const GameSession& game)
 {
     Dialog(r, {166, 73, 948, 646}, L"종족 관계");
@@ -1041,12 +1142,12 @@ void ExpeditionUi::Help(Renderer& r)
 
     const Instruction instructions[] = {
         {L"WASD · 방향키", L"이동 · 직접 작업 취소"},
-        {L"마우스 좌클릭", L"인물·자원·회수품 조사"},
-        {L"1–9 · 상단 초상화", L"숫자 키로 조종 전환 · 초상화로 동료 조사"},
+        {L"좌클릭 / 우클릭", L"자원·시체 조사 / 캐릭터 상세 정보"},
+        {L"1–9 · 0 / 초상화", L"1~10번 조종 전환 · 우클릭으로 정보"},
         {L"E", L"문 열기·닫기 / 선택 대상 상호작용"},
         {L"Q / C", L"구르기 / 바라보는 방향의 낮은 바위 넘기"},
         {L"T / K / L", L"치료 / 처형 / 시체 수색"},
-        {L"Y / U · O", L"대화 / 음식 선물 · 종족 관계"},
+        {L"Y / U · O / P", L"대화 / 음식 선물 · 종족 관계 / 거점"},
         {L"F / H / G", L"동료 따라오기 / 대기 / 채집"},
         {L"B", L"식사로 조종 인물 체력 회복"},
         {L"TAB / I / M / J", L"대원 / 화물 / 지도 / 기록"},
@@ -1061,43 +1162,104 @@ void ExpeditionUi::Help(Renderer& r)
     }
 }
 
-void ExpeditionUi::Pause(Renderer& r, const PostProcessSettings& effects, bool night)
+void ExpeditionUi::Pause(Renderer& r,
+                         const GameSession& game,
+                         const PostProcessSettings& effects,
+                         bool night)
 {
-    Dialog(r, {286, 105, 708, 590}, L"원정 일시정지");
-    r.Text(312, 193, L"화면 설정", 18, Mint);
-    Button(r, {312, 237, 313, 41}, night ? L"조명 · 야간" : L"조명 · 주간", L"N", Action::Light);
+    Dialog(r, {150, 83, 980, 634}, L"원정 메뉴 · 일시정지");
+    r.Text(174, 166, L"원정 단말기", 17, Mint);
+
+    struct Link
+    {
+        const wchar_t* label;
+        const wchar_t* key;
+        Action action;
+    };
+
+    const Link links[] = {{L"대원 명부", L"TAB", Action::Crew},
+                          {L"공용 화물", L"I", Action::Cargo},
+                          {L"탐사 지도", L"M", Action::Map},
+                          {L"종족 관계", L"O", Action::Relations},
+                          {L"거점 관리", L"P", Action::Base},
+                          {L"원정 기록", L"J", Action::Log},
+                          {L"조작 안내", L"F1", Action::Help},
+                          {L"모델 기록", L"V", Action::Gallery},
+                          {L"게임 종료", L"", Action::Exit}};
+    for (int i = 0; i < int(std::size(links)); ++i)
+    {
+        Button(r, {174, 198 + i * 46.f, 238, 36}, links[i].label, links[i].key, links[i].action);
+    }
+    r.Rect(430, 166, 1, 459, Line);
+    r.Text(450, 166, L"화면 설정", 17, Mint);
+    Button(r, {450, 198, 316, 40}, night ? L"조명 · 야간" : L"조명 · 주간", L"N", Action::Light);
     Button(r,
-           {641, 237, 327, 41},
+           {780, 198, 326, 40},
            effects.enabled ? L"후처리 · 켜짐" : L"후처리 · 꺼짐",
            L"F2",
            Action::PostProcess);
     Button(r,
-           {312, 293, 313, 41},
+           {450, 250, 316, 40},
            effects.bloomStrength > 0 ? L"블룸 · 켜짐" : L"블룸 · 꺼짐",
            L"F5",
            Action::Bloom);
     Button(r,
-           {641, 293, 327, 41},
+           {780, 250, 326, 40},
            effects.vignetteStrength > 0 ? L"비네트 · 켜짐" : L"비네트 · 꺼짐",
            L"F3",
            Action::Vignette);
     Button(r,
-           {312, 349, 313, 41},
+           {450, 302, 316, 40},
            effects.edgeBlurStrength > 0 ? L"주변부 블러 · 켜짐" : L"주변부 블러 · 꺼짐",
            L"F4",
            Action::Blur);
-    Button(r, {641, 349, 327, 41}, L"후처리 설정 초기화", L"F6", Action::ResetEffects);
-
+    Button(r, {780, 302, 326, 40}, L"화면 설정 초기화", L"F6", Action::ResetEffects);
     wchar_t exposure[24]{};
     std::swprintf(exposure, std::size(exposure), L"노출  %.2f", double(effects.exposure));
-    r.Text(313, 428, exposure, 17, Text);
-    Button(r, {470, 422, 68, 34}, L"−", L"[", Action::Exposure, -1);
-    Button(r, {553, 422, 72, 34}, L"+", L"]", Action::Exposure, 1);
-
-    r.Rect(312, 487, 656, 1, Line);
-    Button(r, {312, 519, 656, 44}, L"원정 재개", L"ESC", Action::Back, 0, true, true);
-    Button(r, {312, 581, 313, 44}, L"모델 기록 보관소", L"V", Action::Gallery);
-    Button(r, {641, 581, 327, 44}, L"게임 종료", L"", Action::Exit);
+    r.Text(450, 361, exposure, 17, Text);
+    Button(r, {636, 354, 63, 34}, L"−", L"[", Action::Exposure, -1);
+    Button(r, {713, 354, 63, 34}, L"+", L"]", Action::Exposure, 1);
+    r.Rect(450, 412, 656, 1, Line);
+    r.Text(450, 432, L"현장 지시", 17, Mint);
+    const auto* actor = game.Controlled();
+    const bool canAct = actor && actor->Conscious() && !game.Party().GameOver();
+    Button(r, {450, 464, 208, 38}, L"따라오기", L"F", Action::Follow, 0, canAct);
+    Button(r, {672, 464, 208, 38}, L"대기", L"H", Action::Hold, 0, canAct);
+    Button(r, {894, 464, 212, 38}, L"채집", L"G", Action::Gather, 0, canAct);
+    ResourceKey door;
+    const bool nearDoor = game.NearbyDoor(door);
+    Button(r,
+           {450, 514, 316, 38},
+           nearDoor ? (game.DoorOpen(door) ? L"문 닫기" : L"문 열기") : L"상호작용",
+           L"E",
+           Action::Interact,
+           0,
+           canAct);
+    Button(r,
+           {780, 514, 326, 38},
+           L"식사",
+           L"B",
+           Action::Eat,
+           0,
+           canAct && game.Bag().Count(ItemKind::Food) > 0 && actor->hp < actor->maximumHp);
+    const auto position = actor ? actor->position : WorldPosition{};
+    Fit(r,
+        450,
+        577,
+        RegionAt(game, position) + L" / 원정 " + Timecode(game.Time()),
+        14,
+        656,
+        Muted);
+    Fit(r,
+        450,
+        603,
+        L"음식 " + Count(game.Bag().Count(ItemKind::Food)) + L" · 물자 " +
+            Count(game.Bag().Count(ItemKind::Supplies)) + L" / 전체 " + Count(game.Bag().Total()) +
+            L" / " + Count(Inventory::Capacity),
+        14,
+        656,
+        Muted);
+    Button(r, {174, 651, 932, 42}, L"현장으로 돌아가기", L"ESC", Action::Back, 0, true, true);
 }
 
 void ExpeditionUi::Lost(Renderer& r)
