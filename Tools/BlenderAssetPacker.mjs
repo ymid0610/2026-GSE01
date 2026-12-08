@@ -252,7 +252,7 @@ const manifest=JSON.stringify({schema:4,faunaSource:'LostOrbit_Fauna_v1',source:
     inputs:Object.fromEntries([...inputs].sort(([a],[b])=>a.localeCompare(b,'en')))},null,2)+'\n';
 if(process.argv.includes('--check')) {
     assert.deepEqual(await readFile(path.join(destination,'models.bin')),binary,'current packed models');
-    assert.equal(await readFile(path.join(destination,'manifest.json'),'utf8'),manifest,'current manifest');
+    assert.equal((await readFile(path.join(destination,'manifest.json'),'utf8')).replace(/\r\n/g,'\n'),manifest,'current manifest');
     assert.equal((await readFile(path.join(root,'SimpleGame/BlenderAssetIds.h'),'utf8')).replace(/^\uFEFF/,'').replace(/\r\n/g,'\n'),generated,'generated IDs');
     assert.equal((await readFile(path.join(root,'SimpleGame/BlenderCollisionData.h'),'utf8')).replace(/\s/g,''),collisionHeader.replace(/\s/g,''),'generated wall collisions and furniture stations');
 } else {
