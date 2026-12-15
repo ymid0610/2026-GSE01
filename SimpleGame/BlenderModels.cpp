@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "BlenderModels.h"
+#include "BuildingCutaway.h"
 #include "ChunkWorld.h"
 #include "RenderProfiler.h"
 #include "ModelTransform.h"
@@ -782,7 +783,7 @@ void BlenderModels::AddPrefab(int index,
     for (unsigned int i = 0; i < prefab.count; ++i)
     {
         const auto& c = components[prefab.first + i];
-        if (cutaway && (c.flags & 1))
+        if (cutaway && BuildingCutaway::Hidden(c.flags, angle))
         {
             continue;
         }
