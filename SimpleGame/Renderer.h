@@ -30,7 +30,8 @@ enum class UiImage
 {
     Panel = 1,
     Icons,
-    Passion
+    Passion,
+    Button
 };
 
 // 1280×800 논리 화면에 사각형과 글자를 그린다. 제출 순서대로 겹쳐 HUD를 표현한다.
@@ -113,9 +114,10 @@ private:
     bool initialized = false, overlayPhase = false, linearBatch = false, atlasDirty = false;
     GLint linearLocation = -1;
     GLuint program = 0, buffer = 0, vao = 0, atlas = 0;
-    std::array<GLuint, 3> uiImages = {};
+    std::array<GLuint, 4> uiImages = {};
     int viewportX = 0, viewportY = 0, viewportWidth = 1280, viewportHeight = 800;
     std::map<wchar_t, Glyph> glyphs;
+    std::wstring privateFontPath;
     void* fontDC = nullptr;
     void* fontBitmap = nullptr;
     void* fontHandle = nullptr;

@@ -3,7 +3,7 @@ in vec4 v_Color;
 in vec2 v_UV;
 in float v_Emission;
 flat in int v_Image;
-uniform sampler2D u_Font, u_Panel, u_Icons, u_Passion;
+uniform sampler2D u_Font, u_Panel, u_Icons, u_Passion, u_Button;
 uniform bool u_Linearize;
 layout(location = 0) out vec4 FragColor;
 layout(location = 1) out vec4 EmissionColor;
@@ -28,6 +28,10 @@ void main()
     else if (v_Image == 3)
     {
         texel = texture(u_Passion, v_UV);
+    }
+    else if (v_Image == 4)
+    {
+        texel = texture(u_Button, v_UV);
     }
     else if (v_UV.x >= 0.0)
     {
