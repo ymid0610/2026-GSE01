@@ -3,6 +3,7 @@
 #include "../SimpleGame/WorldCollision.h"
 #include "../SimpleGame/BlenderCollisionData.h"
 #include "../SimpleGame/BuildingGeometry.h"
+#include "../SimpleGame/BuildingCutaway.h"
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
@@ -1435,6 +1436,84 @@ GameSession CombatFixture()
     return game;
 }
 
+void RotatedBuildingCutaway()
+{
+    using namespace BuildingCutaway;
+    const unsigned sides[] = {West, East, North, South};
+    const WorldPosition normals[] = {{-1,0},{1,0},{0,-1},{0,1}};
+    for (int turn = 0; turn < 8; ++turn)
+    {
+        const double angle = turn * 3.141592653589793 / 4;
+        Check(Hidden(Roof, angle) && !Hidden(Furniture, angle), "roof hides and furniture remains inside");
+        for (int side = 0; side < 4; ++side)
+        {
+            WorldPrefab prefab; prefab.angle = angle;
+            const auto normal = BuildingGeometry::ToWorld(prefab, normals[side]);
+            Check(Hidden(sides[side], angle) == (normal.x + normal.y > .0001),
+                  "rotated camera-facing wall is removed while rear wall remains");
+        }
+        Check(Hidden(Door | South, angle) == Hidden(South, angle), "door follows its wall cutaway");
+    }
+}
+
+void CorpseCleanupAndSecondaryInteraction()
+{
+    auto looted = CombatFixture();
+    const int id = looted.SpawnEnemy({.5, 0});
+    looted.Find(id)->Damage(100);
+    looted.Update(0);
+    Check(looted.LootCorpse(id), "begin full corpse search");
+    Advance(looted, 1.2);
+    Check(looted.FindCorpse(id) && looted.FindCorpse(id)->cleanupRemaining > 29,
+          "full search starts thirty-second cleanup");
+    looted.Find(1)->position = {200, -200};
+    Advance(looted, 29);
+    Check(looted.FindCorpse(id), "corpse remains until cleanup deadline even off-screen");
+    Advance(looted, 1.2);
+    Check(!looted.FindCorpse(id), "looted corpse expires off-screen");
+    looted.Update(0);
+    Check(!looted.FindCorpse(id), "expired corpse never respawns from dead actor");
+
+    auto partial = CombatFixture();
+    partial.Bag().Add(ItemKind::Supplies, 1000);
+    partial.Bag().Consume(ItemKind::Supplies, 1);
+    const int remaining = partial.SpawnEnemy({.5, 0});
+    partial.Find(remaining)->Damage(100); partial.Update(0);
+    Check(partial.LootCorpse(remaining), "begin partial search");
+    Advance(partial, 62);
+    Check(partial.FindCorpse(remaining) && partial.FindCorpse(remaining)->loot.Total() == 2 &&
+          partial.FindCorpse(remaining)->cleanupRemaining < 0,
+          "partial search preserves remaining loot without starting cleanup");
+
+    auto bleed = CombatFixture();
+    const int victim = bleed.SpawnEnemy({.5, 0}, CreatureKind::Humanoid);
+    bleed.Find(victim)->Damage(100); bleed.Find(victim)->bleedRemaining = .1;
+    Advance(bleed, .2);
+    Check(bleed.FindCorpse(victim) && bleed.FindCorpse(victim)->cleanupRemaining > 59,
+          "bleedout creates lootable corpse with sixty-second lifetime");
+    Advance(bleed, 59);
+    Check(bleed.FindCorpse(victim), "bleedout corpse remains before deadline");
+    Advance(bleed, 1.2);
+    Check(!bleed.FindCorpse(victim), "bleedout corpse expires even when unsearched");
+
+    GameSession social(false, std::make_unique<EmptyCombatWorld>());
+    social.Find(3)->life = LifeState::Dead; social.Find(2)->position = {1,0};
+    social.Find(2)->affinity = 20;
+    const int food = social.Bag().Count(ItemKind::Food);
+    Check(social.SecondaryInteractNearby(), "secondary interaction gives food to nearby companion");
+    Advance(social, 1);
+    Check(social.Find(2)->affinity == 40 && social.Bag().Count(ItemKind::Food) == food - 1,
+          "secondary gift consumes one food and grants affinity");
+    social.Find(2)->Damage(100);
+    Check(!social.SecondaryInteractNearby(), "secondary interaction cannot execute a downed ally");
+    auto choice = CombatFixture();
+    const int hostile = choice.SpawnEnemy({.5,0}, CreatureKind::Humanoid);
+    choice.Find(hostile)->Damage(100);
+    Check(choice.SecondaryInteractNearby(), "secondary interaction chooses execution of downed hostile");
+    Advance(choice, 1.2);
+    Check(choice.FindCorpse(hostile), "explicit secondary execution leaves a lootable corpse");
+}
+
 void RaidersAndReputation()
 {
     auto game = CombatFixture();
@@ -1873,6 +1952,8 @@ int main(int argc, char** argv)
         ClosedDoorBenchmark();
         return 0;
     }
+    RotatedBuildingCutaway();
+    CorpseCleanupAndSecondaryInteraction();
     IntegratedNearbyDoorsAndCaches();
     BuildingSearchAndBases();
     FieldCommandWorkflows();

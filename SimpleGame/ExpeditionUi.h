@@ -112,6 +112,13 @@ public:
                const ExpeditionProfile::Record& profile,
                int callsign,
                int appearance);
+    void InteractionPrompt(Renderer& renderer,
+                           float x,
+                           float y,
+                           float width,
+                           const std::wstring& title,
+                           const std::wstring& hint,
+                           bool available);
     void Field(Renderer& renderer,
                BlenderModels& models,
                const GameSession& game,

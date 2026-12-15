@@ -851,6 +851,24 @@ bool GameSession::InteractNearby()
     return true;
 }
 
+bool GameSession::SecondaryInteractNearby()
+{
+    const auto target = FindNearbyInteraction();
+    if (target.kind == NearbyInteractionKind::Companion)
+    {
+        return GiveFoodToCharacter(target.id);
+    }
+    if (target.kind == NearbyInteractionKind::Patient)
+    {
+        const auto* patient = Find(target.id);
+        if (patient && !patient->Conscious() && patient->allegiance != Allegiance::Party)
+        {
+            return ExecuteCharacter(target.id);
+        }
+    }
+    return false;
+}
+
 void GameSession::Eat()
 {
     auto* actor = Find(party.ControlledId());
@@ -945,11 +963,36 @@ bool GameSession::Vault()
 
 void GameSession::AdvanceCorpseAnimations(double dt)
 {
+    dt = std::max(0.0, dt);
     for (auto& corpse : corpses)
     {
         corpse.animationTime = std::min(CharacterAnimation::Duration(CharacterAction::Fall),
                                         corpse.animationTime + dt);
+        if (corpse.cleanupRemaining >= 0)
+        {
+            corpse.cleanupRemaining = std::max(0.0, corpse.cleanupRemaining - dt);
+        }
     }
+    // 화면 밖에서도 같은 시간으로 정리한다. 사망한 인물 기록은 승계/HUD에 남긴다.
+    for (auto it = interactions.begin(); it != interactions.end();)
+    {
+        const auto* corpse = FindCorpse(it->second.target);
+        if (it->second.action == InteractionAction::Loot && corpse && corpse->cleanupRemaining == 0)
+        {
+            it = interactions.erase(it);
+        }
+        else
+        {
+            ++it;
+        }
+    }
+    corpses.erase(std::remove_if(corpses.begin(),
+                                 corpses.end(),
+                                 [](const Corpse& corpse)
+                                 {
+                                     return corpse.cleanupRemaining == 0;
+                                 }),
+                  corpses.end());
 }
 
 int GameSession::SpawnEnemy(WorldPosition position, CreatureKind kind)
@@ -2308,6 +2351,13 @@ bool GameSession::PerformInteraction(Character& actor, double dt)
                 corpse.loot.Consume(kind, accepted);
                 total += accepted;
             }
+            if (corpse.loot.Total() == 0)
+            {
+                corpse.cleanupRemaining =
+                    corpse.cleanupRemaining < 0
+                        ? Corpse::LootedLifetime
+                        : std::min(corpse.cleanupRemaining, Corpse::LootedLifetime);
+            }
             Log(L"시체 수색: 아이템 " + std::to_wstring(total) + L"개 획득. 잔량 " +
                 std::to_wstring(corpse.loot.Total()) + L"개");
             break;
@@ -2340,6 +2390,14 @@ void GameSession::ProcessDeaths()
         corpse.kind = c.kind;
         corpse.loot = c.belongings;
         corpse.animationTime = c.animation == CharacterAction::Fall ? c.animationTime : 0;
+        if (c.bleedRemaining <= 0)
+        {
+            corpse.cleanupRemaining = Corpse::BleedoutLifetime;
+        }
+        if (corpse.loot.Total() == 0)
+        {
+            corpse.cleanupRemaining = Corpse::LootedLifetime;
+        }
         c.belongings = Inventory();
         c.corpseCreated = true;
         corpses.push_back(corpse); // 보상을 바닥에 생성하지 않고 시체 내부에 한 번만 보관한다.
