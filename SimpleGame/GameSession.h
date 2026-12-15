@@ -38,7 +38,7 @@ struct ItemDrop
     int id = 0;
 };
 
-// 사망한 인물과 별도로 유지해 적 AI 목록에서 제거해도 시체와 남은 전리품은 사라지지 않는다.
+// AI와 별도로 시체를 유지한다. 수색 완료/출혈사 이후에는 지연 정리한다.
 struct Corpse
 {
     int appearance = 0, visualPrefab = -1;
@@ -49,6 +49,8 @@ struct Corpse
     CreatureKind kind = CreatureKind::Humanoid;
     Inventory loot;
     double animationTime = 0;
+    static constexpr double LootedLifetime = 30, BleedoutLifetime = 60;
+    double cleanupRemaining = -1; // 음수는 미수색 보존, 0은 제거 대상이다.
 };
 
 // 탄환은 즉시 피해 대신 이동 경로와 남은 사거리를 가진다. 기절한 대상은 관통한다.
@@ -174,6 +176,7 @@ public:
     void Interact();
     NearbyInteraction FindNearbyInteraction() const;
     bool InteractNearby();
+    bool SecondaryInteractNearby();
     bool NearbyDoor(ResourceKey& building) const;
     bool ToggleNearbyDoor();
     bool ToggleDoor(ResourceKey building);

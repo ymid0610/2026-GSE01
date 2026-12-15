@@ -15,10 +15,10 @@
 
 namespace
 {
-    std::array<GLuint, 3> LoadUiImages()
+    std::array<GLuint, 4> LoadUiImages()
     {
         using Microsoft::WRL::ComPtr;
-        std::array<GLuint, 3> textures{};
+        std::array<GLuint, 4> textures{};
         const HRESULT com = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
         if (FAILED(com) && com != RPC_E_CHANGED_MODE)
         {
@@ -29,8 +29,10 @@ namespace
         GetModuleFileNameW(nullptr, executable, 32768);
         const std::wstring path(executable);
         const auto directory = path.substr(0, path.find_last_of(L"\\/") + 1);
-        const wchar_t* files[] = {
-            L"terminal-panel-v1.png", L"interface-icons-v1.png", L"passion-badges-v1.png"};
+        const wchar_t* files[] = {L"terminal-panel-v2.png",
+                                  L"interface-icons-v1.png",
+                                  L"passion-badges-v1.png",
+                                  L"terminal-button-v2.png"};
         {
             ComPtr<IWICImagingFactory> factory;
             if (SUCCEEDED(CoCreateInstance(CLSID_WICImagingFactory,
@@ -193,6 +195,7 @@ Renderer::Renderer(int width, int height)
     glUniform1i(glGetUniformLocation(program, "u_Panel"), 3);
     glUniform1i(glGetUniformLocation(program, "u_Icons"), 4);
     glUniform1i(glGetUniformLocation(program, "u_Passion"), 5);
+    glUniform1i(glGetUniformLocation(program, "u_Button"), 6);
     uiImages = LoadUiImages();
     glGenVertexArrays(1, &vao);
     glBindVertexArray(vao);
@@ -237,6 +240,18 @@ Renderer::Renderer(int width, int height)
     info.bmiHeader.biBitCount = 32;
     info.bmiHeader.biCompression = BI_RGB;
     fontBitmap = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &fontPixels, nullptr, 0);
+    // 시스템 설치 없이 이 프로세스에만 공식 배포 TTF를 등록한다.
+    wchar_t executable[32768] = {};
+    GetModuleFileNameW(nullptr, executable, 32768);
+    const std::wstring executablePath(executable);
+    privateFontPath = executablePath.substr(0, executablePath.find_last_of(L"\\/") + 1) +
+                      L"Assets/Fonts/GyeonggiTitleMedium.ttf";
+    const bool bundledFont = AddFontResourceExW(privateFontPath.c_str(), FR_PRIVATE, nullptr) > 0;
+    if (!bundledFont)
+    {
+        std::wcerr << L"[UI] Bundled font unavailable: " << privateFontPath << L'\n';
+        privateFontPath.clear();
+    }
     fontHandle = CreateFontW(-32,
                              0,
                              0,
@@ -250,13 +265,19 @@ Renderer::Renderer(int width, int height)
                              CLIP_DEFAULT_PRECIS,
                              ANTIALIASED_QUALITY,
                              DEFAULT_PITCH,
-                             L"Malgun Gothic");
+                             bundledFont ? L"경기천년제목 Medium" : L"Malgun Gothic");
     if (!dc || !fontBitmap || !fontHandle)
     {
         return;
     }
     oldBitmap = SelectObject(dc, static_cast<HBITMAP>(fontBitmap));
     oldFont = SelectObject(dc, static_cast<HFONT>(fontHandle));
+    wchar_t selectedFace[LF_FACESIZE] = {};
+    GetTextFaceW(dc, LF_FACESIZE, selectedFace);
+    std::cout << "[UI] Font: "
+              << (std::wstring(selectedFace) == L"경기천년제목 Medium" ? "GyeonggiTitle Medium"
+                                                                       : "fallback")
+              << '\n';
     SetTextColor(dc, RGB(255, 255, 255));
     SetBkColor(dc, RGB(0, 0, 0));
     SetBkMode(dc, OPAQUE);
@@ -289,6 +310,10 @@ Renderer::~Renderer()
     if (dc)
     {
         DeleteDC(dc);
+    }
+    if (!privateFontPath.empty())
+    {
+        RemoveFontResourceExW(privateFontPath.c_str(), FR_PRIVATE, nullptr);
     }
     glDeleteTextures(static_cast<GLsizei>(uiImages.size()), uiImages.data());
     if (atlas)

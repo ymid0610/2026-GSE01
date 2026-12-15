@@ -991,9 +991,6 @@ void ExplorationScene::Key(unsigned char key, bool down)
                 case 'e':
                     Dispatch({Action::Interact});
                     break;
-                case 'f':
-                    Dispatch({Action::Follow});
-                    break;
                 case 'h':
                     Dispatch({Action::Hold});
                     break;
@@ -1093,26 +1090,14 @@ void ExplorationScene::Key(unsigned char key, bool down)
         case 'e':
             Dispatch({Action::Interact});
             break;
-        case 't':
-            NearbyAction(Action::Rescue);
-            break;
-        case 'k':
-            NearbyAction(Action::Execute);
-            break;
-        case 'l':
-            NearbyAction(Action::Loot);
-            break;
-        case 'y':
-            NearbyAction(Action::Talk);
-            break;
-        case 'u':
-            NearbyAction(Action::Gift);
+        case 'f':
+            if (!paused)
+            {
+                game.SecondaryInteractNearby();
+            }
             break;
         case 'x':
             Dispatch({Action::CloseInspector});
-            break;
-        case 'f':
-            Dispatch({Action::Follow});
             break;
         case 'h':
             Dispatch({Action::Hold});
@@ -1378,39 +1363,6 @@ std::vector<std::pair<BlenderModels::CatalogKind, int>> ExplorationScene::Galler
     return result;
 }
 
-void ExplorationScene::NearbyAction(ExpeditionAction action)
-{
-    const auto target = game.FindNearbyInteraction();
-    if (action == Action::Loot && target.kind == NearbyInteractionKind::Corpse)
-    {
-        game.LootCorpse(target.id);
-        return;
-    }
-    const bool character = target.kind == NearbyInteractionKind::Patient ||
-                           target.kind == NearbyInteractionKind::Companion;
-    if (character)
-    {
-        switch (action)
-        {
-            case Action::Rescue:
-                game.RescueCharacter(target.id);
-                return;
-            case Action::Execute:
-                game.ExecuteCharacter(target.id);
-                return;
-            case Action::Talk:
-                game.TalkToCharacter(target.id);
-                return;
-            case Action::Gift:
-                game.GiveFoodToCharacter(target.id);
-                return;
-            default:
-                break;
-        }
-    }
-    InspectAction(action);
-}
-
 void ExplorationScene::RenderInteractionPrompt(Renderer& r)
 {
     if (view != View::Field || paused)
@@ -1452,10 +1404,10 @@ void ExplorationScene::RenderInteractionPrompt(Renderer& r)
         {
             const auto* c = game.Find(target.id);
             title = c->name;
-            hint = c->Conscious() ? L"[E / T] 치료" : L"[E / T] 구조";
+            hint = c->Conscious() ? L"[E] 치료" : L"[E] 구조";
             if (!c->Conscious() && c->allegiance != Allegiance::Party)
             {
-                hint += L"   [K] 처형";
+                hint += L"   [F] 처형";
             }
             if (game.Bag().Count(ItemKind::Supplies) < 2)
             {
@@ -1470,11 +1422,11 @@ void ExplorationScene::RenderInteractionPrompt(Renderer& r)
             const auto* c = game.Find(target.id);
             title = c->name;
             const int delay = std::max(0, int(std::ceil(c->nextConversation - game.Time())));
-            hint = delay ? L"[E / Y] 대화 · " + std::to_wstring(delay) + L"초 뒤" : L"[E / Y] 대화";
+            hint = delay ? L"[E] 대화 · " + std::to_wstring(delay) + L"초 뒤" : L"[E] 대화";
             available = delay == 0;
             if (game.Bag().Count(ItemKind::Food) > 0 && game.Time() >= c->nextFoodGift)
             {
-                hint += L"   [U] 음식 선물";
+                hint += L"   [F] 음식 선물";
                 available = true;
             }
             height = 2.5f;
@@ -1527,7 +1479,7 @@ void ExplorationScene::RenderInteractionPrompt(Renderer& r)
         }
         case Kind::Corpse:
             title = game.FindCorpse(target.id)->name + L"의 시체";
-            hint = L"[E / L] 소지품 수색";
+            hint = L"[E] 소지품 수색";
             if (game.Bag().Total() == Inventory::Capacity)
             {
                 hint += L" · 가방이 가득 참";
@@ -1555,8 +1507,5 @@ void ExplorationScene::RenderInteractionPrompt(Renderer& r)
     const float y = std::clamp(float(point.y) - 68, 140.f, 720.f);
     // 한 대상만 안내해 키가 겹치지 않게 하고, 하단 고정 HUD 없이 대상 위치를 따라간다.
     r.Line({float(point.x), float(point.y)}, {x + width * .5f, y + 55}, 1, Teal);
-    r.Rect(x, y, width, 55, Panel);
-    r.Rect(x, y, width, 2, available ? Teal : Gold);
-    r.Text(x + 14, y + 7, title, 12, {.7f, .79f, .78f});
-    r.Text(x + 14, y + 28, hint, 15, available ? Teal : Gold);
+    ui.InteractionPrompt(r, x, y, width, title, hint, available);
 }

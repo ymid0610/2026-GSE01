@@ -196,9 +196,18 @@ for(const [i,p] of prefabs.entries()) {
             if(!value.startsWith('#')){const [theme,key]=value.split('_');color=themes.find(t=>t.code===theme)?.[key];}
             assert.ok(color,`material ${value}`);palette.splice(role*3,3,...hex(color));
         }
-        const hidden=['roof','ceiling','wall_south','wall_east'].includes(c.role)||
-            (c.role==='window'&&(c.position_m[1]<.1||c.position_m[0]>p.footprint_m[0]-.1))?1:0;
-        const flags=hidden|(c.role==='door'?2:0)|(c.role==='furniture'?4:0);
+        // 벽 방향을 보존하고, 가릴 면은 카메라와 건물 회전으로 결정한다.
+        let flags=(['roof','ceiling'].includes(c.role)?1:0)|
+            (c.role==='door'?2:0)|(c.role==='furniture'?4:0);
+        if(p.category==='building') {
+            flags|=({wall_west:8,wall_east:16,wall_north:32,wall_south:64})[c.role]||0;
+            if(['window','door','corner'].includes(c.role)) {
+                const [x,y]=c.position_m,[w,d]=p.footprint_m;
+                const distances=[Math.abs(x),Math.abs(x-w),Math.abs(y-d),Math.abs(y)];
+                const nearest=Math.min(...distances);
+                distances.forEach((v,k)=>{if(v<=nearest+.1)flags|=[8,16,32,64][k];});
+            }
+        }
         components.push(buffer(120,b=>{b.writeInt32LE(model);b.writeUInt32LE(flags,4);floats(b,8,[...position,...rotation,...scale,...palette]);}));
         ps.push(...corners(metadata[model].bounds).map(p=>add(position,rotate(rotation,mul(p,scale)))));
         if(p.category==='building'&&c.role==='door') {

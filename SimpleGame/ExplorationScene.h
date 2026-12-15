@@ -30,7 +30,6 @@ private:
     void Dispatch(ExpeditionCommand command);
     void TogglePanel(ExpeditionView panel);
     void InspectAction(ExpeditionAction action);
-    void NearbyAction(ExpeditionAction action);
     void InspectSlot(int slot, bool control = true);
     void Interact();
 

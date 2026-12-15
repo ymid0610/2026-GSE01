@@ -9,13 +9,13 @@ namespace
     using Action = ExpeditionAction;
     constexpr float CanvasWidth = IsometricCamera::CanvasWidth;
     constexpr float CanvasHeight = IsometricCamera::CanvasHeight;
-    const Color Ink(.033f, .060f, .067f, .97f);
-    const Color Raised(.076f, .111f, .113f, .98f);
-    const Color Slot(.043f, .078f, .086f);
-    const Color Line(.22f, .33f, .33f);
+    const Color Ink(.028f, .052f, .100f, .97f);
+    const Color Raised(.065f, .115f, .190f, .98f);
+    const Color Slot(.040f, .075f, .130f);
+    const Color Line(.19f, .32f, .45f);
     const Color Text(.94f, .95f, .90f);
-    const Color Muted(.65f, .75f, .73f);
-    const Color Mint(.56f, .88f, .78f);
+    const Color Muted(.67f, .78f, .86f);
+    const Color Mint(.56f, .88f, .96f);
     const Color Amber(1.f, .76f, .42f);
     const Color Danger(1.f, .48f, .40f);
     const Color Dim(.43f, .53f, .51f);
@@ -158,17 +158,24 @@ namespace
         Sprite(r, UiImage::Passion, box[0], box[1], box[2], box[3], x, y, width, height);
     }
 
-    void PanelArt(Renderer& r, float x, float y, float width, float height, Color tint)
+    void PanelArt(Renderer& r,
+                  float x,
+                  float y,
+                  float width,
+                  float height,
+                  Color tint,
+                  UiImage image = UiImage::Panel)
     {
         const float cap = std::min(13.f, std::min(width, height) / 3);
-        const float u[] = {0, .035f, .965f, 1};
+        const float inset = image == UiImage::Button ? .08f : .04f;
+        const float u[] = {0, inset, 1 - inset, 1};
         const float xs[] = {x, x + cap, x + width - cap, x + width};
         const float ys[] = {y, y + cap, y + height - cap, y + height};
         for (int row = 0; row < 3; ++row)
         {
             for (int col = 0; col < 3; ++col)
             {
-                if (!r.Image(UiImage::Panel,
+                if (!r.Image(image,
                              xs[col],
                              ys[row],
                              xs[col + 1] - xs[col],
@@ -284,9 +291,9 @@ void ExpeditionUi::Button(Renderer& r,
     const bool hovered = enabled && area.Contains(pointer.x, pointer.y);
     const Color tint = !enabled ? Dim : active || hovered ? Mint : Text;
     const Color art = !enabled            ? Color(.59f, .63f, .66f)
-                      : hovered || active ? Color(.78f, 1.58f, 1.52f)
+                      : hovered || active ? Color(.85f, 1.20f, 1.18f)
                                           : Color(1.08f, 1.13f, 1.13f);
-    PanelArt(r, area.x, area.y, area.width, area.height, art);
+    PanelArt(r, area.x, area.y, area.width, area.height, art, UiImage::Button);
     const float size = area.height <= 32 ? 14.f : 16.f;
     const float top = area.y + (area.height - size * 1.24f) * .5f;
     const float keyWidth = r.TextWidth(key, 12);
@@ -438,6 +445,19 @@ void ExpeditionUi::PortraitStrip(Renderer& r,
     }
 }
 
+void ExpeditionUi::InteractionPrompt(Renderer& r,
+                                     float x,
+                                     float y,
+                                     float width,
+                                     const std::wstring& title,
+                                     const std::wstring& hint,
+                                     bool available)
+{
+    PanelArt(r, x, y, width, 55, {});
+    r.Text(x + 14, y + 7, title, 12, Muted);
+    r.Text(x + 14, y + 28, hint, 15, available ? Mint : Amber);
+}
+
 void ExpeditionUi::Field(Renderer& r,
                          BlenderModels& models,
                          const GameSession& game,
@@ -544,6 +564,10 @@ void ExpeditionUi::CharacterInfo(Renderer& r, const GameSession& game, const Cha
         r.Text(
             885, 489, L"공격 거리  " + Count(int(c.rangedWeapon ? c.attackRange : 1.5)), 15, Text);
     }
+    // 멀리 선택한 인물의 버튼은 마우스로 사용한다. 키 안내는 근접 UI와 같은 대상만 표시한다.
+    const auto nearby = game.FindNearbyInteraction();
+    const bool companionKey = nearby.kind == NearbyInteractionKind::Companion && nearby.id == c.id;
+    const bool patientKey = nearby.kind == NearbyInteractionKind::Patient && nearby.id == c.id;
     const auto* actor = game.Controlled();
     const bool canAct =
         actor && actor->Conscious() && !game.Party().GameOver() && actor->id != c.id;
@@ -554,14 +578,14 @@ void ExpeditionUi::CharacterInfo(Renderer& r, const GameSession& game, const Cha
         Button(r,
                {885, 636, 108, 34},
                talkDelay ? Count(talkDelay) + L"초" : L"대화",
-               L"Y",
+               companionKey ? L"E" : L"",
                Action::Talk,
                0,
                canAct && talkDelay == 0);
         Button(r,
                {1005, 636, 110, 34},
                giftDelay ? Count(giftDelay) + L"초" : L"음식",
-               L"U",
+               companionKey ? L"F" : L"",
                Action::Gift,
                0,
                canAct && giftDelay == 0 && game.Bag().Count(ItemKind::Food) > 0);
@@ -581,13 +605,19 @@ void ExpeditionUi::CharacterInfo(Renderer& r, const GameSession& game, const Cha
         Button(r,
                {885, 680, 228, 32},
                c.Conscious() ? L"치료" : L"구조",
-               L"T",
+               patientKey ? L"E" : L"",
                Action::Rescue,
                0,
                canAct && (supplies || (!c.Conscious() && !c.emergencyAidUsed)));
         if (!c.Conscious() && c.allegiance != Allegiance::Party)
         {
-            Button(r, {1127, 680, 108, 32}, L"처형", L"K", Action::Execute, 0, canAct);
+            Button(r,
+                   {1127, 680, 108, 32},
+                   L"처형",
+                   patientKey ? L"F" : L"",
+                   Action::Execute,
+                   0,
+                   canAct);
         }
     }
     if (c.Alive() && c.allegiance == Allegiance::Party)
@@ -649,10 +679,21 @@ void ExpeditionUi::Inspect(Renderer& r,
             Button(r,
                    {972, 477, 264, 38},
                    L"소지품 수색",
-                   L"L",
+                   game.FindNearbyInteraction().kind == NearbyInteractionKind::Corpse &&
+                           game.FindNearbyInteraction().id == corpse->id
+                       ? L"E"
+                       : L"",
                    Action::Loot,
                    0,
                    canAct && hasLoot && hasRoom);
+            if (corpse->cleanupRemaining >= 0)
+            {
+                r.Text(972,
+                       442,
+                       Count(int(std::ceil(corpse->cleanupRemaining))) + L"초 후 정리",
+                       14,
+                       Muted);
+            }
             if (!hasRoom && hasLoot)
             {
                 r.Text(972, 535, L"공용 화물이 가득 찼습니다.", 14, Amber);
@@ -1294,8 +1335,11 @@ void ExpeditionUi::Base(Renderer& r, const GameSession& game)
                slot,
                stationed && member->Alive() && member->allegiance == Allegiance::Party);
     }
-    r.Text(
-        575, 650, L"거점 대기자는 F/H/G로 불려오지 않습니다. 복귀 버튼으로 동행합니다.", 14, Muted);
+    r.Text(575,
+           650,
+           L"거점 대기자는 동료 명령으로 불려오지 않습니다. 복귀 버튼으로 동행합니다.",
+           14,
+           Muted);
     r.Text(164,
            682,
            L"거점·창고·수색 상태는 현재 실행 세션 동안 유지됩니다. P 또는 ESC: 복귀",
@@ -1376,11 +1420,11 @@ void ExpeditionUi::Help(Renderer& r)
         {L"WASD · 방향키", L"이동 · 직접 작업 취소"},
         {L"좌클릭 / 우클릭", L"자원·시체 조사 / 캐릭터 상세 정보"},
         {L"1–9 · 0 / 초상화", L"1~10번 조종 전환 · 우클릭으로 정보"},
-        {L"E", L"문 열기·닫기 / 선택 대상 상호작용"},
+        {L"E", L"근처 대상 · 문 / 치료 / 수색 / 대화 / 채집"},
         {L"Q / C", L"구르기 / 바라보는 방향의 낮은 바위 넘기"},
-        {L"T / K / L", L"치료 / 처형 / 시체 수색"},
-        {L"Y / U · O / P", L"대화 / 음식 선물 · 종족 관계 / 거점"},
-        {L"F / H / G", L"동료 따라오기 / 대기 / 채집"},
+        {L"F", L"보조 선택 · 처형 / 음식 선물"},
+        {L"E / F · O / P", L"대화 / 음식 선물 · 종족 관계 / 거점"},
+        {L"H / G · 메뉴", L"동료 대기 / 채집 · 따라오기는 메뉴"},
         {L"ESC 메뉴", L"부상·치료 / 바닥·벽·문 건축"},
         {L"TAB / I / M / J", L"대원 / 화물 / 지도 / 기록"},
         {L"SPACE / ESC", L"원정 일시정지 / 메뉴"},
@@ -1457,7 +1501,7 @@ void ExpeditionUi::Pause(Renderer& r,
     r.Text(450, 432, L"현장 지시", 17, Mint);
     const auto* actor = game.Controlled();
     const bool canAct = actor && actor->Conscious() && !game.Party().GameOver();
-    Button(r, {450, 464, 208, 38}, L"따라오기", L"F", Action::Follow, 0, canAct);
+    Button(r, {450, 464, 208, 38}, L"따라오기", L"", Action::Follow, 0, canAct);
     Button(r, {672, 464, 208, 38}, L"대기", L"H", Action::Hold, 0, canAct);
     Button(r, {894, 464, 212, 38}, L"채집", L"G", Action::Gather, 0, canAct);
     ResourceKey door;
