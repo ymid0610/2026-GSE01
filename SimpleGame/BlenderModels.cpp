@@ -814,7 +814,9 @@ void BlenderModels::AddPrefab(int index,
     for (unsigned int i = 0; i < prefab.count; ++i)
     {
         const auto& c = components[prefab.first + i];
-        if (cutaway && BuildingCutaway::Hidden(c.flags, angle))
+        // 넘을 수 있는 창에는 개구부와 아래턱 메시만 표시한다.
+        if ((c.flags & BuildingCutaway::OpenWindowInsert) ||
+            (cutaway && BuildingCutaway::Hidden(c.flags, angle)))
         {
             continue;
         }

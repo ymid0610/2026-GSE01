@@ -6,6 +6,7 @@ namespace BuildingCutaway
 {
     constexpr unsigned Roof = 1, Door = 2, Furniture = 4;
     constexpr unsigned West = 8, East = 16, North = 32, South = 64;
+    constexpr unsigned OpenWindowInsert = 128;
 
     inline bool Hidden(unsigned flags, double angle)
     {

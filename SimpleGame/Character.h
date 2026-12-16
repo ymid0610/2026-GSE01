@@ -63,6 +63,7 @@ public:
     std::optional<WorldCollision::Shape> vaultedObstacle;
     CharacterAction animation = CharacterAction::None;
     double animationTime = 0, traversalProgress = 0, actionCooldown = 0;
+    double vaultContactDistance = 0;
     bool harvestImpact = false;
     bool walking = false;
     double walkTime = 0;

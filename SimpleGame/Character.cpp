@@ -7,6 +7,7 @@ void Character::Play(CharacterAction action, double start)
     animation = action;
     animationTime = start;
     traversalProgress = 0;
+    vaultContactDistance = 0;
     vaultedObstacle.reset();
     harvestImpact = false;
 }

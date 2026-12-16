@@ -1485,7 +1485,7 @@ void VaultLowWallsAndRollEvasion()
     Check(evade.Controlled()->hp < 100, "roll recovery no longer evades hits");
 }
 
-void WalkAnimationFollowsMovement()
+void WalkingAndBuildingWindows()
 {
     auto walk = CombatFixture();
     walk.Update(.05, {1, 0});
@@ -1496,6 +1496,58 @@ void WalkAnimationFollowsMovement()
     Check(!walk.Controlled()->walking && walk.Controlled()->walkTime == phase,
           "standing still does not play the walk loop");
 
+    class WindowWorld final : public ChunkGenerator
+    {
+    public:
+        explicit WindowWorld(float angle, int prefab = 0) : angle(angle), prefab(prefab) {}
+
+        WorldChunk Generate(std::int64_t x, std::int64_t y) const override
+        {
+            WorldChunk chunk;
+            chunk.x = x;
+            chunk.y = y;
+            if (x == 0 && y == 0)
+            {
+                chunk.prefabs.push_back({prefab, {0, 0}, angle});
+            }
+            return chunk;
+        }
+
+    private:
+        float angle;
+        int prefab;
+    };
+
+    const ResourceKey key{0, 0, 0};
+    for (float angle : {0.f, 1.57079633f})
+    {
+        GameSession windows(false, std::make_unique<WindowWorld>(angle));
+        Solo(windows);
+        const WorldPrefab building{0, {0, 0}, angle};
+        const WorldPosition inward{std::cos(angle), std::sin(angle)};
+        const auto outside = BuildingGeometry::ToWorld(building, {-.5, -1});
+        const auto* actor = windows.Controlled();
+        windows.Find(1)->position = outside;
+        Advance(windows, .4, inward);
+        Check(!actor->walking && !windows.BuildingInteriorVisible(key),
+              "walking stays blocked by the sill without running in place");
+        Check(windows.Vault(inward), "the authored opening is traversable from outside");
+        Advance(windows, 1.3);
+        Check(windows.BuildingInteriorVisible(key) && !windows.DoorOpen(key),
+              "vault reveals the rotated interior without opening its door");
+        Advance(windows, .4);
+        windows.Find(1)->position = BuildingGeometry::ToWorld(building, {.5, -1});
+        Check(windows.Vault({-inward.x, -inward.y}), "window is traversable from inside");
+        Advance(windows, 1.3);
+        Check(!windows.BuildingInteriorVisible(key), "window exit restores the exterior");
+        Advance(windows, .4);
+        windows.Find(1)->position = BuildingGeometry::ToWorld(building, {-.5, -1.47});
+        Check(!windows.Vault(inward), "body radius blocks a vault clipping the window jamb");
+    }
+    GameSession boarded(false, std::make_unique<WindowWorld>(0.f, 14));
+    Solo(boarded);
+    boarded.Find(1)->position = {3, -4.5};
+    Check(!boarded.Vault({0, 1}), "boarded window stays closed");
 }
 
 void ActionExperienceAndStats()
@@ -2113,7 +2165,7 @@ int main(int argc, char** argv)
         return 0;
     }
     VaultLowWallsAndRollEvasion();
-    WalkAnimationFollowsMovement();
+    WalkingAndBuildingWindows();
     ActionExperienceAndStats();
     RotatedBuildingCutaway();
     CorpseCleanupAndSecondaryInteraction();

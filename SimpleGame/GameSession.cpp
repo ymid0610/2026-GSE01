@@ -978,7 +978,7 @@ bool GameSession::Vault(WorldPosition direction)
     }
     if (!obstacle)
     {
-        Log(L"이동하거나 바라보는 방향에 넘을 수 있는 낮은 벽·바위가 없습니다.");
+        Log(L"이동하거나 바라보는 방향에 넘을 수 있는 창문·낮은 벽·바위가 없습니다.");
         return false;
     }
     for (const auto& shape : obstacles)
@@ -997,6 +997,18 @@ bool GameSession::Vault(WorldPosition direction)
     actor->heading = CharacterFacing::Yaw(direction);
     actor->traversalOrigin = origin;
     actor->vaultedObstacle = *obstacle;
+    if (obstacle->radius == 0)
+    {
+        // 벽에 바짝 붙어서 시작해도 도약 자세가 나오기 전에 벽을 통과하지 않게 한다.
+        const auto from = obstacle->Local(origin);
+        const auto to = obstacle->Local(landing);
+        const double start = obstacle->halfX > obstacle->halfY ? from.y : from.x;
+        const double end = obstacle->halfX > obstacle->halfY ? to.y : to.x;
+        if (start * end < 0)
+        {
+            actor->vaultContactDistance = travel * start / (start - end);
+        }
+    }
     actor->actionCooldown = VaultCooldown;
     return true;
 }
@@ -1224,7 +1236,8 @@ void GameSession::SyncObstacles()
                             (box.maxY - box.minY) * .5,
                             prefab.angle,
                             0,
-                            true});
+                            true,
+                            box.vaultable});
         }
         next.push_back(BuildingGeometry::DoorShape(prefab, DoorOpen(key)));
     };
@@ -1749,7 +1762,20 @@ void GameSession::UpdateParty(Character& c,
     }
     if (c.Traversing())
     {
-        const double progress = CharacterAnimation::RootMotion(c.animation, c.animationTime);
+        double progress = CharacterAnimation::RootMotion(c.animation, c.animationTime);
+        if (c.vaultContactDistance > 0)
+        {
+            constexpr auto vault = CharacterAction::Vault;
+            const double contact =
+                CharacterAnimation::RootMotion(vault, CharacterAnimation::VaultContactTime);
+            const double travel =
+                CharacterAnimation::RootMotion(vault, CharacterAnimation::Duration(vault));
+            progress = progress <= contact
+                           ? progress * c.vaultContactDistance / contact
+                           : c.vaultContactDistance + (progress - contact) *
+                                                          (travel - c.vaultContactDistance) /
+                                                          (travel - contact);
+        }
         const double step = progress - c.traversalProgress;
         const WorldPosition displacement{c.actionDirection.x * step, c.actionDirection.y * step};
         std::vector<WorldCollision::Shape> blockers;

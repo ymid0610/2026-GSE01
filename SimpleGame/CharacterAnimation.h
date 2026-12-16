@@ -25,6 +25,8 @@ namespace CharacterAnimation
     static_assert(AnimationData::Durations.size() == ClipCount);
     // 5m/s 현장 이동에서도 빠르게 떨리지 않도록 두 걸음의 재생 주기를 월드 거리로 정한다.
     inline constexpr double WalkCycleDistance = 2.8;
+    // Blender 넘기 클립에서 손으로 벽을 짚고 다리가 턱 위로 올라가는 프레임이다.
+    inline constexpr double VaultContactTime = 12.0 / 30;
 
     inline double Duration(CharacterAction action)
     {
