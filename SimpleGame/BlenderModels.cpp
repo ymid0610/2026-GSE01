@@ -646,6 +646,8 @@ void BlenderModels::AddAnimatedResident(int profile,
     const auto& a = appearances[profile];
     const auto pose = animations.Sample(action, time);
     const int animatedEquipment = action == CharacterAction::Mine ? (equipment == 3 ? 3 : 16) : 11;
+    const bool walking = action == CharacterAction::Walk;
+    const int carried[] = {equipment == -2 ? a.mainHand : equipment, a.offHand};
     std::size_t needed = 0;
     for (int model : a.parts)
     {
@@ -657,6 +659,16 @@ void BlenderModels::AddAnimatedResident(int profile,
     if (action == CharacterAction::Fire || action == CharacterAction::Mine)
     {
         needed += ranges[BlenderAssets::EQUIPMENT + animatedEquipment].count;
+    }
+    if (walking)
+    {
+        for (int item : carried)
+        {
+            if (item >= 0 && item < 28)
+            {
+                needed += ranges[BlenderAssets::EQUIPMENT + item].count;
+            }
+        }
     }
     if (animatedGeometry.size() + needed > AnimatedCapacity)
     {
@@ -729,6 +741,25 @@ void BlenderModels::AddAnimatedResident(int profile,
                -1,
                mining ? AnimationData::PickaxeSocket : AnimationData::RifleSocket,
                animations.socketRest[mining ? 1 : 0]);
+    }
+    if (walking)
+    {
+        // 걷기에는 전용 도구 소켓 대신 원래 장착 중인 물건을 움직이는 손에 붙인다.
+        for (int hand = 0; hand < 2; ++hand)
+        {
+            if (carried[hand] >= 0 && carried[hand] < 28)
+            {
+                auto grip = animations.socketRest[0];
+                if (hand == 1)
+                {
+                    grip[0] = -grip[0];
+                }
+                append(BlenderAssets::EQUIPMENT + carried[hand],
+                       -1,
+                       hand == 0 ? AnimationData::RightHand : AnimationData::LeftHand,
+                       grip);
+            }
+        }
     }
     animatedDraws.push_back({{static_cast<GLint>(animatedFirst + first),
                               static_cast<GLsizei>(animatedGeometry.size() - first)},
@@ -817,9 +848,9 @@ int BlenderModels::Race(int profile) const
 
 const std::wstring& BlenderModels::Label(CatalogKind kind, int index) const
 {
-    static const std::array<std::wstring, 5> actions = {
-        L"구르기", L"쓰러짐", L"펄스 소총 발사", L"낮은 장애물 넘기", L"곡괭이 채굴"};
-    if (kind == CatalogKind::Animation && index >= 0 && index < 5)
+    static const std::array<std::wstring, CharacterAnimation::ClipCount> actions = {
+        L"구르기", L"쓰러짐", L"펄스 소총 발사", L"낮은 장애물 넘기", L"곡괭이 채굴", L"걷기"};
+    if (kind == CatalogKind::Animation && index >= 0 && index < CharacterAnimation::ClipCount)
     {
         return actions[index];
     }
@@ -845,9 +876,14 @@ const std::wstring& BlenderModels::Label(CatalogKind kind, int index) const
 
 const std::wstring& BlenderModels::AssetName(CatalogKind kind, int index) const
 {
-    static const std::array<std::wstring, 5> actions = {
-        L"Dodge_Roll", L"Death_Fall", L"Fire_Pulse_Rifle", L"Vault_Low_Wall", L"Mine_Pickaxe"};
-    if (kind == CatalogKind::Animation && index >= 0 && index < 5)
+    static const std::array<std::wstring, CharacterAnimation::ClipCount> actions = {
+        L"Dodge_Roll",
+        L"Death_Fall",
+        L"Fire_Pulse_Rifle",
+        L"Vault_Low_Wall",
+        L"Mine_Pickaxe",
+        L"Walk_Forward"};
+    if (kind == CatalogKind::Animation && index >= 0 && index < CharacterAnimation::ClipCount)
     {
         return actions[index];
     }
@@ -922,12 +958,15 @@ void BlenderModels::AddPreview(CatalogKind kind,
     {
         const auto before = animatedDraws.size();
         const auto action = static_cast<CharacterAction>(index);
-        AddAnimatedResident(0,
-                            position,
-                            base,
-                            angle,
-                            action,
-                            std::fmod(animationTime, CharacterAnimation::Duration(action) + .5));
+        AddAnimatedResident(
+            0,
+            position,
+            base,
+            angle,
+            action,
+            action == CharacterAction::Walk
+                ? animationTime
+                : std::fmod(animationTime, CharacterAnimation::Duration(action) + .5));
         for (std::size_t i = before; i < animatedDraws.size(); ++i)
         {
             animatedDraws[i].second.sx *= scale;

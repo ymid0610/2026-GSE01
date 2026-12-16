@@ -1562,7 +1562,16 @@ bool GameSession::Move(Character& c, WorldPosition target, double dt, double sto
     const double step = std::min(d, speed * dt) / d;
     const auto previous = c.position;
     c.position = WorldCollision::Move(c.position, {direction.x * step, direction.y * step}, nearby);
-    c.heading = CharacterFacing::Yaw(direction);
+    const WorldPosition displacement{c.position.x - previous.x, c.position.y - previous.y};
+    const double moved = std::hypot(displacement.x, displacement.y);
+    c.walking = moved > .0001;
+    if (c.walking)
+    {
+        const double duration = CharacterAnimation::Duration(CharacterAction::Walk);
+        c.walkTime = std::fmod(
+            c.walkTime + moved * duration / CharacterAnimation::WalkCycleDistance, duration);
+    }
+    c.heading = CharacterFacing::Yaw(c.walking ? displacement : direction);
     if (navigate)
     {
         auto& route = routes[c.id];
@@ -2180,6 +2189,7 @@ void GameSession::Update(double dt, WorldPosition movement)
             c.discovered = true;
             Log(L"부상한 생존자 발견! E로 구조하거나 동료의 자동 치료를 기다리세요.");
         }
+        c.walking = false;
         c.Tick(dt);
         if (!c.Conscious())
         {

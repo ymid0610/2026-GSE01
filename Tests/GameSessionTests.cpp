@@ -963,7 +963,7 @@ void AuthoredAnimationsAndTraversal()
         weights += part.size();
     }
     Check(weights > 10000, "animation data includes retargeted shared character meshes");
-    for (int i = 0; i < 5; ++i)
+    for (int i = 0; i < CharacterAnimation::ClipCount; ++i)
     {
         const auto action = static_cast<CharacterAction>(i);
         const auto a = library.Sample(action, 0),
@@ -980,6 +980,18 @@ void AuthoredAnimationsAndTraversal()
         Check(std::abs(b[0][12]) < .001 && std::abs(b[0][14]) < .001,
               "skin root translation is removed to avoid double movement");
     }
+    const double walkDuration = CharacterAnimation::Duration(CharacterAction::Walk);
+    const auto walkStart = library.Sample(CharacterAction::Walk, 0);
+    const auto walkEnd = library.Sample(CharacterAction::Walk, walkDuration - .00001);
+    double gap = 0;
+    for (std::size_t bone = 0; bone < walkStart.size(); ++bone)
+    {
+        for (std::size_t value = 0; value < walkStart[bone].size(); ++value)
+        {
+            gap += std::abs(walkStart[bone][value] - walkEnd[bone][value]);
+        }
+    }
+    Check(gap < .01, "authored walk poses join smoothly at the loop seam");
     Check(std::abs(CharacterAnimation::RootMotion(CharacterAction::Roll, .8) - 2.22) < .001,
           "roll physics follows authored root displacement");
     GameSession roll(false);
@@ -1471,6 +1483,19 @@ void VaultLowWallsAndRollEvasion()
     evade.Find(enemy)->attackCooldown = 0;
     evade.Update(.01);
     Check(evade.Controlled()->hp < 100, "roll recovery no longer evades hits");
+}
+
+void WalkAnimationFollowsMovement()
+{
+    auto walk = CombatFixture();
+    walk.Update(.05, {1, 0});
+    Check(walk.Controlled()->walking && walk.Controlled()->walkTime > 0,
+          "movement advances the walk phase");
+    const double phase = walk.Controlled()->walkTime;
+    walk.Update(.05);
+    Check(!walk.Controlled()->walking && walk.Controlled()->walkTime == phase,
+          "standing still does not play the walk loop");
+
 }
 
 void ActionExperienceAndStats()
@@ -2088,6 +2113,7 @@ int main(int argc, char** argv)
         return 0;
     }
     VaultLowWallsAndRollEvasion();
+    WalkAnimationFollowsMovement();
     ActionExperienceAndStats();
     RotatedBuildingCutaway();
     CorpseCleanupAndSecondaryInteraction();

@@ -160,12 +160,18 @@ void ExplorationScene::RenderWorld(Renderer& renderer)
                                   : c.activity.find(L"광물") != std::wstring::npos
                                       ? 16
                                       : (c.rangedWeapon ? 11 : -1);
+            auto action = c.Conscious() ? c.animation : CharacterAction::Fall;
+            if (action == CharacterAction::None && c.walking)
+            {
+                action = CharacterAction::Walk;
+            }
             models.AddAnimatedResident(c.appearance,
                                        c.position,
                                        .02f,
                                        c.heading,
-                                       !c.Conscious() ? CharacterAction::Fall : c.animation,
-                                       c.animationTime,
+                                       action,
+                                       action == CharacterAction::Walk ? c.walkTime
+                                                                       : c.animationTime,
                                        equipment);
         }
     }
@@ -1383,7 +1389,7 @@ std::vector<std::pair<BlenderModels::CatalogKind, int>> ExplorationScene::Galler
     }
     if (galleryTab == 6)
     {
-        range(Kind::Animation, 0, 5);
+        range(Kind::Animation, 0, CharacterAnimation::ClipCount);
     }
     return result;
 }

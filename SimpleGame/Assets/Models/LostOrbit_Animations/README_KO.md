@@ -5,7 +5,7 @@
 ## Blender에서 재생 및 편집
 
 1. `LostOrbit_Pioneer_Actions.blend`를 엽니다.
-2. 씬 선택기에서 `01 | Dodge_Roll`부터 `05 | Mine_Pickaxe` 중 하나를 선택합니다. 숫자패드 0으로 카메라 뷰를 보고 Space로 재생합니다.
+2. 씬 선택기에서 `01 | Dodge_Roll`부터 `06 | Walk_Forward` 중 하나를 선택합니다. 숫자패드 0으로 카메라 뷰를 보고 Space로 재생합니다.
 3. 같은 골격에서 키를 수정하려면 `00 | Rig and Actions` 씬에서 `Pioneer Rig`를 선택합니다. Dope Sheet의 Action Editor에서 액션을 고르고 타임라인을 해당 클립 범위로 맞춘 뒤 Pose Mode에서 본을 편집합니다. 프리뷰 씬은 같은 액션을 참조합니다.
 
 | Blender 액션 | 프레임 (30fps) | 동작 |
@@ -15,6 +15,7 @@
 | `Fire_Pulse_Rifle` | 0–19 | 조준, 7프레임 발사, 반동, 조준 자세 회복 |
 | `Vault_Low_Wall` | 0–34 | 0.93m 벽에 한 손을 짚고 넘은 뒤 착지, 2.66m 전진 |
 | `Mine_Pickaxe` | 0–36 | 양손으로 곡괭이를 들어 19프레임에 타격하고 시작 자세로 복귀하는 반복 동작 |
+| `Walk_Forward` | 0–32 | 오른발·왼발을 교대로 내딛는 제자리 걷기. 첫 자세와 마지막 자세가 이어짐 |
 
 ## 내보낸 파일
 
@@ -23,13 +24,13 @@
 `clips.json`은 발사·착지·타격 프레임, 루프 여부, 루트 변위와 장비 소켓의 기준입니다. GLB는 미터 단위이며 위쪽은 +Y, 앞쪽은 +Z입니다. 구르기와 벽 넘기의 이동은 `Root` 본에 키로 들어 있습니다. 게임이 직접 이동을 계산할 때에는 루트 키의 이동량을 게임 좌표에 반영하거나, 스킨에 같은 이동량이 중복 적용되지 않게 처리합니다.
 
 C++ 렌더러에 본 트랙 재생과 공유 NPC 부품의 스킨 웨이트를 연결했습니다. 캐릭터별 외형·색상을 유지하며
-발사·채굴·기절·사망에서 동작을 전환합니다. Q는 구르기, C는 낮은 바위 넘기이며 V → 7에서 5종을 미리 봅니다.
+걷기는 충돌 처리 후 실제 이동 거리로 재생하고, 구르기·넘기·사격·채굴·쓰러짐을 우선 표시합니다. V → 7에서 6종을 미리 봅니다.
 `node Tools/PackCharacterAnimations.mjs`가 GLB의 실제 본 트랙을 런타임 데이터로 포장합니다.
 `--check`로 원본과 결과의 일치 여부를 검사합니다. 루트의 평면 이동은 스킨에서 제거하고 게임 충돌 이동에 한 번만 적용합니다.
 
 ## 다시 생성
 
-Blender 4.5 LTS에서 실행합니다. 두 Python 파일은 원본 v2 GLB와 외형 인덱스를 읽고 이 폴더의 Blender 파일·GLB·타이밍 표를 다시 만듭니다.
+Blender 5.2에서 걷기 포함 편집 파일을 생성했습니다. 두 Python 파일은 원본 v2 GLB와 외형 인덱스를 읽고 이 폴더의 Blender 파일·GLB·타이밍 표를 다시 만듭니다.
 
 ```powershell
 blender --background --python-exit-code 1 --python Tools/BuildLostOrbitAnimations.py

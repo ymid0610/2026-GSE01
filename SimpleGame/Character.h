@@ -64,6 +64,8 @@ public:
     CharacterAction animation = CharacterAction::None;
     double animationTime = 0, traversalProgress = 0, actionCooldown = 0;
     bool harvestImpact = false;
+    bool walking = false;
+    double walkTime = 0;
     CreatureKind kind = CreatureKind::Humanoid;
     Faction faction = Faction::None;
     bool rangedWeapon = true;
