@@ -70,6 +70,8 @@ enum class ExpeditionAction
     Cutaway,
     ClaimBase,
     UseStation,
+    FeedAnimal,
+    ToggleCombatWeapon,
     DepositFood,
     WithdrawFood,
     DepositSupplies,

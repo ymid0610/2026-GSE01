@@ -5,7 +5,8 @@ enum class BuildKind
 {
     Floor,
     Wall,
-    Door
+    Door,
+    LowWall
 };
 
 struct PlacedStructure
@@ -32,7 +33,7 @@ struct PlacedStructure
 
     WorldCollision::Shape Shape(double offset, double width) const
     {
-        return {Along(offset), width * .5, .12, Angle(), 0, true};
+        return {Along(offset), width * .5, .12, Angle(), 0, true, kind == BuildKind::LowWall};
     }
 
     WorldCollision::Shape DoorLeaf(bool opened) const
@@ -49,7 +50,9 @@ struct PlacedStructure
 
     int Cost() const
     {
-        return kind == BuildKind::Floor ? 2 : kind == BuildKind::Wall ? 4 : 6;
+        return kind == BuildKind::Floor || kind == BuildKind::LowWall ? 2
+               : kind == BuildKind::Wall                              ? 4
+                                                                      : 6;
     }
 
     static PlacedStructure At(BuildKind kind, WorldPosition cursor, bool rotated)

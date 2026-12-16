@@ -16,7 +16,8 @@ from LostOrbitAnimationPoses import CLIPS, FPS
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "SimpleGame" / "Assets" / "Models"
 SOURCE = MODELS / "LostOrbit_Companion_v2"
-OUTPUT = MODELS / "LostOrbit_Animations"
+arguments = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+OUTPUT = Path(arguments[0]).resolve() if arguments else MODELS / "LostOrbit_Animations"
 BLEND_FILE = OUTPUT / "LostOrbit_Pioneer_Actions.blend"
 
 SHOULDER = (.252, .0, 1.092)
@@ -535,7 +536,10 @@ def aim_at(obj, point):
 
 
 def setup_stage(scene, scenery, travel, perspective):
-    scene.render.engine = "BLENDER_EEVEE_NEXT"
+    try:
+        scene.render.engine = "BLENDER_EEVEE_NEXT"
+    except TypeError:
+        scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x = 680
     scene.render.resolution_y = 532
     scene.render.resolution_percentage = 100

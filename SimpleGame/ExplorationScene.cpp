@@ -160,12 +160,18 @@ void ExplorationScene::RenderWorld(Renderer& renderer)
                                   : c.activity.find(L"광물") != std::wstring::npos
                                       ? 16
                                       : (c.rangedWeapon ? 11 : -1);
+            auto action = c.Conscious() ? c.animation : CharacterAction::Fall;
+            if (action == CharacterAction::None && c.walking)
+            {
+                action = CharacterAction::Walk;
+            }
             models.AddAnimatedResident(c.appearance,
                                        c.position,
                                        .02f,
                                        c.heading,
-                                       !c.Conscious() ? CharacterAction::Fall : c.animation,
-                                       c.animationTime,
+                                       action,
+                                       action == CharacterAction::Walk ? c.walkTime
+                                                                       : c.animationTime,
                                        equipment);
         }
     }
@@ -246,9 +252,10 @@ void ExplorationScene::RenderStructures()
         {
             continue;
         }
-        const int model = piece.kind == BuildKind::Floor  ? 0
-                          : piece.kind == BuildKind::Wall ? 5
-                                                          : 7;
+        const int model = piece.kind == BuildKind::Floor     ? 0
+                          : piece.kind == BuildKind::Wall    ? 5
+                          : piece.kind == BuildKind::LowWall ? 9
+                                                             : 7;
         models.Add(BlenderAssets::BUILD_MODULE + model,
                    piece.ModelOrigin(),
                    .025f,
@@ -319,7 +326,8 @@ void ExplorationScene::RenderFieldOrders(Renderer& r)
     {
         const auto left = plan.Along(-1), right = plan.Along(1);
         r.Line(point(left), point(right), 3, tint);
-        r.Line(point(left, 2.8), point(right, 2.8), 2, tint);
+        const double height = plan.kind == BuildKind::LowWall ? .9 : 2.8;
+        r.Line(point(left, height), point(right, height), 2, tint);
         r.Line(point(left), point(left, 2.8), 2, tint);
         r.Line(point(right), point(right, 2.8), 2, tint);
     }
@@ -413,7 +421,7 @@ void ExplorationScene::RenderCharacterHud(Renderer& r)
     {
         // 원형 사거리를 등각 투영하면 타원이 된다. 전투와 동일한 월드 단위를 사용한다.
         const auto center = camera.Project(actor->position);
-        const float radius = static_cast<float>(actor->attackRange) * 1.41421356f;
+        const float radius = static_cast<float>(actor->AttackReach()) * 1.41421356f;
         r.Ellipse({float(center.x), float(center.y)},
                   radius * IsometricCamera::HorizontalScale,
                   radius * IsometricCamera::DepthScale,
@@ -644,6 +652,19 @@ void ExplorationScene::Dispatch(ExpeditionCommand command)
             {
                 paused = false;
                 SetView(View::Field);
+            }
+            break;
+        case Action::ToggleCombatWeapon:
+            if (game.ToggleCombatWeapon() && view == View::Pause)
+            {
+                paused = false;
+                SetView(View::Field);
+            }
+            break;
+        case Action::FeedAnimal:
+            if (inspected.kind == InspectedKind::Prefab)
+            {
+                game.FeedAnimal(inspected.resource);
             }
             break;
         case Action::Search:
@@ -1039,7 +1060,7 @@ void ExplorationScene::Key(unsigned char key, bool down)
     {
         return;
     }
-    if (buildingMode && key >= '1' && key <= '3')
+    if (buildingMode && key >= '1' && key <= '4')
     {
         Dispatch({Action::BuildPiece, key - '1'});
         return;
@@ -1069,19 +1090,29 @@ void ExplorationScene::Key(unsigned char key, bool down)
             }
             break;
         case 'q':
+        case 'c':
         {
+            if (paused)
+            {
+                break;
+            }
             const double x = double(keys['d'] || arrows[2]) - double(keys['a'] || arrows[0]);
             const double y = double(keys['s'] || arrows[3]) - double(keys['w'] || arrows[1]);
-            if (!paused)
+            const WorldPosition direction{x + y, y - x};
+            if (key == 'q')
             {
-                game.Dodge({x + y, y - x});
+                game.Dodge(direction);
+            }
+            else
+            {
+                game.Vault(direction);
             }
             break;
         }
-        case 'c':
+        case 't':
             if (!paused)
             {
-                game.Vault();
+                Dispatch({Action::ToggleCombatWeapon});
             }
             break;
         case 'v':
@@ -1358,7 +1389,7 @@ std::vector<std::pair<BlenderModels::CatalogKind, int>> ExplorationScene::Galler
     }
     if (galleryTab == 6)
     {
-        range(Kind::Animation, 0, 5);
+        range(Kind::Animation, 0, CharacterAnimation::ClipCount);
     }
     return result;
 }
@@ -1485,6 +1516,11 @@ void ExplorationScene::RenderInteractionPrompt(Renderer& r)
                 hint += L" · 가방이 가득 참";
                 available = false;
             }
+            break;
+        case Kind::Animal:
+            title = L"지역 동물";
+            hint = L"[E] 길들이기 · 음식 1";
+            available = game.Bag().Count(ItemKind::Food) > 0;
             break;
         case Kind::Resource:
         {

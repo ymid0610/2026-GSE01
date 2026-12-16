@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "WorldTypes.h"
+#include "WorldCollision.h"
 #include "Inventory.h"
 #include "ExpeditionProfile.h"
 #include "CharacterAnimation.h"
@@ -59,10 +59,14 @@ public:
     std::wstring name;
     std::optional<ExpeditionProfile::Record> profile;
     WorldPosition position, holdPosition;
-    WorldPosition actionDirection, vaultedRock;
+    WorldPosition actionDirection, traversalOrigin;
+    std::optional<WorldCollision::Shape> vaultedObstacle;
     CharacterAction animation = CharacterAction::None;
     double animationTime = 0, traversalProgress = 0, actionCooldown = 0;
+    double vaultContactDistance = 0;
     bool harvestImpact = false;
+    bool walking = false;
+    double walkTime = 0;
     CreatureKind kind = CreatureKind::Humanoid;
     Faction faction = Faction::None;
     bool rangedWeapon = true;
@@ -99,4 +103,8 @@ public:
     void Bond(double amount);
     void Play(CharacterAction action, double start = 0);
     bool Traversing() const;
+    bool Dodging() const;
+    int SkillLevels(ExpeditionProfile::Skill skill) const;
+    double AttackDamage() const;
+    double AttackReach() const;
 };

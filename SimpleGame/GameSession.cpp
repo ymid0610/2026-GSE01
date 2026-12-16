@@ -4,12 +4,16 @@
 #include "WorldCollision.h"
 #include "BlenderCollisionData.h"
 #include "BuildingGeometry.h"
+#include "FaunaCatalog.h"
 #include <algorithm>
 #include <cmath>
 #include <limits>
 
 namespace
 {
+    using namespace ExpeditionProfile;
+    using namespace ProgressionTuning;
+
     void AssignProfile(Character& character)
     {
         std::mt19937 random(static_cast<unsigned int>(character.id));
@@ -54,6 +58,7 @@ void GameSession::Reset()
     inventory.Add(ItemKind::Supplies, 20);
     drops.clear();
     corpses.clear();
+    animalTrust.clear();
     projectiles.clear();
     interactions.clear();
     nextDropId = 1;
@@ -119,7 +124,7 @@ void GameSession::Reset()
         SpawnEnemy({10, -1});
         SpawnEnemy({9, 5}, CreatureKind::Humanoid);
     }
-    Log(L"1~9/0: 조종 전환 · E: 문/구조/채집 · F: 따라오기 · H: 대기 · G: 채집 지시");
+    Log(L"1~9/0 조종 전환 · Q 구르기 · C 넘기 · T 무기 전환 · E 상호작용 · F 보조 선택");
     Log(L"3번 생존자를 치료하면 영입됩니다. 친밀도 100에서 조종이 해금됩니다.");
 }
 
@@ -132,7 +137,7 @@ void GameSession::StartExpedition(ExpeditionProfile::Record profile,
     pioneer.profile = profile;
     pioneer.appearance = std::clamp(appearance, 0, 127);
     pioneer.name = std::move(name);
-    pioneer.maximumHp = profile.Origin().maximumHp;
+    pioneer.maximumHp = profile.Origin().maximumHp + profile.GrowthHpBonus();
     pioneer.hp = pioneer.maximumHp;
 }
 
@@ -209,6 +214,28 @@ void GameSession::OrderCompanions(CompanionOrder order)
     Log(order == CompanionOrder::Follow ? L"동료 지시: 따라오기 + 전투/채집 보조"
         : order == CompanionOrder::Hold ? L"동료 지시: 현재 위치 대기 (응급 치료는 수행)"
                                         : L"동료 지시: 주변 자원 자동 채집");
+}
+
+void GameSession::GainExperience(Character& actor, Skill skill, double amount)
+{
+    if (actor.allegiance != Allegiance::Party || !actor.profile)
+    {
+        return;
+    }
+    const double before = actor.profile->GrowthHpBonus();
+    if (!actor.profile->GainExperience(skill, amount))
+    {
+        return;
+    }
+    const double extraHp = actor.profile->GrowthHpBonus() - before;
+    actor.maximumHp += extraHp;
+    if (actor.Conscious())
+    {
+        // 최대 체력이 오를 때 기존에 입은 피해량은 보존한다.
+        actor.hp += extraHp;
+    }
+    Log(actor.name + L" · " + Skills[skill] + L" 성장: " +
+        std::to_wstring(actor.profile->Score(skill)));
 }
 
 void GameSession::CancelWork(Character& actor)
@@ -307,10 +334,10 @@ void GameSession::UpdateDrafted(Character& actor, double dt)
         return;
     }
     const bool clear = Visible(actor.position, target->position);
-    if (!clear || Distance(actor.position, target->position) >= actor.attackRange)
+    if (!clear || Distance(actor.position, target->position) >= actor.AttackReach())
     {
-        actor.activity = L"사격 위치 이동";
-        if (!Move(actor, target->position, dt, clear ? actor.attackRange * .86 : 0))
+        actor.activity = actor.rangedWeapon ? L"사격 위치 이동" : L"격투 위치 이동";
+        if (!Move(actor, target->position, dt, clear ? actor.AttackReach() * .86 : 0))
         {
             actor.focusTarget = -1;
         }
@@ -412,7 +439,7 @@ bool GameSession::PerformSearch(Character& actor, PendingInteraction& task, doub
         task.progress = 0;
         return true;
     }
-    task.progress += dt;
+    task.progress += dt * (1 + actor.SkillLevels(Research) * SurveySpeedPerLevel);
     if (task.progress < 1.5)
     {
         return true;
@@ -425,6 +452,7 @@ bool GameSession::PerformSearch(Character& actor, PendingInteraction& task, doub
                           static_cast<std::uint64_t>(prefab->index + task.building.index);
         it->second.Add(ItemKind::Food, 2 + static_cast<int>(seed % 4));
         it->second.Add(ItemKind::Supplies, 4 + static_cast<int>((seed >> 2) % 7));
+        GainExperience(actor, Research, SurveyXp);
     }
     Log(L"시설 수색 완료. 조사 창에서 회수할 물품을 선택하세요.");
     return false;
@@ -479,7 +507,7 @@ bool GameSession::PerformBandage(Character& actor, PendingInteraction& task, dou
         task.progress = 0;
         return true;
     }
-    task.progress += dt;
+    task.progress += dt * (1 + actor.SkillLevels(Medicine) * MedicalSpeedPerLevel);
     if (task.progress < 1.15)
     {
         return true;
@@ -492,6 +520,7 @@ bool GameSession::PerformBandage(Character& actor, PendingInteraction& task, dou
             target->bleedRemaining += 8;
             target->emergencyAidUsed = true;
         }
+        GainExperience(actor, Medicine, BandageXp);
         Log(target->name + L" 붕대 처치 완료 (물자 -1)");
     }
     return false;
@@ -564,6 +593,7 @@ bool GameSession::PlaceStructure(const PlacedStructure& structure)
         return false;
     }
     structures.push_back(structure);
+    GainExperience(*Find(party.ControlledId()), Labor, BuildXp);
     SyncObstacles();
     Log(L"건축 완료 (물자 -" + std::to_wstring(structure.Cost()) + L")");
     return true;
@@ -762,6 +792,19 @@ NearbyInteraction GameSession::FindNearbyInteraction() const
         for (std::size_t i = 0; i < entry.second.prefabs.size(); ++i)
         {
             const auto& building = entry.second.prefabs[i];
+            if (FaunaCatalog::Species(building.index) >= 0)
+            {
+                const ResourceKey key{entry.second.x, entry.second.y, static_cast<int>(i)};
+                if (AnimalTrust(key) < AnimalTrustRequired)
+                {
+                    NearbyInteraction candidate;
+                    candidate.kind = NearbyInteractionKind::Animal;
+                    candidate.position = building.position;
+                    candidate.resource = key;
+                    consider(candidate, 1);
+                }
+                continue;
+            }
             if (!BuildingGeometry::IsBuilding(building) ||
                 !BuildingGeometry::Contains(building, actor->position))
             {
@@ -841,6 +884,9 @@ bool GameSession::InteractNearby()
         case NearbyInteractionKind::Corpse:
             LootCorpse(target.id);
             break;
+        case NearbyInteractionKind::Animal:
+            FeedAnimal(target.resource);
+            break;
         case NearbyInteractionKind::Resource:
             HarvestResource(target.resource);
             break;
@@ -894,12 +940,12 @@ bool GameSession::Dodge(WorldPosition direction)
                       : WorldPosition{-std::sin(actor->heading), std::cos(actor->heading)};
     actor->heading = CharacterFacing::Yaw(actor->actionDirection);
     actor->Play(CharacterAction::Roll);
-    actor->actionCooldown = 1.2;
+    actor->actionCooldown = RollCooldown;
     CancelWork(*actor);
     return true;
 }
 
-bool GameSession::Vault()
+bool GameSession::Vault(WorldPosition direction)
 {
     auto* actor = Find(party.ControlledId());
     if (!actor || !actor->Conscious() || actor->Traversing() || actor->actionCooldown > 0 ||
@@ -907,57 +953,79 @@ bool GameSession::Vault()
     {
         return false;
     }
-    const WorldPosition direction{-std::sin(actor->heading), std::cos(actor->heading)};
-    const ResourceNode* rock = nullptr;
-    double closest = 1.7;
-    for (const auto& node : resources)
-    {
-        if (node.kind != PropKind::Rock || ResourceHealth(node.key) <= 0)
-        {
-            continue;
-        }
-        const double x = node.position.x - actor->position.x,
-                     y = node.position.y - actor->position.y;
-        const double ahead = x * direction.x + y * direction.y,
-                     side = std::abs(x * direction.y - y * direction.x);
-        if (ahead > .3 && ahead < closest && side < .5)
-        {
-            rock = &node;
-            closest = ahead;
-        }
-    }
-    if (!rock)
-    {
-        Log(L"바라보는 방향에 넘을 수 있는 낮은 바위가 없습니다.");
-        return false;
-    }
-    const WorldPosition landing{actor->position.x + direction.x * 2.66,
-                                actor->position.y + direction.y * 2.66};
-    std::vector<WorldCollision::Shape> blockers;
+    const double length = std::hypot(direction.x, direction.y);
+    direction = length > .001 ? WorldPosition{direction.x / length, direction.y / length}
+                              : WorldPosition{-std::sin(actor->heading), std::cos(actor->heading)};
+    const double travel = CharacterAnimation::RootMotion(
+        CharacterAction::Vault, CharacterAnimation::Duration(CharacterAction::Vault));
+    const auto origin = actor->position;
+    const WorldPosition landing{origin.x + direction.x * travel, origin.y + direction.y * travel};
+    const WorldCollision::Shape* obstacle = nullptr;
+    double first = 1;
     for (const auto& shape : obstacles)
     {
-        if (shape.radius > 0 && Distance(shape.center, rock->position) < .001)
+        if (!shape.vaultable || Occupies(shape, landing))
         {
-            const auto correction = shape.Correction(landing);
-            if (shape.radius > .975 || std::hypot(correction.x, correction.y) > .00001)
-            {
-                Log(L"이 바위는 너무 크거나 착지 공간이 부족합니다.");
-                return false;
-            }
             continue;
         }
-        blockers.push_back(shape);
+        // 정면의 구조물만 선택한다. 옆으로 스친 장애물은 넘을 대상으로 삼지 않는다.
+        const double hit = WorldCollision::FirstHit(shape, origin, landing);
+        if (hit < first)
+        {
+            first = hit;
+            obstacle = &shape;
+        }
     }
-    if (!WorldCollision::Clear(blockers, actor->position, landing))
+    if (!obstacle)
     {
-        Log(L"장애물 너머의 착지 공간이 막혀 있습니다.");
+        Log(L"이동하거나 바라보는 방향에 넘을 수 있는 창문·낮은 벽·바위가 없습니다.");
         return false;
     }
-    actor->actionDirection = direction;
-    actor->vaultedRock = rock->position;
-    actor->Play(CharacterAction::Vault);
-    actor->actionCooldown = 1.6;
+    for (const auto& shape : obstacles)
+    {
+        if (&shape != obstacle &&
+            std::isfinite(WorldCollision::FirstHit(
+                shape, origin, landing, WorldCollision::CharacterRadius - .00001)))
+        {
+            Log(L"넘는 경로나 착지 공간이 막혀 있습니다.");
+            return false;
+        }
+    }
     CancelWork(*actor);
+    actor->Play(CharacterAction::Vault);
+    actor->actionDirection = direction;
+    actor->heading = CharacterFacing::Yaw(direction);
+    actor->traversalOrigin = origin;
+    actor->vaultedObstacle = *obstacle;
+    if (obstacle->radius == 0)
+    {
+        // 벽에 바짝 붙어서 시작해도 도약 자세가 나오기 전에 벽을 통과하지 않게 한다.
+        const auto from = obstacle->Local(origin);
+        const auto to = obstacle->Local(landing);
+        const double start = obstacle->halfX > obstacle->halfY ? from.y : from.x;
+        const double end = obstacle->halfX > obstacle->halfY ? to.y : to.x;
+        if (start * end < 0)
+        {
+            actor->vaultContactDistance = travel * start / (start - end);
+        }
+    }
+    actor->actionCooldown = VaultCooldown;
+    return true;
+}
+
+bool GameSession::ToggleCombatWeapon()
+{
+    auto* actor = Find(party.ControlledId());
+    if (!actor || !actor->Conscious() || actor->Traversing() || party.GameOver())
+    {
+        return false;
+    }
+    actor->rangedWeapon = !actor->rangedWeapon;
+    if (actor->animation == CharacterAction::Fire)
+    {
+        actor->Play(CharacterAction::None);
+    }
+    Log(actor->rangedWeapon ? L"소총 전투로 전환" : L"근접 전투로 전환");
     return true;
 }
 
@@ -1072,7 +1140,15 @@ void GameSession::ChangeReputation(const Character& target, int amount, const wc
 void GameSession::ApplyDamage(Character& target, double amount, Allegiance source, BodyPart part)
 {
     const bool conscious = target.Conscious();
+    const auto vaultOrigin =
+        target.vaultedObstacle && Occupies(*target.vaultedObstacle, target.position)
+            ? std::optional<WorldPosition>{target.traversalOrigin}
+            : std::nullopt;
     target.Damage(amount, part);
+    if (vaultOrigin && !target.Conscious())
+    {
+        target.position = *vaultOrigin;
+    }
     if (conscious && !target.Conscious())
     {
         target.downedByParty = source == Allegiance::Party;
@@ -1160,7 +1236,8 @@ void GameSession::SyncObstacles()
                             (box.maxY - box.minY) * .5,
                             prefab.angle,
                             0,
-                            true});
+                            true,
+                            box.vaultable});
         }
         next.push_back(BuildingGeometry::DoorShape(prefab, DoorOpen(key)));
     };
@@ -1178,7 +1255,9 @@ void GameSession::SyncObstacles()
                      0,
                      0,
                      0,
-                     WorldCollision::PropRadius(prop.kind == PropKind::Tree, prop.scale)});
+                     WorldCollision::PropRadius(prop.kind == PropKind::Tree, prop.scale),
+                     false,
+                     prop.kind == PropKind::Rock && prop.scale <= MaximumVaultRockScale});
             }
         }
         for (std::size_t prefabIndex = 0; prefabIndex < chunk.prefabs.size(); ++prefabIndex)
@@ -1201,7 +1280,7 @@ void GameSession::SyncObstacles()
     }
     for (const auto& structure : structures)
     {
-        if (structure.kind == BuildKind::Wall)
+        if (structure.kind == BuildKind::Wall || structure.kind == BuildKind::LowWall)
         {
             next.push_back(structure.Shape(0, 2));
         }
@@ -1496,7 +1575,16 @@ bool GameSession::Move(Character& c, WorldPosition target, double dt, double sto
     const double step = std::min(d, speed * dt) / d;
     const auto previous = c.position;
     c.position = WorldCollision::Move(c.position, {direction.x * step, direction.y * step}, nearby);
-    c.heading = CharacterFacing::Yaw(direction);
+    const WorldPosition displacement{c.position.x - previous.x, c.position.y - previous.y};
+    const double moved = std::hypot(displacement.x, displacement.y);
+    c.walking = moved > .0001;
+    if (c.walking)
+    {
+        const double duration = CharacterAnimation::Duration(CharacterAction::Walk);
+        c.walkTime = std::fmod(
+            c.walkTime + moved * duration / CharacterAnimation::WalkCycleDistance, duration);
+    }
+    c.heading = CharacterFacing::Yaw(c.walking ? displacement : direction);
     if (navigate)
     {
         auto& route = routes[c.id];
@@ -1536,7 +1624,11 @@ bool GameSession::Treat(Character& medic, Character& patient, double dt)
         return true;
     }
     medic.activity = L"치료 중";
-    medic.treatment += dt;
+    const Skill skill =
+        patient.profile && !patient.profile->Origin().breathes ? Crafting : Medicine;
+    const int level = medic.SkillLevels(skill);
+    const double speed = skill == Crafting ? CraftingSpeedPerLevel : MedicalSpeedPerLevel;
+    medic.treatment += dt * (1 + level * speed);
     if (medic.treatment < 2.3)
     {
         return true;
@@ -1549,7 +1641,9 @@ bool GameSession::Treat(Character& medic, Character& patient, double dt)
         const bool sparedEnemy = patient.allegiance == Allegiance::Enemy;
         const bool recruit = patient.allegiance == Allegiance::Neutral && patient.slot >= 0;
         const bool rescued = patient.life == LifeState::Downed;
-        patient.Recover(40);
+        const double recovery =
+            40 + level * (skill == Crafting ? RepairPerLevel : TreatmentPerLevel);
+        patient.Recover(recovery);
         if (rescued && !patient.rescueReputationGranted)
         {
             patient.rescueReputationGranted = true;
@@ -1560,7 +1654,8 @@ bool GameSession::Treat(Character& medic, Character& patient, double dt)
             patient.healingReputationGranted = true;
             ChangeReputation(patient, Factions::HealReward, L"치료");
         }
-        patient.HealWounds(40);
+        patient.HealWounds(recovery);
+        GainExperience(medic, skill, TreatXp);
         if (sparedEnemy)
         {
             patient.allegiance = Allegiance::Neutral;
@@ -1586,6 +1681,7 @@ bool GameSession::Treat(Character& medic, Character& patient, double dt)
         // 물자가 없어도 한 번의 무료 지혈로 구조 시간을 벌지만 의식을 되돌리지는 않는다.
         patient.emergencyAidUsed = true;
         patient.bleedRemaining += 8;
+        GainExperience(medic, Medicine, StabilizeXp);
         Log(L"물자 부족: 응급 지혈로 8초 확보. 회복에는 물자가 필요합니다.");
     }
     return true;
@@ -1638,7 +1734,9 @@ void GameSession::Gather(Character& c, double dt)
     }
     c.harvestImpact = true;
     c.attackFlash = .16;
-    const double hp = std::max(0.0, ResourceHealth(node->key) - 1);
+    const double power = 1 + c.SkillLevels(Labor) * HarvestPowerPerLevel;
+    const double hp = std::max(0.0, ResourceHealth(node->key) - power);
+    GainExperience(c, Labor, HarvestXp);
     resourceChanges[node->key] = hp;
     node->hp = hp;
     if (hp <= 0)
@@ -1664,13 +1762,26 @@ void GameSession::UpdateParty(Character& c,
     }
     if (c.Traversing())
     {
-        const double progress = CharacterAnimation::RootMotion(c.animation, c.animationTime);
+        double progress = CharacterAnimation::RootMotion(c.animation, c.animationTime);
+        if (c.vaultContactDistance > 0)
+        {
+            constexpr auto vault = CharacterAction::Vault;
+            const double contact =
+                CharacterAnimation::RootMotion(vault, CharacterAnimation::VaultContactTime);
+            const double travel =
+                CharacterAnimation::RootMotion(vault, CharacterAnimation::Duration(vault));
+            progress = progress <= contact
+                           ? progress * c.vaultContactDistance / contact
+                           : c.vaultContactDistance + (progress - contact) *
+                                                          (travel - c.vaultContactDistance) /
+                                                          (travel - contact);
+        }
         const double step = progress - c.traversalProgress;
+        const WorldPosition displacement{c.actionDirection.x * step, c.actionDirection.y * step};
         std::vector<WorldCollision::Shape> blockers;
         for (const auto& shape : obstacles)
         {
-            if (c.animation == CharacterAction::Vault && shape.radius > 0 &&
-                Distance(shape.center, c.vaultedRock) < .001)
+            if (c.vaultedObstacle && shape == *c.vaultedObstacle)
             {
                 continue;
             }
@@ -1679,13 +1790,27 @@ void GameSession::UpdateParty(Character& c,
                 blockers.push_back(shape);
             }
         }
-        c.position = WorldCollision::Move(
-            c.position, {c.actionDirection.x * step, c.actionDirection.y * step}, blockers);
+        if (c.vaultedObstacle)
+        {
+            const WorldPosition next{c.position.x + displacement.x, c.position.y + displacement.y};
+            if (!WorldCollision::Clear(blockers, c.position, next))
+            {
+                // 동작 도중 출입문 등이 닫히면 장애물 안에 남지 않도록 시작점으로 돌아간다.
+                c.position = c.traversalOrigin;
+                c.Play(CharacterAction::None);
+                return;
+            }
+            c.position = next;
+        }
+        else
+        {
+            c.position = WorldCollision::Move(c.position, displacement, blockers);
+        }
         c.traversalProgress = progress;
         c.activity = c.animation == CharacterAction::Roll ? L"구르기" : L"낮은 장애물 넘기";
         if (c.animationTime >= CharacterAnimation::Duration(c.animation))
         {
-            c.animation = CharacterAction::None;
+            c.Play(CharacterAction::None);
         }
         return;
     }
@@ -1830,7 +1955,7 @@ void GameSession::UpdateParty(Character& c,
                     [&](const Character& other)
                     {
                         return other.allegiance == Allegiance::Enemy && other.Conscious() &&
-                               Distance(c.position, other.position) < c.attackRange &&
+                               Distance(c.position, other.position) < c.AttackReach() &&
                                Visible(c.position, other.position);
                     });
     if (!threat && harvestTargets.find(c.id) != harvestTargets.end())
@@ -1899,6 +2024,7 @@ void GameSession::Combat()
         int target;
         double amount;
         Allegiance source;
+        int owner;
     };
 
     std::vector<Hit> damage;
@@ -1917,7 +2043,7 @@ void GameSession::Combat()
         {
             continue;
         }
-        double nearest = attacker.rangedWeapon ? attacker.attackRange : 1.5;
+        double nearest = attacker.AttackReach();
         for (auto& other : characters)
         {
             if ((focused && other.id != attacker.focusTarget) || !other.Conscious() ||
@@ -1944,11 +2070,12 @@ void GameSession::Combat()
         attacker.combatRemaining = 3;
         if (attacker.allegiance == Allegiance::Party)
         {
-            attacker.activity = focused ? L"지정 목표 사격" : L"자동 공격";
+            attacker.activity = focused ? L"지정 목표 공격" : L"자동 공격";
         }
         if (!attacker.rangedWeapon)
         {
-            damage.push_back({target->id, 12.0, attacker.allegiance});
+            damage.push_back(
+                {target->id, attacker.AttackDamage(), attacker.allegiance, attacker.id});
         }
         else
         {
@@ -1961,7 +2088,9 @@ void GameSession::Combat()
                                    direction,
                                    attacker.id,
                                    attacker.allegiance,
-                                   attacker.attackRange});
+                                   attacker.attackRange,
+                                   attacker.AttackDamage()});
+            GainExperience(attacker, Shooting, ShotXp);
             attacker.activity = enemy ? L"원거리 사격" : L"자동 사격";
         }
     }
@@ -1974,7 +2103,11 @@ void GameSession::Combat()
         {
             continue;
         }
-        ApplyDamage(*target, hit.amount, hit.source);
+        if (!target->Dodging())
+        {
+            ApplyDamage(*target, hit.amount, hit.source);
+            GainExperience(*Find(hit.owner), Melee, MeleeXp);
+        }
     }
 }
 
@@ -2082,6 +2215,7 @@ void GameSession::Update(double dt, WorldPosition movement)
             c.discovered = true;
             Log(L"부상한 생존자 발견! E로 구조하거나 동료의 자동 치료를 기다리세요.");
         }
+        c.walking = false;
         c.Tick(dt);
         if (!c.Conscious())
         {
@@ -2218,6 +2352,90 @@ bool GameSession::HarvestResource(ResourceKey key)
     return true;
 }
 
+const WorldPrefab* GameSession::FindAnimal(ResourceKey key) const
+{
+    const auto chunk = world.Chunks().find({key.x, key.y});
+    if (chunk == world.Chunks().end() || key.index < 0 ||
+        static_cast<std::size_t>(key.index) >= chunk->second.prefabs.size())
+    {
+        return nullptr;
+    }
+    const auto& prefab = chunk->second.prefabs[key.index];
+    return FaunaCatalog::Species(prefab.index) >= 0 ? &prefab : nullptr;
+}
+
+int GameSession::AnimalTrust(ResourceKey key) const
+{
+    const auto found = animalTrust.find(key);
+    return found == animalTrust.end() ? 0 : found->second;
+}
+
+bool GameSession::FeedAnimal(ResourceKey key)
+{
+    auto* actor = Find(party.ControlledId());
+    const auto* animal = FindAnimal(key);
+    if (!actor || !actor->Conscious() || actor->Traversing() || party.GameOver() || !animal ||
+        AnimalTrust(key) >= AnimalTrustRequired || !IsPositionVisible(animal->position))
+    {
+        return false;
+    }
+    if (inventory.Count(ItemKind::Food) == 0)
+    {
+        Log(L"동물에게 줄 음식이 없습니다.");
+        return false;
+    }
+    const auto task = interactions.find(actor->id);
+    if (task != interactions.end() && task->second.action == InteractionAction::FeedAnimal &&
+        !(task->second.building < key) && !(key < task->second.building))
+    {
+        return true;
+    }
+    CancelWork(*actor);
+    PendingInteraction feeding{InteractionAction::FeedAnimal, 0, 0};
+    feeding.building = key;
+    interactions[actor->id] = feeding;
+    return true;
+}
+
+bool GameSession::PerformAnimalFeeding(Character& actor, PendingInteraction& task, double dt)
+{
+    const auto* animal = FindAnimal(task.building);
+    if (!animal || AnimalTrust(task.building) >= AnimalTrustRequired ||
+        inventory.Count(ItemKind::Food) == 0)
+    {
+        return false;
+    }
+    const bool visible = Visible(actor.position, animal->position);
+    if (!visible || Distance(actor.position, animal->position) > AnimalFeedReach)
+    {
+        task.progress = 0;
+        actor.activity = L"동물에게 접근";
+        return Move(actor, animal->position, dt, visible ? AnimalFeedReach - .3 : 0);
+    }
+    actor.activity = L"동물 길들이는 중";
+    if (actor.hurtFlash > 0)
+    {
+        task.progress = 0;
+        return true;
+    }
+    task.progress += dt;
+    if (task.progress < AnimalFeedDuration)
+    {
+        return true;
+    }
+    if (inventory.Consume(ItemKind::Food, 1))
+    {
+        auto& trust = animalTrust[task.building];
+        trust =
+            std::min(AnimalTrustRequired,
+                     trust + AnimalTrustPerFood + actor.SkillLevels(Animals) * AnimalTrustPerLevel);
+        GainExperience(actor, Animals, FeedAnimalXp);
+        Log(trust == AnimalTrustRequired ? L"동물 길들이기 완료"
+                                         : L"동물 신뢰도 " + std::to_wstring(trust));
+    }
+    return false;
+}
+
 bool GameSession::PerformInteraction(Character& actor, double dt)
 {
     auto task = interactions.find(actor.id);
@@ -2225,12 +2443,14 @@ bool GameSession::PerformInteraction(Character& actor, double dt)
     {
         return false;
     }
-    if (task->second.action == InteractionAction::Search ||
-        task->second.action == InteractionAction::Bandage)
+    const auto action = task->second.action;
+    if (action == InteractionAction::Search || action == InteractionAction::Bandage ||
+        action == InteractionAction::FeedAnimal)
     {
-        const bool active = task->second.action == InteractionAction::Search
-                                ? PerformSearch(actor, task->second, dt)
-                                : PerformBandage(actor, task->second, dt);
+        const bool active =
+            action == InteractionAction::Search    ? PerformSearch(actor, task->second, dt)
+            : action == InteractionAction::Bandage ? PerformBandage(actor, task->second, dt)
+                                                   : PerformAnimalFeeding(actor, task->second, dt);
         if (!active)
         {
             interactions.erase(task);
@@ -2303,7 +2523,10 @@ bool GameSession::PerformInteraction(Character& actor, double dt)
         if (!food || inventory.Consume(ItemKind::Food, 1))
         {
             const bool wasUnlocked = target->controlUnlocked;
-            target->Bond(food ? 20 : 10);
+            const double affinity = (food ? 20 : 10) + actor.SkillLevels(Social) * AffinityPerLevel;
+            const int gained = static_cast<int>(std::min(100.0 - target->affinity, affinity));
+            target->Bond(affinity);
+            GainExperience(actor, Social, food ? GiftXp : TalkXp);
             if (food)
             {
                 target->nextFoodGift = time + 4;
@@ -2313,8 +2536,8 @@ bool GameSession::PerformInteraction(Character& actor, double dt)
             {
                 target->nextConversation = time + 8;
             }
-            Log(target->name + (food ? L" 음식 선물 +20 (음식 -1)" : L" 대화 +10") + L" / 친밀도 " +
-                std::to_wstring(static_cast<int>(target->affinity)));
+            Log(target->name + (food ? L" 음식 선물 +" : L" 대화 +") + std::to_wstring(gained) +
+                L" / 친밀도 " + std::to_wstring(static_cast<int>(target->affinity)));
             if (!wasUnlocked && target->controlUnlocked)
             {
                 Log(L"친밀도 100! " + std::to_wstring(target->slot + 1) +
@@ -2498,7 +2721,7 @@ void GameSession::UpdateProjectiles(double dt)
                                      ? target.allegiance == Allegiance::Party
                                      : bullet.allegiance == Allegiance::Party &&
                                            target.allegiance == Allegiance::Enemy;
-            if (!target.Conscious() || !hostile || target.id == bullet.owner)
+            if (!target.Conscious() || target.Dodging() || !hostile || target.id == bullet.owner)
             {
                 continue;
             }
@@ -2528,7 +2751,7 @@ void GameSession::UpdateProjectiles(double dt)
                                                      static_cast<unsigned>(hit->id) +
                                                      static_cast<unsigned>(time * 4)) %
                                                     4);
-            ApplyDamage(*hit, Projectile::Damage, bullet.allegiance, part);
+            ApplyDamage(*hit, bullet.damage, bullet.allegiance, part);
         }
         if (hit || std::isfinite(wall))
         {

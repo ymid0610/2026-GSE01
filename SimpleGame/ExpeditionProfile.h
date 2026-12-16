@@ -3,9 +3,23 @@
 #include <array>
 #include <iterator>
 #include <random>
+#include "ProgressionTuning.h"
 
 namespace ExpeditionProfile
 {
+    enum Skill
+    {
+        Shooting,
+        Melee,
+        Labor,
+        Crafting,
+        Animals,
+        Medicine,
+        Social,
+        Research,
+        SkillCount
+    };
+
     inline constexpr const wchar_t* Skills[] = {
         L"사격", L"격투", L"노동", L"제작", L"조련", L"의학", L"사교", L"연구"};
     inline constexpr const wchar_t* Callsigns[] = {
@@ -15,7 +29,7 @@ namespace ExpeditionProfile
     {
         const wchar_t* name;
         const wchar_t* history;
-        std::array<int, 8> modifiers;
+        std::array<int, SkillCount> modifiers;
         int maximumHp;
         bool breathes = true;
     };
@@ -33,20 +47,26 @@ namespace ExpeditionProfile
     struct Trait
     {
         const wchar_t* name;
-        int skill;
+        Skill skill;
     };
 
-    inline constexpr Trait FieldTraits[] = {
-        {L"침착한 조준", 0}, {L"근접 훈련", 1}, {L"근면함", 2}, {L"동물 친화", 4}};
-    inline constexpr Trait SupportTraits[] = {
-        {L"정밀 작업", 3}, {L"응급 훈련", 5}, {L"사교적", 6}, {L"탐구심", 7}};
+    inline constexpr Trait FieldTraits[] = {{L"침착한 조준", Shooting},
+                                            {L"근접 훈련", Melee},
+                                            {L"근면함", Labor},
+                                            {L"동물 친화", Animals}};
+    inline constexpr Trait SupportTraits[] = {{L"정밀 작업", Crafting},
+                                              {L"응급 훈련", Medicine},
+                                              {L"사교적", Social},
+                                              {L"탐구심", Research}};
 
     struct Record
     {
         int lineage = 0;
-        std::array<std::array<int, 2>, 8> dice = {};
+        std::array<std::array<int, 2>, SkillCount> dice = {};
         int fieldTrait = 0, supportTrait = 0;
-        std::array<int, 8> passions{};
+        std::array<int, SkillCount> passions{};
+        std::array<int, SkillCount> levels{};
+        std::array<double, SkillCount> experience{};
 
         const Lineage& Origin() const
         {
@@ -61,7 +81,7 @@ namespace ExpeditionProfile
                        : 0;
         }
 
-        int Score(int skill) const
+        int StartingScore(int skill) const
         {
             return std::clamp(dice[skill][0] + dice[skill][1] + Origin().modifiers[skill] +
                                   TraitBonus(skill),
@@ -69,8 +89,55 @@ namespace ExpeditionProfile
                               15);
         }
 
+        int Score(int skill) const
+        {
+            return StartingScore(skill) + levels[skill];
+        }
+
+        double NextLevelXp(int skill) const
+        {
+            return std::max(1.0,
+                            ProgressionTuning::FirstLevelXp +
+                                levels[skill] * ProgressionTuning::XpPerLevel -
+                                StartingScore(skill) * ProgressionTuning::AptitudeDiscount);
+        }
+
+        bool Mastered(int skill) const
+        {
+            return levels[skill] >= ProgressionTuning::MaximumGrowthLevel;
+        }
+
+        double GrowthHpBonus() const
+        {
+            return levels[Melee] * ProgressionTuning::MeleeHpPerLevel +
+                   levels[Labor] * ProgressionTuning::LaborHpPerLevel;
+        }
+
+        bool GainExperience(Skill skill, double amount)
+        {
+            if (amount <= 0 || Mastered(skill))
+            {
+                return false;
+            }
+            experience[skill] +=
+                amount * ProgressionTuning::PassionMultiplier[std::clamp(passions[skill], 0, 2)];
+            const int previous = levels[skill];
+            while (!Mastered(skill) && experience[skill] >= NextLevelXp(skill))
+            {
+                experience[skill] -= NextLevelXp(skill);
+                ++levels[skill];
+            }
+            if (Mastered(skill))
+            {
+                experience[skill] = 0;
+            }
+            return levels[skill] != previous;
+        }
+
         void Roll(std::mt19937& random)
         {
+            levels.fill(0);
+            experience.fill(0);
             std::uniform_int_distribution<int> d6(1, 6);
             for (auto& pair : dice)
             {

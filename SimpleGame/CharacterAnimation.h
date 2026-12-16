@@ -14,11 +14,20 @@ enum class CharacterAction
     Fall,
     Fire,
     Vault,
-    Mine
+    Mine,
+    Walk,
+    Count
 };
 
 namespace CharacterAnimation
 {
+    inline constexpr int ClipCount = static_cast<int>(CharacterAction::Count);
+    static_assert(AnimationData::Durations.size() == ClipCount);
+    // 5m/s 현장 이동에서도 빠르게 떨리지 않도록 두 걸음의 재생 주기를 월드 거리로 정한다.
+    inline constexpr double WalkCycleDistance = 2.8;
+    // Blender 넘기 클립에서 손으로 벽을 짚고 다리가 턱 위로 올라가는 프레임이다.
+    inline constexpr double VaultContactTime = 12.0 / 30;
+
     inline double Duration(CharacterAction action)
     {
         return action == CharacterAction::None ? 0
@@ -60,7 +69,7 @@ namespace CharacterAnimation
             file.read(magic, 4);
             file.read(reinterpret_cast<char*>(header.data()), sizeof(header));
             if (!file || std::string(magic, 4) != "LOA1" ||
-                header != std::array<std::uint32_t, 4>{1, 5, 21, 64})
+                header != std::array<std::uint32_t, 4>{1, ClipCount, 21, 64})
             {
                 return false;
             }
@@ -156,7 +165,7 @@ namespace CharacterAnimation
             std::vector<Pose> frames;
         };
 
-        std::array<Clip, 5> clips;
+        std::array<Clip, ClipCount> clips;
         bool ready = false;
     };
 }

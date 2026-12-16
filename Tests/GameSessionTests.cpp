@@ -4,6 +4,7 @@
 #include "../SimpleGame/BlenderCollisionData.h"
 #include "../SimpleGame/BuildingGeometry.h"
 #include "../SimpleGame/BuildingCutaway.h"
+#include "../SimpleGame/FaunaCatalog.h"
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
@@ -641,7 +642,8 @@ void TreatmentAfterRescueStopsMoving()
     game.Find(2)->life = LifeState::Dead;
     Check(game.RescueCharacter(3), "manual rescue starts");
     Advance(game, 4);
-    Check(game.Find(3)->allegiance == Allegiance::Party && game.Find(3)->hp == 40,
+    Check(game.Find(3)->allegiance == Allegiance::Party && game.Find(3)->hp == 40 &&
+              game.Find(1)->profile->experience[ExpeditionProfile::Medicine] > 0,
           "rescued companion follows with low health");
     game.Find(1)->position = {};
     game.Find(3)->position = {3, 0};
@@ -961,7 +963,7 @@ void AuthoredAnimationsAndTraversal()
         weights += part.size();
     }
     Check(weights > 10000, "animation data includes retargeted shared character meshes");
-    for (int i = 0; i < 5; ++i)
+    for (int i = 0; i < CharacterAnimation::ClipCount; ++i)
     {
         const auto action = static_cast<CharacterAction>(i);
         const auto a = library.Sample(action, 0),
@@ -978,6 +980,18 @@ void AuthoredAnimationsAndTraversal()
         Check(std::abs(b[0][12]) < .001 && std::abs(b[0][14]) < .001,
               "skin root translation is removed to avoid double movement");
     }
+    const double walkDuration = CharacterAnimation::Duration(CharacterAction::Walk);
+    const auto walkStart = library.Sample(CharacterAction::Walk, 0);
+    const auto walkEnd = library.Sample(CharacterAction::Walk, walkDuration - .00001);
+    double gap = 0;
+    for (std::size_t bone = 0; bone < walkStart.size(); ++bone)
+    {
+        for (std::size_t value = 0; value < walkStart[bone].size(); ++value)
+        {
+            gap += std::abs(walkStart[bone][value] - walkEnd[bone][value]);
+        }
+    }
+    Check(gap < .01, "authored walk poses join smoothly at the loop seam");
     Check(std::abs(CharacterAnimation::RootMotion(CharacterAction::Roll, .8) - 2.22) < .001,
           "roll physics follows authored root displacement");
     GameSession roll(false);
@@ -1029,8 +1043,9 @@ void AuthoredAnimationsAndTraversal()
               mining.Find(1)->animation == CharacterAction::Mine,
           "mining windup does not apply damage before the authored impact");
     Advance(mining, .3);
-    Check(mining.ResourceHealth(node.key) == 2,
-          "mining applies one impact at the authored hit frame");
+    Check(mining.ResourceHealth(node.key) == 2 &&
+              mining.Controlled()->profile->experience[ExpeditionProfile::Labor] > 0,
+          "one authored mining impact damages resource and trains labor");
     mining.Update(.05, {1, 0});
     Advance(mining, 1);
     Check(mining.ResourceHealth(node.key) == 2,
@@ -1409,7 +1424,8 @@ void BuildingSearchAndBases()
     workshop.Find(1)->hp = 40;
     Check(workshop.UseStation(bench.key), "workbench supports self maintenance");
     Advance(workshop, 3.2);
-    Check(workshop.Find(1)->hp == 80 && workshop.Bag().Count(ItemKind::Supplies) == 8,
+    Check(workshop.Find(1)->hp == 80 && workshop.Bag().Count(ItemKind::Supplies) == 8 &&
+              workshop.Find(1)->profile->experience[ExpeditionProfile::Crafting] > 0,
           "self maintenance consumes supplies and heals after three seconds");
     auto unsafe = FacilityGame();
     unsafe.SpawnRaider({4, -3}, Faction::Frontier);
@@ -1434,6 +1450,200 @@ GameSession CombatFixture()
     Solo(game);
     game.Find(1)->attackCooldown = 100;
     return game;
+}
+
+void VaultLowWallsAndRollEvasion()
+{
+    auto game = CombatFixture();
+    game.Find(1)->position = {1, 1.2};
+    Check(game.PlaceStructure({BuildKind::LowWall, {1, 0}}), "low wall available through construction");
+    Advance(game, .7, {0, -1});
+    Check(game.Controlled()->position.y > .39, "walking cannot cross low walls");
+    Check(game.Vault({0, -1}), "vault uses held movement direction at low wall");
+    Advance(game, 1.2);
+    Check(game.Controlled()->position.y < -2 && !game.Controlled()->Traversing(),
+          "vault passes low wall and restores input");
+
+    auto blocked = CombatFixture();
+    blocked.Find(1)->position = {1, 1.2};
+    Check(blocked.PlaceStructure({BuildKind::LowWall, {1, 0}}), "place barrier");
+    blocked.Find(1)->position = {2, -2};
+    Check(blocked.PlaceStructure({BuildKind::Wall, {1, -1.2}}), "place landing blocker");
+    blocked.Find(1)->position = {1, 1.2};
+    Check(!blocked.Vault({0, -1}), "second wall blocks vault landing path");
+
+    auto evade = CombatFixture();
+    const int enemy = evade.SpawnEnemy({.3, 0});
+    evade.Find(enemy)->attackCooldown = .18;
+    Check(evade.Dodge({1, 0}), "active roll");
+    Advance(evade, .30);
+    Check(evade.Controlled()->hp == 100, "middle of roll evades melee");
+    Advance(evade, .55);
+    evade.Find(enemy)->position = evade.Controlled()->position;
+    evade.Find(enemy)->attackCooldown = 0;
+    evade.Update(.01);
+    Check(evade.Controlled()->hp < 100, "roll recovery no longer evades hits");
+}
+
+void WalkingAndBuildingWindows()
+{
+    auto walk = CombatFixture();
+    walk.Update(.05, {1, 0});
+    Check(walk.Controlled()->walking && walk.Controlled()->walkTime > 0,
+          "movement advances the walk phase");
+    const double phase = walk.Controlled()->walkTime;
+    walk.Update(.05);
+    Check(!walk.Controlled()->walking && walk.Controlled()->walkTime == phase,
+          "standing still does not play the walk loop");
+
+    class WindowWorld final : public ChunkGenerator
+    {
+    public:
+        explicit WindowWorld(float angle, int prefab = 0) : angle(angle), prefab(prefab) {}
+
+        WorldChunk Generate(std::int64_t x, std::int64_t y) const override
+        {
+            WorldChunk chunk;
+            chunk.x = x;
+            chunk.y = y;
+            if (x == 0 && y == 0)
+            {
+                chunk.prefabs.push_back({prefab, {0, 0}, angle});
+            }
+            return chunk;
+        }
+
+    private:
+        float angle;
+        int prefab;
+    };
+
+    const ResourceKey key{0, 0, 0};
+    for (float angle : {0.f, 1.57079633f})
+    {
+        GameSession windows(false, std::make_unique<WindowWorld>(angle));
+        Solo(windows);
+        const WorldPrefab building{0, {0, 0}, angle};
+        const WorldPosition inward{std::cos(angle), std::sin(angle)};
+        const auto outside = BuildingGeometry::ToWorld(building, {-.5, -1});
+        const auto* actor = windows.Controlled();
+        windows.Find(1)->position = outside;
+        Advance(windows, .4, inward);
+        Check(!actor->walking && !windows.BuildingInteriorVisible(key),
+              "walking stays blocked by the sill without running in place");
+        Check(windows.Vault(inward), "the authored opening is traversable from outside");
+        Advance(windows, 1.3);
+        Check(windows.BuildingInteriorVisible(key) && !windows.DoorOpen(key),
+              "vault reveals the rotated interior without opening its door");
+        Advance(windows, .4);
+        windows.Find(1)->position = BuildingGeometry::ToWorld(building, {.5, -1});
+        Check(windows.Vault({-inward.x, -inward.y}), "window is traversable from inside");
+        Advance(windows, 1.3);
+        Check(!windows.BuildingInteriorVisible(key), "window exit restores the exterior");
+        Advance(windows, .4);
+        windows.Find(1)->position = BuildingGeometry::ToWorld(building, {-.5, -1.47});
+        Check(!windows.Vault(inward), "body radius blocks a vault clipping the window jamb");
+    }
+    GameSession boarded(false, std::make_unique<WindowWorld>(0.f, 14));
+    Solo(boarded);
+    boarded.Find(1)->position = {3, -4.5};
+    Check(!boarded.Vault({0, 1}), "boarded window stays closed");
+}
+
+void ActionExperienceAndStats()
+{
+    using namespace ExpeditionProfile;
+    using namespace ProgressionTuning;
+    for (int passion = 0; passion < 3; ++passion)
+    {
+        auto game = CombatFixture();
+        auto* actor = game.Find(1);
+        actor->profile->passions[Shooting] = passion;
+        actor->attackCooldown = 0;
+        const int enemy = game.SpawnEnemy({4, 0});
+        game.Find(enemy)->attackCooldown = 100;
+        game.Update(.01);
+        Check(actor->profile->experience[Shooting] == ShotXp * PassionMultiplier[passion] &&
+                  game.Find(enemy)->hp == 55,
+              "unlanded real shot awards base, +25%, or +50% experience");
+        actor->profile->experience[Shooting] = actor->profile->NextLevelXp(Shooting) - ShotXp;
+        actor->attackCooldown = 0;
+        game.Update(.01);
+        Check(actor->SkillLevels(Shooting) == 1 &&
+                  game.Projectiles().back().damage == BaseRangedDamage,
+              "leveling shot keeps the damage captured on launch");
+        actor->attackCooldown = 0;
+        game.Update(.01);
+        Check(game.Projectiles().back().damage == BaseRangedDamage + RangedDamagePerLevel,
+              "later shots use the leveled damage");
+        Check(actor->profile->experience[Melee] == 0, "shots never train melee");
+    }
+
+    auto melee = CombatFixture();
+    auto* actor = melee.Find(1);
+    actor->attackCooldown = 0;
+    actor->hp = 80;
+    actor->profile->experience[Melee] = actor->profile->NextLevelXp(Melee) - MeleeXp;
+    const int enemy = melee.SpawnEnemy({1, 0});
+    melee.Find(enemy)->attackCooldown = 100;
+    Check(melee.ToggleCombatWeapon(), "player can choose melee training");
+    melee.Update(.01);
+    Check(actor->SkillLevels(Melee) == 1 && actor->maximumHp == 100 + MeleeHpPerLevel &&
+              actor->hp == 80 + MeleeHpPerLevel && melee.Projectiles().empty(),
+          "successful melee grants max HP without removing existing damage");
+    actor->attackCooldown = 0;
+    melee.Update(.01);
+    Check(melee.Find(enemy)->hp == 55 - BaseMeleeDamage * 2 - MeleeDamagePerLevel,
+          "melee growth increases subsequent hits");
+    actor->profile->experience[Labor] = actor->profile->NextLevelXp(Labor) - BuildXp;
+    Check(melee.PlaceStructure({BuildKind::Floor, {1, 2}}) && actor->SkillLevels(Labor) == 1 &&
+              actor->maximumHp == 100 + MeleeHpPerLevel + LaborHpPerLevel,
+          "construction grows labor and stacks its max HP bonus");
+
+    auto research = FacilityGame();
+    const ResourceKey building{0, 0, 0};
+    const auto& floor = BlenderCollision::Interiors[0];
+    research.Find(1)->position = {(floor.minX + floor.maxX) * .5, (floor.minY + floor.maxY) * .5};
+    auto& scholar = *research.Find(1)->profile;
+    scholar.experience[Research] = scholar.NextLevelXp(Research) - SurveyXp;
+    Check(research.SearchBuilding(building), "survey starts from the facility interaction");
+    Advance(research, 1.7);
+    Check(scholar.levels[Research] == 1 && research.BuildingLoot(building),
+          "completed first survey grants research experience");
+    const double xp = scholar.experience[Research];
+    research.SearchBuilding(building);
+    Advance(research, 1.7);
+    Check(scholar.experience[Research] == xp, "revisiting a surveyed cache cannot farm research XP");
+
+    class AnimalWorld final : public ChunkGenerator
+    {
+    public:
+        WorldChunk Generate(std::int64_t x, std::int64_t y) const override
+        {
+            WorldChunk chunk;
+            chunk.x = x;
+            chunk.y = y;
+            if (x == 0 && y == 0)
+            {
+                chunk.prefabs.push_back({FaunaCatalog::Prefab(0, 0), {1, 0}});
+            }
+            return chunk;
+        }
+    };
+    GameSession animals(false, std::make_unique<AnimalWorld>());
+    Solo(animals);
+    auto& handler = *animals.Find(1)->profile;
+    handler.experience[Animals] = handler.NextLevelXp(Animals) - FeedAnimalXp;
+    Check(animals.FindNearbyInteraction().kind == NearbyInteractionKind::Animal &&
+              animals.InteractNearby(), "E starts animal feeding");
+    Advance(animals, 1.3);
+    Check(handler.levels[Animals] == 1 && animals.AnimalTrust(building) == AnimalTrustPerFood &&
+              animals.Bag().Count(ItemKind::Food) == 5,
+          "completed feeding spends one ration and grows handling");
+    Check(animals.FeedAnimal(building), "feed again after leveling");
+    Advance(animals, 1.3);
+    Check(animals.AnimalTrust(building) == 2 * AnimalTrustPerFood + AnimalTrustPerLevel,
+          "handling level increases trust earned per ration");
 }
 
 void RotatedBuildingCutaway()
@@ -1729,7 +1939,9 @@ void NearbyInteractionTargets()
           "nearby companion offers conversation without inspecting first");
     Check(social.InteractNearby(), "proximity E dispatches to displayed companion");
     Advance(social, 1);
-    Check(social.Find(2)->affinity == 30, "displayed conversation target receives affinity");
+    Check(social.Find(2)->affinity == 30 &&
+              social.Find(1)->profile->experience[ExpeditionProfile::Social] > 0,
+          "conversation recipient gains affinity and speaker trains social");
     social.Find(2)->position = {20, 20};
     Check(social.FindNearbyInteraction().kind == Kind::None, "hint disappears outside proximity");
 
@@ -1952,6 +2164,9 @@ int main(int argc, char** argv)
         ClosedDoorBenchmark();
         return 0;
     }
+    VaultLowWallsAndRollEvasion();
+    WalkingAndBuildingWindows();
+    ActionExperienceAndStats();
     RotatedBuildingCutaway();
     CorpseCleanupAndSecondaryInteraction();
     IntegratedNearbyDoorsAndCaches();

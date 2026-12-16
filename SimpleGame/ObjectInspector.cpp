@@ -143,7 +143,10 @@ InspectedObject ObjectInspector::Pick(const GameSession& game,
     for (std::size_t i = 0; i < game.Structures().size(); ++i)
     {
         const auto& piece = game.Structures()[i];
-        const auto p = camera.Project(piece.center, piece.kind == BuildKind::Floor ? .03 : 1.3);
+        const double height = piece.kind == BuildKind::Floor     ? .03
+                              : piece.kind == BuildKind::LowWall ? .45
+                                                                 : 1.3;
+        const auto p = camera.Project(piece.center, height);
         const auto score = std::hypot((x - p.x) / 43, (y - p.y) / 52);
         if (score < 1 && score < nearest && game.IsPositionVisible(piece.center))
         {

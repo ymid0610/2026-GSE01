@@ -4,9 +4,9 @@
 
 namespace AnimationData
 {
-    inline constexpr std::array<double, 5> Durations = {
-        0.8, 1.6, 0.6333333333333333, 1.1333333333333333, 1.2};
-    inline constexpr int RifleSocket = 8, PickaxeSocket = 10;
+    inline constexpr std::array<double, 6> Durations = {
+        0.8, 1.6, 0.6333333333333333, 1.1333333333333333, 1.2, 1.0666666666666667};
+    inline constexpr int RifleSocket = 8, PickaxeSocket = 10, RightHand = 7, LeftHand = 14;
     inline constexpr std::array<double, 25> Root0 = {
         0,        0.005191, 0.019676, 0.041824, 0.07,     0.134725, 0.243464, 0.36,     0.47313,
         0.594985, 0.724347, 0.86,     1.008772, 1.17,     1.331228, 1.48,     1.622747, 1.763933,
@@ -28,5 +28,8 @@ namespace AnimationData
         2.316644, 2.386101, 2.454767, 2.519035, 2.575298, 2.61995,  2.649387, 2.66};
     inline constexpr std::array<double, 37> Root4 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                                     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    inline constexpr std::array<double, 33> Root5 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                                     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                                                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 }

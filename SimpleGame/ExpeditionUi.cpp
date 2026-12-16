@@ -209,10 +209,18 @@ namespace
                Amber);
     }
 
-    void Skills(
-        Renderer& r, float x, float y, float width, const ExpeditionProfile::Record& profile)
+    void Skills(Renderer& r,
+                float x,
+                float y,
+                float width,
+                const ExpeditionProfile::Record& profile,
+                bool showProgress = false)
     {
         r.Text(x + 12, y, L"능력치", 14, Muted);
+        if (showProgress)
+        {
+            r.Text(x + 130, y, L"성장 · 경험치", 14, Muted);
+        }
         r.Text(x + width - 360, y, L"관심도", 14, Muted);
         r.Text(x + width - 230, y, L"2D6", 14, Muted);
         r.Text(x + width - 150, y, L"종족", 14, Muted);
@@ -223,6 +231,17 @@ namespace
             const float top = y + 25 + skill * 32.f;
             r.Rect(x, top, width, 29, skill % 2 == 0 ? Raised : Slot);
             r.Text(x + 12, top + 3, ExpeditionProfile::Skills[skill], 16, Text);
+            if (showProgress)
+            {
+                const bool maxed = profile.Mastered(skill);
+                const auto xp = Count(int(profile.experience[skill])) + L"/" +
+                                Count(int(std::ceil(profile.NextLevelXp(skill))));
+                r.Text(x + 130,
+                       top + 4,
+                       maxed ? L"최대" : L"+" + Count(profile.levels[skill]) + L"  ·  " + xp,
+                       14,
+                       Muted);
+            }
             Interest(r, profile.passions[skill], x + width - 364, top + 4, 49, 21);
             const auto dice = profile.dice[skill];
             r.Text(x + width - 230, top + 4, Count(dice[0]) + L" + " + Count(dice[1]), 14, Muted);
@@ -554,15 +573,26 @@ void ExpeditionUi::CharacterInfo(Renderer& r, const GameSession& game, const Cha
             r.Text(x, y, ExpeditionProfile::Skills[skill], 14, Muted);
             Interest(r, c.profile->passions[skill], x + 84, y, 24, 18);
             r.Text(x + 123, y, Count(c.profile->Score(skill)), 16, Text);
+            const bool maxed = c.profile->Mastered(skill);
+            Meter(r,
+                  x + 39,
+                  y + 18,
+                  34,
+                  2,
+                  maxed ? 1 : c.profile->experience[skill] / c.profile->NextLevelXp(skill),
+                  Mint);
         }
-        r.Text(885, 558, L"특성", 14, Mint);
+        r.Text(885, 555, L"특성", 14, Mint);
+        r.Text(976, 555, c.rangedWeapon ? L"사격 피해" : L"격투 피해", 14, Muted);
+        wchar_t damage[24]{};
+        std::swprintf(damage, std::size(damage), L"%.1f", c.AttackDamage());
+        r.Text(1115, 555, damage, 14, Amber);
         Traits(r, 885, 580, *c.profile);
     }
     else
     {
         r.Text(885, 459, L"능력치·특성 기록 없음", 15, Muted);
-        r.Text(
-            885, 489, L"공격 거리  " + Count(int(c.rangedWeapon ? c.attackRange : 1.5)), 15, Text);
+        r.Text(885, 489, L"공격 거리  " + Count(int(c.AttackReach())), 15, Text);
     }
     // 멀리 선택한 인물의 버튼은 마우스로 사용한다. 키 안내는 근접 UI와 같은 대상만 표시한다.
     const auto nearby = game.FindNearbyInteraction();
@@ -596,7 +626,7 @@ void ExpeditionUi::CharacterInfo(Renderer& r, const GameSession& game, const Cha
                Action::ControlSlot,
                c.slot,
                canAct && c.controlUnlocked);
-        Fit(r, 885, 719, L"대화 +10 / 음식 1개 +20 · 친밀도 100에서 조종", 13, 350, Muted);
+        Fit(r, 885, 719, L"대화·음식 선물로 친밀도 100에서 조종", 13, 350, Muted);
     }
     if (c.Alive() && c.kind == CreatureKind::Humanoid &&
         (!c.Conscious() || c.hp < c.maximumHp * .7))
@@ -628,7 +658,7 @@ void ExpeditionUi::CharacterInfo(Renderer& r, const GameSession& game, const Cha
     {
         Button(r,
                {885, 680, 350, 32},
-               L"집중 사격",
+               !actor || actor->rangedWeapon ? L"집중 사격" : L"집중 공격",
                L"전술",
                Action::FocusFire,
                0,
@@ -745,6 +775,27 @@ void ExpeditionUi::Inspect(Renderer& r,
                               : prefab->index >= 35 ? L"탐사 차량"
                                                     : L"환경 생물";
             title(models.Label(BlenderModels::CatalogKind::Prefab, prefab->index), type);
+            if (species >= 0)
+            {
+                const int trust = game.AnimalTrust(selected.resource);
+                const int required = ProgressionTuning::AnimalTrustRequired;
+                r.Text(972,
+                       370,
+                       trust >= required ? L"길들이기 완료"
+                                         : L"신뢰도  " + Count(trust) + L" / " + Count(required),
+                       17,
+                       Mint);
+                Meter(r, 972, 404, 264, 5, double(trust) / required, Mint);
+                Button(r,
+                       {972, 444, 264, 36},
+                       L"먹이 주기 · 음식 1",
+                       L"",
+                       Action::FeedAnimal,
+                       0,
+                       canAct && trust < required && game.Bag().Count(ItemKind::Food) > 0);
+                Button(r, {972, 489, 264, 32}, L"모델 기록 보관소", L"V", Action::Gallery);
+                return;
+            }
             Fit(r, 972, 366, RegionAt(game, prefab->position), 16, 265, Mint);
             if (prefab->index < 24)
             {
@@ -870,11 +921,16 @@ void ExpeditionUi::Inspect(Renderer& r,
                 return;
             }
             const auto& piece = game.Structures()[selected.id];
-            title(piece.kind == BuildKind::Floor  ? L"조립식 바닥"
-                  : piece.kind == BuildKind::Wall ? L"조립식 벽"
-                                                  : L"조립식 문",
+            title(piece.kind == BuildKind::Floor     ? L"조립식 바닥"
+                  : piece.kind == BuildKind::Wall    ? L"조립식 벽"
+                  : piece.kind == BuildKind::LowWall ? L"낮은 벽"
+                                                     : L"조립식 문",
                   L"원정대 건축");
-            if (piece.kind == BuildKind::Door)
+            if (piece.kind == BuildKind::LowWall)
+            {
+                r.Text(972, 373, L"[C] 낮은 벽 넘기", 16, Mint);
+            }
+            else if (piece.kind == BuildKind::Door)
             {
                 Button(r,
                        {972, 477, 264, 38},
@@ -1113,14 +1169,22 @@ void ExpeditionUi::Crew(Renderer& r, const GameSession& game, int selectedSlot)
                    (profile.Origin().breathes ? L"   /   호흡형" : L"   /   비호흡형"),
                16,
                Muted);
-        Skills(r, 465, 327, 683, profile);
+        Skills(r, 465, 327, 683, profile, true);
         Traits(r, 466, 622, profile);
         Interest(r, 0, 783, 628, 30, 17);
         r.Text(817, 625, L"관심 없음", 13, Muted);
         Interest(r, 1, 901, 627, 30, 18);
-        r.Text(934, 625, L"관심", 13, Muted);
+        r.Text(934,
+               625,
+               Signed(int(std::lround((ProgressionTuning::PassionMultiplier[1] - 1) * 100))) + L"%",
+               13,
+               Muted);
         Interest(r, 2, 986, 627, 41, 18);
-        r.Text(1030, 625, L"열정", 13, Muted);
+        r.Text(1030,
+               625,
+               Signed(int(std::lround((ProgressionTuning::PassionMultiplier[2] - 1) * 100))) + L"%",
+               13,
+               Muted);
     }
 }
 
@@ -1182,10 +1246,10 @@ void ExpeditionUi::Medical(Renderer& r, const GameSession& game, int patient)
 
 void ExpeditionUi::BuildMenu(Renderer& r, const GameSession& game, BuildKind kind, bool rotated)
 {
-    Surface(r, {24, 292, 238, 245}, Amber);
+    Surface(r, {24, 292, 238, 283}, Amber);
     r.Text(40, 305, L"현장 건축", 20, Text);
-    static constexpr const wchar_t* labels[] = {L"바닥", L"벽", L"문"};
-    for (int i = 0; i < 3; ++i)
+    static constexpr const wchar_t* labels[] = {L"바닥", L"벽", L"문", L"낮은 벽"};
+    for (int i = 0; i < int(std::size(labels)); ++i)
     {
         const auto piece = static_cast<BuildKind>(i);
         const int cost = PlacedStructure{piece, {}}.Cost();
@@ -1199,13 +1263,13 @@ void ExpeditionUi::BuildMenu(Renderer& r, const GameSession& game, BuildKind kin
                piece == kind);
     }
     Button(r,
-           {40, 466, 206, 32},
+           {40, 504, 206, 32},
            rotated ? L"세로 배치" : L"가로 배치",
            L"R",
            Action::BuildRotate,
            0,
            kind != BuildKind::Floor);
-    r.Text(40, 505, L"좌클릭 배치 · 우클릭 종료", 14, Muted);
+    r.Text(40, 543, L"좌클릭 배치 · 우클릭 종료", 14, Muted);
     r.Text(150, 309, L"물자 " + Count(game.Bag().Count(ItemKind::Supplies)), 14, Amber);
 }
 
@@ -1420,12 +1484,12 @@ void ExpeditionUi::Help(Renderer& r)
         {L"WASD · 방향키", L"이동 · 직접 작업 취소"},
         {L"좌클릭 / 우클릭", L"자원·시체 조사 / 캐릭터 상세 정보"},
         {L"1–9 · 0 / 초상화", L"1~10번 조종 전환 · 우클릭으로 정보"},
-        {L"E", L"근처 대상 · 문 / 치료 / 수색 / 대화 / 채집"},
-        {L"Q / C", L"구르기 / 바라보는 방향의 낮은 바위 넘기"},
+        {L"E", L"문 / 치료 / 수색 / 대화 / 채집 / 길들이기"},
+        {L"Q / C", L"구르기 / 열린 창문·낮은 벽·바위 넘기"},
         {L"F", L"보조 선택 · 처형 / 음식 선물"},
-        {L"E / F · O / P", L"대화 / 음식 선물 · 종족 관계 / 거점"},
+        {L"T", L"소총 / 근접 전투 전환"},
         {L"H / G · 메뉴", L"동료 대기 / 채집 · 따라오기는 메뉴"},
-        {L"ESC 메뉴", L"부상·치료 / 바닥·벽·문 건축"},
+        {L"ESC 메뉴", L"부상·치료 / 바닥·벽·문·낮은 벽 건축"},
         {L"TAB / I / M / J", L"대원 / 화물 / 지도 / 기록"},
         {L"SPACE / ESC", L"원정 일시정지 / 메뉴"},
         {L"Z / 빈 지면 우클릭", L"전술 소집 / 전술 이동 · 인물은 정보 확인"}};
@@ -1536,6 +1600,13 @@ void ExpeditionUi::Pause(Renderer& r,
            0,
            canAct && drafted);
     Button(r, {894, 560, 212, 32}, L"전술 정지", L"", Action::StopOrder, 0, canAct && drafted);
+    Button(r,
+           {894, 600, 212, 32},
+           actor && actor->rangedWeapon ? L"소총 장착 중" : L"근접 장착 중",
+           L"T",
+           Action::ToggleCombatWeapon,
+           0,
+           canAct);
     Fit(r,
         450,
         609,
