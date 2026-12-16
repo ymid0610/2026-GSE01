@@ -1436,6 +1436,39 @@ GameSession CombatFixture()
     return game;
 }
 
+void VaultLowWallsAndRollEvasion()
+{
+    auto game = CombatFixture();
+    game.Find(1)->position = {1, 1.2};
+    Check(game.PlaceStructure({BuildKind::LowWall, {1, 0}}), "low wall available through construction");
+    Advance(game, .7, {0, -1});
+    Check(game.Controlled()->position.y > .39, "walking cannot cross low walls");
+    Check(game.Vault({0, -1}), "vault uses held movement direction at low wall");
+    Advance(game, 1.2);
+    Check(game.Controlled()->position.y < -2 && !game.Controlled()->Traversing(),
+          "vault passes low wall and restores input");
+
+    auto blocked = CombatFixture();
+    blocked.Find(1)->position = {1, 1.2};
+    Check(blocked.PlaceStructure({BuildKind::LowWall, {1, 0}}), "place barrier");
+    blocked.Find(1)->position = {2, -2};
+    Check(blocked.PlaceStructure({BuildKind::Wall, {1, -1.2}}), "place landing blocker");
+    blocked.Find(1)->position = {1, 1.2};
+    Check(!blocked.Vault({0, -1}), "second wall blocks vault landing path");
+
+    auto evade = CombatFixture();
+    const int enemy = evade.SpawnEnemy({.3, 0});
+    evade.Find(enemy)->attackCooldown = .18;
+    Check(evade.Dodge({1, 0}), "active roll");
+    Advance(evade, .30);
+    Check(evade.Controlled()->hp == 100, "middle of roll evades melee");
+    Advance(evade, .55);
+    evade.Find(enemy)->position = evade.Controlled()->position;
+    evade.Find(enemy)->attackCooldown = 0;
+    evade.Update(.01);
+    Check(evade.Controlled()->hp < 100, "roll recovery no longer evades hits");
+}
+
 void RotatedBuildingCutaway()
 {
     using namespace BuildingCutaway;
@@ -1952,6 +1985,7 @@ int main(int argc, char** argv)
         ClosedDoorBenchmark();
         return 0;
     }
+    VaultLowWallsAndRollEvasion();
     RotatedBuildingCutaway();
     CorpseCleanupAndSecondaryInteraction();
     IntegratedNearbyDoorsAndCaches();

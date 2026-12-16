@@ -7,12 +7,21 @@ void Character::Play(CharacterAction action, double start)
     animation = action;
     animationTime = start;
     traversalProgress = 0;
+    vaultedObstacle.reset();
     harvestImpact = false;
 }
 
 bool Character::Traversing() const
 {
     return animation == CharacterAction::Roll || animation == CharacterAction::Vault;
+}
+
+bool Character::Dodging() const
+{
+    // 회피 판정은 구르는 중간에만 적용한다.
+    return animation == CharacterAction::Roll &&
+           animationTime >= ProgressionTuning::RollDodgeStart &&
+           animationTime <= ProgressionTuning::RollDodgeEnd;
 }
 
 bool Character::Conscious() const
@@ -75,7 +84,10 @@ bool Character::Recover(double amount)
     hp = std::min(maximumHp, hp + amount);
     life = LifeState::Conscious;
     downedByParty = false;
-    animation = CharacterAction::None;
+    if (!Traversing())
+    {
+        Play(CharacterAction::None);
+    }
     bleedRemaining = 30;
     return true;
 }

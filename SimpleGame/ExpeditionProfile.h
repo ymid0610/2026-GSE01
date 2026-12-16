@@ -3,6 +3,7 @@
 #include <array>
 #include <iterator>
 #include <random>
+#include "ProgressionTuning.h"
 
 namespace ExpeditionProfile
 {

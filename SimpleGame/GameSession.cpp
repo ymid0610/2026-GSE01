@@ -894,12 +894,12 @@ bool GameSession::Dodge(WorldPosition direction)
                       : WorldPosition{-std::sin(actor->heading), std::cos(actor->heading)};
     actor->heading = CharacterFacing::Yaw(actor->actionDirection);
     actor->Play(CharacterAction::Roll);
-    actor->actionCooldown = 1.2;
+    actor->actionCooldown = ProgressionTuning::RollCooldown;
     CancelWork(*actor);
     return true;
 }
 
-bool GameSession::Vault()
+bool GameSession::Vault(WorldPosition direction)
 {
     auto* actor = Find(party.ControlledId());
     if (!actor || !actor->Conscious() || actor->Traversing() || actor->actionCooldown > 0 ||
@@ -907,57 +907,51 @@ bool GameSession::Vault()
     {
         return false;
     }
-    const WorldPosition direction{-std::sin(actor->heading), std::cos(actor->heading)};
-    const ResourceNode* rock = nullptr;
-    double closest = 1.7;
-    for (const auto& node : resources)
-    {
-        if (node.kind != PropKind::Rock || ResourceHealth(node.key) <= 0)
-        {
-            continue;
-        }
-        const double x = node.position.x - actor->position.x,
-                     y = node.position.y - actor->position.y;
-        const double ahead = x * direction.x + y * direction.y,
-                     side = std::abs(x * direction.y - y * direction.x);
-        if (ahead > .3 && ahead < closest && side < .5)
-        {
-            rock = &node;
-            closest = ahead;
-        }
-    }
-    if (!rock)
-    {
-        Log(L"바라보는 방향에 넘을 수 있는 낮은 바위가 없습니다.");
-        return false;
-    }
-    const WorldPosition landing{actor->position.x + direction.x * 2.66,
-                                actor->position.y + direction.y * 2.66};
-    std::vector<WorldCollision::Shape> blockers;
+    const double length = std::hypot(direction.x, direction.y);
+    direction = length > .001 ? WorldPosition{direction.x / length, direction.y / length}
+                              : WorldPosition{-std::sin(actor->heading), std::cos(actor->heading)};
+    const double travel = CharacterAnimation::RootMotion(
+        CharacterAction::Vault, CharacterAnimation::Duration(CharacterAction::Vault));
+    const auto origin = actor->position;
+    const WorldPosition landing{origin.x + direction.x * travel, origin.y + direction.y * travel};
+    const WorldCollision::Shape* obstacle = nullptr;
+    double first = 1;
     for (const auto& shape : obstacles)
     {
-        if (shape.radius > 0 && Distance(shape.center, rock->position) < .001)
+        if (!shape.vaultable || Occupies(shape, landing))
         {
-            const auto correction = shape.Correction(landing);
-            if (shape.radius > .975 || std::hypot(correction.x, correction.y) > .00001)
-            {
-                Log(L"이 바위는 너무 크거나 착지 공간이 부족합니다.");
-                return false;
-            }
             continue;
         }
-        blockers.push_back(shape);
+        // 정면의 구조물만 선택한다. 옆으로 스친 장애물은 넘을 대상으로 삼지 않는다.
+        const double hit = WorldCollision::FirstHit(shape, origin, landing);
+        if (hit < first)
+        {
+            first = hit;
+            obstacle = &shape;
+        }
     }
-    if (!WorldCollision::Clear(blockers, actor->position, landing))
+    if (!obstacle)
     {
-        Log(L"장애물 너머의 착지 공간이 막혀 있습니다.");
+        Log(L"이동하거나 바라보는 방향에 넘을 수 있는 낮은 벽·바위가 없습니다.");
         return false;
     }
-    actor->actionDirection = direction;
-    actor->vaultedRock = rock->position;
-    actor->Play(CharacterAction::Vault);
-    actor->actionCooldown = 1.6;
+    for (const auto& shape : obstacles)
+    {
+        if (&shape != obstacle &&
+            std::isfinite(WorldCollision::FirstHit(
+                shape, origin, landing, WorldCollision::CharacterRadius - .00001)))
+        {
+            Log(L"넘는 경로나 착지 공간이 막혀 있습니다.");
+            return false;
+        }
+    }
     CancelWork(*actor);
+    actor->Play(CharacterAction::Vault);
+    actor->actionDirection = direction;
+    actor->heading = CharacterFacing::Yaw(direction);
+    actor->traversalOrigin = origin;
+    actor->vaultedObstacle = *obstacle;
+    actor->actionCooldown = ProgressionTuning::VaultCooldown;
     return true;
 }
 
@@ -1072,7 +1066,15 @@ void GameSession::ChangeReputation(const Character& target, int amount, const wc
 void GameSession::ApplyDamage(Character& target, double amount, Allegiance source, BodyPart part)
 {
     const bool conscious = target.Conscious();
+    const auto vaultOrigin =
+        target.vaultedObstacle && Occupies(*target.vaultedObstacle, target.position)
+            ? std::optional<WorldPosition>{target.traversalOrigin}
+            : std::nullopt;
     target.Damage(amount, part);
+    if (vaultOrigin && !target.Conscious())
+    {
+        target.position = *vaultOrigin;
+    }
     if (conscious && !target.Conscious())
     {
         target.downedByParty = source == Allegiance::Party;
@@ -1178,7 +1180,9 @@ void GameSession::SyncObstacles()
                      0,
                      0,
                      0,
-                     WorldCollision::PropRadius(prop.kind == PropKind::Tree, prop.scale)});
+                     WorldCollision::PropRadius(prop.kind == PropKind::Tree, prop.scale),
+                     false,
+                     prop.kind == PropKind::Rock && prop.scale <= ProgressionTuning::MaximumVaultRockScale});
             }
         }
         for (std::size_t prefabIndex = 0; prefabIndex < chunk.prefabs.size(); ++prefabIndex)
@@ -1201,7 +1205,7 @@ void GameSession::SyncObstacles()
     }
     for (const auto& structure : structures)
     {
-        if (structure.kind == BuildKind::Wall)
+        if (structure.kind == BuildKind::Wall || structure.kind == BuildKind::LowWall)
         {
             next.push_back(structure.Shape(0, 2));
         }
@@ -1666,11 +1670,11 @@ void GameSession::UpdateParty(Character& c,
     {
         const double progress = CharacterAnimation::RootMotion(c.animation, c.animationTime);
         const double step = progress - c.traversalProgress;
+        const WorldPosition displacement{c.actionDirection.x * step, c.actionDirection.y * step};
         std::vector<WorldCollision::Shape> blockers;
         for (const auto& shape : obstacles)
         {
-            if (c.animation == CharacterAction::Vault && shape.radius > 0 &&
-                Distance(shape.center, c.vaultedRock) < .001)
+            if (c.vaultedObstacle && shape == *c.vaultedObstacle)
             {
                 continue;
             }
@@ -1679,13 +1683,27 @@ void GameSession::UpdateParty(Character& c,
                 blockers.push_back(shape);
             }
         }
-        c.position = WorldCollision::Move(
-            c.position, {c.actionDirection.x * step, c.actionDirection.y * step}, blockers);
+        if (c.vaultedObstacle)
+        {
+            const WorldPosition next{c.position.x + displacement.x, c.position.y + displacement.y};
+            if (!WorldCollision::Clear(blockers, c.position, next))
+            {
+                // 동작 도중 출입문 등이 닫히면 장애물 안에 남지 않도록 시작점으로 돌아간다.
+                c.position = c.traversalOrigin;
+                c.Play(CharacterAction::None);
+                return;
+            }
+            c.position = next;
+        }
+        else
+        {
+            c.position = WorldCollision::Move(c.position, displacement, blockers);
+        }
         c.traversalProgress = progress;
         c.activity = c.animation == CharacterAction::Roll ? L"구르기" : L"낮은 장애물 넘기";
         if (c.animationTime >= CharacterAnimation::Duration(c.animation))
         {
-            c.animation = CharacterAction::None;
+            c.Play(CharacterAction::None);
         }
         return;
     }
@@ -1974,7 +1992,10 @@ void GameSession::Combat()
         {
             continue;
         }
-        ApplyDamage(*target, hit.amount, hit.source);
+        if (!target->Dodging())
+        {
+            ApplyDamage(*target, hit.amount, hit.source);
+        }
     }
 }
 
@@ -2498,7 +2519,7 @@ void GameSession::UpdateProjectiles(double dt)
                                      ? target.allegiance == Allegiance::Party
                                      : bullet.allegiance == Allegiance::Party &&
                                            target.allegiance == Allegiance::Enemy;
-            if (!target.Conscious() || !hostile || target.id == bullet.owner)
+            if (!target.Conscious() || target.Dodging() || !hostile || target.id == bullet.owner)
             {
                 continue;
             }

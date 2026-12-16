@@ -20,13 +20,14 @@ namespace WorldCollision
     {
         WorldPosition center;
         double halfX = 0, halfY = 0, angle = 0, radius = 0;
-        bool blocksProjectiles = false;
+        bool blocksProjectiles = false, vaultable = false;
 
         bool operator==(const Shape& other) const
         {
             return center.x == other.center.x && center.y == other.center.y &&
                    halfX == other.halfX && halfY == other.halfY && angle == other.angle &&
-                   radius == other.radius && blocksProjectiles == other.blocksProjectiles;
+                   radius == other.radius && blocksProjectiles == other.blocksProjectiles &&
+                   vaultable == other.vaultable;
         }
 
         bool Near(WorldPosition position, double travel) const

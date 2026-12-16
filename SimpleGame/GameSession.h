@@ -210,7 +210,7 @@ public:
     bool StationCompanion(int slot);
     bool RecallCompanion(int slot);
     bool Dodge(WorldPosition direction = {});
-    bool Vault();
+    bool Vault(WorldPosition direction = {});
     void AdvanceCorpseAnimations(double dt);
     int SpawnEnemy(WorldPosition position, CreatureKind kind = CreatureKind::Monster);
     int SpawnRaider(WorldPosition position, Faction faction);

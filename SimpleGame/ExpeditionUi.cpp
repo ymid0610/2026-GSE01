@@ -870,11 +870,16 @@ void ExpeditionUi::Inspect(Renderer& r,
                 return;
             }
             const auto& piece = game.Structures()[selected.id];
-            title(piece.kind == BuildKind::Floor  ? L"조립식 바닥"
-                  : piece.kind == BuildKind::Wall ? L"조립식 벽"
-                                                  : L"조립식 문",
+            title(piece.kind == BuildKind::Floor     ? L"조립식 바닥"
+                  : piece.kind == BuildKind::Wall    ? L"조립식 벽"
+                  : piece.kind == BuildKind::LowWall ? L"낮은 벽"
+                                                     : L"조립식 문",
                   L"원정대 건축");
-            if (piece.kind == BuildKind::Door)
+            if (piece.kind == BuildKind::LowWall)
+            {
+                r.Text(972, 373, L"[C] 낮은 벽 넘기", 16, Mint);
+            }
+            else if (piece.kind == BuildKind::Door)
             {
                 Button(r,
                        {972, 477, 264, 38},
@@ -1182,10 +1187,10 @@ void ExpeditionUi::Medical(Renderer& r, const GameSession& game, int patient)
 
 void ExpeditionUi::BuildMenu(Renderer& r, const GameSession& game, BuildKind kind, bool rotated)
 {
-    Surface(r, {24, 292, 238, 245}, Amber);
+    Surface(r, {24, 292, 238, 283}, Amber);
     r.Text(40, 305, L"현장 건축", 20, Text);
-    static constexpr const wchar_t* labels[] = {L"바닥", L"벽", L"문"};
-    for (int i = 0; i < 3; ++i)
+    static constexpr const wchar_t* labels[] = {L"바닥", L"벽", L"문", L"낮은 벽"};
+    for (int i = 0; i < int(std::size(labels)); ++i)
     {
         const auto piece = static_cast<BuildKind>(i);
         const int cost = PlacedStructure{piece, {}}.Cost();
@@ -1199,13 +1204,13 @@ void ExpeditionUi::BuildMenu(Renderer& r, const GameSession& game, BuildKind kin
                piece == kind);
     }
     Button(r,
-           {40, 466, 206, 32},
+           {40, 504, 206, 32},
            rotated ? L"세로 배치" : L"가로 배치",
            L"R",
            Action::BuildRotate,
            0,
            kind != BuildKind::Floor);
-    r.Text(40, 505, L"좌클릭 배치 · 우클릭 종료", 14, Muted);
+    r.Text(40, 543, L"좌클릭 배치 · 우클릭 종료", 14, Muted);
     r.Text(150, 309, L"물자 " + Count(game.Bag().Count(ItemKind::Supplies)), 14, Amber);
 }
 
@@ -1421,11 +1426,11 @@ void ExpeditionUi::Help(Renderer& r)
         {L"좌클릭 / 우클릭", L"자원·시체 조사 / 캐릭터 상세 정보"},
         {L"1–9 · 0 / 초상화", L"1~10번 조종 전환 · 우클릭으로 정보"},
         {L"E", L"근처 대상 · 문 / 치료 / 수색 / 대화 / 채집"},
-        {L"Q / C", L"구르기 / 바라보는 방향의 낮은 바위 넘기"},
+        {L"Q / C", L"구르기 / 낮은 벽·바위 넘기"},
         {L"F", L"보조 선택 · 처형 / 음식 선물"},
         {L"E / F · O / P", L"대화 / 음식 선물 · 종족 관계 / 거점"},
         {L"H / G · 메뉴", L"동료 대기 / 채집 · 따라오기는 메뉴"},
-        {L"ESC 메뉴", L"부상·치료 / 바닥·벽·문 건축"},
+        {L"ESC 메뉴", L"부상·치료 / 바닥·벽·문·낮은 벽 건축"},
         {L"TAB / I / M / J", L"대원 / 화물 / 지도 / 기록"},
         {L"SPACE / ESC", L"원정 일시정지 / 메뉴"},
         {L"Z / 빈 지면 우클릭", L"전술 소집 / 전술 이동 · 인물은 정보 확인"}};

@@ -246,9 +246,10 @@ void ExplorationScene::RenderStructures()
         {
             continue;
         }
-        const int model = piece.kind == BuildKind::Floor  ? 0
-                          : piece.kind == BuildKind::Wall ? 5
-                                                          : 7;
+        const int model = piece.kind == BuildKind::Floor     ? 0
+                          : piece.kind == BuildKind::Wall    ? 5
+                          : piece.kind == BuildKind::LowWall ? 9
+                                                             : 7;
         models.Add(BlenderAssets::BUILD_MODULE + model,
                    piece.ModelOrigin(),
                    .025f,
@@ -319,7 +320,8 @@ void ExplorationScene::RenderFieldOrders(Renderer& r)
     {
         const auto left = plan.Along(-1), right = plan.Along(1);
         r.Line(point(left), point(right), 3, tint);
-        r.Line(point(left, 2.8), point(right, 2.8), 2, tint);
+        const double height = plan.kind == BuildKind::LowWall ? .9 : 2.8;
+        r.Line(point(left, height), point(right, height), 2, tint);
         r.Line(point(left), point(left, 2.8), 2, tint);
         r.Line(point(right), point(right, 2.8), 2, tint);
     }
@@ -1039,7 +1041,7 @@ void ExplorationScene::Key(unsigned char key, bool down)
     {
         return;
     }
-    if (buildingMode && key >= '1' && key <= '3')
+    if (buildingMode && key >= '1' && key <= '4')
     {
         Dispatch({Action::BuildPiece, key - '1'});
         return;
@@ -1069,21 +1071,25 @@ void ExplorationScene::Key(unsigned char key, bool down)
             }
             break;
         case 'q':
+        case 'c':
         {
+            if (paused)
+            {
+                break;
+            }
             const double x = double(keys['d'] || arrows[2]) - double(keys['a'] || arrows[0]);
             const double y = double(keys['s'] || arrows[3]) - double(keys['w'] || arrows[1]);
-            if (!paused)
+            const WorldPosition direction{x + y, y - x};
+            if (key == 'q')
             {
-                game.Dodge({x + y, y - x});
+                game.Dodge(direction);
+            }
+            else
+            {
+                game.Vault(direction);
             }
             break;
         }
-        case 'c':
-            if (!paused)
-            {
-                game.Vault();
-            }
-            break;
         case 'v':
             Dispatch({Action::Gallery});
             break;
