@@ -61,7 +61,7 @@ struct Projectile
     Allegiance allegiance = Allegiance::Party; // 발사 시점의 진영을 보존한다.
     double remaining = 0;
     static constexpr double Speed = 18;
-    static constexpr double Damage = 19;
+    double damage = ProgressionTuning::BaseRangedDamage;
 };
 
 enum class StationKind
@@ -100,6 +100,7 @@ enum class NearbyInteractionKind
     Companion,
     Station,
     Corpse,
+    Animal,
     Resource
 };
 
@@ -131,7 +132,8 @@ enum class InteractionAction
     Cook,
     ClaimBase,
     Search,
-    Bandage
+    Bandage,
+    FeedAnimal
 };
 
 struct PendingInteraction
@@ -211,6 +213,9 @@ public:
     bool RecallCompanion(int slot);
     bool Dodge(WorldPosition direction = {});
     bool Vault(WorldPosition direction = {});
+    bool ToggleCombatWeapon();
+    bool FeedAnimal(ResourceKey key);
+    int AnimalTrust(ResourceKey key) const;
     void AdvanceCorpseAnimations(double dt);
     int SpawnEnemy(WorldPosition position, CreatureKind kind = CreatureKind::Monster);
     int SpawnRaider(WorldPosition position, Faction faction);
@@ -330,6 +335,7 @@ private:
     Inventory inventory;
     std::vector<ItemDrop> drops;
     std::vector<Corpse> corpses;
+    std::map<ResourceKey, int> animalTrust;
     std::vector<Projectile> projectiles;
     std::map<int, PendingInteraction> interactions;
     int nextDropId = 1;
@@ -351,6 +357,9 @@ private:
     void Log(const std::wstring& message);
     void SyncResources();
     void CancelWork(Character& actor);
+    void GainExperience(Character& actor, ExpeditionProfile::Skill skill, double amount);
+    bool PerformAnimalFeeding(Character& actor, PendingInteraction& task, double dt);
+    const WorldPrefab* FindAnimal(ResourceKey key) const;
     bool PerformSearch(Character& actor, PendingInteraction& task, double dt);
     bool PerformBandage(Character& actor, PendingInteraction& task, double dt);
     void UpdateDrafted(Character& actor, double dt);

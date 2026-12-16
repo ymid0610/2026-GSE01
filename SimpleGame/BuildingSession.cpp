@@ -234,7 +234,10 @@ bool GameSession::PerformBuildingInteraction(Character& actor, double dt)
         task->second.progress = 0;
         return true;
     }
-    task->second.progress += dt;
+    const bool crafting =
+        action == InteractionAction::Maintain || action == InteractionAction::Cook;
+    const int level = crafting ? actor.SkillLevels(ExpeditionProfile::Crafting) : 0;
+    task->second.progress += dt * (1 + level * ProgressionTuning::CraftingSpeedPerLevel);
     const double duration = action == InteractionAction::SearchBuilding ? 1.4
                             : action == InteractionAction::Rest         ? 5
                                                                         : 3;
@@ -278,12 +281,18 @@ bool GameSession::PerformBuildingInteraction(Character& actor, double dt)
             if (cook)
             {
                 inventory.Add(ItemKind::Food, 1);
+                GainExperience(actor, ExpeditionProfile::Crafting, ProgressionTuning::CookXp);
                 Log(L"식량 준비 완료: 물자 -2 / 음식 +1");
             }
             else
             {
-                actor.Recover(rest ? 25 : 40);
-                Log(rest ? L"침상 휴식: 음식 -1 / 체력 +25" : L"자가 정비: 물자 -2 / 체력 +40");
+                const double recovery = rest ? 25 : 40 + level * ProgressionTuning::RepairPerLevel;
+                actor.Recover(recovery);
+                if (!rest)
+                {
+                    GainExperience(actor, ExpeditionProfile::Crafting, ProgressionTuning::RepairXp);
+                }
+                Log(rest ? L"침상 휴식: 음식 -1" : L"자가 정비: 물자 -2");
             }
         }
     }

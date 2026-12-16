@@ -415,7 +415,7 @@ void ExplorationScene::RenderCharacterHud(Renderer& r)
     {
         // 원형 사거리를 등각 투영하면 타원이 된다. 전투와 동일한 월드 단위를 사용한다.
         const auto center = camera.Project(actor->position);
-        const float radius = static_cast<float>(actor->attackRange) * 1.41421356f;
+        const float radius = static_cast<float>(actor->AttackReach()) * 1.41421356f;
         r.Ellipse({float(center.x), float(center.y)},
                   radius * IsometricCamera::HorizontalScale,
                   radius * IsometricCamera::DepthScale,
@@ -646,6 +646,19 @@ void ExplorationScene::Dispatch(ExpeditionCommand command)
             {
                 paused = false;
                 SetView(View::Field);
+            }
+            break;
+        case Action::ToggleCombatWeapon:
+            if (game.ToggleCombatWeapon() && view == View::Pause)
+            {
+                paused = false;
+                SetView(View::Field);
+            }
+            break;
+        case Action::FeedAnimal:
+            if (inspected.kind == InspectedKind::Prefab)
+            {
+                game.FeedAnimal(inspected.resource);
             }
             break;
         case Action::Search:
@@ -1090,6 +1103,12 @@ void ExplorationScene::Key(unsigned char key, bool down)
             }
             break;
         }
+        case 't':
+            if (!paused)
+            {
+                Dispatch({Action::ToggleCombatWeapon});
+            }
+            break;
         case 'v':
             Dispatch({Action::Gallery});
             break;
@@ -1491,6 +1510,11 @@ void ExplorationScene::RenderInteractionPrompt(Renderer& r)
                 hint += L" · 가방이 가득 참";
                 available = false;
             }
+            break;
+        case Kind::Animal:
+            title = L"지역 동물";
+            hint = L"[E] 길들이기 · 음식 1";
+            available = game.Bag().Count(ItemKind::Food) > 0;
             break;
         case Kind::Resource:
         {

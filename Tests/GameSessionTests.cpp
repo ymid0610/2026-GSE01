@@ -4,6 +4,7 @@
 #include "../SimpleGame/BlenderCollisionData.h"
 #include "../SimpleGame/BuildingGeometry.h"
 #include "../SimpleGame/BuildingCutaway.h"
+#include "../SimpleGame/FaunaCatalog.h"
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
@@ -641,7 +642,8 @@ void TreatmentAfterRescueStopsMoving()
     game.Find(2)->life = LifeState::Dead;
     Check(game.RescueCharacter(3), "manual rescue starts");
     Advance(game, 4);
-    Check(game.Find(3)->allegiance == Allegiance::Party && game.Find(3)->hp == 40,
+    Check(game.Find(3)->allegiance == Allegiance::Party && game.Find(3)->hp == 40 &&
+              game.Find(1)->profile->experience[ExpeditionProfile::Medicine] > 0,
           "rescued companion follows with low health");
     game.Find(1)->position = {};
     game.Find(3)->position = {3, 0};
@@ -1029,8 +1031,9 @@ void AuthoredAnimationsAndTraversal()
               mining.Find(1)->animation == CharacterAction::Mine,
           "mining windup does not apply damage before the authored impact");
     Advance(mining, .3);
-    Check(mining.ResourceHealth(node.key) == 2,
-          "mining applies one impact at the authored hit frame");
+    Check(mining.ResourceHealth(node.key) == 2 &&
+              mining.Controlled()->profile->experience[ExpeditionProfile::Labor] > 0,
+          "one authored mining impact damages resource and trains labor");
     mining.Update(.05, {1, 0});
     Advance(mining, 1);
     Check(mining.ResourceHealth(node.key) == 2,
@@ -1409,7 +1412,8 @@ void BuildingSearchAndBases()
     workshop.Find(1)->hp = 40;
     Check(workshop.UseStation(bench.key), "workbench supports self maintenance");
     Advance(workshop, 3.2);
-    Check(workshop.Find(1)->hp == 80 && workshop.Bag().Count(ItemKind::Supplies) == 8,
+    Check(workshop.Find(1)->hp == 80 && workshop.Bag().Count(ItemKind::Supplies) == 8 &&
+              workshop.Find(1)->profile->experience[ExpeditionProfile::Crafting] > 0,
           "self maintenance consumes supplies and heals after three seconds");
     auto unsafe = FacilityGame();
     unsafe.SpawnRaider({4, -3}, Faction::Frontier);
@@ -1467,6 +1471,102 @@ void VaultLowWallsAndRollEvasion()
     evade.Find(enemy)->attackCooldown = 0;
     evade.Update(.01);
     Check(evade.Controlled()->hp < 100, "roll recovery no longer evades hits");
+}
+
+void ActionExperienceAndStats()
+{
+    using namespace ExpeditionProfile;
+    using namespace ProgressionTuning;
+    for (int passion = 0; passion < 3; ++passion)
+    {
+        auto game = CombatFixture();
+        auto* actor = game.Find(1);
+        actor->profile->passions[Shooting] = passion;
+        actor->attackCooldown = 0;
+        const int enemy = game.SpawnEnemy({4, 0});
+        game.Find(enemy)->attackCooldown = 100;
+        game.Update(.01);
+        Check(actor->profile->experience[Shooting] == ShotXp * PassionMultiplier[passion] &&
+                  game.Find(enemy)->hp == 55,
+              "unlanded real shot awards base, +25%, or +50% experience");
+        actor->profile->experience[Shooting] = actor->profile->NextLevelXp(Shooting) - ShotXp;
+        actor->attackCooldown = 0;
+        game.Update(.01);
+        Check(actor->SkillLevels(Shooting) == 1 &&
+                  game.Projectiles().back().damage == BaseRangedDamage,
+              "leveling shot keeps the damage captured on launch");
+        actor->attackCooldown = 0;
+        game.Update(.01);
+        Check(game.Projectiles().back().damage == BaseRangedDamage + RangedDamagePerLevel,
+              "later shots use the leveled damage");
+        Check(actor->profile->experience[Melee] == 0, "shots never train melee");
+    }
+
+    auto melee = CombatFixture();
+    auto* actor = melee.Find(1);
+    actor->attackCooldown = 0;
+    actor->hp = 80;
+    actor->profile->experience[Melee] = actor->profile->NextLevelXp(Melee) - MeleeXp;
+    const int enemy = melee.SpawnEnemy({1, 0});
+    melee.Find(enemy)->attackCooldown = 100;
+    Check(melee.ToggleCombatWeapon(), "player can choose melee training");
+    melee.Update(.01);
+    Check(actor->SkillLevels(Melee) == 1 && actor->maximumHp == 100 + MeleeHpPerLevel &&
+              actor->hp == 80 + MeleeHpPerLevel && melee.Projectiles().empty(),
+          "successful melee grants max HP without removing existing damage");
+    actor->attackCooldown = 0;
+    melee.Update(.01);
+    Check(melee.Find(enemy)->hp == 55 - BaseMeleeDamage * 2 - MeleeDamagePerLevel,
+          "melee growth increases subsequent hits");
+    actor->profile->experience[Labor] = actor->profile->NextLevelXp(Labor) - BuildXp;
+    Check(melee.PlaceStructure({BuildKind::Floor, {1, 2}}) && actor->SkillLevels(Labor) == 1 &&
+              actor->maximumHp == 100 + MeleeHpPerLevel + LaborHpPerLevel,
+          "construction grows labor and stacks its max HP bonus");
+
+    auto research = FacilityGame();
+    const ResourceKey building{0, 0, 0};
+    const auto& floor = BlenderCollision::Interiors[0];
+    research.Find(1)->position = {(floor.minX + floor.maxX) * .5, (floor.minY + floor.maxY) * .5};
+    auto& scholar = *research.Find(1)->profile;
+    scholar.experience[Research] = scholar.NextLevelXp(Research) - SurveyXp;
+    Check(research.SearchBuilding(building), "survey starts from the facility interaction");
+    Advance(research, 1.7);
+    Check(scholar.levels[Research] == 1 && research.BuildingLoot(building),
+          "completed first survey grants research experience");
+    const double xp = scholar.experience[Research];
+    research.SearchBuilding(building);
+    Advance(research, 1.7);
+    Check(scholar.experience[Research] == xp, "revisiting a surveyed cache cannot farm research XP");
+
+    class AnimalWorld final : public ChunkGenerator
+    {
+    public:
+        WorldChunk Generate(std::int64_t x, std::int64_t y) const override
+        {
+            WorldChunk chunk;
+            chunk.x = x;
+            chunk.y = y;
+            if (x == 0 && y == 0)
+            {
+                chunk.prefabs.push_back({FaunaCatalog::Prefab(0, 0), {1, 0}});
+            }
+            return chunk;
+        }
+    };
+    GameSession animals(false, std::make_unique<AnimalWorld>());
+    Solo(animals);
+    auto& handler = *animals.Find(1)->profile;
+    handler.experience[Animals] = handler.NextLevelXp(Animals) - FeedAnimalXp;
+    Check(animals.FindNearbyInteraction().kind == NearbyInteractionKind::Animal &&
+              animals.InteractNearby(), "E starts animal feeding");
+    Advance(animals, 1.3);
+    Check(handler.levels[Animals] == 1 && animals.AnimalTrust(building) == AnimalTrustPerFood &&
+              animals.Bag().Count(ItemKind::Food) == 5,
+          "completed feeding spends one ration and grows handling");
+    Check(animals.FeedAnimal(building), "feed again after leveling");
+    Advance(animals, 1.3);
+    Check(animals.AnimalTrust(building) == 2 * AnimalTrustPerFood + AnimalTrustPerLevel,
+          "handling level increases trust earned per ration");
 }
 
 void RotatedBuildingCutaway()
@@ -1762,7 +1862,9 @@ void NearbyInteractionTargets()
           "nearby companion offers conversation without inspecting first");
     Check(social.InteractNearby(), "proximity E dispatches to displayed companion");
     Advance(social, 1);
-    Check(social.Find(2)->affinity == 30, "displayed conversation target receives affinity");
+    Check(social.Find(2)->affinity == 30 &&
+              social.Find(1)->profile->experience[ExpeditionProfile::Social] > 0,
+          "conversation recipient gains affinity and speaker trains social");
     social.Find(2)->position = {20, 20};
     Check(social.FindNearbyInteraction().kind == Kind::None, "hint disappears outside proximity");
 
@@ -1986,6 +2088,7 @@ int main(int argc, char** argv)
         return 0;
     }
     VaultLowWallsAndRollEvasion();
+    ActionExperienceAndStats();
     RotatedBuildingCutaway();
     CorpseCleanupAndSecondaryInteraction();
     IntegratedNearbyDoorsAndCaches();

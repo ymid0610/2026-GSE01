@@ -24,6 +24,24 @@ bool Character::Dodging() const
            animationTime <= ProgressionTuning::RollDodgeEnd;
 }
 
+int Character::SkillLevels(ExpeditionProfile::Skill skill) const
+{
+    return profile ? profile->levels[skill] : 0;
+}
+
+double Character::AttackDamage() const
+{
+    using namespace ExpeditionProfile;
+    using namespace ProgressionTuning;
+    return rangedWeapon ? BaseRangedDamage + SkillLevels(Shooting) * RangedDamagePerLevel
+                        : BaseMeleeDamage + SkillLevels(Melee) * MeleeDamagePerLevel;
+}
+
+double Character::AttackReach() const
+{
+    return rangedWeapon ? attackRange : ProgressionTuning::MeleeReach;
+}
+
 bool Character::Conscious() const
 {
     return life == LifeState::Conscious;

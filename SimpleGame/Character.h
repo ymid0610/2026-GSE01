@@ -101,4 +101,7 @@ public:
     void Play(CharacterAction action, double start = 0);
     bool Traversing() const;
     bool Dodging() const;
+    int SkillLevels(ExpeditionProfile::Skill skill) const;
+    double AttackDamage() const;
+    double AttackReach() const;
 };
